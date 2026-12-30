@@ -4,13 +4,13 @@
 #AutoIt3Wrapper_UseX64=N
 #AutoIt3Wrapper_UseUpx=Y
 #AutoIt3Wrapper_Res_Description=ModMii Skin Launcher
-#AutoIt3Wrapper_Res_Fileversion=1.0.0.0
+#AutoIt3Wrapper_Res_Fileversion=2.6.0.0
 #AutoIt3Wrapper_Res_LegalCopyright=ModMii by XFlak
 #AutoIt3Wrapper_Res_Field=ProductName|ModMii Skin Launcher
-#AutoIt3Wrapper_Res_Field=ProductVersion|1.0.0.0
+#AutoIt3Wrapper_Res_Field=ProductVersion|2.6.0.0
 #EndRegion ;**** Directives created by AutoIt3Wrapper_GUI ****
 
-;script version 2.4 (2025-04-08)
+;script version 2.6 (2026-06-30)
 ;by XFlak, based on original ModMii Launcher by person66
 
 ;Compile using Aut2Exe, or for smaller size use autoit3wrapper.au3 (https://www.autoitscript.com/site/autoit-script-editor/downloads/)
@@ -21,6 +21,7 @@
 #include <Process.au3>
 
 AutoItSetOption("TrayIconHide", 1)
+AutoItSetOption("WinTitleMatchMode", 3)
 dim $WinPos, $WinPosBak, $WaitTime, $AlreadyOpen = 0, $ProcessName, $ProcessList, $run, $args, $HasArgs = "True"
 
 ;--------------------------------------------------------------
@@ -38,7 +39,7 @@ if $HasArgs = "True" then
 endif
 
 ;Check if other ModMii windows are open
-if WinExists("[CLASS:WizAppWindow; TITLE:ModMii Skin]", "by XFlak") <> 0 OR WinExists("[CLASS:ConsoleWindowClass; TITLE:ModMii]", "") <> 0 OR WinExists("[CLASS:ConsoleWindowClass; TITLE:ModMii nand tools]", "") <> 0 OR WinExists("[CLASS:ConsoleWindowClass; TITLE:ModMii Inspector Wadget]", "") <> 0 OR WinExists("[CLASS:ConsoleWindowClass; TITLE:ModMii Game Image tools]", "") <> 0 OR WinExists("[CLASS:HTML Application Host Window Class; TITLE:ModMii]", "") <> 0 OR WinExists("[CLASS:ConsoleWindowClass; TITLE:ModMii WAD tools]", "") <> 0 OR WinExists("[CLASS:ConsoleWindowClass; TITLE:Administrator:  ModMii]", "") <> 0 OR WinExists("[CLASS:ConsoleWindowClass; TITLE:Administrator:  ModMii nand tools]", "") <> 0 OR WinExists("[CLASS:ConsoleWindowClass; TITLE:Administrator:  ModMii Inspector Wadget]", "") <> 0 OR WinExists("[CLASS:ConsoleWindowClass; TITLE:Administrator:  ModMii Game Image tools]", "") <> 0 OR WinExists("[CLASS:ConsoleWindowClass; TITLE:Administrator:  ModMii WAD tools]", "") <> 0 then
+if WinExists("[CLASS:WizAppWindow; TITLE:ModMii Skin]", "by XFlak") <> 0 OR WinExists("[CLASS:WineConsoleClass; TITLE:ModMii]", "") <> 0 OR WinExists("[CLASS:WineConsoleClass; TITLE:ModMii NAND tools]", "") <> 0 OR WinExists("[CLASS:WineConsoleClass; TITLE:ModMii Inspector Wadget]", "") <> 0 OR WinExists("[CLASS:WineConsoleClass; TITLE:ModMii Game Image tools]", "") <> 0 OR WinExists("[CLASS:WineConsoleClass; TITLE:ModMii WAD tools]", "") <> 0 OR WinExists("[CLASS:ConsoleWindowClass; TITLE:ModMii]", "") <> 0 OR WinExists("[CLASS:ConsoleWindowClass; TITLE:ModMii NAND tools]", "") <> 0 OR WinExists("[CLASS:ConsoleWindowClass; TITLE:ModMii Inspector Wadget]", "") <> 0 OR WinExists("[CLASS:ConsoleWindowClass; TITLE:ModMii Game Image tools]", "") <> 0 OR WinExists("[CLASS:ConsoleWindowClass; TITLE:ModMii WAD tools]", "") <> 0 OR WinExists("[CLASS:ConsoleWindowClass; TITLE:ModMiiDownloadMode]", "") <> 0 OR WinExists("[CLASS:ConsoleWindowClass; TITLE:Administrator:  ModMii]", "") <> 0 OR WinExists("[CLASS:ConsoleWindowClass; TITLE:Administrator:  ModMii NAND tools]", "") <> 0 OR WinExists("[CLASS:ConsoleWindowClass; TITLE:Administrator:  ModMii Inspector Wadget]", "") <> 0 OR WinExists("[CLASS:ConsoleWindowClass; TITLE:Administrator:  ModMii Game Image tools]", "") <> 0 OR WinExists("[CLASS:ConsoleWindowClass; TITLE:Administrator:  ModMii WAD tools]", "") <> 0 OR WinExists("[CLASS:ConsoleWindowClass; TITLE:Administrator:  ModMiiDownloadMode]", "") <> 0 then
 	$AlreadyOpen = MsgBox(52, "WARNING", "It appears as if you already have a ModMii Window open." & @CRLF & @CRLF & "Running more than one instance of ModMii at a time is not" & @CRLF & "recommended and may get buggy." & @CRLF & @CRLF & "Are you sure you wish to continue?")
 	if $AlreadyOpen <> 6 then
 		exit
