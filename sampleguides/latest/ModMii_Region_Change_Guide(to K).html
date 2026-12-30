@@ -1,8 +1,13 @@
-<html>
-<head>
-<title>ModMii Region Change Guide</title>
-<link rel="icon" type="image/ico" href="https://raw.githubusercontent.com/modmii/modmii.github.io/master/Support/icon.ico"></link>
-<style type="text/css">
+<html><head><title>ModMii Region Change Guide</title>
+ModMii Region Change Guide<span style="float:right;">v8.1.0|27.01.01 Generated on Fri 01/01/2027 - 12:00</span><br><br>
+<link rel="icon" type="image/ico" href="https://raw.githubusercontent.com/modmii/modmii.github.io/master/Support/icon.ico">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<style>
+/* General styling */
+*, *::before, *::after { box-sizing: border-box; }
+
 body:before{
   content: 'SAMPLE!';
   position: fixed;
@@ -21,28 +26,189 @@ body:before{
   opacity: 0.2;
   transform: rotate(-45deg);
 }
-body { font-family: Calibri, Arial, Helvetica, "Century Gothic", sans-serif; }
-ol > li::marker {font-weight: bold;}
-</style>
-<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
-</head>
-<body style="margin:5px 5px 5px 35px;">
-ModMii Region Change Guide<span style="float:right;">v8.0.6|26.01.01 Generated on Thu 01/01/2026 - 13:13</span><br><br>
-<!----------Custom Printing CSS that doesn't print images--------------->
-<style type="text/css" media="print">
-.printbutton {
-  visibility: hidden;
+
+body {
+  font-family: Calibri, Arial, Helvetica, "Century Gothic", sans-serif;
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 70px;
+}
+
+ol > li::marker { font-weight: bold; }
+
+code { font-family: 'Courier New', Courier, monospace; }
+
+pre {
+  padding: 20px;
+  color: #222;
+  background: #efefef;
+  max-width: 100%;
+  overflow-x: auto;
+  white-space: pre;
+  -webkit-overflow-scrolling: touch;
+}
+
+img, video, iframe {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Spoiler contents */
+ .alt2 {
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+}
+
+/* Heading anchor links */
+ .anchor-link {
+  color: inherit;
+  text-decoration: none;
+  position: relative;
+}
+
+ .anchor-link::after {
+  content: "#";
+  position: absolute;
+  left: 100%;
+  margin-left: 8px;
+  opacity: 0;
+  color: #888;
+  transition: opacity 0.15s ease;
+}
+
+ .anchor-link:hover::after,
+ .anchor-link:focus-visible::after {
+  opacity: 1;
+}
+
+/* Mobile navigation */
+#mobile-nav {
+  position: sticky;
+  top: 0;
+  z-index: 9999;
+  margin: 0 -5px 12px -35px;
+  padding: 7px 10px;
+  background: #f3f3f3;
+  border-bottom: 1px solid #ccc;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+#mobile-nav-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 42px;
+  padding: 7px 12px;
+  border: 1px solid #aaa;
+  border-radius: 5px;
+  background: #fff;
+  color: #222;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+#mobile-nav-toggle .hamburger {
+  font-size: 22px;
+  line-height: 1;
+}
+
+#mobile-nav-links {
   display: none;
+  padding: 6px 0 2px;
 }
+
+#mobile-nav-links.open {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+#mobile-nav-links a {
+  display: block;
+  padding: 11px 10px;
+  color: #0645ad;
+  text-decoration: none;
+  border-radius: 4px;
+}
+
+#mobile-nav-links a:hover,
+#mobile-nav-links a:focus {
+  background: #e3e3e3;
+}
+
+/* Mobile adjustments */
+@media (max-width: 700px) {
+  body {
+    margin: 8px !important;
+    width: auto !important;
+  }
+
+  #mobile-nav {
+    margin: 0 -8px 12px;
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  p { max-width: 100%; }
+
+  input[type="button"], button {
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  ol, ul { padding-left: 1.5em; }
+
+  font[size="10"] { font-size: clamp(1.7rem, 7vw, 3rem); }
+  font[size="6"] { font-size: 1.35rem; }
+  font[size="5"] { font-size: 1.15rem; }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  .anchor-link::after { transition: none; }
+}
+
+/* Printing */
 @media print {
-  img {
-    display: none !important;
-  }
-  * {
-    background-image: none !important;
-  }
+  .printbutton { display: none !important; }
+  img { display: none !important; }
+  * { background-image: none !important; }
 }
 </style>
+
+</head>
+<body id="top" style="margin:5px 5px 5px 35px;">
+
+<script>
+(function () {
+  var toggle = document.getElementById('mobile-nav-toggle');
+  var links = document.getElementById('mobile-nav-links');
+
+  if (!toggle || !links) return;
+
+  toggle.addEventListener('click', function () {
+    var expanded = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!expanded));
+    links.classList.toggle('open', !expanded);
+  });
+
+  links.addEventListener('click', function (event) {
+    if (event.target.closest('a')) {
+      links.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+    }
+  });
+})();
+</script>
+
 <!----------Print button disabled--------
 <script>
 document.write("<input type='button' " +
@@ -55,7 +221,7 @@ document.write("<input type='button' " +
 
 <!--------------Title, pic and scam warning below------------------>
 <p style="text-align:center">
-<font face="Arial Black" size="10">ModMii for Windows</font><br><font size="6">by XFlak</font><br>
+<font face="Arial Black" size="10">ModMii <i>not just</i> for Windows</font><br><font size="6">by XFlak</font><br>
 <a href="https://modmii.github.io" target="_blank"><img src="https://modmii.github.io/Images/modmiibanner.png" border="0"/></a><br>
 This software is not for sale. If you paid for this software or a "bundle" you have been scammed.<br><br>
 
@@ -72,13 +238,13 @@ USE THIS AT YOUR OWN RISK!</b>
 
 
 <!-------------------------Chosen options chapter below--------------------->
-<font size="6"><li>Your chosen options</li></font><br>
+<font size="6" id="options"><li><a href="#options" class="anchor-link">Your chosen options</a></li></font><br>
 This guide was generated using the following parameters:<br>
 <ul style=align="left" type="disc">
 <li>Desired System Menu is 4.3K</li>
 <li>Install Dark Wii Red Theme</li>
 </ul><br>
-<font size="6"><li><a name="Notes">Important Notes</a></li></font><br><ul style=align="left" type="disc">
+<font size="6" id="notes"><li><a href="#notes" class="anchor-link">Important Notes</a></li></font><br><ul style=align="left" type="disc">
 <!---------------------------------REGION CHANGE NOTES BELOW----------------------------------->
 <li>Region Changing is not necessary to play other region games.</li>
 <li>An alternative to region changing is to use SNEEK\UNEEK to emulate a different region System Menu.</li>
@@ -91,7 +257,7 @@ This guide was generated using the following parameters:<br>
 <ul style=align="left" type="square">
 <li>If you don't have an SD Card, you can still accomplish <u>most</u> Wii softmods using a Hard Drive formatted as FAT32 in place of an SD Card (SD is notably required for Bootmii).</li>
 <ul style=align="left" type="square">
-<li>Use ModMii's USB-Loader Setup feature if you need help formatting your HDD as FAT32.</li>
+<li>Use ModMii's USB Loader Setup feature if you need help formatting your HDD as FAT32.</li>
 <li>Make sure to always plug your hard drive into USB port0 - the one nearest the edge of the Wii.</li>
 </ul>
 </ul>
@@ -106,20 +272,20 @@ This guide was generated using the following parameters:<br>
 	<li>To update your mods in the future you can use the ModMii Wizard as if it was your first time, or even better, update only what's outdated using ModMii's SysCheck Updater Wizard and reduce the number of steps!</li>
 </ul>
 <li>If you accept an official Nintendo update after modding the Wii, you may lose some of your modifications and have to reinstall them.</li>
-<li>Do not install untested WADs/themes without Priiloader, Bootmii and a nand backup.</li>
+<li>Do not install untested WADs/themes without Priiloader, Bootmii and a NAND backup.</li>
 <li>It's probably unnecessary, but you should disconnect all peripherals from the Wii during the modding procedure unless instructed otherwise. This includes gamecube memory cards, gamecube controllers, Wii Speak, etc.</li>
 <li>USB hard drives configured to work on a Wii will also work on vWii (virtual Wii on WiiU) and Wii Mini and vice versa.</li>
 <!---------------------------------SOFTMOD NOTES ABOVE----------------------------------->
-<li>Detailed guides covering a broad range of related topics available at the <a href="https://sites.google.com/site/completesg" target="_blank">Complete Softmod Guide</a>, <a href="https://wii.hacks.guide" target="_blank">wii.hacks.guide</a> and <a href="https://wiiu.hacks.guide" target="_blank">wiiu.hacks.guide</a></li> 
+<li>Detailed guides covering a broad range of related topics available at <a href="https://wii.hacks.guide" target="_blank">wii.hacks.guide</a> and <a href="https://wiiu.hacks.guide" target="_blank">wiiu.hacks.guide</a>.</li> 
 <li>If you come across a term or abbreviation that you're not familar with you can reference the <a href="https://wiibrew.org/wiki/Glossary" target="_blank">WiiBrew Glossary</a> or the <a href="https://sites.google.com/site/completesg/other-stuff/wii-glossary" target="_blank">CSG Glossary</a></li> 
 <li>If you need help, have questions, or just want to chat visit the <a href="https://gbatemp.net/threads/modmii-for-windows-official-support-topic.207126/" target="_blank">official ModMii page on gbatemp</a> or the <a href="https://discord.gg/cMnBRACQwQ" target="_blank">ModMii Discord Server</a> and ask away!</li></ul><br> 
-<font size="6"><li><a name="Hacking">Region Changing your Wii</a></li></font><br><ol>
+<font size="6" id="rc"><li><a href="#rc" class="anchor-link">Region Changing your Wii</a></li></font><br><ol>
 <!------------------------------Nand backup section below-------------------------->
-<font size="5"><li>Make a NAND backup</li></font><br>
-<A href="" onClick="popup = window.open('https://www.youtube-nocookie.com/embed/dRfaFIxTlTU?rel=0', 'PopupPage', 'height=360,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/NANDBackup.gif" border="0"/></a><br>
+<font size="5" id="backup"><li><a href="#backup" class="anchor-link">Make a NAND backup</a></li></font><br>
+<A href="" onClick="popup = window.open('https://www.youtube.com/watch?v=dRfaFIxTlTU', 'PopupPage', 'height=300,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/NANDBackup.gif" border="0"/></a><br>
 <i>Creating a NAND backup is similar to creating a system restore point in Windows. Should you ever semi-brick your Wii but can still access Bootmii, restoring a NAND backup is like taking your Wii back in time to before the problem occurred. NAND backups are console specific, so you generally cannot restore a backup from a different Wii.<br>
 <br>
-Note that Bootmii requires an SD Card. If you're missing an SD Card or your SD Card reader is broken, skip the Bootmii steps below and instead save <a href="https://hbb1.oscwii.org/api/contents/nanddumper_ios/nanddumper_ios.zip" target="_blank">nanddumper@IOS</a> to your USB Hard Drive (also available on ModMii Classic's Download Page 2) and launch it from the HBC to create a Bootmii compatible nand backup saved to USB:/wii/backups/.</i><br>
+Note that Bootmii requires an SD Card. If you're missing an SD Card or your SD Card reader is broken, skip the Bootmii steps below and instead save <a href="https://hbb1.oscwii.org/api/contents/nanddumper_ios/nanddumper_ios.zip" target="_blank">nanddumper@IOS</a> to your USB Hard Drive (also available on ModMii Classic's Download Page 2) and launch it from the HBC to create a Bootmii compatible NAND backup saved to USB:/wii/backups/.</i><br>
 <br>
 
 <ul style=align="left" type="disc">
@@ -146,7 +312,7 @@ Note that Bootmii requires an SD Card. If you're missing an SD Card or your SD C
 
 <li><b>Press any button on the console</b> to exit the NAND backup screen.
 <li><b>Exit Bootmii and launch the HBC</b> by pressing the <kbd class="keyboard-key nowrap" style="border: 1px solid #aaa; border-radius: 0.2em; box-shadow: 0.1em 0.1em 0.2em rgba(0,0,0,0.1); background-color: #f9f9f9; background-image: linear-gradient(to bottom, #eee, #f9f9f9, #eee); color: #000; padding: 0.1em 0.3em; font-family: inherit; font-size: 0.85em;">Power</kbd> button on the Wii console 3 times to advance to the last option (the one with the back arrow), then press the <kbd class="keyboard-key nowrap" style="border: 1px solid #aaa; border-radius: 0.2em; box-shadow: 0.1em 0.1em 0.2em rgba(0,0,0,0.1); background-color: #f9f9f9; background-image: linear-gradient(to bottom, #eee, #f9f9f9, #eee); color: #000; padding: 0.1em 0.3em; font-family: inherit; font-size: 0.85em;">Reset</kbd> button to select it. Then press <kbd class="keyboard-key nowrap" style="border: 1px solid #aaa; border-radius: 0.2em; box-shadow: 0.1em 0.1em 0.2em rgba(0,0,0,0.1); background-color: #f9f9f9; background-image: linear-gradient(to bottom, #eee, #f9f9f9, #eee); color: #000; padding: 0.1em 0.3em; font-family: inherit; font-size: 0.85em;">Power</kbd> 1 time to advance to the Homebrew Channel, then press the <kbd class="keyboard-key nowrap" style="border: 1px solid #aaa; border-radius: 0.2em; box-shadow: 0.1em 0.1em 0.2em rgba(0,0,0,0.1); background-color: #f9f9f9; background-image: linear-gradient(to bottom, #eee, #f9f9f9, #eee); color: #000; padding: 0.1em 0.3em; font-family: inherit; font-size: 0.85em;">Reset</kbd> button to launch it.
-<li>At this point, or immediately following the completion of this guide, you should remove the SD card from the Wii (it is safe to do so while inside the HBC), backup the Bootmii folder, nand.bin, and keys.bin from your SD to a hard drive, the cloud, or anywhere safe. You might need these in case of emergencies, so don't lose them. Optionally erase them from the SD card after backing them up to free up space, or rename the Bootmii folder to avoid autobooting into Bootmii at startup for consoles with Bootmii installed to boot2 (or customize it's bootmii.ini config file using ModMii). When done, safely remove your SD Card from your computer and reinsert it into your Wii and proceed to the next step.
+<li>At this point, or immediately following the completion of this guide, you should remove the SD card from the Wii (it is safe to do so while inside the HBC), backup the Bootmii folder, NAND.bin, and keys.bin from your SD to a hard drive, the cloud, or anywhere safe. You might need these in case of emergencies, so don't lose them. Optionally erase them from the SD card after backing them up to free up space, or rename the Bootmii folder to avoid autobooting into Bootmii at startup for consoles with Bootmii installed to boot2 (or customize it's bootmii.ini config file using ModMii). When done, safely remove your SD Card from your computer and reinsert it into your Wii and proceed to the next step.
 </ol>
 
 <br>
@@ -157,19 +323,19 @@ Note that Bootmii requires an SD Card. If you're missing an SD Card or your SD C
 
 <p style="border:3px; border-style:solid; padding: 1em;">
 
-<i>Fun Fact! If you ever need to restore a NAND backup, you can do so by launching Bootmii with an SD card containing the appropriately named Bootmii folder, nand.bin, and keys.bin, and follow the procedure described above except this time select the option with the red arrow going the other direction.<br>
+<i>Fun Fact! If you ever need to restore a NAND backup, you can do so by launching Bootmii with an SD card containing the appropriately named Bootmii folder, NAND.bin, and keys.bin, and follow the procedure described above except this time select the option with the red arrow going the other direction.<br>
 <br>
-Another Fun Fact! You can extract the contents of your nand.bin by opening it with ModMii or other tools like ShowMiiWads (see ModMii Classic's Download Page 5), then save it to a hard drive or SD Card to act as an Emulated NAND (or virtual NAND), allowing you switch between the Wii's real NAND and one or more Emulated NANDs. Emulated NANDs can provide much more storage space than the Wii's 500MB. ModMii can help generate brand new Emulated NANDs free of any game saves or other settings if you prefer a fresh start. For more help on this, after completing this guide, check out ModMii's SNEEK Installation and EmuNAND features.</i><br>
+Another Fun Fact! You can extract the contents of your NAND.bin by opening it with ModMii or other tools like ShowMiiWads (see ModMii Classic's Download Page 5), then save it to a hard drive or SD Card to act as an Emulated NAND (or virtual NAND), allowing you switch between the Wii's real NAND and one or more Emulated NANDs. Emulated NANDs can provide much more storage space than the Wii's 500MB. ModMii can help generate brand new Emulated NANDs free of any game saves or other settings if you prefer a fresh start. For more help on this, after completing this guide, check out ModMii's SNEEK Installation and EmuNAND features.</i><br>
 
 </p>
 </div></div></div>
 <br>
 <!------------------------------Nand backup section above-------------------------->
 <!---------------------------Install Priiloader below------------------------------>
-<font size="5"><li>Install and Configure Priiloader</li></font><br>
-<A href="" onClick="popup = window.open('https://www.youtube-nocookie.com/embed/4uXUWKme_90?rel=0', 'PopupPage', 'height=360,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/Priiloader.gif" border="0"/></a><br>
+<font size="5" id="priiloader"><li><a href="#priiloader" class="anchor-link">Install and Configure Priiloader</a></li></font><br>
+<A href="" onClick="popup = window.open('https://www.youtube.com/watch?v=4uXUWKme_90', 'PopupPage', 'height=300,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/Priiloader.gif" border="0"/></a><br>
 
-<i>Priiloader loads just before the Wii System Menu and is invisible unless you hold down the reset button or the ESC key on a USB connected keyboard while powering on the console. Not only is Priiloader a great form of brick protection, it can be customized to automatically boot straight to the System Menu (default behavior) with patched features (aka "System Menu Hacks"), or directly to the HBC or a user defined homebrew (e.g. a USB-Loader, <a href="https://gbatemp.net/threads/x-flaks-crazy-intro-videos.189411" target="_blank">Crazy Intro Videos</a>, etc). Click <a href="https://sites.google.com/site/completesg/system-hacks/priiloader" target="_blank">here</a> for directions on "Installing a file" (aka "dol" or "elf" file) in Priiloader to launch user defined homebrew. Custom forwarder dols that are compatible with Priiloader can be built from ModMii's Advanced Downloads menu. More Priiloader information can be found in its <a href="https://dacotaco.github.io/priiloader/docs/FAQ.html" target="_blank">FAQ</a>.</i><br>
+<i>Priiloader loads just before the Wii System Menu and is invisible unless you hold down the reset button or the ESC key on a USB connected keyboard while powering on the console. Not only is Priiloader a great form of brick protection, it can be customized to automatically boot straight to the System Menu (default behavior) with patched features (aka "System Menu Hacks"), or directly to the HBC or a user defined homebrew (e.g. a USB-Loader, <a href="https://gbatemp.net/threads/x-flaks-crazy-intro-videos.189411" target="_blank">Crazy Intro Videos</a>, etc). Click <a href="https://wii.hacks.guide/priiloader-usage.html#autobooting-a-homebrew-application" target="_blank">here</a> for directions on "Installing a file" (aka "DOL" or "ELF" file) in Priiloader to launch user defined homebrew. Custom forwarder DOLs that are compatible with Priiloader can be built from ModMii's Advanced Downloads menu. More Priiloader information can be found in its <a href="https://dacotaco.github.io/priiloader/docs/FAQ.html" target="_blank">FAQ</a>.</i><br>
 <br>
 
 
@@ -238,9 +404,9 @@ Another Fun Fact! You can extract the contents of your nand.bin by opening it wi
 <li>Scroll down to "save settings" and press <kbd class="keyboard-key nowrap" style="border: 1px solid #aaa; border-radius: 0.2em; box-shadow: 0.1em 0.1em 0.2em rgba(0,0,0,0.1); background-color: #f9f9f9; background-image: linear-gradient(to bottom, #eee, #f9f9f9, #eee); color: #000; padding: 0.1em 0.3em; font-family: inherit; font-size: 0.85em;">A</kbd>, then press <kbd class="keyboard-key nowrap" style="border: 1px solid #aaa; border-radius: 0.2em; box-shadow: 0.1em 0.1em 0.2em rgba(0,0,0,0.1); background-color: #f9f9f9; background-image: linear-gradient(to bottom, #eee, #f9f9f9, #eee); color: #000; padding: 0.1em 0.3em; font-family: inherit; font-size: 0.85em;">B</kbd> to go back to Priiloader's main menu.
 <li>Optional: Autoboot a USB-Loader Channel instead of the System Menu.
 	<ul style=align="left" type="square">
-	<li>Select "Load/Install File". Select your forwarder dol (e.g. USBLoader_IDCL_Channel_Forwarder.dol) and press <kbd class="keyboard-key nowrap" style="border: 1px solid #aaa; border-radius: 0.2em; box-shadow: 0.1em 0.1em 0.2em rgba(0,0,0,0.1); background-color: #f9f9f9; background-image: linear-gradient(to bottom, #eee, #f9f9f9, #eee); color: #000; padding: 0.1em 0.3em; font-family: inherit; font-size: 0.85em;">A</kbd> to install it. Wait for it to install and return to the main menu.</li>
+	<li>Select "Load/Install File". Select your forwarder DOL (e.g. USBLoader_IDCL_Channel_Forwarder.dol) and press <kbd class="keyboard-key nowrap" style="border: 1px solid #aaa; border-radius: 0.2em; box-shadow: 0.1em 0.1em 0.2em rgba(0,0,0,0.1); background-color: #f9f9f9; background-image: linear-gradient(to bottom, #eee, #f9f9f9, #eee); color: #000; padding: 0.1em 0.3em; font-family: inherit; font-size: 0.85em;">A</kbd> to install it. Wait for it to install and return to the main menu.</li>
 		<ul style=align="left" type="square">
-		<li><i>Did you know that custom forwarder dols can be built from ModMii's Advanced Downloads menu?</i></li>
+		<li><i>Did you know that custom forwarder DOLs can be built from ModMii's Advanced Downloads menu?</i></li>
 		</ul>
 	<li>Navigate to "Settings" and change "Autoboot" to "Installed File".</li>
 	</ul>
@@ -255,8 +421,8 @@ Another Fun Fact! You can extract the contents of your nand.bin by opening it wi
 <!---------------------------Install Priiloader above------------------------------>
 
 <!-------------------------Installing WADs section below--------------------------->
-<font size="5"><li>Install WADs using the Konami Code</li></font><br>
-<A href="" onClick="popup = window.open('https://www.youtube-nocookie.com/embed/0P0Db76S7X4?rel=0', 'PopupPage', 'height=360,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/yawmMEkonami.gif" border="0"/></a><br>
+<font size="5" id="wad"><li><a href="#wad" class="anchor-link">Install WADs</a></li></font><br>
+<A href="" onClick="popup = window.open('https://www.youtube.com/watch?v=0P0Db76S7X4', 'PopupPage', 'height=300,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/yawmMEkonami.gif" border="0"/></a><br>
 <i>YAWM ModMii Edition stands for Yet Another Wad Manager ModMii Edition (aka yawmME). A WAD Manager will allow you to install "WADs" containing things like updates and other content for your console, like IOSs, custom IOSs (or cIOSs), or other downloadable content, which can be all packed into WADs and installed to your console. Think of a WAD like a zip file but for the Wii.</i><br>
 <br>
 
@@ -301,8 +467,6 @@ WARNINGS: Do not unplug the console when installing WADs. WADs can also be <u>un
 	<!--vWiiMii--<li>If you get error -1029 when attempting to install Mii-Channel-NUS-v6, carefully uninstall <u>only</u> this WAD using the minus <kbd class="keyboard-key nowrap" style="border: 1px solid #aaa; border-radius: 0.2em; box-shadow: 0.1em 0.1em 0.2em rgba(0,0,0,0.1); background-color: #f9f9f9; background-image: linear-gradient(to bottom, #eee, #f9f9f9, #eee); color: #000; padding: 0.1em 0.3em; font-family: inherit; font-size: 0.85em;">-</kbd> button instead of <kbd class="keyboard-key nowrap" style="border: 1px solid #aaa; border-radius: 0.2em; box-shadow: 0.1em 0.1em 0.2em rgba(0,0,0,0.1); background-color: #f9f9f9; background-image: linear-gradient(to bottom, #eee, #f9f9f9, #eee); color: #000; padding: 0.1em 0.3em; font-family: inherit; font-size: 0.85em;">+</kbd> before trying to install it again. Do NOT uninstall any other WADs unless you know what you are doing; see warning about uninstalling WADs above. Alternatively, you can skip this WAD entirely if you don't care about extra Mii channel features (e.g. saving Mii's to wiimotes, etc.).<br>--vWiiMii-->
 	</ul>
 
-<!--vWiiLULZ--<li>After installing the WADs you will have two copies of the Homebrew Channel. To remove the duplicate follow the steps above except press <kbd class="keyboard-key nowrap" style="border: 1px solid #aaa; border-radius: 0.2em; box-shadow: 0.1em 0.1em 0.2em rgba(0,0,0,0.1); background-color: #f9f9f9; background-image: linear-gradient(to bottom, #eee, #f9f9f9, #eee); color: #000; padding: 0.1em 0.3em; font-family: inherit; font-size: 0.85em;">-</kbd> instead of <kbd class="keyboard-key nowrap" style="border: 1px solid #aaa; border-radius: 0.2em; box-shadow: 0.1em 0.1em 0.2em rgba(0,0,0,0.1); background-color: #f9f9f9; background-image: linear-gradient(to bottom, #eee, #f9f9f9, #eee); color: #000; padding: 0.1em 0.3em; font-family: inherit; font-size: 0.85em;">+</kbd> to carefully uninstall <u>only</u> Open_HBC_1.1.5_LULZ; see warning about uninstalling WADs above.<br>--vWiiLULZ-->	
-
 <!----<li><b>After successfully installing all the WADs, press any button to continue, then press the <kbd class="keyboard-key nowrap" style="border: 1px solid #aaa; border-radius: 0.2em; box-shadow: 0.1em 0.1em 0.2em rgba(0,0,0,0.1); background-color: #f9f9f9; background-image: linear-gradient(to bottom, #eee, #f9f9f9, #eee); color: #000; padding: 0.1em 0.3em; font-family: inherit; font-size: 0.85em;">Home</kbd> button on your Wiimote to exit YAWM ModMii Edition.</b>---->
 <!--NotRCRetainPrii--<li><b>After successfully installing all the WADs, press <kbd class="keyboard-key nowrap" style="border: 1px solid #aaa; border-radius: 0.2em; box-shadow: 0.1em 0.1em 0.2em rgba(0,0,0,0.1); background-color: #f9f9f9; background-image: linear-gradient(to bottom, #eee, #f9f9f9, #eee); color: #000; padding: 0.1em 0.3em; font-family: inherit; font-size: 0.85em;">A</kbd> to launch Priiloader and re-enable your preferred System Menu Hacks before proceeding to the next step. It's also safe to re-enable them at a later time.</b><br>--NotRCRetainPrii-->
 <li><b>After successfully installing all the WADs, use the <kbd class="keyboard-key nowrap" style="border: 1px solid #aaa; border-radius: 0.2em; box-shadow: 0.1em 0.1em 0.2em rgba(0,0,0,0.1); background-color: #f9f9f9; background-image: linear-gradient(to bottom, #eee, #f9f9f9, #eee); color: #000; padding: 0.1em 0.3em; font-family: inherit; font-size: 0.85em;">Home</kbd> button on your Wiimote to exit YAWM ModMii Edition.</b>
@@ -339,8 +503,8 @@ WARNINGS: Do not unplug the console when installing WADs. WADs can also be <u>un
 <font color="red"><b>WARNING: Do NOT power off your Wii or exit the HBC or you may semi-brick.</b></font> At this critical stage you are halfway through a region change and unless you successfully retained Priiloader or have Bootmii installed to boot2 you will semi-brick <u>if</u> you exit the HBC before fixing your AREA/SysMenu mismatch using Any Region Changer.<br><br>
 <br>
 <!---------------------------ANY REGION CHANGER SECTION BELOW------------------------------>
-<font size="5"><li>Use Any Region Changer ModMii Edition</li></font><br>
-<A href="" onClick="popup = window.open('https://www.youtube-nocookie.com/embed/A9BB9WQZDPU?rel=0', 'PopupPage', 'height=360,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/ARCME.gif" border="0"/></a><br>
+<font size="5" id="arc"><li><a href="#arc" class="anchor-link">Use Any Region Changer ModMii Edition</a></li></font><br>
+<A href="" onClick="popup = window.open('https://www.youtube.com/watch?v=A9BB9WQZDPU', 'PopupPage', 'height=300,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/ARCME.gif" border="0"/></a><br>
 <i>ARCME is a tool that will help you change your Wii's region settings and more!</i><br>
 <br>
 <ol type="A">
@@ -355,8 +519,9 @@ WARNINGS: Do not unplug the console when installing WADs. WADs can also be <u>un
 <!---------------------------ANY REGION CHANGER SECTION ABOVE------------------------------>
 <br>
 <!---------------------------ANY REGION CHANGER SECTION BELOW------------------------------>
-<font size="5"><li>Optional: Add the Korean Key</li></font><br>
-<A href="" onClick="popup = window.open('https://www.youtube-nocookie.com/embed/03xX0WAb4lo?rel=0', 'PopupPage', 'height=360,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/KKadd.gif" border="0"/></a><br>
+<font size="5" id="kkey"><li><a href="#kkey" class="anchor-link">Optional: Add the Korean Key</a></li></font><br>
+
+<A href="" onClick="popup = window.open('https://www.youtube.com/watch?v=03xX0WAb4lo', 'PopupPage', 'height=300,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/KKadd.gif" border="0"/></a><br>
 <i>With KoreanKii, you can add or remove the Korean key from your SEEPROM. This eliminates the need for patching IOS60 into system menu IOS slots if you have a region changed Korean Wii. This program comes with no warranty. You, and you alone are responsible if this damages your Wii in any way. Nothing, not even Bootmii installed to boot2, will save your Wii if this corrupts your SEEPROM.<br>
 <br>
 The Korean Key is required to play Korean games from the disc channel, although there are some other ways to accomplish the same thing, a stock Korean Wii would have the Korean Key so perhaps you want to install it for a more complete region change.<br></i>
@@ -368,10 +533,10 @@ The Korean Key is required to play Korean games from the disc channel, although 
 <li>Press <kbd class="keyboard-key nowrap" style="border: 1px solid #aaa; border-radius: 0.2em; box-shadow: 0.1em 0.1em 0.2em rgba(0,0,0,0.1); background-color: #f9f9f9; background-image: linear-gradient(to bottom, #eee, #f9f9f9, #eee); color: #000; padding: 0.1em 0.3em; font-family: inherit; font-size: 0.85em;">+</kbd> or <kbd class="keyboard-key nowrap" style="border: 1px solid #aaa; border-radius: 0.2em; box-shadow: 0.1em 0.1em 0.2em rgba(0,0,0,0.1); background-color: #f9f9f9; background-image: linear-gradient(to bottom, #eee, #f9f9f9, #eee); color: #000; padding: 0.1em 0.3em; font-family: inherit; font-size: 0.85em;">R</kbd> using a GameCube controller to add the Korean Key, then press <kbd class="keyboard-key nowrap" style="border: 1px solid #aaa; border-radius: 0.2em; box-shadow: 0.1em 0.1em 0.2em rgba(0,0,0,0.1); background-color: #f9f9f9; background-image: linear-gradient(to bottom, #eee, #f9f9f9, #eee); color: #000; padding: 0.1em 0.3em; font-family: inherit; font-size: 0.85em;">A</kbd> to confirm.
 </ol>
 <br></ol><br>
-<font size="6"><li><a name="Done">After Modding your Wii</a></li></font><br><ul style=align="left" type="disc">
+<font size="6" id="after"><li><a href="#after" class="anchor-link">After Modding your Wii</a></li></font><br><ul style=align="left" type="disc">
 <li>You're all set! Enjoy your modded console and I'd love it if you'd consider <a href="https://modmii.github.io/donations.html" target="_blank">buying me a coffee</a>!
 <li>Some of your currently installed Nintendo channels (e.g. News, Internet, etc.) may not work on your new region. To fix this, download and install the channels for your new K Region (see WiiLink note below). Duplicate channels can optionally be removed by googling for Any Title Deleter, but be careful, you can easily brick your Wii with this tool if you delete the wrong thing!
-<li>To play Wii (and Gamecube) games off a USB hard drive or SD Card, run the USB-Loader Setup wizard from ModMii's Main Menu.
+<li>To play Wii (and GameCube) games off a USB hard drive or SD Card, run the USB Loader Setup wizard from ModMii's Main Menu.
 
 <li>Optionally remove unnecessary files using ModMii's "File Checkup" feature to prevent amateurs from using potentially dangerous apps.
 
@@ -385,35 +550,33 @@ The Korean Key is required to play Korean games from the disc channel, although 
 
 	<ul style=align="left" type="square">
 	<li>Download some Wii related PC tools or Just for Fun Wii apps like emulators or cheat codes from ModMii Classic's Download Pages.
-	<li>Grab the <a href="https://web.archive.org/web/20231213215727/wii.guide/hbb" target="_blank">Homebrew Browser</a> or the <a href="https://github.com/dhtdht020/osc-dl/releases/latest" target="_blank">Open Shop Channel for Windows</a> from ModMii or the provided links to easily download many other popular apps right from your Wii or PC!</li>
+	<li>Grab the <a href="https://wii.hacks.guide/osc#homebrew-browser" target="_blank">Homebrew Browser</a> or the <a href="https://github.com/dhtdht020/osc-dl/releases/latest" target="_blank">Open Shop Channel for Windows</a> from ModMii or the provided links to easily download many other popular apps right from your Wii or PC!</li>
 	<li>Some other great libraries of Homebrew applications can be found at <a href="https://wiibrew.org/wiki/List_of_all_homebrew" target="_blank">wiibrew.org</a>, <a href="https://translate.google.com/translate?hl=en&sl=en&tl=en&u=https%3A%2F%2Fwiidatabase.de%2Fdownloads%2F" target="_blank">wiidatabase.de</a>, <a href="https://oscwii.org/library" target="_blank">oscwii.org</a> and of course <a href="https://gbatemp.net/forums/nintendo-wii.105/" target="_blank">gbatemp</a>.
 	
 		<ul style=align="left" type="disc">	
 		<li>To manually "install" apps, download your homebrew and you should find a boot.dol (or boot.elf) file and possibly an icon.png and meta.xml.
-		<li>For the HBC to read your SD/USB correctly, your card must be structured SD+USB:/apps/application name/boot.dol\elf
-		<li>Some apps require a meta.xml be saved in the same place as the boot.dol\elf to work properly (icon.png is always optional).
-		<li>If you have a dol or elf file not named "boot", rename it boot.dol\elf, otherwise it will not be recognized by the HBC (not required if using Priiloader to install a file).
+		<li>For the HBC to read your SD/USB correctly, your card must be structured SD+USB:\apps\application name\boot.dol/elf
+		<li>Some apps require a meta.xml be saved in the same place as the boot.dol/elf to work properly (icon.png is always optional).
+		<li>If you have a DOL or ELF file not named "boot", rename it boot.dol/elf, otherwise it will not be recognized by the HBC (not required if using Priiloader to install a file).
 		</ul>
 	</ul>
 <li>Check out some of my custom <a href="https://gbatemp.net/threads/x-flaks-top-wii-channels.205622/" target="_blank">Forwarder Channels</a> to launch your favourite Wii homebrew straight from the System Menu.
-<li>Get a new <a href="https://wii.hacks.guide/themes.html" target="_blank">theme for your Wii Menu</a>! Confirm you have Priiloader installed before installing themes, then open mym themes\files using ModMii or ThemeMii Mod to convert them to csm files for your specific system menu version. Or check out the huge library of themes available at <a href="https://www.wiithemer.org" target="_blank">www.wiithemer.org</a>, a website that also converts MYMs to CSMs for you on the fly. CSM files can then be installed to your Wii using csm-installer or MyMenuify Mod. ThemeMii Mod, csm-installer and MyMenuify Mod are all available on ModMii Classic's Download Pages.
+<li>Get a new <a href="https://wii.hacks.guide/themes.html" target="_blank">theme for your Wii Menu</a>! Confirm you have Priiloader installed before installing themes, then open MYM themes\files using ModMii or ThemeMii Mod to convert them to CSM files for your specific system menu version. Or check out the huge library of themes available at <a href="https://www.wiithemer.org" target="_blank">www.wiithemer.org</a>, a website that also converts MYMs to CSMs for you on the fly. CSM files can then be installed to your Wii using csm-installer or MyMenuify Mod. ThemeMii Mod, csm-installer and MyMenuify Mod are all available on ModMii Classic's Download Pages.
 <li>"Expand" your Wii's 500MB internal memory for more WiiWare and Virtual Console games by having it load the System Menu from external storage instead. Use ModMii's SNEEK installer and Emulated NAND builder to get started.
 	<ul style=align="left" type="square">
-	<li>You can also use your Wii's nand.bin backup as an Emulated NAND instead of having ModMii build one from scratch. To extract the files from a nand.bin backup to use as an Emulated NAND, simply open the nand.bin file using ModMii.
+	<li>You can also use your Wii's NAND.bin backup as an Emulated NAND instead of having ModMii build one from scratch. To extract the files from a NAND.bin backup to use as an Emulated NAND, simply open the NAND.bin file using ModMii.
 	<li>Alternatively, you can dump your Wii's NAND to use as an Emulated NAND using USB Loader GX's features menu.
 	</ul>
 <li>Install <a href="https://gbatemp.net/threads/release-fakemote-an-ios-module-that-fakes-wiimotes-from-the-input-of-usb-game-controllers.601771" target="_blank">Fakemote</a> to an unused IOS slot like 247 to add support for DS3 and DS4 controllers. This can also be done using ModMii Classic's Advanced Downloads Menu by choosing the latest FM (Fakemote) version of d2x in ModMii's options.
 <li>Check out some <a href="https://gbatemp.net/threads/x-flaks-crazy-intro-videos.189411" target="_blank">Crazy Intro Videos</a> to customize how your Wii starts up (SD Card required).
 
-<li>Bring back WiiConnect24 to your Wii! The WiiLink Patcher restores functionality to Wii Mail and various Nintendo Channels such as Forecast, News, Everybody Votes, Nintendo, Check Mii Out, and more! You can get this tool from from ModMii Classic's Download Page 5.
-
-<li>Check out <a href="https://wiki.hacks.guide/wiki/RiiTag" target="_blank">RiiTag\LinkTag</a>: a customizable and dynamic gamertag to automatically update your Discord status with what you've been playing on your Wii.
+<li>Bring back WiiConnect24 to your Wii! The WiiLink Patcher GUI restores functionality to Wii Mail and various Nintendo Channels such as Forecast, News, Everybody Votes, Nintendo, Check Mii Out, and more! You can get this tool from from ModMii Classic's Download Page 5.
 
 </ul>
 <br>
 <!----------------------------After Wii Modding section above----------------------------->
 <!---------------------------------------Credits, apps, and sources are below---------------------------------------------->
-<font size="6"><li><a name="Credits">Credits, Supporting Apps, and Sources</a></li></font><br>
+<font size="6" id="credits"><li><a href="#credits" class="anchor-link">Credits, Supporting Apps, and Sources</a></li></font><br>
 ModMii was written entirely by yours truly, XFlak. Trust me, no one else is crazy enough to try to maintain a batch file that has grown so large and 'all over the place'. But without the help of many other very talented people ModMii would not exist. Some people have contributed supporting files or programs, others have shared their knowledge, some have provided ideas and others have given their time.<br>
 <br>
 I have tried my best to recognize everyone's contribution to ModMii regardless of how big or small it is. If I've forgotten someone, please notify me and I'll add them to the credits as quickly as possible.<br><br>
@@ -430,7 +593,7 @@ Thanks to Team Twiizers for creating the revolutionary HackMii Installer. Withou
 I especially want to thank Bushing (may he rest in peace), who before his untimely passing gave ModMii his blessing to download and use the HackMii Installer.</li><br>
 
 <li><b><font size="4">Giantpune</font></b><br>
-Giantpune is a legend in the Wii Scene and I consider him to be a good friend of mine. He created many exploits, including the Smash Stack exploit for PAL and KOR Wii's (which is maybe still the only method to fix 003 bricked Wii's), the Channel Forwarder dol, USB Loader GX, and many other computer programs to repair or virginize Wii's.<br><br>
+Giantpune is a legend in the Wii Scene and I consider him to be a good friend of mine. He created many exploits, including the Smash Stack exploit for PAL and KOR Wii's (which is maybe still the only method to fix 003 bricked Wii's), the Channel Forwarder DOL, USB Loader GX, and many other computer programs to repair or virginize Wii's.<br><br>
 
 He's contributed code to more projects than I even know about, so its impossible for me to truly convey his impact on the scene. He even took the time to explain a few things to me about cIOSs when ModMii was in its early stages and still known as NUS Auto Downloader.</li><br>
 
@@ -442,6 +605,9 @@ What can I say about THE "DeadlyFoez" on a personal level. He's always getting m
 <li><b><font size="4">Violator</font></b><br>
 He's my bro, my cuz, my best man and the reason I ever bought or modded a Wii. "XFlak" would have died many years ago if not for him. Thanks Violator, for getting me interested in this stuff, and for all the awesome music you recorded for ModMii and my <a href="https://gbatemp.net/threads/x-flaks-top-wii-channels.205622/" target="_blank">Top Wii Channels</a>.</li><br>
 
+<li><b><font size="4">Korbo</font></b><br>
+Korbo reached out to me in 2026 with a passion to make ModMii wine compatible for the benefit of non-Windows users. He's one of few whom I've encountered that are actually willing and able to make sense of the source and work with it. He helped build ModMii v8.1.0's new download pages, new (un)installer and played a huge role in wine testing.</li><br>
+
 <li><b><font size="4">JoostinOnline</font></b><br>
 Thanks for his work developing KoreanKii (with tueidj), SysCheck HD Edition, sharing his webhosting space with me, and for all his jokes; I'll never get tired of our endless patriotic "debates".</li><br>
 
@@ -449,7 +615,7 @@ Thanks for his work developing KoreanKii (with tueidj), SysCheck HD Edition, sha
 The above people all had a hand in creating Priiloader. This was another revolutionary tool mainly because it was the first to offer some level of protection to newer Wii's that were unable to install Bootmii at boot2. Crediar developed the original preloader as well as s/uneek, Nintendont, NMM, DML, etc. Special thanks to Daco Taco for being the last man standing in terms of actively improving/maintaining Priiloader, not to mention developing OpenDolBoot and just generally being very helpful and knowledgeable.</li><br>
 
 <li><b><font size="4">NinjaCheetah</font></b><br>
-Thanks for his work on libWiiPy, WiiPy, NUSGet and more! It was a pleasure working with him to test his tools and he was always very open to feedback and feature requests.</li><br>
+Thanks for his work on rustwii, libWiiPy, WiiPy, NUSGet and more! It was a pleasure working with him to test his tools and he was always very open to feedback and feature requests.</li><br>
 
 <li><b><font size="4">Comex</font></b><br>
 In addition to being a member of Team Twiizers and contributing to the HackMii Installer, Comex created the heavily utilized bannerbomb exploit. This exploit is what allows Wii's on firmwares 3.0-4.2 to be softmodded with only an SD Card instead of needing one of a few specific Wii Games.</li><br>
@@ -469,14 +635,17 @@ These developers worked together to modify Waninkoko's rev21 cIOS and created a 
 <li><b><font size="4">Fullmetal5</font></b><br>
 Thanks for his work developing the str2hax and bluebomb exploits.</li><br>
 
+<li><b><font size="4">Layle</font></b><br>
+Thanks for his work developing the amazing <a href="https://github.com/ioncodes/wii-exploits#contentbomb" target="_blank">Contentbomb exploit</a>, which works universally on all System Menu versions for both Wii and vWii!</li><br>
+
 <li><b><font size="4">WiiGator</font></b><br>
-WiiGator created a cMIOS and Gamecube Backup Launcher. Any GameCube fans owe a big thank you to WiiGator for his work.</li><br>
+WiiGator created a cMIOS and GameCube Backup Launcher. Any GameCube fans owe a big thank you to WiiGator for his work.</li><br>
 
 <li><b><font size="4">cwstjdenobs</font></b><br>
 cwstjdenobs is one of the few people I've encountered in the Wii scene that I would love to treat to a beer. He was always very supportive of me and encouraged me to ask him as many questions as I'd like. He is probably most well known for YAWMM (Yet Another Wad Manager Mod) which was the first Wad Manager to add brick protection by restricting users from making silly mistakes like uninstalling or stubbing a crucial file. He's also made and modified apps specifically for ModMii. For example, he modified WadMii so it doesn't timestamp WADs and he also made a setting.txt builder for ModMii's NAND builder.</li><br>
 
 <li><b><font size="4">Leathl</font></b><br>
-Leathl is another awesome developer who supported me before I became well known by expanding upon his apps to further support ModMii. Leathl has created many Wii apps including ShowMiiWads, CustomizeMii, libWiiSharp, patchios, nusfilegrabber, etc. Despite his recent inactivity, his apps are still highly used today... just goes to show you that quality work never gets old. I also want to thank RetroHead for his Mod of ShowMiiWads which ModMii uses to build emulated nands without requiring any input from the user. libWiiSharp.dll is based on wii.py, the wii.py devs are Megazig, Omega, Xuzz, SquidMan, Matt_P and The Lemon Man. Also thanks to Daeken for writing Struct.py and marcan for his LZ77 code.</li><br>
+Leathl is another awesome developer who supported me before I became well known by expanding upon his apps to further support ModMii. Leathl has created many Wii apps including ShowMiiWads, CustomizeMii, libWiiSharp, patchios, nusfilegrabber, etc. Despite his recent inactivity, his apps are still highly used today... just goes to show you that quality work never gets old. I also want to thank RetroHead for his Mod of ShowMiiWads which ModMii uses to build emulated NANDs without requiring any input from the user. libWiiSharp.dll is based on wii.py, the wii.py devs are Megazig, Omega, Xuzz, SquidMan, Matt_P and The Lemon Man. Also thanks to Daeken for writing Struct.py and marcan for his LZ77 code.</li><br>
 
 <li><b><font size="4">scooby74029</font></b><br>
 scooby74029's most well known for sneeky compiler, which is able to build multiple different versions of s\uneek. ModMii will always construct the latest version of s\uneek available on his sneeky compiler google code webpage. This means he has total control over what version of s\uneek ModMii will construct. He also created modifications of Leathl's libWiiSharp.dll and patchios.exe to further support ModMii. Additionally, he's modified other apps like Any Region Changer ModMii Edition, JoyFlow, JoyLoader GX, JoyLoader CFG, etc. On top of all that, he's an all around awesome person and I'm proud to be on his friends list.</li><br>
@@ -489,7 +658,7 @@ Thanks for trading little bits of batch coding knowledge with me. It's great hav
 WiiPower created Neogamma which is hands down the best backup disc loader for the Wii. He also contributed code to many other popular usb-loaders and had a hand in adding IOS Reloading support to the d2x cIOSs. Furthermore he also modified WiiGators cMIOS, which was later further modded by shoutplenty to include Swiss, and is considered the ultimate cMIOS today.</li><br>
 
 <li><b><font size="4">OverjoY and obcd</font></b><br>
-OverjoY created JoyFlow, a modification of WiiFlow that runs on s\uneek. He then teamed up with obcd to accomplish some seriously amazing things, like building their mod of s\uneek, NEEK2O, that allows it to load games in wbfs format and select from multiple emulated NANDs.</li><br>
+OverjoY created JoyFlow, a modification of WiiFlow that runs on s\uneek. He then teamed up with obcd to accomplish some seriously amazing things, like building their mod of s\uneek, NEEK2O, that allows it to load games in WBFS format and select from multiple emulated NANDs.</li><br>
 
 <li><b><font size="4">Maeson and NoobletCheese</font></b><br>
 Thanks for researching video filters in such detail to get Deflicker video filter mods working just right!</li><br>
@@ -560,9 +729,7 @@ Thanks for recording, editing or upscaling many of the Youtube videos used by Mo
 <li><b><font size="4">WiiShizzza, pepxl, RobGee789, M3RK, AuroraNemoia and emilydaemon</font></b><br>
 Thanks to WiiShizzza for creating ModMii's new icon and to pepxl for creating ModMii's original icon. I want to thank everyone who created a ModMii icon and submitted it into <a href="https://gbatemp.net/threads/new-modmii-icon-logo-candidates.296772/" target="_blank">ModMii's new icon competition</a>.<br><br>
 
-RobGee789 and M3RK made ModMii Skin's original graphics. AuroraNemoia made ModMii Skin's new (2022) <a href="https://github.com/modmii/modmii.github.io/tree/master/Support/Skins/Default" target="_blank">default\Nebula theme</a>. It was a pleasure working with them, they were all very open to feedback and willing to "go back to the drawing board", so to speak, as many times as it took to get it perfect. Thanks guys!<br><br>
-
-emilydaemon made <a href="https://raw.githubusercontent.com/modmii/modmii.github.io/refs/heads/master/Support/Skins/Default/splash.png" target="_blank">ModMii's WiiU\Aroma splash screen</a> as well as maintains the <a href="https://wilbrand.donut.eu.org" target="_blank">Wilbrand Web website</a>.</li><br>
+RobGee789 and M3RK made ModMii Skin's original graphics. AuroraNemoia made ModMii Skin's new (2022) <a href="https://github.com/modmii/modmii.github.io/tree/master/Support/Skins/Default" target="_blank">default\Nebula theme</a>. emilydaemon made <a href="https://raw.githubusercontent.com/modmii/modmii.github.io/refs/heads/master/Support/Skins/Default/splash.png" target="_blank">ModMii's WiiU\Aroma splash screen</a> It was a pleasure working with them, they were all very open to feedback and willing to "go back to the drawing board", so to speak, as many times as it took to get it perfect. Thanks guys!</li><br>
 
 <li><b><font size="4">dhtdht020, Gabubu, Artuto and the Open Shop Channel team</font></b><br>
 Thanks for maintaining oscwii.org! Special thanks to dhtdht020 for refreshing the ModMii icons in 2022; now I have a rainbow of icons to choose from should the need arise.</li><br>
@@ -580,7 +747,7 @@ Thanks in particular go out to Peter0x44, Larsenv and KcrPL. Brainstorming and c
 Thanks for helping me understand the structure of a cIOS so I could better recreate it in WAD form. For those of you who don't know him, DaMysteryMan is most well known for his ever controversial app - DarkCorp (formerly known as cIOSCorp).</li><br>
 
 <li><b><font size="4">Gannon</font></b><br>
-Thanks to Gannon for bootopera, which I was able to mod to create the URL loader base dol.</li><br>
+Thanks to Gannon for bootopera, which I was able to mod to create the URL loader base DOL.</li><br>
 
 <li><b><font size="4">Devnol</font></b><br>
 Thanks to Devnol for properly modifying the Open HBC to use the same title ID as the official HBC (LULZ).</li><br>
@@ -591,14 +758,14 @@ Thanks for their tutorials on how to use a larger than 2TB Hard Drive on a Wii a
 <li><b><font size="4">All My Beta Testers!</font></b><br>
 It's because of you guys that ModMii is as stable as it is. Considering that ModMii is developed entirely in notepad without any kind of debugger or developer tools; it's pretty remarkable that ModMii has always been bug-free (albeit with a couple minor exceptions). Thanks for your never-ending devotion to quality control!<br>
 
-Here's a list of some of ModMii's beta testers (in no particular order): scooby74029, DeadlyFoez, redia, Etheboss, JoostinOnline, person66, brausm08, geovalley, undeadsquirrel, mauifrog, FIX94, wolf, Larsenv, Peter0x44, Alexander1970, Cyan, Damaj301damaj, Function, forseenink, jeannotte, saulfabreg, Vila, ca032769, godreborn, KleinesSinchen, RunningSnakes, Scooty, bibarub, Aep, Isla, beta215, Binsky, CoolMe, forseenink, Maeson, grandosegood, and last but certainly not least, Denver Gamer and Clutz450. @Clutz450 and Denver Gamer, you guys rock, I really enjoyed discussing your ModMii tutorial videos and your ideas on the little ways ModMii could be made even better.</li><br>
+Here's a list of some of ModMii's beta testers (in no particular order): scooby74029, DeadlyFoez, redia, Etheboss, JoostinOnline, person66, brausm08, geovalley, undeadsquirrel, mauifrog, FIX94, wolf, Larsenv, Peter0x44, Alexander1970, Cyan, Damaj301damaj, Function, forseenink, jeannotte, saulfabreg, Vila, ca032769, godreborn, KleinesSinchen, RunningSnakes, Scooty, bibarub, Aep, beta215, Binsky, CoolMe, forseenink, Maeson, grandosegood, GABO1423, Julienraptor01, raxadian, and last but certainly not least, Denver Gamer and Clutz450. @Clutz450 and Denver Gamer, you guys rock, I really enjoyed discussing your ModMii tutorial videos and your ideas on the little ways ModMii could be made even better.</li><br>
 
 <li><b><font size="4">You!</font></b><br>
 Without you, there would be no reason for ModMii to exist. Thanks for using ModMii for all your Wii\WiiU softmodding needs!</li>
 </ul>
 <br>
 
-<font size="5"><u>Supporting Apps and Sources</u></font><br>
+<font size="5" id="source"><li><a href="#source" class="anchor-link">Supporting Apps and Sources</a></li></font><br>
 <br>
 Below is a list of the supporting apps bundled with ModMii and their sources. If a link is missing or broken, you can still get it from <a href="https://mega.nz/folder/YsphyYBQ#UOe3xmXPwldtKo6WF-sfXA" target="_blank">ModMii's Supporting Files Archive</a>.<br>
 
@@ -607,7 +774,7 @@ Source code for ModMii itself is available is available at <a href="https://gith
 
 
 <ul style=align="left" type="disc">
-<li> <a href="https://github.com/NinjaCheetah/WiiPy" target="_blank">WiiPy</a></li>
+<li> <a href="https://github.com/NinjaCheetah/rustwii" target="_blank">rustwii: Bundled with ModMii since v8.1.0</a></li>
 <li> <a href="https://ftp.gnu.org/gnu/wget/" target="_blank">wget</a></li>
 <li><a href="https://sourceforge.net/projects/sevenzip/" target="_blank">7za</a></li>
 <li><a href="https://www.nirsoft.net/utils/nircmd.html" target="_blank">nircmd</a></li>
@@ -626,6 +793,7 @@ Source code for ModMii itself is available is available at <a href="https://gith
 <li><a href="https://wit.wiimm.de/" target="_blank">wit</a>: still used but no longer Bundled with ModMii since v8.0.0</li>
 <li><a href="https://www.rarlab.com/rar_add.htm" target="_blank">UnRAR</a>: Still used but no longer Bundled with ModMii since v4.7.0</li>
 <li><a href="https://www.autoitscript.com/site/autoit/" target="_blank">AutoIt3</a>: Still used but no longer Bundled With ModMii since v4.5.7</li>
+<li> <a href="https://github.com/NinjaCheetah/WiiPy" target="_blank">WiiPy: Not used since v8.0.6 (i.e. only used in ModMii v8.0.0 - v8.0.6)</a></li>
 <li>NusFileGrabber by Leathl, Mod by XFlak and TheShadowEevee - requires libWiiSharp.dll: Not used since v7.0.3</li>
 <li>patchIOS by Leathl, Mod by scooby74029 - requires libWiiSharp.dll: Not used since v7.0.3</li>
 <li><a href="https://www.mediafire.com/?bogjind5oe3" target="_blank">WadMii (aka WadMiiIsh)</a> by cwstjdenobs - requires libWiiSharp.dll: Not used since v7.0.3</li>
@@ -635,7 +803,7 @@ Source code for ModMii itself is available is available at <a href="https://gith
 <li>SMW-Mod; ShowMiiWads by Leathl, Sneek Mod by RetroHead: Not used since v7.0.3</li>
 <li>settings.exe v1.0 by cwstjdenobs and v1.1 mod by obcd: Not used since v7.0.3</li>
 <li><a href="https://github.com/mogzol/sharpii" target="_blank">Sharpii</a> by person66: Not used since v7.0.3</li>
-<li><a href="https://www.dunyazad-library.net/software/hypatia/index.htm" target="_blank">hy</a>: Not bundled with ModMii since v4.7.0  and no longer used at all since v7.0.3</li>
+<li><a href="https://www.dunyazad-library.net/software/hypatia/index.htm" target="_blank">hy</a>: Not bundled with ModMii since v4.7.0 and no longer used at all since v7.0.3</li>
 <li><a href="https://sourceforge.net/projects/fileverifier/files/fileverifier/0.6.3.5830" target="_blank">fvc</a>: Not used since v7.0.0</li>
 </ul>
 
@@ -644,9 +812,9 @@ Source code for ModMii itself is available is available at <a href="https://gith
 
 
 <!-------------------------------------Support ModMii / XFlak is below------------------------------------------->
-<font size="6"><li><a name="Support">Support ModMii</a></li></font><br>
+<font size="6" id="support"><li><a href="#support" class="anchor-link">Support ModMii</a></li></font><br>
 
-ModMii started out as a small side-project back in 2010 as a simple NUS Auto Downloader script, and now the changelog is taller than me! I started this project in my 20s in my spare time and since then I've gotten married and had not 1, not 2, not 3, but FOUR boys, all ~2 years apart. I love being able to share my love for gaming and for the Wii with them, and with all of you! This is a passion project that has easily taken over 9000-10000 hours of just my time alone, and that's not counting all the hours spent from the legions of devs and testers who've supported ModMii over the years.<br>
+ModMii started out as a small side-project back in 2010 as a simple NUS Auto Downloader script, and now the changelog is taller than me! I started this project in my 20s in my spare time and since then I've gotten married and had not 1, not 2, not 3, but FOUR boys, all ~2 years apart. I love being able to share my love for gaming and for the Wii with them, and with all of you! This is a passion project that has easily taken over 10,000 hours of just my time alone, and that's not counting all the hours spent from the legions of devs and testers who've supported ModMii over the years.<br>
 <br>
 Not knowing that much about computers other than some excel tricks, I slowly built more advanced features on top of my original less efficient code that I'd love to rewrite if it wasn't such a daunting task. Throughout the journey I learned a lot from not just those in the credits list, but the incredibly supportive Wii community as a whole. I've gone from just being a "numbers guy" to my family's go to "tech guy", and I have this project, community and followers to thank for it.<br>
 <br>

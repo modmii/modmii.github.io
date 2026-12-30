@@ -1,8 +1,13 @@
-<html>
-<head>
-<title>ModMii Wizard Guide</title>
-<link rel="icon" type="image/ico" href="https://raw.githubusercontent.com/modmii/modmii.github.io/master/Support/icon.ico"></link>
-<style type="text/css">
+<html><head><title>ModMii Wizard Guide</title>
+ModMii Wizard Guide<span style="float:right;">v8.1.0|27.01.01 Generated on Fri 01/01/2027 - 12:00</span><br><br>
+<link rel="icon" type="image/ico" href="https://raw.githubusercontent.com/modmii/modmii.github.io/master/Support/icon.ico">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<style>
+/* General styling */
+*, *::before, *::after { box-sizing: border-box; }
+
 body:before{
   content: 'SAMPLE!';
   position: fixed;
@@ -21,28 +26,189 @@ body:before{
   opacity: 0.2;
   transform: rotate(-45deg);
 }
-body { font-family: Calibri, Arial, Helvetica, "Century Gothic", sans-serif; }
-ol > li::marker {font-weight: bold;}
-</style>
-<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> 
-</head>
-<body style="margin:5px 5px 5px 35px;">
-ModMii Wizard Guide<span style="float:right;">v8.0.6|26.01.01 Generated on Thu 01/01/2026 - 13:13</span><br><br>
-<!----------Custom Printing CSS that doesn't print images--------------->
-<style type="text/css" media="print">
-.printbutton {
-  visibility: hidden;
+
+body {
+  font-family: Calibri, Arial, Helvetica, "Century Gothic", sans-serif;
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 70px;
+}
+
+ol > li::marker { font-weight: bold; }
+
+code { font-family: 'Courier New', Courier, monospace; }
+
+pre {
+  padding: 20px;
+  color: #222;
+  background: #efefef;
+  max-width: 100%;
+  overflow-x: auto;
+  white-space: pre;
+  -webkit-overflow-scrolling: touch;
+}
+
+img, video, iframe {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Spoiler contents */
+ .alt2 {
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+}
+
+/* Heading anchor links */
+ .anchor-link {
+  color: inherit;
+  text-decoration: none;
+  position: relative;
+}
+
+ .anchor-link::after {
+  content: "#";
+  position: absolute;
+  left: 100%;
+  margin-left: 8px;
+  opacity: 0;
+  color: #888;
+  transition: opacity 0.15s ease;
+}
+
+ .anchor-link:hover::after,
+ .anchor-link:focus-visible::after {
+  opacity: 1;
+}
+
+/* Mobile navigation */
+#mobile-nav {
+  position: sticky;
+  top: 0;
+  z-index: 9999;
+  margin: 0 -5px 12px -35px;
+  padding: 7px 10px;
+  background: #f3f3f3;
+  border-bottom: 1px solid #ccc;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+#mobile-nav-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 42px;
+  padding: 7px 12px;
+  border: 1px solid #aaa;
+  border-radius: 5px;
+  background: #fff;
+  color: #222;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+#mobile-nav-toggle .hamburger {
+  font-size: 22px;
+  line-height: 1;
+}
+
+#mobile-nav-links {
   display: none;
+  padding: 6px 0 2px;
 }
+
+#mobile-nav-links.open {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+#mobile-nav-links a {
+  display: block;
+  padding: 11px 10px;
+  color: #0645ad;
+  text-decoration: none;
+  border-radius: 4px;
+}
+
+#mobile-nav-links a:hover,
+#mobile-nav-links a:focus {
+  background: #e3e3e3;
+}
+
+/* Mobile adjustments */
+@media (max-width: 700px) {
+  body {
+    margin: 8px !important;
+    width: auto !important;
+  }
+
+  #mobile-nav {
+    margin: 0 -8px 12px;
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  p { max-width: 100%; }
+
+  input[type="button"], button {
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  ol, ul { padding-left: 1.5em; }
+
+  font[size="10"] { font-size: clamp(1.7rem, 7vw, 3rem); }
+  font[size="6"] { font-size: 1.35rem; }
+  font[size="5"] { font-size: 1.15rem; }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  .anchor-link::after { transition: none; }
+}
+
+/* Printing */
 @media print {
-  img {
-    display: none !important;
-  }
-  * {
-    background-image: none !important;
-  }
+  .printbutton { display: none !important; }
+  img { display: none !important; }
+  * { background-image: none !important; }
 }
 </style>
+
+</head>
+<body id="top" style="margin:5px 5px 5px 35px;">
+
+<script>
+(function () {
+  var toggle = document.getElementById('mobile-nav-toggle');
+  var links = document.getElementById('mobile-nav-links');
+
+  if (!toggle || !links) return;
+
+  toggle.addEventListener('click', function () {
+    var expanded = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!expanded));
+    links.classList.toggle('open', !expanded);
+  });
+
+  links.addEventListener('click', function (event) {
+    if (event.target.closest('a')) {
+      links.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+    }
+  });
+})();
+</script>
+
 <!----------Print button disabled--------
 <script>
 document.write("<input type='button' " +
@@ -55,7 +221,7 @@ document.write("<input type='button' " +
 
 <!--------------Title, pic and scam warning below------------------>
 <p style="text-align:center">
-<font face="Arial Black" size="10">ModMii for Windows</font><br><font size="6">by XFlak</font><br>
+<font face="Arial Black" size="10">ModMii <i>not just</i> for Windows</font><br><font size="6">by XFlak</font><br>
 <a href="https://modmii.github.io" target="_blank"><img src="https://modmii.github.io/Images/modmiibanner.png" border="0"/></a><br>
 This software is not for sale. If you paid for this software or a "bundle" you have been scammed.<br><br>
 
@@ -72,31 +238,39 @@ USE THIS AT YOUR OWN RISK!</b>
 
 
 <!-------------------------Chosen options chapter below--------------------->
-<font size="6"><li>Your chosen options</li></font><br>
+<font size="6" id="options"><li><a href="#options" class="anchor-link">Your chosen options</a></li></font><br>
 This guide was generated using the following parameters:<br>
 <ul style=align="left" type="disc">
 <li>Install and\or update all recommended WiiU and vWii softmods</li>
 <li>System Menu Region is U</li>
-<li>Download USB-Loader GX, Configurable USB-Loader and WiiFlow</li>
-<li>USB-Loader Settings and config files saved to USB Hard Drive</li>
+<li>Download USB Loader GX, Configurable USB Loader and WiiFlow</li>
+<li>USB Loader Settings and config files saved to USB Hard Drive</li>
 </ul><br>
-<font size="6"><li><a name="Notes">Important Notes</a></li></font><br><ul style=align="left" type="disc">
-<li>This guide requires an internet connection on your console and an SD Card. Note that without internet you can still softmod vWii Only using an SD Card and one of six supported Wii games\discs with exploits.</li>
+<font size="6" id="notes"><li><a href="#notes" class="anchor-link">Important Notes</a></li></font><br><ul style=align="left" type="disc">
+<li>This guide requires an internet connection on your console and an SD Card. Note that without internet you can still softmod vWii Only using just an SD Card.</li>
 <ul style=align="left" type="square"> <li>A USB Hard Drive can later be used to store game backups, Virtual Console injects, etc, but not to store WiiU homebrew applications which are required to set everything up.</li> </ul>
 <!---------------------------------WiiU NOTES BELOW----------------------------------->
+<!--vWiiOnly--<li>This guide does not modify the WiiU's vWii mode; however, the added evWii Aroma plugin does improve vWii video quality without any modifications required to the vWii itself.</li>--vWiiOnly-->
 <li>Check if your SD Card has a lock switch and make sure it's disabled.</li>
 <li>If you get errors during any of the steps try reformatting your SD Card as FAT32.</li>
+<!------WiiUOnly-->
 <li>If your console ever freezes, hold the power button for 5 seconds to power it off then try again.</li>
 <li>During the modding process if you are prompted for your Nintendo Network ID to launch a channel or app you can select the back arrow button then "Start" to start the software anyway.</li>
-<li>If you brick your vWii for any reason you should be able to recover using <a href="https://wiiu.hacks.guide/recover-vwii-ioses-channels" target="_blank">vWii Decaffeinator</a> or <a href="https://gbatemp.net/threads/release-vwii-nand-restorer.560948/" target="_blank">vWii NAND Restorer</a> so long as the WiiU menu remains operational; however, vWii NAND Restorer currently requires switching from Aroma to a legacy environment like Tiramisu. Some actions to avoid that may cause brick are listed below:</li>
+<!--WiiUOnly------>
+<!----
+<li>If your WiiU ever freezes while in vWii Mode the only way to shut it off is by pulling the power cord. In some cases, unplugging it can cause memory corruption.</li>
+---->
+<!------vWiiOnly-->
+<li>If you brick your vWii for any reason you should be able to recover using the <a href="https://github.com/Xpl0itU/vwii-compat-installer/tree/master#decaf-menu-system-recovery--unbricking" target="_blank">Compat Title Installer's Decaf Menu</a> or <a href="https://gbatemp.net/threads/release-vwii-nand-restorer.560948/" target="_blank">vWii NAND Restorer</a> so long as the WiiU menu remains operational; however, vWii NAND Restorer currently requires switching from Aroma to a legacy environment like Tiramisu. Some actions to avoid that may cause brick are listed below:</li>
 	<ul style=align="left" type="square">
 	<li>Never uninstall a System Menu or IOS.</li>
 	<li>Installing a custom System Menu for vWii is a brick risk and you should always have a NAND backup before installing one; however, when done right it will not brick the vWii. vWii themes are experimental and not every MYM\theme will work properly.</li>
-	<li>Replacing any IOS (including TED IOSes) or WADs made for the original Wii on your vWii may semi-brick it. WiiWare wads are fine, but some need to be converted to work.</li>
+	<li>Replacing any IOS (including TED IOSes) or WADs made for the original Wii on your vWii may semi-brick it. WiiWare WADs are fine, but some need to be converted to work.</li>
 	</ul>
+<!--vWiiOnly------>
 <li>When updating your softmod you should always overwrite old mods by installing new ones, do <u>not</u> try to "Delete everything" or "Start from scratch".</li>
 	<ul style=align="left" type="square">
-	<li>To update your mods in the future you can use the ModMii Wizard as if it was your first time, or even better, update only your outdated WiiU mods using ModMii's File Checkup feature and\or update your vWii mods using ModMii's SysCheck Updater Wizard!</li>
+	<li>To update your mods in the future you can use the ModMii Wizard as if it was your first time, or even better, update only your outdated apps using ModMii's File Checkup feature<!------vWiiOnly--> and update your vWii mods using ModMii's SysCheck Updater Wizard<!--vWiiOnly------>!</li>
 	</ul>
 <li>If you accept an official Nintendo update after modding, you may lose some of your modifications and have to reinstall them.</li>
 <li>It's probably unnecessary, but you should disconnect all peripherals from the console during the modding procedure unless instructed otherwise.</li>
@@ -104,13 +278,14 @@ This guide was generated using the following parameters:<br>
 <ul style=align="left" type="square">
 	<li>The WiiU and vWii cannot use the same USB hard drive; however a single SD Card can be used for both.</li>
 	<li>A WiiU Formatted USB hard drive is a hard drive that has been formatted by a WiiU console to its proprietary format. A WiiU formatted USB drive cannot be read by any device other than the WiiU that originally formatted it. If you ever want to use it with another WiiU console or any other devices, you will have to reformat it.</li>
-	<li>The vWii cannot use a WiiU Formatted USB hard drive. It is recommended that USB Hard drives intended for use on the vWii be formatted as FAT32.</li>
+	<li>The vWii cannot use a WiiU Formatted USB hard drive.<!------vWiiOnly--> It is recommended that USB Hard drives intended for use on the vWii be formatted as FAT32.<!--vWiiOnly------></li>
 	<li>If a non-WiiU Formatted USB hard drive is detected while in the WiiU menu you will be prompted to format\erase it. Careful not to accidentally format your vWii Hard Drive (if applicable). <!------WiiUredundant2-->The After Modding section of this guide will direct you on how to <i>optionally</i> disable the format prompt.</li><!--WiiUredundant2------><!--WiiUredundant2--If the WiiU is softmodded with Aroma this prompt can be disabled.--WiiUredundant2-->
-	<li>USB hard drives configured to work on a vWii will also work on Wii and Wii Mini and vice versa.</li>
+	<!------vWiiOnly--><li>USB hard drives configured to work on a vWii will also work on Wii and Wii Mini and vice versa.</li><!--vWiiOnly------>
 	<li>Double check that your hard drive is always plugged into USB port0 - the one on the back furthest from the edge of the WiiU.</li>
 </ul>
 <!---------------------------------WiiU NOTES ABOVE----------------------------------->
-<li>After completing this guide, you can launch your USB-Loader via the Homebrew Channel or a USB-Loader forwarder channel.</li>
+
+<li>After completing this guide, you can launch your USB Loader via the Homebrew Channel or a USB Loader forwarder channel.</li>
 <!-------------------------------USB LOADER NOTES BELOW---------------------------------->
 <li>USB-Loaders, contrary to their name, can also be used on the Wii\vWii with an SD Card. If you prefer using an SD Card simply follow this guide utilizing your FAT32 formatted SD Card in place of a Hard Drive.
 <!--WiiOnly--<li>Double check that your hard drive is always plugged into USB port0 - the one nearest the edge of the Wii.--WiiOnly-->
@@ -134,12 +309,12 @@ This guide was generated using the following parameters:<br>
 	</ul>
 <li>If a USB Loader fails to load a particular game, try changing it's game specific settings to use a different custom IOS like 249, 250, 251, etc. Your cIOS 249 should play the vast majority of games, for more information see the <a href="https://wiki.gbatemp.net/wiki/Wii_cIOS_base_Compatibility_List" target="_blank">Wii cIOS base Compatibility List</a>.</li></li>
 
-<li>Detailed guides covering a broad range of related topics available at the <a href="https://sites.google.com/site/completesg" target="_blank">Complete Softmod Guide</a>, <a href="https://wii.hacks.guide" target="_blank">wii.hacks.guide</a> and <a href="https://wiiu.hacks.guide" target="_blank">wiiu.hacks.guide</a></li> 
+<li>Detailed guides covering a broad range of related topics available at <a href="https://wii.hacks.guide" target="_blank">wii.hacks.guide</a> and <a href="https://wiiu.hacks.guide" target="_blank">wiiu.hacks.guide</a>.</li> 
 <li>If you come across a term or abbreviation that you're not familar with you can reference the <a href="https://wiibrew.org/wiki/Glossary" target="_blank">WiiBrew Glossary</a> or the <a href="https://sites.google.com/site/completesg/other-stuff/wii-glossary" target="_blank">CSG Glossary</a></li> 
 <li>If you need help, have questions, or just want to chat visit the <a href="https://gbatemp.net/threads/modmii-for-windows-official-support-topic.207126/" target="_blank">official ModMii page on gbatemp</a> or the <a href="https://discord.gg/cMnBRACQwQ" target="_blank">ModMii Discord Server</a> and ask away!</li></ul><br> 
-<font size="6"><li><a name="Hacking">Hacking your WiiU</a></li></font><br><ol>
+<font size="6" id="hack"><li><a href="#hack" class="anchor-link">Hacking your WiiU</a></li></font><br><ol>
 <!---------------------------Before Starting LegacyCFW below------------------------------>
-<font size="5"><li>Before Starting</li></font><br>
+<font size="5" id="before"><li><a href="#before" class="anchor-link">Before Starting</a></li></font><br>
 
 If you have an existing legacy Custom Firmware (CFW) setup, uninstall it before proceeding. Choose which legacy CFW to uninstall using the buttons below.<br>
 
@@ -251,19 +426,23 @@ For <b>Mocha CFW (Online Exploit)</b> users: You do not need to do anything befo
     document.getElementById("defaultOpen3").click();
 </script>
 
-<font size=5><li>Set SD Card Partition Style to MBR (if applicable)</li></font><br>
+<font size="5" id="sdmbr"><li><a href="#sdmbr" class="anchor-link">Set SD Card Partition Style to MBR (if applicable)</a></li></font><br>
 Partition style\format information for devices that were connected when this guide was created has been saved to the spoiler below.<br><br>
 <div style><div class="spoilerfont" style="text-align:left;"><input value="  Click to see Connected Drive Information  " style="margin: 0px; padding: 0px; font-size: x-large;" onclick="if (this.parentNode.parentNode.getElementsByTagName('div')[1].getElementsByTagName('div')[0].style.display != '') { this.parentNode.parentNode.getElementsByTagName('div')[1].getElementsByTagName('div')[0].style.display = ''; this.innerText = ''; this.value = '   Click to hide Connected Drive Information   '; } else { this.parentNode.parentNode.getElementsByTagName('div')[1].getElementsByTagName('div')[0].style.display = 'none'; this.innerText = ''; this.value = '  Click to see Connected Drive Information  '; }" type="button"></div><div class="alt2" style="border: 0px inset ; margin: 0px; padding: 6px;"><div style="display: none;">
 <pre>
 DeviceID Filesystem
-H:       NTFS      
+D:       NTFS      
+X:       NTFS      
+<br>
+Number Friendly Name       Serial Number        HealthStatus OperationalStatus Total Size Partition Style
+1      Samsung SSD 980 1TB 0025_38D5_21B3_3C7A. Healthy      Online             931.51 GB GPT            
 </pre></div></div></div>
 <!--------------------------------------MBRsd Stuff BELOW----------------------------------->
 
 <ul style=align="left" type="disc">
 <li><b>First, plug your SD Card into your PC and check if it's Partition style is already MBR.</b>
 </li>
-<A href="" onClick="popup = window.open('https://www.youtube-nocookie.com/embed/XyTaMT5yhAY?rel=0', 'PopupPage', 'height=360,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/MBR_Check.gif" border="0"/></a><br>
+<A href="" onClick="popup = window.open('https://www.youtube.com/watch?v=XyTaMT5yhAY', 'PopupPage', 'height=300,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/MBR_Check.gif" border="0"/></a><br>
 	<ol type="A">
 	<li>Right-click "This PC" or "My Computer" and select "Manage", a new window will open, on left panel click "Disk Management".
 		<ul style=align="left" type="square">
@@ -289,7 +468,7 @@ H:       NTFS
 
 
 <div id="MINITOOLSD" class="StyleGroupSD">
-<b><u>Method 1: MiniTool Partition Wizard</u></b><br>
+<u><b>Method 1: MiniTool Partition Wizard</b></u><br>
 	<ul style=align="left" type="square">
 	<li>If you have files on the SD Card you want to keep, you can convert the Partition style to MBR without losing data using MiniTool Partition Wizard.
 	<li>Even though your data should be preserved, there are no guarantees and you should still back up your files.
@@ -300,7 +479,7 @@ H:       NTFS
 <ol type="A">
 	<li><a href="https://tiny.cc/minitoolfree" target="_blank">Download MiniTool Partition Wizard</a>, install it and start the program.
 	</li>
-<A href="" onClick="popup = window.open('https://www.youtube-nocookie.com/embed/_YY-FKA5GaQ?rel=0', 'PopupPage', 'height=360,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/MiniTool.gif" border="0"/></a><br>
+<A href="" onClick="popup = window.open('https://www.youtube.com/watch?v=_YY-FKA5GaQ', 'PopupPage', 'height=300,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/MiniTool.gif" border="0"/></a><br>
 
 	<li>Within the MiniTool window, right-click the GPT disk you want to convert and choose "Convert GPT Disk to MBR Disk".
 	<li>Click the "Apply" button in the toolbar.
@@ -312,11 +491,11 @@ H:       NTFS
 
 <!--------------------------------------DISKPART----------------------------------->
 <div id="DISKPARTSD" class="StyleGroupSD">
-<b><u>Method 2: DiskPart</u></b><br>
+<u><b>Method 2: DiskPart</b></u><br>
 
 <ol type="A">
 <li><b>Back up any data on the disk before continuing! This will wipe all data on the disk!</b>
-<!--</li><A href="" onClick="popup = window.open('https://www.youtube-nocookie.com/embed/nObWgTrvEMo?rel=0', 'PopupPage', 'height=360,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/MBR_WDM.gif" border="0"/></a><br>-->
+<!--</li><A href="" onClick="popup = window.open('https://www.youtube.com/watch?v=nObWgTrvEMo', 'PopupPage', 'height=300,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/MBR_WDM.gif" border="0"/></a><br>-->
 <li>Press <kbd class="keyboard-key nowrap" style="border: 1px solid #aaa; border-radius: 0.2em; box-shadow: 0.1em 0.1em 0.2em rgba(0,0,0,0.1); background-color: #f9f9f9; background-image: linear-gradient(to bottom, #eee, #f9f9f9, #eee); color: #000; padding: 0.1em 0.3em; font-family: inherit; font-size: 0.85em;">⊞ Win</kbd>+<kbd class="keyboard-key nowrap" style="border: 1px solid #aaa; border-radius: 0.2em; box-shadow: 0.1em 0.1em 0.2em rgba(0,0,0,0.1); background-color: #f9f9f9; background-image: linear-gradient(to bottom, #eee, #f9f9f9, #eee); color: #000; padding: 0.1em 0.3em; font-family: inherit; font-size: 0.85em;">R</kbd> and enter "cmd" to open Command Prompt.
 <li>Then type the following commands and press "Enter" after each.
 	<ul style=align="left" type="disc">
@@ -363,12 +542,11 @@ H:       NTFS
     document.getElementById("defaultOpen5").click();
 </script>
 
-<font size=5><li>Format the SD Card as FAT32 (if applicable)</li></font><br>
+<font size="5" id="sdformat"><li><a href="#sdformat" class="anchor-link">Format the SD Card as FAT32 (if applicable)</a></li></font><br>
 
-<br>
 <ol type="A">
 <li>First, insert your SD Card into your PC and determine if it needs to be formatted by checking the current Format\File-System of the SD Card.</li>
-<A href="" onClick="popup = window.open('https://www.youtube-nocookie.com/embed/KwoLWwUmswE?rel=0', 'PopupPage', 'height=360,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/format.gif" border="0"/></a><br>
+<A href="" onClick="popup = window.open('https://www.youtube.com/watch?v=KwoLWwUmswE', 'PopupPage', 'height=300,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/format.gif" border="0"/></a><br>
 
 
 	<ul style=align="left" type="disc">
@@ -388,7 +566,7 @@ H:       NTFS
 	<li>If you need to format the drive that the application is saved to, copy it to a different drive and launch it from there.
 	</ul>formatwarning-->
 
-<A href="" onClick="popup = window.open('https://www.youtube-nocookie.com/embed/oLA47xjGPVQ?rel=0', 'PopupPage', 'height=360,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/fat32sd.gif" border="0"/></a><br>
+<A href="" onClick="popup = window.open('https://www.youtube.com/watch?v=oLA47xjGPVQ', 'PopupPage', 'height=300,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/fat32sd.gif" border="0"/></a><br>
 <ul style=align="left" type="disc">
 
 
@@ -449,13 +627,14 @@ H:       NTFS
  ┗ ⛔📁COPY_TO_SD<br>
 <br>
 
-<li>When the files are finished copying to the SD card, you should safely remove your SD Card from your computer and reinsert it into your console and proceed to the next step.</ul></ol><br> 
-<font size=5><li>Make a NAND backup</li></font><br>
-<b>Browser Exploit to launch nanddumper</b><br>
-<!--<A href="" onClick="popup = window.open('https://www.youtube-nocookie.com/embed/dRfaFIxTlTU?rel=0', 'PopupPage', 'height=360,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/NANDBackup.gif" border="0"/></a><br>-->
+<li>When the files have finished copying to the SD card, you should safely remove your SD Card from your computer and reinsert it into your console and proceed to the next step.</ul><br> 
+</ol> 
+<font size="5" id="backup"><li><a href="#backup" class="anchor-link">Make a NAND backup</a></li></font><br>
+<font id="nanddumper"><a href="#nanddumper" class="anchor-link"><b>Browser Exploit to launch nanddumper</b></a></font><br>
+<!--<A href="" onClick="popup = window.open('https://www.youtube.com/watch?v=dRfaFIxTlTU', 'PopupPage', 'height=300,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/NANDBackup.gif" border="0"/></a><br>-->
 Requirements: an internet connection on your WiiU and an SD card.<br>
 <br>
-<i>The Browser Exploit is a WiiU entry point which allow further homebrew to be run. All current WiiU exploits load SD:/wiiu/payload.elf which takes over further loading of homebrew. Creating a NAND backup is similar to creating a system restore point in Windows. Should you ever brick your console, restoring a NAND backup is like taking it back in time to before the problem occurred. Restoring a full WiiU NAND Backup requires additional hardware and micro soldering skills. However, making a NAND Backup is always useful, so please do not skip it. NAND backups are console specific, so you cannot restore a backup from a different console. vWii NAND Backups (slccmpt.bin/nand.bin & keys.bin/otp.bin) can be restored without additional hardware using <a href="https://gbatemp.net/threads/release-vwii-nand-restorer.560948/" target="_blank">vWii NAND Restorer</a> but it currently requires switching from Aroma to a legacy environment like Tiramisu. Generally, vWii NAND Restorer should only be used if <a href="https://wiiu.hacks.guide/recover-vwii-ioses-channels" target="_blank">vWii Decaffeinator</a> fails to repair a brick.</i><br>
+<i>The Browser Exploit is a WiiU entry point which allow further homebrew to be run. All current WiiU exploits load SD:\wiiu\payload.elf which takes over further loading of homebrew. Creating a NAND backup is similar to creating a system restore point in Windows. Should you ever brick your console, restoring a NAND backup is like taking it back in time to before the problem occurred. Restoring a full WiiU NAND Backup requires additional hardware and micro soldering skills. However, making a NAND Backup is always useful, so please do not skip it. NAND backups are console specific, so you cannot restore a backup from a different console. vWii NAND Backups (slccmpt.bin/NAND.bin & otp.bin/keys.bin) can be restored without additional hardware using <a href="https://gbatemp.net/threads/release-vwii-nand-restorer.560948/" target="_blank">vWii NAND Restorer</a> but it currently requires switching from Aroma to a legacy environment like Tiramisu. Generally, vWii NAND Restorer should only be used if the <a href="https://github.com/Xpl0itU/vwii-compat-installer/tree/master#decaf-menu-system-recovery--unbricking" target="_blank">Compat Title Installer's Decaf Menu</a> fails to repair a brick.</i><br>
 <br>
 <ol type="A">
 <li>Make sure your WiiU has <a href="https://en-americas-support.nintendo.com/app/answers/detail/a_id/1126" target="_blank">internet access</a> for this step.
@@ -464,7 +643,7 @@ Requirements: an internet connection on your WiiU and an SD card.<br>
 	<ul style=align="left" type="disc">
 	<li>If your WiiU gets stuck on a white or otherwise frozen screen, wait a few seconds. If nothing happens, reboot the console, <a href="https://en-americas-support.nintendo.com/app/answers/detail/a_id/1507" target="_blank">reset your browser save data</a> and try again.
 	<li>If you see the Environment Loader, you did not hold down B long enough. Try again.
-	<li>If you get any errors like FSOpenfile failed, FSGetMountSorce failed, or SD Mount failed, refer to the <a href="https://wiiu.hacks.guide/common-issues-fixes?id=browser-errors" target="_blank">Common Issues & Fixes</a> section of the WiiU Hacks Guide.
+	<li>If you get any errors like FSOpenfile failed, FSGetMountSorce failed, or SD Mount failed, refer to the <a href="https://wiiu.hacks.guide/common-issues-fixes#browser-errors" target="_blank">Common Issues & Fixes</a> section of the WiiU Hacks Guide.
 	</ul>
 <li>Navigate to <kbd class="keyboard-key nowrap" style="border: 1px solid #aaa; border-radius: 0.2em; box-shadow: 0.1em 0.1em 0.2em rgba(0,0,0,0.1); background-color: #f9f9f9; background-image: linear-gradient(to bottom, #eee, #f9f9f9, #eee); color: #000; padding: 0.1em 0.3em; font-family: inherit; font-size: 0.85em;">nanddumper</kbd> using the GamePad and press <kbd class="keyboard-key nowrap" style="border: 1px solid #aaa; border-radius: 0.2em; box-shadow: 0.1em 0.1em 0.2em rgba(0,0,0,0.1); background-color: #f9f9f9; background-image: linear-gradient(to bottom, #eee, #f9f9f9, #eee); color: #000; padding: 0.1em 0.3em; font-family: inherit; font-size: 0.85em;">A</kbd> to launch it.
 </ol>
@@ -475,11 +654,14 @@ Requirements: an internet connection on your WiiU and an SD card.<br>
 	<ul style=align="left" type="disc">
 	<li>Dump SLC: <b>yes</b>
 	<li>Dump SLCCMPT: <b>yes</b>
-	<li>Dump MLC: <b>optional</b>
+	<li>Dump MLC: <b>no</b>
 	<li>Dump OTP: <b>yes</b>
 	<li>Dump SEEPROM: <b>yes</b>
 		<ul style=align="left" type="square">
-		<li>To create a full NAND backup your SD Card has to be larger than the size of your NAND (either 8GB or 32GB depending on your model). If you do not have a large enough SD Card, you can skip the optional <kbd class="keyboard-key nowrap" style="border: 1px solid #aaa; border-radius: 0.2em; box-shadow: 0.1em 0.1em 0.2em rgba(0,0,0,0.1); background-color: #f9f9f9; background-image: linear-gradient(to bottom, #eee, #f9f9f9, #eee); color: #000; padding: 0.1em 0.3em; font-family: inherit; font-size: 0.85em;">MLC</kbd> section which includes save files and game data and is not needed to recover from most types of bricks.
+		<li>Do NOT dump the MLC at this stage to save time and space on your SD card (8GB or 32GB required depending on your model).
+		<li>The MLC section includes save files and game data but is not needed to recover from any type of brick.
+		<li>MLCs dumped by nanddumper will have severely limited usefulness; if you want to dump your MLC, it's recommended to use <a href="https://cemu.cfw.guide/using-dumpling" target="_blank">Dumpling</a> instead.
+		<li></i>Fun Fact! Backups of the OTP and SEEPROM are also automatically dumped when launching Aroma.</i>
 		</ul>
 	</ul>
 <li>Press the <kbd class="keyboard-key nowrap" style="border: 1px solid #aaa; border-radius: 0.2em; box-shadow: 0.1em 0.1em 0.2em rgba(0,0,0,0.1); background-color: #f9f9f9; background-image: linear-gradient(to bottom, #eee, #f9f9f9, #eee); color: #000; padding: 0.1em 0.3em; font-family: inherit; font-size: 0.85em;">A</kbd> button to start the dumping process.
@@ -496,9 +678,8 @@ Requirements: an internet connection on your WiiU and an SD card.<br>
 <!---------------------------Payload-Loader Steps below------------------------------>
 
 <font size="5"><li>Install Payload-Loader</li></font><br><i>Installing the Payload-Loader will let you access Aroma just by running the Health and Safety Information app.</i><br><br>
-
-<b>Browser Exploit to launch Environment Loader & Aroma</b><br>
-<!--<A href="" onClick="popup = window.open('https://www.youtube-nocookie.com/embed/ecUTd0Tiim4?rel=0', 'PopupPage', 'height=360,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/Priiloader.gif" border="0"/></a><br>-->
+<font id="browserexploit"><a href="#browserexploit" class="anchor-link"><b>Browser Exploit to launch Environment Loader & Aroma</b></a></font><br>
+<!--<A href="" onClick="popup = window.open('https://www.youtube.com/watch?v=ecUTd0Tiim4', 'PopupPage', 'height=300,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/Priiloader.gif" border="0"/></a><br>-->
 Requirements: an internet connection on your WiiU and an SD card.<br>
 <br>
 <i>An environment is a collection of "setup modules", which will be run in a certain order when launched. Examples of WiiU environments are Aroma and Tiramisu. Setup modules are small pieces of homebrew/code that are executed once to set up an environment.</i><br>
@@ -527,9 +708,7 @@ Requirements: an internet connection on your WiiU and an SD card.<br>
 <br>
 
 
-
-
-<b>Payload-Loader Installer Steps</b>
+<font id="payload"><a href="#payload" class="anchor-link"><b>Payload-Loader Installer Steps</b></a></font>
 <ol type="A">
 <li>Launch the newly appeared <kbd class="keyboard-key nowrap" style="border: 1px solid #aaa; border-radius: 0.2em; box-shadow: 0.1em 0.1em 0.2em rgba(0,0,0,0.1); background-color: #f9f9f9; background-image: linear-gradient(to bottom, #eee, #f9f9f9, #eee); color: #000; padding: 0.1em 0.3em; font-family: inherit; font-size: 0.85em;">Payload-Loader Installer</kbd> channel from the WiiU Menu.
 <li>Press the <kbd class="keyboard-key nowrap" style="border: 1px solid #aaa; border-radius: 0.2em; box-shadow: 0.1em 0.1em 0.2em rgba(0,0,0,0.1); background-color: #f9f9f9; background-image: linear-gradient(to bottom, #eee, #f9f9f9, #eee); color: #000; padding: 0.1em 0.3em; font-family: inherit; font-size: 0.85em;">A</kbd> button to check if you can install the Payload-Loader.
@@ -563,7 +742,7 @@ Requirements: an internet connection on your WiiU and an SD card.<br>
 To complete these steps, first confirm Aroma, Environment Loader and Payload-Loader Installer are still saved to your WiiU's SD Card. If missing, get them from ModMii or from <a href="https://aroma.foryour.cafe/" target="_blank">aroma.foryour.cafe</a> and <a href="https://github.com/wiiu-env/PayloadLoaderInstaller/releases" target="_blank">github</a>.<br>
 <br>
 
-<u><b>Uninstall Payload-Loader</b></u><br>
+<font id="uninstallpayload"><a href="#uninstallpayload" class="anchor-link"><u><b>Uninstall Payload-Loader</b></u></a></font><br>
 <ol type="A">
 <li>If not autobooting into Aroma, launch it via the <kbd class="keyboard-key nowrap" style="border: 1px solid #aaa; border-radius: 0.2em; box-shadow: 0.1em 0.1em 0.2em rgba(0,0,0,0.1); background-color: #f9f9f9; background-image: linear-gradient(to bottom, #eee, #f9f9f9, #eee); color: #000; padding: 0.1em 0.3em; font-family: inherit; font-size: 0.85em;">Health & Safety Application</kbd>.
 <li>Launch the <kbd class="keyboard-key nowrap" style="border: 1px solid #aaa; border-radius: 0.2em; box-shadow: 0.1em 0.1em 0.2em rgba(0,0,0,0.1); background-color: #f9f9f9; background-image: linear-gradient(to bottom, #eee, #f9f9f9, #eee); color: #000; padding: 0.1em 0.3em; font-family: inherit; font-size: 0.85em;">Payload-Loader Installer</kbd> from the WiiU Menu.
@@ -577,8 +756,8 @@ To complete these steps, first confirm Aroma, Environment Loader and Payload-Loa
 <br>
 <!---------------------------Payload-Loader Steps above------------------------------>
 <!---------------------------Autobooting Aroma Steps below------------------------------>
-<font size="5"><li>Autoboot Aroma (Optional)</li></font><br>
-<!--<A href="" onClick="popup = window.open('https://www.youtube-nocookie.com/embed/ecUTd0Tiim4?rel=0', 'PopupPage', 'height=360,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/Priiloader.gif" border="0"/></a><br>-->
+<font size="5" id="aroma"><li><a href="#aroma" class="anchor-link">Autoboot Aroma (Optional)</a></li></font><br>
+<!--<A href="" onClick="popup = window.open('https://www.youtube.com/watch?v=ecUTd0Tiim4', 'PopupPage', 'height=300,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/Priiloader.gif" border="0"/></a><br>-->
 
 <i>Currently, every time you want to launch Aroma you will have to launch the Health and Safety information app.<br>
 If you wish to automatically launch into Aroma on every boot complete this step.<br>
@@ -631,8 +810,8 @@ To complete these steps, first confirm Aroma, Environment Loader and Payload-Loa
 <br>
 <!---------------------------Autobooting Aroma Steps above------------------------------>
 <!---------------------------Pretendo Steps below------------------------------>
-<font size="5"><li>Configure Pretendo (Optional)</li></font><br>
-<!--<A href="" onClick="popup = window.open('https://www.youtube-nocookie.com/embed/ecUTd0Tiim4?rel=0', 'PopupPage', 'height=360,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/Priiloader.gif" border="0"/></a><br>-->
+<font size="5" id="pretendo"><li><a href="#pretendo" class="anchor-link">Configure Pretendo (Optional)</a></li></font><br>
+<!--<A href="" onClick="popup = window.open('https://www.youtube.com/watch?v=ecUTd0Tiim4', 'PopupPage', 'height=300,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/Priiloader.gif" border="0"/></a><br>-->
 
 <i>Pretendo is a replacement service for the Nintendo Network, which brings back online services (including Miiverse) as they have been discontinued by Nintendo.</i><br>
 <br>
@@ -647,8 +826,8 @@ CAUTION: A Pretendo Network ID (PNID) may not use the same username as an accoun
 <br>
 
 <ol type="A">
-<li>Launch <kbd class="keyboard-key nowrap" style="border: 1px solid #aaa; border-radius: 0.2em; box-shadow: 0.1em 0.1em 0.2em rgba(0,0,0,0.1); background-color: #f9f9f9; background-image: linear-gradient(to bottom, #eee, #f9f9f9, #eee); color: #000; padding: 0.1em 0.3em; font-family: inherit; font-size: 0.85em;">SaveMii Mod - WUT Port</kbd> from the WiiU Menu.
-<li>Select <kbd class="keyboard-key nowrap" style="border: 1px solid #aaa; border-radius: 0.2em; box-shadow: 0.1em 0.1em 0.2em rgba(0,0,0,0.1); background-color: #f9f9f9; background-image: linear-gradient(to bottom, #eee, #f9f9f9, #eee); color: #000; padding: 0.1em 0.3em; font-family: inherit; font-size: 0.85em;">Wii U Save Management</kbd>. You should now see a list of installed games. Find and select the game you would like to transfer the save data of.
+<li>Launch <kbd class="keyboard-key nowrap" style="border: 1px solid #aaa; border-radius: 0.2em; box-shadow: 0.1em 0.1em 0.2em rgba(0,0,0,0.1); background-color: #f9f9f9; background-image: linear-gradient(to bottom, #eee, #f9f9f9, #eee); color: #000; padding: 0.1em 0.3em; font-family: inherit; font-size: 0.85em;">SaveMii /ProcessMod</kbd> from the WiiU Menu.
+<li>Select <kbd class="keyboard-key nowrap" style="border: 1px solid #aaa; border-radius: 0.2em; box-shadow: 0.1em 0.1em 0.2em rgba(0,0,0,0.1); background-color: #f9f9f9; background-image: linear-gradient(to bottom, #eee, #f9f9f9, #eee); color: #000; padding: 0.1em 0.3em; font-family: inherit; font-size: 0.85em;">Wii U Save Management</kbd>. You should now see a list of installed games. Find and select the game save you would like to backup.
 <li>Select <kbd class="keyboard-key nowrap" style="border: 1px solid #aaa; border-radius: 0.2em; box-shadow: 0.1em 0.1em 0.2em rgba(0,0,0,0.1); background-color: #f9f9f9; background-image: linear-gradient(to bottom, #eee, #f9f9f9, #eee); color: #000; padding: 0.1em 0.3em; font-family: inherit; font-size: 0.85em;">Backup savedata</kbd>.
 <li>Select a new slot to backup the save data to. If you select a non-empty slot, the backup data in that slot will be overwritten.
 <li>Select the profile to backup the save data from. This should be your <i>Nintendo</i> Network ID.
@@ -695,22 +874,24 @@ Once completed, exit SaveMii and ensure the game you transferred works properly 
 </ul>
 
 <br>
+<i>Note: The <a href="https://protarium.online/" target="_blank">Protarium Network</a> can be used to enable online play for Black Ops 2 and other WiiU games that Pretendo does not support.</i><br>
+<br>
 <!---------------------------Pretendo Steps above------------------------------>
 </ol><br>
-<font size="6"><li><a name="Hacking">Hacking your vWii</a></li></font><br><ol>
-<font size=5><li>Install The Homebrew Channel (HBC) for vWii</li></font><br>
+<font size="6" id="vhack"><li><a href="#vhack" class="anchor-link">Hacking your vWii</a></li></font><br><ol>
+<font size="5" id="hbc"><li><a href="#hbc" class="anchor-link">Install The Homebrew Channel (HBC) for vWii</a></li></font><br>
 <!---------------------------CompatInstaller Steps below------------------------------>
-<!--<A href="" onClick="popup = window.open('https://www.youtube-nocookie.com/embed/ecUTd0Tiim4?rel=0', 'PopupPage', 'height=360,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/Priiloader.gif" border="0"/></a><br>-->
-<i>The vWii Compat Installer is a WiiU app that installs the Homebrew Channel to vWii. It requires an SD, SDHC or SDXC card.<br>
+<!--<A href="" onClick="popup = window.open('https://www.youtube.com/watch?v=ecUTd0Tiim4', 'PopupPage', 'height=300,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/Priiloader.gif" border="0"/></a><br>-->
+<i>The vWii Compat Installer is a WiiU app that originally only installed the Homebrew Channel to vWii. Now it also offers a vWii Region Change Wizard, vWii recovery options, and more! It requires an SD, SDHC or SDXC card.<br>
 The Homebrew Channel allows you to launch Wii\vWii homebrew applications off your SD card or Hard Drive.<br></i><br>
 
 <ol type="A">
 <!--CompatBootAroma--><li>If not autobooting into Aroma, launch it via the <kbd class="keyboard-key nowrap" style="border: 1px solid #aaa; border-radius: 0.2em; box-shadow: 0.1em 0.1em 0.2em rgba(0,0,0,0.1); background-color: #f9f9f9; background-image: linear-gradient(to bottom, #eee, #f9f9f9, #eee); color: #000; padding: 0.1em 0.3em; font-family: inherit; font-size: 0.85em;">Health & Safety Application</kbd>.
 <li>Launch the <kbd class="keyboard-key nowrap" style="border: 1px solid #aaa; border-radius: 0.2em; box-shadow: 0.1em 0.1em 0.2em rgba(0,0,0,0.1); background-color: #f9f9f9; background-image: linear-gradient(to bottom, #eee, #f9f9f9, #eee); color: #000; padding: 0.1em 0.3em; font-family: inherit; font-size: 0.85em;">vWii Compat Installer</kbd> from the WiiU Menu.
-<li>Press <kbd class="keyboard-key nowrap" style="border: 1px solid #aaa; border-radius: 0.2em; box-shadow: 0.1em 0.1em 0.2em rgba(0,0,0,0.1); background-color: #f9f9f9; background-image: linear-gradient(to bottom, #eee, #f9f9f9, #eee); color: #000; padding: 0.1em 0.3em; font-family: inherit; font-size: 0.85em;">A</kbd> to install the HBC and wait until you see <kbd class="keyboard-key nowrap" style="border: 1px solid #aaa; border-radius: 0.2em; box-shadow: 0.1em 0.1em 0.2em rgba(0,0,0,0.1); background-color: #f9f9f9; background-image: linear-gradient(to bottom, #eee, #f9f9f9, #eee); color: #000; padding: 0.1em 0.3em; font-family: inherit; font-size: 0.85em;">Install succeeded</kbd>.
+<li>Press <kbd class="keyboard-key nowrap" style="border: 1px solid #aaa; border-radius: 0.2em; box-shadow: 0.1em 0.1em 0.2em rgba(0,0,0,0.1); background-color: #f9f9f9; background-image: linear-gradient(to bottom, #eee, #f9f9f9, #eee); color: #000; padding: 0.1em 0.3em; font-family: inherit; font-size: 0.85em;">A</kbd> on "Install the Homebrew Channel to the Wii Menu" and wait until you see <kbd class="keyboard-key nowrap" style="border: 1px solid #aaa; border-radius: 0.2em; box-shadow: 0.1em 0.1em 0.2em rgba(0,0,0,0.1); background-color: #f9f9f9; background-image: linear-gradient(to bottom, #eee, #f9f9f9, #eee); color: #000; padding: 0.1em 0.3em; font-family: inherit; font-size: 0.85em;">Install succeeded</kbd>.
 <li>Press the <kbd class="keyboard-key nowrap" style="border: 1px solid #aaa; border-radius: 0.2em; box-shadow: 0.1em 0.1em 0.2em rgba(0,0,0,0.1); background-color: #f9f9f9; background-image: linear-gradient(to bottom, #eee, #f9f9f9, #eee); color: #000; padding: 0.1em 0.3em; font-family: inherit; font-size: 0.85em;">HOME</kbd> button to return to the WiiU Menu.
 	<ul style=align="left" type="disc">
-	<li>It is not uncommon to experience a harmless freeze at this time. If this happens simply hold the Power button on the console, restart, and continue with the next step.
+	<li>If you experience a harmless freeze at this time simply hold the Power button on the console, restart, and continue with the next step.
 	</ul>
 <li>Launch vWii (the Wii Menu icon) from the WiiU Menu.
 	<ul style=align="left" type="disc">
@@ -721,10 +902,10 @@ The Homebrew Channel allows you to launch Wii\vWii homebrew applications off you
 <br>
 <!---------------------------CompatInstaller Steps above------------------------------>
 <!---------------------------Install Priiloader below------------------------------>
-<font size="5"><li>Install and Configure Priiloader</li></font><br>
-<A href="" onClick="popup = window.open('https://www.youtube-nocookie.com/embed/4uXUWKme_90?rel=0', 'PopupPage', 'height=360,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/Priiloader.gif" border="0"/></a><br>
+<font size="5" id="priiloader"><li><a href="#priiloader" class="anchor-link">Install and Configure Priiloader</a></li></font><br>
+<A href="" onClick="popup = window.open('https://www.youtube.com/watch?v=4uXUWKme_90', 'PopupPage', 'height=300,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/Priiloader.gif" border="0"/></a><br>
 
-<i>Priiloader loads just before the vWii System Menu and is invisible unless you hold down the ESC key on a USB connected keyboard while launching the vWii system menu. Not only is Priiloader a great form of brick protection, it can be customized to automatically boot straight to the System Menu (default behavior) with patched features (aka "System Menu Hacks"), or directly to the HBC or a user defined homebrew (e.g. a USB-Loader, <a href="https://gbatemp.net/threads/x-flaks-crazy-intro-videos.189411" target="_blank">Crazy Intro Videos</a>, etc). Click <a href="https://sites.google.com/site/completesg/system-hacks/priiloader" target="_blank">here</a> for directions on "Installing a file" (aka "dol" or "elf" file) in Priiloader to launch user defined homebrew. Custom forwarder dols that are compatible with Priiloader can be built from ModMii's Advanced Downloads menu. More Priiloader information can be found in its <a href="https://dacotaco.github.io/priiloader/docs/FAQ.html" target="_blank">FAQ</a>.</i><br>
+<i>Priiloader loads just before the vWii System Menu and is invisible unless you hold down the ESC key on a USB connected keyboard while launching the vWii system menu. Not only is Priiloader a great form of brick protection, it can be customized to automatically boot straight to the System Menu (default behavior) with patched features (aka "System Menu Hacks"), or directly to the HBC or a user defined homebrew (e.g. a USB-Loader, <a href="https://gbatemp.net/threads/x-flaks-crazy-intro-videos.189411" target="_blank">Crazy Intro Videos</a>, etc). Click <a href="https://wii.hacks.guide/priiloader-usage.html#autobooting-a-homebrew-application" target="_blank">here</a> for directions on "Installing a file" (aka "DOL" or "ELF" file) in Priiloader to launch user defined homebrew. Custom forwarder DOLs that are compatible with Priiloader can be built from ModMii's Advanced Downloads menu. More Priiloader information can be found in its <a href="https://dacotaco.github.io/priiloader/docs/FAQ.html" target="_blank">FAQ</a>.</i><br>
 <br>
 
 
@@ -792,9 +973,9 @@ The Homebrew Channel allows you to launch Wii\vWii homebrew applications off you
 <li>Scroll down to "save settings" and press <kbd class="keyboard-key nowrap" style="border: 1px solid #aaa; border-radius: 0.2em; box-shadow: 0.1em 0.1em 0.2em rgba(0,0,0,0.1); background-color: #f9f9f9; background-image: linear-gradient(to bottom, #eee, #f9f9f9, #eee); color: #000; padding: 0.1em 0.3em; font-family: inherit; font-size: 0.85em;">A</kbd>, then press <kbd class="keyboard-key nowrap" style="border: 1px solid #aaa; border-radius: 0.2em; box-shadow: 0.1em 0.1em 0.2em rgba(0,0,0,0.1); background-color: #f9f9f9; background-image: linear-gradient(to bottom, #eee, #f9f9f9, #eee); color: #000; padding: 0.1em 0.3em; font-family: inherit; font-size: 0.85em;">B</kbd> to go back to Priiloader's main menu.
 <li>Optional: Autoboot a USB-Loader Channel instead of the System Menu.
 	<ul style=align="left" type="square">
-	<li>Select "Load/Install File". Select your forwarder dol (e.g. USBLoader_IDCL_Channel_Forwarder.dol) and press <kbd class="keyboard-key nowrap" style="border: 1px solid #aaa; border-radius: 0.2em; box-shadow: 0.1em 0.1em 0.2em rgba(0,0,0,0.1); background-color: #f9f9f9; background-image: linear-gradient(to bottom, #eee, #f9f9f9, #eee); color: #000; padding: 0.1em 0.3em; font-family: inherit; font-size: 0.85em;">A</kbd> to install it. Wait for it to install and return to the main menu.</li>
+	<li>Select "Load/Install File". Select your forwarder DOL (e.g. USBLoader_IDCL_Channel_Forwarder.dol) and press <kbd class="keyboard-key nowrap" style="border: 1px solid #aaa; border-radius: 0.2em; box-shadow: 0.1em 0.1em 0.2em rgba(0,0,0,0.1); background-color: #f9f9f9; background-image: linear-gradient(to bottom, #eee, #f9f9f9, #eee); color: #000; padding: 0.1em 0.3em; font-family: inherit; font-size: 0.85em;">A</kbd> to install it. Wait for it to install and return to the main menu.</li>
 		<ul style=align="left" type="square">
-		<li><i>Did you know that custom forwarder dols can be built from ModMii's Advanced Downloads menu?</i></li>
+		<li><i>Did you know that custom forwarder DOLs can be built from ModMii's Advanced Downloads menu?</i></li>
 		</ul>
 	<li>Navigate to "Settings" and change "Autoboot" to "Installed File".</li>
 	</ul>
@@ -808,8 +989,8 @@ The Homebrew Channel allows you to launch Wii\vWii homebrew applications off you
 <!---------------------------Install Priiloader above------------------------------>
 
 <!-------------------------Installing WADs section below--------------------------->
-<font size="5"><li>Install WADs</li></font><br>
-<A href="" onClick="popup = window.open('https://www.youtube-nocookie.com/embed/eTODLzI_Hsk?rel=0', 'PopupPage', 'height=360,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/yawmME.gif" border="0"/></a><br>
+<font size="5" id="wad"><li><a href="#wad" class="anchor-link">Install WADs</a></li></font><br>
+<A href="" onClick="popup = window.open('https://www.youtube.com/watch?v=eTODLzI_Hsk', 'PopupPage', 'height=300,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/yawmME.gif" border="0"/></a><br>
 <i>YAWM ModMii Edition stands for Yet Another Wad Manager ModMii Edition (aka yawmME). A WAD Manager will allow you to install "WADs" containing things like updates and other content for your console, like IOSs, custom IOSs (or cIOSs), or other downloadable content, which can be all packed into WADs and installed to your console. Think of a WAD like a zip file but for the Wii.</i><br>
 <br>
 
@@ -854,8 +1035,6 @@ WARNINGS: Do not unplug the console when installing WADs. WADs can also be <u>un
 	<li>If you get error -1029 when attempting to install Mii-Channel-NUS-v6, carefully uninstall <u>only</u> this WAD using the minus <kbd class="keyboard-key nowrap" style="border: 1px solid #aaa; border-radius: 0.2em; box-shadow: 0.1em 0.1em 0.2em rgba(0,0,0,0.1); background-color: #f9f9f9; background-image: linear-gradient(to bottom, #eee, #f9f9f9, #eee); color: #000; padding: 0.1em 0.3em; font-family: inherit; font-size: 0.85em;">-</kbd> button instead of <kbd class="keyboard-key nowrap" style="border: 1px solid #aaa; border-radius: 0.2em; box-shadow: 0.1em 0.1em 0.2em rgba(0,0,0,0.1); background-color: #f9f9f9; background-image: linear-gradient(to bottom, #eee, #f9f9f9, #eee); color: #000; padding: 0.1em 0.3em; font-family: inherit; font-size: 0.85em;">+</kbd> before trying to install it again. Do NOT uninstall any other WADs unless you know what you are doing; see warning about uninstalling WADs above. Alternatively, you can skip this WAD entirely if you don't care about extra Mii channel features (e.g. saving Mii's to wiimotes, etc.).<br>
 	</ul>
 
-<!--vWiiLULZ--<li>After installing the WADs you will have two copies of the Homebrew Channel. To remove the duplicate follow the steps above except press <kbd class="keyboard-key nowrap" style="border: 1px solid #aaa; border-radius: 0.2em; box-shadow: 0.1em 0.1em 0.2em rgba(0,0,0,0.1); background-color: #f9f9f9; background-image: linear-gradient(to bottom, #eee, #f9f9f9, #eee); color: #000; padding: 0.1em 0.3em; font-family: inherit; font-size: 0.85em;">-</kbd> instead of <kbd class="keyboard-key nowrap" style="border: 1px solid #aaa; border-radius: 0.2em; box-shadow: 0.1em 0.1em 0.2em rgba(0,0,0,0.1); background-color: #f9f9f9; background-image: linear-gradient(to bottom, #eee, #f9f9f9, #eee); color: #000; padding: 0.1em 0.3em; font-family: inherit; font-size: 0.85em;">+</kbd> to carefully uninstall <u>only</u> Open_HBC_1.1.5_LULZ; see warning about uninstalling WADs above.<br>--vWiiLULZ-->	
-
 <!------RetainPrii--><li><b>After successfully installing all the WADs, press any button to continue, then press the <kbd class="keyboard-key nowrap" style="border: 1px solid #aaa; border-radius: 0.2em; box-shadow: 0.1em 0.1em 0.2em rgba(0,0,0,0.1); background-color: #f9f9f9; background-image: linear-gradient(to bottom, #eee, #f9f9f9, #eee); color: #000; padding: 0.1em 0.3em; font-family: inherit; font-size: 0.85em;">Home</kbd> button on your Wiimote to exit YAWM ModMii Edition.</b><!--RetainPrii------>
 <!--NotRCRetainPrii--<li><b>After successfully installing all the WADs, press <kbd class="keyboard-key nowrap" style="border: 1px solid #aaa; border-radius: 0.2em; box-shadow: 0.1em 0.1em 0.2em rgba(0,0,0,0.1); background-color: #f9f9f9; background-image: linear-gradient(to bottom, #eee, #f9f9f9, #eee); color: #000; padding: 0.1em 0.3em; font-family: inherit; font-size: 0.85em;">A</kbd> to launch Priiloader and re-enable your preferred System Menu Hacks before proceeding to the next step. It's also safe to re-enable them at a later time.</b><br>--NotRCRetainPrii-->
 <!--RCRetainPrii--<li><b>After successfully installing all the WADs, use the <kbd class="keyboard-key nowrap" style="border: 1px solid #aaa; border-radius: 0.2em; box-shadow: 0.1em 0.1em 0.2em rgba(0,0,0,0.1); background-color: #f9f9f9; background-image: linear-gradient(to bottom, #eee, #f9f9f9, #eee); color: #000; padding: 0.1em 0.3em; font-family: inherit; font-size: 0.85em;">Home</kbd> button on your Wiimote to exit YAWM ModMii Edition.</b>
@@ -882,7 +1061,7 @@ WARNINGS: Do not unplug the console when installing WADs. WADs can also be <u>un
 <li>Mii-Channel-NUS-v6</li>
 <li>Photo-Channel-1.1-dummy-HAZA</li>
 <li>Photo-Channel-1.1-NUS-v3</li>
-<li>USBLoader(s)-ahbprot58-SD-USB-v14-IDCL-(Wii+vWii) (see spoiler for boot info)</li>
+<li>USBLoader_ModMii_IDCL (see spoiler for boot info)</li>
 <li>vIOS80v7200[FS-ES-NP-VP]-vWii</li>
 </ol><br>
 
@@ -891,7 +1070,7 @@ WARNINGS: Do not unplug the console when installing WADs. WADs can also be <u>un
 <div class="alt2" style="border: 0px inset ; margin: 0px; padding: 6px;"><div style="display: none;">
 
 
-The USBLoader(s) forwarder channel will boot the first app it finds from this list:<br>
+ModMii's USBLoader forwarder channel will boot the first app it finds from this list:<br>
 <ol type="i">
 <li>SD+USB:\apps\usbloader_gx\boot.dol</li>
 <li>SD+USB:\apps\usbloader_gx\boot.elf</li>
@@ -907,7 +1086,7 @@ The USBLoader(s) forwarder channel will boot the first app it finds from this li
 <br>
 Note: Forwarder requires IOS58. SD paths are all checked first, then USB. It's capable of launching apps from an SD Card and hard drives formatted as FAT32, NTFS, ext2, ext3 and ext4. It also supports meta.xml arguments and is able to launch apps with direct hardware access.<br>
 <br>
-<i>Want to customize some of your channels? There's an app for that! First make sure you finish this guide and install Priiloader if you haven't already, then get CustomizeMii from ModMii Classic's Download Page 5. You can use this tool to make changes to the audio or visual effects of a channel, and even inject a new "dol" for it to launch. You can build forwarder dol's for custom paths, channels, or website URLs from ModMii Classic's Advanced Downloads Page.</i>
+<i>Want to customize some of your channels? There's an app for that! First make sure you finish this guide and install Priiloader if you haven't already, then get CustomizeMii from ModMii Classic's Download Page 5. You can use this tool to make changes to the audio or visual effects of a channel, and even inject a new "DOL" for it to launch. You can build forwarder DOL's for custom paths, channels, or website URLs from ModMii Classic's Advanced Downloads Page.</i>
 
 </div></div></div>
 
@@ -915,21 +1094,25 @@ Note: Forwarder requires IOS58. SD paths are all checked first, then USB. It's c
 </div></div></div>
 <br>
 </ol><br>
-<font size="6"><li>USB Loader and Hard Drive setup</li></font><br>
-The rest of the guide is performed on your computer in order to set up your USB-Loader for your Wii or vWii. Also note that a FAT32 SD\SDHC\SDXC Card can optionally be used in place of a Hard Drive.<br><br>
+<font size="6" id="usb"><li><a href="#usb" class="anchor-link">USB Loader and Hard Drive setup</a></li></font><br>
+The rest of the guide is performed on your computer in order to set up your USB Loader for your Wii or vWii. Also note that a FAT32 SD\SDHC\SDXC Card can optionally be used in place of a Hard Drive.<br><br>
 <ol>
 External hard drive partition style\format information for drives that were connected when this guide was created has been saved to the spoiler below.<br><br>
 <div style><div class="spoilerfont" style="text-align:left;"><input value="  Click to see Connected Drive Information  " style="margin: 0px; padding: 0px; font-size: x-large;" onclick="if (this.parentNode.parentNode.getElementsByTagName('div')[1].getElementsByTagName('div')[0].style.display != '') { this.parentNode.parentNode.getElementsByTagName('div')[1].getElementsByTagName('div')[0].style.display = ''; this.innerText = ''; this.value = '   Click to hide Connected Drive Information   '; } else { this.parentNode.parentNode.getElementsByTagName('div')[1].getElementsByTagName('div')[0].style.display = 'none'; this.innerText = ''; this.value = '  Click to see Connected Drive Information  '; }" type="button"></div><div class="alt2" style="border: 0px inset ; margin: 0px; padding: 6px;"><div style="display: none;">
 <pre>
 DeviceID Filesystem
-H:       NTFS      
+D:       NTFS      
+X:       NTFS      
+<br>
+Number Friendly Name       Serial Number        HealthStatus OperationalStatus Total Size Partition Style
+1      Samsung SSD 980 1TB 0025_38D5_21B3_3C7A. Healthy      Online             931.51 GB GPT            
 </pre></div></div></div><br>
 <!--------------------------------------MBR Stuff BELOW----------------------------------->
-<font size="5"><li>Set External Hard Drive Partition Style to MBR (if applicable)</li></font><br>
+<font size="5" id="usbmbr"><li><a href="#usbmbr" class="anchor-link">Set External Hard Drive Partition Style to MBR (if applicable)</a></li></font><br>
 <ul style=align="left" type="disc">
 <li><b>First, plug your hard drive into your PC and check if it's Partition style is already MBR.</b>
 </li>
-<A href="" onClick="popup = window.open('https://www.youtube-nocookie.com/embed/XyTaMT5yhAY?rel=0', 'PopupPage', 'height=360,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/MBR_Check.gif" border="0"/></a><br>
+<A href="" onClick="popup = window.open('https://www.youtube.com/watch?v=XyTaMT5yhAY', 'PopupPage', 'height=300,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/MBR_Check.gif" border="0"/></a><br>
 	<ol type="A">
 	<li>Right-click "This PC" or "My Computer" and select "Manage", a new window will open, on left panel click "Disk Management".
 		<ul style=align="left" type="square">
@@ -970,7 +1153,7 @@ H:       NTFS
 <ol type="A">
 	<li><a href="https://tiny.cc/minitoolfree" target="_blank">Download MiniTool Partition Wizard</a>, install it and start the program.
 	</li>
-<A href="" onClick="popup = window.open('https://www.youtube-nocookie.com/embed/_YY-FKA5GaQ?rel=0', 'PopupPage', 'height=360,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/MiniTool.gif" border="0"/></a><br>
+<A href="" onClick="popup = window.open('https://www.youtube.com/watch?v=_YY-FKA5GaQ', 'PopupPage', 'height=300,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/MiniTool.gif" border="0"/></a><br>
 
 	<li>Within the MiniTool window, right-click the GPT disk you want to convert and choose "Convert GPT Disk to MBR Disk".
 	<li>Click the "Apply" button in the toolbar.
@@ -988,7 +1171,7 @@ H:       NTFS
 <li>Open Disk Management following the same procedure above and locate the disk drive you want to use.
 
 </li>
-<A href="" onClick="popup = window.open('https://www.youtube-nocookie.com/embed/nObWgTrvEMo?rel=0', 'PopupPage', 'height=360,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/MBR_WDM.gif" border="0"/></a><br>
+<A href="" onClick="popup = window.open('https://www.youtube.com/watch?v=nObWgTrvEMo', 'PopupPage', 'height=300,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/MBR_WDM.gif" border="0"/></a><br>
 
 <li>Right-click the partition(s) on the drive (make sure you select the right drive!) and select "Delete Volume" or "Delete Partition" to remove them. Repeat this process for each partition on that disk.
 
@@ -1019,7 +1202,7 @@ H:       NTFS
 <b><u>Method 3: DiskPart</u></b><br>
 <ol type="A">
 <li><b>Back up any data on the disk before continuing! This will wipe all data on the disk!</b>
-<!--</li><A href="" onClick="popup = window.open('https://www.youtube-nocookie.com/embed/nObWgTrvEMo?rel=0', 'PopupPage', 'height=360,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/MBR_WDM.gif" border="0"/></a><br>-->
+<!--</li><A href="" onClick="popup = window.open('https://www.youtube.com/watch?v=nObWgTrvEMo', 'PopupPage', 'height=300,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/MBR_WDM.gif" border="0"/></a><br>-->
 <li>Press <kbd class="keyboard-key nowrap" style="border: 1px solid #aaa; border-radius: 0.2em; box-shadow: 0.1em 0.1em 0.2em rgba(0,0,0,0.1); background-color: #f9f9f9; background-image: linear-gradient(to bottom, #eee, #f9f9f9, #eee); color: #000; padding: 0.1em 0.3em; font-family: inherit; font-size: 0.85em;">⊞ Win</kbd>+<kbd class="keyboard-key nowrap" style="border: 1px solid #aaa; border-radius: 0.2em; box-shadow: 0.1em 0.1em 0.2em rgba(0,0,0,0.1); background-color: #f9f9f9; background-image: linear-gradient(to bottom, #eee, #f9f9f9, #eee); color: #000; padding: 0.1em 0.3em; font-family: inherit; font-size: 0.85em;">R</kbd> and enter "cmd" to open Command Prompt.
 <li>Then type the following commands and press "Enter" after each.
 	<ul style=align="left" type="disc">
@@ -1044,7 +1227,7 @@ H:       NTFS
 
 <!--------------------------------------Side Spoiler Buttons----------------------------------->
 
-<font size="5"><li>Partition and Format the External Hard Drive (if applicable)</li></font><br>
+<font size="5" id="usbformat"><li><a href="#usbformat" class="anchor-link">Partition and Format the External Hard Drive (if applicable)</a></li></font><br>
 Choose a format option using the buttons below. FAT32 is generally recommended but you can click other buttons to see pros and cons of each.<br>
 <br>
 <div style>
@@ -1063,7 +1246,7 @@ Choose a format option using the buttons below. FAT32 is generally recommended b
 Pros:<br>
 <ul style=align="left" type="disc">
 <li>The Wii can access apps, games, covers, media and other files stored on FAT32 without requiring an SD card.
-<li>Compatible with playing Gamecube games.
+<li>Compatible with playing GameCube games.
 <li>Compatible with SNEEK/Nand Emulation.
 </ul>
 Cons:<br>
@@ -1075,7 +1258,7 @@ Cons:<br>
 <ol type="A">
 <li>First, plug your hard drive into your PC and determine if it needs to be formatted by checking the current Format\File-System of the drive.</li>
 
-<A href="" onClick="popup = window.open('https://www.youtube-nocookie.com/embed/KwoLWwUmswE?rel=0', 'PopupPage', 'height=360,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/format.gif" border="0"/></a><br>
+<A href="" onClick="popup = window.open('https://www.youtube.com/watch?v=KwoLWwUmswE', 'PopupPage', 'height=300,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/format.gif" border="0"/></a><br>
 	<ul style=align="left" type="square">
 	<li>Open "This PC" or "My Computer", right-click the external hard drive you want to use, then select "Properties".
 		<ul style=align="left" type="square">
@@ -1090,7 +1273,7 @@ Cons:<br>
 	<!--formatwarning<ul style=align="left" type="square">
 	<li>If you need to format the drive that the application is saved to, copy it to a different drive and launch it from there.
 	</ul>formatwarning-->
-<A href="" onClick="popup = window.open('https://www.youtube-nocookie.com/embed/oLA47xjGPVQ?rel=0', 'PopupPage', 'height=360,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/FAT32.gif" border="0"/></a><br>
+<A href="" onClick="popup = window.open('https://www.youtube.com/watch?v=oLA47xjGPVQ', 'PopupPage', 'height=300,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/FAT32.gif" border="0"/></a><br>
 
 <li>Carefully select the correct drive letter corresponding to your external hard drive.
 <li>You may optionally uncheck the "Quick Format" box, then click "Start".
@@ -1116,7 +1299,7 @@ Pros:<br>
 Cons:<br>
 <ul style=align="left" type="disc">
 <li>The HBC cannot load apps stored on NTFS, so an SD card or modern forwarder channel is required to run USB-Loaders.
-<li>Incompatible with playing Gamecube games.
+<li>Incompatible with playing GameCube games.
 <li>Incompatible with SNEEK/Nand Emulation.
 </ul>
 <br>
@@ -1126,7 +1309,7 @@ Cons:<br>
 <ol type="A">
 <li>First, plug your hard drive into your PC and determine if it needs to be formatted by checking the current Format\File-System of the drive.
 </li>
-<A href="" onClick="popup = window.open('https://www.youtube-nocookie.com/embed/KwoLWwUmswE?rel=0', 'PopupPage', 'height=360,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/format.gif" border="0"/></a><br>
+<A href="" onClick="popup = window.open('https://www.youtube.com/watch?v=KwoLWwUmswE', 'PopupPage', 'height=300,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/format.gif" border="0"/></a><br>
 	<ul style=align="left" type="square">
 
 	<li>Open "This PC" or "My Computer", right-click the external hard drive you want to use, then select "Properties".
@@ -1140,7 +1323,7 @@ Cons:<br>
 
 <li>Right-click "My Computer" and select "Manage", a new window will open, on left panel click "Disk Management".
 </li>
-<A href="" onClick="popup = window.open('https://www.youtube-nocookie.com/embed/s_bT5qRJi98?rel=0', 'PopupPage', 'height=360,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/NTFS.gif" border="0"/></a><br>
+<A href="" onClick="popup = window.open('https://www.youtube.com/watch?v=s_bT5qRJi98', 'PopupPage', 'height=300,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/NTFS.gif" border="0"/></a><br>
 <li>Right-click the drive you want to format (make sure you select the right drive!), then select "Format..."
 <li>Select "NTFS" as the File system to use and input a name for the Hard-Drive/Volume.
 <li>You may optionally uncheck the "Perform a quick format" box, then click "OK", then click "OK" again.
@@ -1161,7 +1344,7 @@ Pros:<br>
 Cons:<br>
 <ul style=align="left" type="disc">
 <li>WBFS can ONLY store Wii Games, so an SD card is generally required to run apps.
-<li>Incompatible with playing Gamecube games.
+<li>Incompatible with playing GameCube games.
 <li>Incompatible with SNEEK/Nand Emulation.
 <li>Windows Explorer cannot open WBFS drives and may prompt you to format it, careful not to do so accidentally.
 	<ul style=align="left" type="square">
@@ -1183,7 +1366,7 @@ Cons:<br>
 	<li>If you need to format the drive that the application is saved to, copy it to a different drive and launch it from there.
 	</ul>formatwarning-->
 
-<A href="" onClick="popup = window.open('https://www.youtube-nocookie.com/embed/JClxKhiC_18?rel=0', 'PopupPage', 'height=360,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/WBFS.gif" border="0"/></a><br>
+<A href="" onClick="popup = window.open('https://www.youtube.com/watch?v=JClxKhiC_18', 'PopupPage', 'height=300,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/WBFS.gif" border="0"/></a><br>
 
 <li>In the Wii Backup Manager window, click the "Tools" menu and select "Format drives".
 <li>Carefully select the correct drive letter corresponding to your external hard drive.
@@ -1216,7 +1399,7 @@ Cons:<br>
 Pros:<br>
 <ul style=align="left" type="disc">
 <li>FAT32 partition can be used to launch apps without requiring an SD card.
-<li>FAT32 partition is compatible with playing Gamecube games.
+<li>FAT32 partition is compatible with playing GameCube games.
 <li>FAT32 partition is compatible with SNEEK/Nand Emulation.
 <li>NTFS partition can be used to save files greater than 4GB.
 </ul>
@@ -1234,7 +1417,7 @@ Cons:<br>
 		<ul style=align="left" type="square">
 		<li>If "This PC" or "My Computer" is not on the desktop it can be accessed using the <kbd class="keyboard-key nowrap" style="border: 1px solid #aaa; border-radius: 0.2em; box-shadow: 0.1em 0.1em 0.2em rgba(0,0,0,0.1); background-color: #f9f9f9; background-image: linear-gradient(to bottom, #eee, #f9f9f9, #eee); color: #000; padding: 0.1em 0.3em; font-family: inherit; font-size: 0.85em;">⊞ Win</kbd>+<kbd class="keyboard-key nowrap" style="border: 1px solid #aaa; border-radius: 0.2em; box-shadow: 0.1em 0.1em 0.2em rgba(0,0,0,0.1); background-color: #f9f9f9; background-image: linear-gradient(to bottom, #eee, #f9f9f9, #eee); color: #000; padding: 0.1em 0.3em; font-family: inherit; font-size: 0.85em;">E</kbd> keyboard combination.
 		</ul>
-<A href="" onClick="popup = window.open('https://www.youtube-nocookie.com/embed/WgEbG5jH7Fs?rel=0', 'PopupPage', 'height=360,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/FAT32NTFS.gif" border="0"/></a><br>
+<A href="" onClick="popup = window.open('https://www.youtube.com/watch?v=WgEbG5jH7Fs', 'PopupPage', 'height=300,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/FAT32NTFS.gif" border="0"/></a><br>
 <li>Right-click the partition(s) on the drive (make sure you select the right drive!) and select "Delete Volume" or "Delete Partition" to remove them. Repeat this process for each partition on that disk.
 <li>On the lower half menu of the window, locate the unallocated space, right-click it, and select "New Simple Volume..."
 <li>Enter the "volume size" you want your FAT32 partition to be, and click "Next".
@@ -1298,7 +1481,7 @@ If you were able to format the first partition as FAT32, then you can skip the r
 Pros:<br>
 <ul style=align="left" type="disc">
 <li>FAT32 partition can be used to launch apps without requiring an SD card.
-<li>FAT32 partition is compatible with playing Gamecube games.
+<li>FAT32 partition is compatible with playing GameCube games.
 <li>FAT32 partition is compatible with SNEEK/Nand Emulation.
 <li>WBFS has greater compatibility with hard drives, especially small thumb drives. If loading backups using other formats doesn't work you can try WBFS before getting a new hard drive.
 
@@ -1325,7 +1508,7 @@ Cons:<br>
 		<li>If "This PC" or "My Computer" is not on the desktop it can be accessed using the <kbd class="keyboard-key nowrap" style="border: 1px solid #aaa; border-radius: 0.2em; box-shadow: 0.1em 0.1em 0.2em rgba(0,0,0,0.1); background-color: #f9f9f9; background-image: linear-gradient(to bottom, #eee, #f9f9f9, #eee); color: #000; padding: 0.1em 0.3em; font-family: inherit; font-size: 0.85em;">⊞ Win</kbd>+<kbd class="keyboard-key nowrap" style="border: 1px solid #aaa; border-radius: 0.2em; box-shadow: 0.1em 0.1em 0.2em rgba(0,0,0,0.1); background-color: #f9f9f9; background-image: linear-gradient(to bottom, #eee, #f9f9f9, #eee); color: #000; padding: 0.1em 0.3em; font-family: inherit; font-size: 0.85em;">E</kbd> keyboard combination.
 		</ul>
 
-<A href="" onClick="popup = window.open('https://www.youtube-nocookie.com/embed/PfqyvqJIbfc?rel=0', 'PopupPage', 'height=360,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/FAT32WBFS.gif" border="0"/></a><br>
+<A href="" onClick="popup = window.open('https://www.youtube.com/watch?v=PfqyvqJIbfc', 'PopupPage', 'height=300,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/FAT32WBFS.gif" border="0"/></a><br>
 <li>Right-click the partition(s) on the drive (make sure you select the right drive!) and select "Delete Volume" or "Delete Partition" to remove them. Repeat this process for each partition on that disk.		
 <li>On the lower half menu of the window, locate the unallocated space, right-click it, and select "New Simple Volume..."
 <li>Enter the "volume size" you want your FAT32 partition to be, and click "Next".
@@ -1456,7 +1639,7 @@ If you were able to format the first partition as FAT32, then you can skip to fo
     document.getElementById("defaultOpen2").click();
 </script>
 
-<font size="5"><li>Copy Files to the Hard Drive</li></font><br><ul style=align=left type=disc><li>At this time you should copy the files ModMii downloaded to the root of your hard-drive\partition (or SD Card if your HDD is WBFS).<ul style=align=left type=square><li>The files should be saved here: C:\ModMii\COPY_TO_USB</ul><br>
+<font size="5" id="usbcopy"><li><a href="#usbcopy" class="anchor-link">Copy Files to the Hard Drive</a></li></font><br><ul style=align="left" type="disc"><li>At this time you should copy the files ModMii downloaded to the root of your hard-drive\partition (or SD Card if your HDD is WBFS).<ul style=align="left" type="square"><li>The files should be saved here: "C:\ModMii\COPY_TO_USB"</ul><br>
 •  Your folder structure should look <i>similar</i> to this:<br>
 💾 SD Card or USB Drive<br>
  ┗ 📁apps<br>
@@ -1472,41 +1655,33 @@ If you were able to format the first partition as FAT32, then you can skip to fo
  ┗ ⛔📁COPY_TO_USB<br>
 <br>
 </ul>When finished copying, you can proceed with the optional steps below or safely remove the hard drive from your computer and plug it into USB port0 on your console to start playing!<br><br>
-<font size="5"><li>Manage Game backups (optional)</li></font><br>
+<font size="5" id="gamemgmt"><li><a href="#gamemgmt" class="anchor-link">Manage Game backups (optional)</a></li></font><br>
 <ul style=align="left" type="disc">
 <li>Launch the below tools from shortcuts on your Start Menu or Desktop.
 </ul><br>
 
-<font size="5"><b>Wii Backup Manager</b></font><br>
-<i>Wii Backup Manager (WBM) is a Windows program to help transfer Wii games to and from hard drives and SD cards.<br>It can also download game covers, list your games, identify what games are missing between devices, and more.</i><br>
+<font size="5" id="twbm"><a href="#twbm" class="anchor-link"><b>Tiny Wii Backup Manager</b></a></font><br>
+<i>Tiny Wii Backup Manager (TWBM) is a cross-platform application to manage Wii/GameCube games, Wii Homebrew apps, covers and cheats to and from hard drives and SD cards.</i><br>
 <br>
 <ul style=align="left" type="disc">
-<li>You can use this program to manage/transfer your backup copies of Wii Games (.WBFS/.ISO/.CISO).
-<li>It is very simple to use, but a detailed tutorial on using Wii Backup Manager can be found <a href="https://wii.hacks.guide/wii-backups#using-wii-backup-manager" target="_blank">here</a>.
+<li>It is very simple to use, but a detailed tutorial on using TWBM can be found <a href="https://wii.hacks.guide/backups.html?tab=windows#using-tinywiibackupmanager" target="_blank">here</a>.<br>
+<br>
 <li>Wii Game Directory Structure:
 	<ul style=align="left" type="square">
-	<li>Below is a single WBFS example, and a split WBFS example. A WBFS file needs to be split if it is over 4GB and your storage device is formatted as FAT32. During transfer operations WBM can automatically split games and set up the directory structure for you.<br>
+	<li>Below is a single WBFS example, and a split WBFS example. A WBFS file needs to be split if it is over 4GB and your storage device is formatted as FAT32. During transfer operations TWBM will automatically split games and set up the directory structure for you.<br>
 	<br>
 	💾 SD Card or USB Drive<br>
-	┗ 📂wbfs<br>
+	┗ 📂WBFS<br>
 	&nbsp; &nbsp; &nbsp; ┣ 📂<i>GameName [GameID]</i><br>
 	&nbsp; &nbsp; &nbsp; ┃  ┗ 📜<i>GameID</i>.wbfs (for non-split titles)<br>
 	&nbsp; &nbsp; &nbsp; ┗ 📂<i>GameName [GameID]</i><br>
 	&nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp; ┣ 📜<i>GameID</i>.wbfs<br>
 	&nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp; ┗ 📜<i>GameID</i>.wbf1<br>
 	</ul>
-</ul>
 <br>
-
-<font size="5"><b>GameCube Backup Manager</b></font><br>
-<i>GameCube Backup Manager (GCBM) is a Windows program to help transfer GameCube games to and from hard drives and SD cards.<br>The interface is very similar to the popular Wii Backup Manager program making it easy to use.</i><br><br>
-
-<ul style=align="left" type="disc">
-<li>You can use this program to manage/transfer your backup copies of GameCube Games (.ISO/.CISO/.GCM and extracted FST format).
-<li>More detailed usage information on GameCube Backup Manager can be found <a href="https://wii.hacks.guide/gc-backups.html" target="_blank">here</a>.
-<li>Gamecube (Nintendont) Game Directory Structure:
+<li>GameCube (Nintendont) Game Directory Structure:
 	<ul style=align="left" type="square">
-	<li>Below is a single disc game example, and 2-disc game example. Subdirectories are optional for 1-disc games in ISO/GCM and CISO format. During transfer operations GCBM can automatically and correctly set up the directory structure for you.<br>
+	<li>Below is a single disc game example, and 2-disc game example. Subdirectories are optional for 1-disc games in ISO/GCM and CISO format. During transfer operations TWBM will automatically set up the directory structure correctly.<br>
 	<br>
 	💾 SD Card or USB Drive<br>
 	┗ 📂games<br>
@@ -1519,7 +1694,7 @@ If you were able to format the first partition as FAT32, then you can skip to fo
 </ul>
 <br>
 
-<font size="5"><b>NKit Processing App</b></font><br>
+<font size="5" id="nkit"><a href="#nkit" class="anchor-link"><b>NKit Processing App</b></a></font><br>
 <i>NKit is a Nintendo ToolKit that can Recover and Preserve Wii and GameCube disc images.</i><br><br>
 <ul style=align="left" type="disc">
 <li>Practically speaking you will only need this app if you encounter an "NKit.iso" or "NKit.gcz" game backup, which are not supported by WBM or GCBM.
@@ -1536,22 +1711,23 @@ If you were able to format the first partition as FAT32, then you can skip to fo
 	<li>When finished, the converted game will be saved to: ..\NKit\Processed\Wii_MatchFail\
 	</ol>
 	<ul style=align="left" type="square">
-	<li>Click <A href="" onClick="popup = window.open('https://www.youtube-nocookie.com/embed/IrzE23XuFJU?rel=0', 'PopupPage', 'height=360,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank">here</a> for a short video tutorial.
+	<li>Click <A href="" onClick="popup = window.open('https://www.youtube.com/watch?v=IrzE23XuFJU', 'PopupPage', 'height=300,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank">here</a> for a short video tutorial.
 	</ul>
 <br>
 <li>After converting from NKit to ISO, backups can be handled by WBM and GCBM like normal.
 </ul>
 <br>
 
-<font size="5"><b>How to Backup Original Discs</b></font><br>
+<font size="5" id="rip"><a href="#rip" class="anchor-link"><b>How to Backup Original Discs</b></a></font><br>
 
 <i>Ripping <u>original</u> Wii discs cannot be done on a computer without one of the rare disc drives that are capable of doing so (most are LG branded).</i><br><br>
 <ul style=align="left" type="disc">
-<li>To copy Wii Discs, launch USB-Loader GX or Configurable USB-Loader and insert the disc into your Wii, if you're not prompted to copy\install the game you can press <kbd class="keyboard-key nowrap" style="border: 1px solid #aaa; border-radius: 0.2em; box-shadow: 0.1em 0.1em 0.2em rgba(0,0,0,0.1); background-color: #f9f9f9; background-image: linear-gradient(to bottom, #eee, #f9f9f9, #eee); color: #000; padding: 0.1em 0.3em; font-family: inherit; font-size: 0.85em;">+</kbd> to start making a backup.
+<li>To copy Wii Discs, launch USB Loader GX or Configurable USB Loader and insert the disc into your Wii, if you're not prompted to copy\install the game you can press <kbd class="keyboard-key nowrap" style="border: 1px solid #aaa; border-radius: 0.2em; box-shadow: 0.1em 0.1em 0.2em rgba(0,0,0,0.1); background-color: #f9f9f9; background-image: linear-gradient(to bottom, #eee, #f9f9f9, #eee); color: #000; padding: 0.1em 0.3em; font-family: inherit; font-size: 0.85em;">+</kbd> to start making a backup.
 <li>The WiiU is unable to read or copy GameCube Discs.
-<ul style=align="left" type="square"><li><b>Warning</b>: Using your console to rip games to NTFS is <u>very</u> unstable, it is highly recommended to rip games to a FAT32 or WBFS formatted HDD, then transfer them to your NTFS drive using a computer. Recall that GameCube games cannot be played when saved to NTFS devices.</ul>
+<li>ModMii has already saved the WiiU Disc Dumper (wudd) and WUP Installer GX2 apps to your SD Card to support backing up WiiU discs. See <a href="https://wiiu.hacks.guide/dump-games" target="_blank">this page</a> for a tutorial on Dumping and Installing WiiU Discs, or this <a href="https://cemu.cfw.guide/using-dumpling" target="_blank">Dumpling tutorial</a> on making backups to use with CEMU (WiiU emulator for PC; available on ModMii Classic's Download Page 5).
+<ul style=align="left" type="square"><li><b>Warning</b>: Using your console to rip Wii games to NTFS is <u>very</u> unstable, it is highly recommended to rip games to a FAT32 or WBFS formatted HDD, then transfer them to your NTFS drive using a computer. Recall that GameCube games cannot be played when saved to NTFS devices.</ul>
 </ul><br>
-<font size="5"><li>Configure/Customize Your USB-Loader (optional)</li></font><br>
+<font size="5" id="cfg"><li><a href="#cfg" class="anchor-link">Configure/Customize Your USB-Loader (optional)</a></li></font><br>
 <ul style=align="left" type="disc">
 <li>Start your preferred USB-Loader from the HBC, or a forwarder channel, or set Priiloader to autoboot it at startup.
 
@@ -1561,19 +1737,19 @@ If you were able to format the first partition as FAT32, then you can skip to fo
 <br>
 <li>You can customize the look\theme of your USB-Loader or HBC following the steps from <a href="https://wii.hacks.guide/themes#wiiflow-lite-theming" target="_blank">here</a>.<br>
 <br>
-<li>If you have questions about getting started with USB-Loader GX or WiiFlow <a href="https://wii.hacks.guide/wii-loaders.html" target="_blank">click here</a>.<br>
+<li>If you have questions about getting started with USB Loader GX or WiiFlow <a href="https://wii.hacks.guide/wii-loaders.html" target="_blank">click here</a>.<br>
 <ul style=align="left" type="square">
 <li>WiiFlow Lite emulator plugins allow the loader to also launch games for classic consoles as well. Grab the emulator plugins pack from <a href="https://gbatemp.net/threads/the-great-quest-for-wiiflow-plugins-tm-a-call-for-adventurers.563575" target^=^"_blank">click here</a>.<br>
 <li>A popular WiiFlow Lite theme is the beautiful 'Rhapsodii Shima' theme. Check it out by clicking <a href="https://gbatemp.net/threads/rhapsodii-shima-5-4.555062" target="_blank">here</a>.</ul>
-<li>To customize CFG USB-Loader use the Configurator for Configurable USB-Loader found here: "COPY_TO_USB\usb-loader\CfgLoaderConfigurator.exe"<br>
+<li>To customize CFG USB Loader use the Configurator for Configurable USB Loader found here: "COPY_TO_USB\usb-loader\CfgLoaderConfigurator.exe"<br>
 <ul style=align="left" type="square">
 <li>For tips and tricks on using the Configurator <a href="http://gwht.wikidot.com/configurable-options" target="_blank">click here</a>.</ul><br>
 </ol><br>
-<font size="6"><li><a name="Done">After Modding your WiiU and vWii</a></li></font><br><ul style=align="left" type="disc">
+<font size="6" id="after"><li><a href="#after" class="anchor-link">After Modding your WiiU and vWii</a></li></font><br><ul style=align="left" type="disc">
 <li>You're all set! Enjoy your modded console and I'd love it if you'd consider <a href="https://modmii.github.io/donations.html" target="_blank">buying me a coffee</a>!
-
-<li>ModMii has already saved the WiiU Disc Dumper (wudd) and WUP Installer GX2 apps to your SD Card to support backing up WiiU discs. See <a href="https://wiiu.hacks.guide/dump-games" target="_blank">this page</a> for a tutorial on Dumping and Installing WiiU Discs.
-
+<!----
+<li>ModMii has already saved the WiiU Disc Dumper (wudd) and WUP Installer GX2 apps to your SD Card to support backing up WiiU discs. See <a href="https://wiiu.hacks.guide/dump-games" target="_blank">this page</a> for a tutorial on Dumping and Installing WiiU Discs, or this <a href="https://cemu.cfw.guide/using-dumpling" target="_blank">Dumpling tutorial</a> on making backups to use with CEMU (WiiU emulator for PC; available on ModMii Classic's Download Page 5).
+---->
 <li>Access the Aroma plugin menu by pressing <kbd class="keyboard-key nowrap" style="border: 1px solid #aaa; border-radius: 0.2em; box-shadow: 0.1em 0.1em 0.2em rgba(0,0,0,0.1); background-color: #f9f9f9; background-image: linear-gradient(to bottom, #eee, #f9f9f9, #eee); color: #000; padding: 0.1em 0.3em; font-family: inherit; font-size: 0.85em;">L</kbd> + <kbd class="keyboard-key nowrap" style="border: 1px solid #aaa; border-radius: 0.2em; box-shadow: 0.1em 0.1em 0.2em rgba(0,0,0,0.1); background-color: #f9f9f9; background-image: linear-gradient(to bottom, #eee, #f9f9f9, #eee); color: #000; padding: 0.1em 0.3em; font-family: inherit; font-size: 0.85em;">Down</kbd> + <kbd class="keyboard-key nowrap" style="border: 1px solid #aaa; border-radius: 0.2em; box-shadow: 0.1em 0.1em 0.2em rgba(0,0,0,0.1); background-color: #f9f9f9; background-image: linear-gradient(to bottom, #eee, #f9f9f9, #eee); color: #000; padding: 0.1em 0.3em; font-family: inherit; font-size: 0.85em;">SELECT (-)</kbd> on the WiiU GamePad. The plugin menu can be used to configure plugins like Inkay (Pretendo), Bloopair, etc.
 	<ul style=align="left" type="square">
 	<li>Optionally enable the plugin to "Avoid 'Format' dialog on Wii U Menu (UStealth)" to skip the 'Format' prompt when launching the WiiU Menu with a non-WiiU-formatted external drive (e.g. FAT32 formatted drive for vWii).</li>
@@ -1589,12 +1765,12 @@ If you were able to format the first partition as FAT32, then you can skip to fo
 	<li>Download apps or PC tools from ModMii Classic's Download Pages.
 	<li>Grab the <a href="https://hb-app.store/wiiu/appstore" target="_blank">WiiU Homebrew App Store</a> from ModMii or the provided link to easily download many other popular apps right from your WiiU!</li>
 	</ul>
-<li>Check out <a href="https://github.com/RiiConnect24/UTag" target="_blank">UTag</a>: a customizable and dynamic gamertag to automatically update your Discord status with what you've been playing on your WiiU.
 <!--
 </ul>
 <br>
 -->
 <!----------------------------After WiiU Modding section above----------------------------->
+
 
 <li>At any point you can run SysCheck on your vWii to get a sysCheck.csv log of your installed softmods; in the future you can check if any of your vWii mods are outdated by opening your log with the latest version of ModMii.
 
@@ -1602,31 +1778,29 @@ If you were able to format the first partition as FAT32, then you can skip to fo
 
 	<ul style=align="left" type="square">
 	<li>Download some Wii related PC tools or Just for Fun Wii apps like emulators or cheat codes from ModMii Classic's Download Pages.
-	<li>Grab the <a href="https://web.archive.org/web/20231213215727/wii.guide/hbb" target="_blank">Homebrew Browser</a> or the <a href="https://github.com/dhtdht020/osc-dl/releases/latest" target="_blank">Open Shop Channel for Windows</a> from ModMii or the provided links to easily download many other popular apps right from your vWii or PC!</li>
+	<li>Grab the <a href="https://wii.hacks.guide/osc#homebrew-browser" target="_blank">Homebrew Browser</a> or the <a href="https://github.com/dhtdht020/osc-dl/releases/latest" target="_blank">Open Shop Channel for Windows</a> from ModMii or the provided links to easily download many other popular apps right from your vWii or PC!</li>
 	<li>Some other great libraries of Homebrew applications can be found at <a href="https://wiibrew.org/wiki/List_of_all_homebrew" target="_blank">wiibrew.org</a>, <a href="https://translate.google.com/translate?hl=en&sl=en&tl=en&u=https%3A%2F%2Fwiidatabase.de%2Fdownloads%2F" target="_blank">wiidatabase.de</a>, <a href="https://oscwii.org/library" target="_blank">oscwii.org</a> and of course <a href="https://gbatemp.net/forums/nintendo-wii.105/" target="_blank">gbatemp</a>.
 	
 		<ul style=align="left" type="disc">	
 		<li>To manually "install" apps, download your homebrew and you should find a boot.dol (or boot.elf) file and possibly an icon.png and meta.xml.
-		<li>For the HBC to read your SD/USB correctly, your card must be structured SD+USB:/apps/application name/boot.dol\elf
-		<li>Some apps require a meta.xml be saved in the same place as the boot.dol\elf to work properly (icon.png is always optional).
-		<li>If you have a dol or elf file not named "boot", rename it boot.dol\elf, otherwise it will not be recognized by the HBC (not required if using Priiloader to install a file).
+		<li>For the HBC to read your SD/USB correctly, your card must be structured SD+USB:\apps\application name\boot.dol/elf
+		<li>Some apps require a meta.xml be saved in the same place as the boot.dol/elf to work properly (icon.png is always optional).
+		<li>If you have a DOL or ELF file not named "boot", rename it boot.dol/elf, otherwise it will not be recognized by the HBC (not required if using Priiloader to install a file).
 		</ul>
 	</ul>
 <li>Check out some of my custom <a href="https://gbatemp.net/threads/x-flaks-top-wii-channels.205622/" target="_blank">Wii Forwarder Channels</a> to launch your favourite Wii homebrew straight from the vWii System Menu. Note that some channels may not yet be updated for vWii; simply open them using ModMii to edit the NandLoader to make them vWii compatible.
 <li>Install some <a href="https://gbatemp.net/threads/wii-u-to-vwii-forwarder-channels-ac.618060/" target="_blank">WiiU to vWii Forwarder Channels</a> to launch your favourite Wii homebrew straight from the WiiU System Menu.
 
-<li>Get a new <a href="https://wii.hacks.guide/themes.html" target="_blank">theme for your vWii Menu</a>! Confirm you have Priiloader installed before installing themes, then open mym themes\files using ModMii or ThemeMii Mod to convert them to csm files for your specific system menu version. Or check out the huge library of themes available at <a href="https://www.wiithemer.org" target="_blank">www.wiithemer.org</a>, a website that also converts MYMs to CSMs for you on the fly. CSM files can then be installed to your Wii using csm-installer. ThemeMii Mod and csm-installer are both available on ModMii Classic's Download Pages.
+<li>Get a new <a href="https://wii.hacks.guide/themes.html" target="_blank">theme for your vWii Menu</a>! Confirm you have Priiloader installed before installing themes, then open MYM themes\files using ModMii or ThemeMii Mod to convert them to CSM files for your specific system menu version. Or check out the huge library of themes available at <a href="https://www.wiithemer.org" target="_blank">www.wiithemer.org</a>, a website that also converts MYMs to CSMs for you on the fly. CSM files can then be installed to your Wii using csm-installer. ThemeMii Mod and csm-installer are both available on ModMii Classic's Download Pages.
 <li>"Expand" your vWii's internal memory for more WiiWare and Virtual Console games by having it load the System Menu from external storage instead. Use ModMii's Emulated NAND builder to get started.
 	<ul style=align="left" type="square">
-	<li>You can also use your vWii's nand.bin or slccmpt.bin backup as an Emulated NAND. To extract the files from a nand.bin or slccmpt.bin to use as an Emulated NAND, simply open the file using ModMii. If ModMii prompts you to share keys to repair the nand provide it with your keys.bin or opt.bin backup.
+	<li>You can also use your vWii's NAND.bin or slccmpt.bin backup as an Emulated NAND. To extract the files from a NAND.bin or slccmpt.bin to use as an Emulated NAND, simply open the file using ModMii. If ModMii prompts you to share keys to repair the NAND provide it with your keys.bin or opt.bin backup.
 	<li>Alternatively, you can dump your vWii's NAND to use as an Emulated NAND using USB Loader GX's features menu.
 	</ul>
 <li>Install <a href="https://gbatemp.net/threads/release-fakemote-an-ios-module-that-fakes-wiimotes-from-the-input-of-usb-game-controllers.601771" target="_blank">Fakemote</a> to an unused IOS slot like 247 to add support for DS3 and DS4 controllers. This can also be done using ModMii Classic's Advanced Downloads Menu by choosing the latest FM (Fakemote) version of d2x in ModMii's options.
 <li>Check out some <a href="https://gbatemp.net/threads/x-flaks-crazy-intro-videos.189411" target="_blank">Crazy Intro Videos</a> to customize how your vWii starts up (SD Card required).
 
-<li>Bring back WiiConnect24 to your vWii! The WiiLink Patcher restores functionality to Wii Mail and various Nintendo Channels such as Forecast, News, Everybody Votes, Nintendo, Check Mii Out, and more! You can get this tool from from ModMii Classic's Download Page 5.
-
-<li>Check out <a href="https://wiki.hacks.guide/wiki/RiiTag" target="_blank">RiiTag\LinkTag</a>: a customizable and dynamic gamertag to automatically update your Discord status with what you've been playing on your vWii.
+<li>Bring back WiiConnect24 to your vWii! The <a href="https://wiilink.ca/guide/patcher" target="_blank">WiiLink Patcher GUI</a> restores functionality to Wii Mail and various Nintendo Channels such as Forecast, News, Everybody Votes, Nintendo, Check Mii Out, and more! You can get it from from ModMii Classic's Download Page 5. Note that enabling WiiLink's DNS will interfere with the Compat Title Installer WiiU app <u>unless</u> the Wii VC Launch Aroma plugin is configured to allow different internet settings for the WiiU and vWii. Also enable the plugin's Preserve SYSCONF option to avoid having to reenable WiiConnect24 every time you boot a Wii VC title.
 
 <li><a href="https://github.com/Naim2000/system-channel-restorer" target="_blank">System Channel Restorer</a> from ModMii Classic's Download Page 2 can be used to re-install missing/removed system apps, e.g. Mii Channel, Photo Channel, EULA, etc. However, these three examples in particular will have already been installed as part of this guide.
 <li><a href="https://github.com/Naim2000/csm-installer/releases" target="_blank">csm-installer</a> and <a href="https://github.com/DarkMatterCore/ww-43db-patcher" target="_blank">ww-43db-patcher</a> from ModMii Classic's Download Page 2 can be used to patch the WiiWare 4:3 aspect ratio database (43DB) to enable a 16:9 aspect ratio in Everybody Votes Channel and Check Mii Out Channels. However, if you installed any vWii theme built using ModMii (even the Default theme) this patch has already been applied.
@@ -1635,7 +1809,7 @@ If you were able to format the first partition as FAT32, then you can skip to fo
 <br>
 <!----------------------------After vWii Modding section above----------------------------->
 <!---------------------------------------Credits, apps, and sources are below---------------------------------------------->
-<font size="6"><li><a name="Credits">Credits, Supporting Apps, and Sources</a></li></font><br>
+<font size="6" id="credits"><li><a href="#credits" class="anchor-link">Credits, Supporting Apps, and Sources</a></li></font><br>
 ModMii was written entirely by yours truly, XFlak. Trust me, no one else is crazy enough to try to maintain a batch file that has grown so large and 'all over the place'. But without the help of many other very talented people ModMii would not exist. Some people have contributed supporting files or programs, others have shared their knowledge, some have provided ideas and others have given their time.<br>
 <br>
 I have tried my best to recognize everyone's contribution to ModMii regardless of how big or small it is. If I've forgotten someone, please notify me and I'll add them to the credits as quickly as possible.<br><br>
@@ -1652,7 +1826,7 @@ Thanks to Team Twiizers for creating the revolutionary HackMii Installer. Withou
 I especially want to thank Bushing (may he rest in peace), who before his untimely passing gave ModMii his blessing to download and use the HackMii Installer.</li><br>
 
 <li><b><font size="4">Giantpune</font></b><br>
-Giantpune is a legend in the Wii Scene and I consider him to be a good friend of mine. He created many exploits, including the Smash Stack exploit for PAL and KOR Wii's (which is maybe still the only method to fix 003 bricked Wii's), the Channel Forwarder dol, USB Loader GX, and many other computer programs to repair or virginize Wii's.<br><br>
+Giantpune is a legend in the Wii Scene and I consider him to be a good friend of mine. He created many exploits, including the Smash Stack exploit for PAL and KOR Wii's (which is maybe still the only method to fix 003 bricked Wii's), the Channel Forwarder DOL, USB Loader GX, and many other computer programs to repair or virginize Wii's.<br><br>
 
 He's contributed code to more projects than I even know about, so its impossible for me to truly convey his impact on the scene. He even took the time to explain a few things to me about cIOSs when ModMii was in its early stages and still known as NUS Auto Downloader.</li><br>
 
@@ -1664,6 +1838,9 @@ What can I say about THE "DeadlyFoez" on a personal level. He's always getting m
 <li><b><font size="4">Violator</font></b><br>
 He's my bro, my cuz, my best man and the reason I ever bought or modded a Wii. "XFlak" would have died many years ago if not for him. Thanks Violator, for getting me interested in this stuff, and for all the awesome music you recorded for ModMii and my <a href="https://gbatemp.net/threads/x-flaks-top-wii-channels.205622/" target="_blank">Top Wii Channels</a>.</li><br>
 
+<li><b><font size="4">Korbo</font></b><br>
+Korbo reached out to me in 2026 with a passion to make ModMii wine compatible for the benefit of non-Windows users. He's one of few whom I've encountered that are actually willing and able to make sense of the source and work with it. He helped build ModMii v8.1.0's new download pages, new (un)installer and played a huge role in wine testing.</li><br>
+
 <li><b><font size="4">JoostinOnline</font></b><br>
 Thanks for his work developing KoreanKii (with tueidj), SysCheck HD Edition, sharing his webhosting space with me, and for all his jokes; I'll never get tired of our endless patriotic "debates".</li><br>
 
@@ -1671,7 +1848,7 @@ Thanks for his work developing KoreanKii (with tueidj), SysCheck HD Edition, sha
 The above people all had a hand in creating Priiloader. This was another revolutionary tool mainly because it was the first to offer some level of protection to newer Wii's that were unable to install Bootmii at boot2. Crediar developed the original preloader as well as s/uneek, Nintendont, NMM, DML, etc. Special thanks to Daco Taco for being the last man standing in terms of actively improving/maintaining Priiloader, not to mention developing OpenDolBoot and just generally being very helpful and knowledgeable.</li><br>
 
 <li><b><font size="4">NinjaCheetah</font></b><br>
-Thanks for his work on libWiiPy, WiiPy, NUSGet and more! It was a pleasure working with him to test his tools and he was always very open to feedback and feature requests.</li><br>
+Thanks for his work on rustwii, libWiiPy, WiiPy, NUSGet and more! It was a pleasure working with him to test his tools and he was always very open to feedback and feature requests.</li><br>
 
 <li><b><font size="4">Comex</font></b><br>
 In addition to being a member of Team Twiizers and contributing to the HackMii Installer, Comex created the heavily utilized bannerbomb exploit. This exploit is what allows Wii's on firmwares 3.0-4.2 to be softmodded with only an SD Card instead of needing one of a few specific Wii Games.</li><br>
@@ -1691,14 +1868,17 @@ These developers worked together to modify Waninkoko's rev21 cIOS and created a 
 <li><b><font size="4">Fullmetal5</font></b><br>
 Thanks for his work developing the str2hax and bluebomb exploits.</li><br>
 
+<li><b><font size="4">Layle</font></b><br>
+Thanks for his work developing the amazing <a href="https://github.com/ioncodes/wii-exploits#contentbomb" target="_blank">Contentbomb exploit</a>, which works universally on all System Menu versions for both Wii and vWii!</li><br>
+
 <li><b><font size="4">WiiGator</font></b><br>
-WiiGator created a cMIOS and Gamecube Backup Launcher. Any GameCube fans owe a big thank you to WiiGator for his work.</li><br>
+WiiGator created a cMIOS and GameCube Backup Launcher. Any GameCube fans owe a big thank you to WiiGator for his work.</li><br>
 
 <li><b><font size="4">cwstjdenobs</font></b><br>
 cwstjdenobs is one of the few people I've encountered in the Wii scene that I would love to treat to a beer. He was always very supportive of me and encouraged me to ask him as many questions as I'd like. He is probably most well known for YAWMM (Yet Another Wad Manager Mod) which was the first Wad Manager to add brick protection by restricting users from making silly mistakes like uninstalling or stubbing a crucial file. He's also made and modified apps specifically for ModMii. For example, he modified WadMii so it doesn't timestamp WADs and he also made a setting.txt builder for ModMii's NAND builder.</li><br>
 
 <li><b><font size="4">Leathl</font></b><br>
-Leathl is another awesome developer who supported me before I became well known by expanding upon his apps to further support ModMii. Leathl has created many Wii apps including ShowMiiWads, CustomizeMii, libWiiSharp, patchios, nusfilegrabber, etc. Despite his recent inactivity, his apps are still highly used today... just goes to show you that quality work never gets old. I also want to thank RetroHead for his Mod of ShowMiiWads which ModMii uses to build emulated nands without requiring any input from the user. libWiiSharp.dll is based on wii.py, the wii.py devs are Megazig, Omega, Xuzz, SquidMan, Matt_P and The Lemon Man. Also thanks to Daeken for writing Struct.py and marcan for his LZ77 code.</li><br>
+Leathl is another awesome developer who supported me before I became well known by expanding upon his apps to further support ModMii. Leathl has created many Wii apps including ShowMiiWads, CustomizeMii, libWiiSharp, patchios, nusfilegrabber, etc. Despite his recent inactivity, his apps are still highly used today... just goes to show you that quality work never gets old. I also want to thank RetroHead for his Mod of ShowMiiWads which ModMii uses to build emulated NANDs without requiring any input from the user. libWiiSharp.dll is based on wii.py, the wii.py devs are Megazig, Omega, Xuzz, SquidMan, Matt_P and The Lemon Man. Also thanks to Daeken for writing Struct.py and marcan for his LZ77 code.</li><br>
 
 <li><b><font size="4">scooby74029</font></b><br>
 scooby74029's most well known for sneeky compiler, which is able to build multiple different versions of s\uneek. ModMii will always construct the latest version of s\uneek available on his sneeky compiler google code webpage. This means he has total control over what version of s\uneek ModMii will construct. He also created modifications of Leathl's libWiiSharp.dll and patchios.exe to further support ModMii. Additionally, he's modified other apps like Any Region Changer ModMii Edition, JoyFlow, JoyLoader GX, JoyLoader CFG, etc. On top of all that, he's an all around awesome person and I'm proud to be on his friends list.</li><br>
@@ -1711,7 +1891,7 @@ Thanks for trading little bits of batch coding knowledge with me. It's great hav
 WiiPower created Neogamma which is hands down the best backup disc loader for the Wii. He also contributed code to many other popular usb-loaders and had a hand in adding IOS Reloading support to the d2x cIOSs. Furthermore he also modified WiiGators cMIOS, which was later further modded by shoutplenty to include Swiss, and is considered the ultimate cMIOS today.</li><br>
 
 <li><b><font size="4">OverjoY and obcd</font></b><br>
-OverjoY created JoyFlow, a modification of WiiFlow that runs on s\uneek. He then teamed up with obcd to accomplish some seriously amazing things, like building their mod of s\uneek, NEEK2O, that allows it to load games in wbfs format and select from multiple emulated NANDs.</li><br>
+OverjoY created JoyFlow, a modification of WiiFlow that runs on s\uneek. He then teamed up with obcd to accomplish some seriously amazing things, like building their mod of s\uneek, NEEK2O, that allows it to load games in WBFS format and select from multiple emulated NANDs.</li><br>
 
 <li><b><font size="4">Maeson and NoobletCheese</font></b><br>
 Thanks for researching video filters in such detail to get Deflicker video filter mods working just right!</li><br>
@@ -1782,9 +1962,7 @@ Thanks for recording, editing or upscaling many of the Youtube videos used by Mo
 <li><b><font size="4">WiiShizzza, pepxl, RobGee789, M3RK, AuroraNemoia and emilydaemon</font></b><br>
 Thanks to WiiShizzza for creating ModMii's new icon and to pepxl for creating ModMii's original icon. I want to thank everyone who created a ModMii icon and submitted it into <a href="https://gbatemp.net/threads/new-modmii-icon-logo-candidates.296772/" target="_blank">ModMii's new icon competition</a>.<br><br>
 
-RobGee789 and M3RK made ModMii Skin's original graphics. AuroraNemoia made ModMii Skin's new (2022) <a href="https://github.com/modmii/modmii.github.io/tree/master/Support/Skins/Default" target="_blank">default\Nebula theme</a>. It was a pleasure working with them, they were all very open to feedback and willing to "go back to the drawing board", so to speak, as many times as it took to get it perfect. Thanks guys!<br><br>
-
-emilydaemon made <a href="https://raw.githubusercontent.com/modmii/modmii.github.io/refs/heads/master/Support/Skins/Default/splash.png" target="_blank">ModMii's WiiU\Aroma splash screen</a> as well as maintains the <a href="https://wilbrand.donut.eu.org" target="_blank">Wilbrand Web website</a>.</li><br>
+RobGee789 and M3RK made ModMii Skin's original graphics. AuroraNemoia made ModMii Skin's new (2022) <a href="https://github.com/modmii/modmii.github.io/tree/master/Support/Skins/Default" target="_blank">default\Nebula theme</a>. emilydaemon made <a href="https://raw.githubusercontent.com/modmii/modmii.github.io/refs/heads/master/Support/Skins/Default/splash.png" target="_blank">ModMii's WiiU\Aroma splash screen</a> It was a pleasure working with them, they were all very open to feedback and willing to "go back to the drawing board", so to speak, as many times as it took to get it perfect. Thanks guys!</li><br>
 
 <li><b><font size="4">dhtdht020, Gabubu, Artuto and the Open Shop Channel team</font></b><br>
 Thanks for maintaining oscwii.org! Special thanks to dhtdht020 for refreshing the ModMii icons in 2022; now I have a rainbow of icons to choose from should the need arise.</li><br>
@@ -1802,7 +1980,7 @@ Thanks in particular go out to Peter0x44, Larsenv and KcrPL. Brainstorming and c
 Thanks for helping me understand the structure of a cIOS so I could better recreate it in WAD form. For those of you who don't know him, DaMysteryMan is most well known for his ever controversial app - DarkCorp (formerly known as cIOSCorp).</li><br>
 
 <li><b><font size="4">Gannon</font></b><br>
-Thanks to Gannon for bootopera, which I was able to mod to create the URL loader base dol.</li><br>
+Thanks to Gannon for bootopera, which I was able to mod to create the URL loader base DOL.</li><br>
 
 <li><b><font size="4">Devnol</font></b><br>
 Thanks to Devnol for properly modifying the Open HBC to use the same title ID as the official HBC (LULZ).</li><br>
@@ -1813,14 +1991,14 @@ Thanks for their tutorials on how to use a larger than 2TB Hard Drive on a Wii a
 <li><b><font size="4">All My Beta Testers!</font></b><br>
 It's because of you guys that ModMii is as stable as it is. Considering that ModMii is developed entirely in notepad without any kind of debugger or developer tools; it's pretty remarkable that ModMii has always been bug-free (albeit with a couple minor exceptions). Thanks for your never-ending devotion to quality control!<br>
 
-Here's a list of some of ModMii's beta testers (in no particular order): scooby74029, DeadlyFoez, redia, Etheboss, JoostinOnline, person66, brausm08, geovalley, undeadsquirrel, mauifrog, FIX94, wolf, Larsenv, Peter0x44, Alexander1970, Cyan, Damaj301damaj, Function, forseenink, jeannotte, saulfabreg, Vila, ca032769, godreborn, KleinesSinchen, RunningSnakes, Scooty, bibarub, Aep, Isla, beta215, Binsky, CoolMe, forseenink, Maeson, grandosegood, and last but certainly not least, Denver Gamer and Clutz450. @Clutz450 and Denver Gamer, you guys rock, I really enjoyed discussing your ModMii tutorial videos and your ideas on the little ways ModMii could be made even better.</li><br>
+Here's a list of some of ModMii's beta testers (in no particular order): scooby74029, DeadlyFoez, redia, Etheboss, JoostinOnline, person66, brausm08, geovalley, undeadsquirrel, mauifrog, FIX94, wolf, Larsenv, Peter0x44, Alexander1970, Cyan, Damaj301damaj, Function, forseenink, jeannotte, saulfabreg, Vila, ca032769, godreborn, KleinesSinchen, RunningSnakes, Scooty, bibarub, Aep, beta215, Binsky, CoolMe, forseenink, Maeson, grandosegood, GABO1423, Julienraptor01, raxadian, and last but certainly not least, Denver Gamer and Clutz450. @Clutz450 and Denver Gamer, you guys rock, I really enjoyed discussing your ModMii tutorial videos and your ideas on the little ways ModMii could be made even better.</li><br>
 
 <li><b><font size="4">You!</font></b><br>
 Without you, there would be no reason for ModMii to exist. Thanks for using ModMii for all your Wii\WiiU softmodding needs!</li>
 </ul>
 <br>
 
-<font size="5"><u>Supporting Apps and Sources</u></font><br>
+<font size="5" id="source"><li><a href="#source" class="anchor-link">Supporting Apps and Sources</a></li></font><br>
 <br>
 Below is a list of the supporting apps bundled with ModMii and their sources. If a link is missing or broken, you can still get it from <a href="https://mega.nz/folder/YsphyYBQ#UOe3xmXPwldtKo6WF-sfXA" target="_blank">ModMii's Supporting Files Archive</a>.<br>
 
@@ -1829,7 +2007,7 @@ Source code for ModMii itself is available is available at <a href="https://gith
 
 
 <ul style=align="left" type="disc">
-<li> <a href="https://github.com/NinjaCheetah/WiiPy" target="_blank">WiiPy</a></li>
+<li> <a href="https://github.com/NinjaCheetah/rustwii" target="_blank">rustwii: Bundled with ModMii since v8.1.0</a></li>
 <li> <a href="https://ftp.gnu.org/gnu/wget/" target="_blank">wget</a></li>
 <li><a href="https://sourceforge.net/projects/sevenzip/" target="_blank">7za</a></li>
 <li><a href="https://www.nirsoft.net/utils/nircmd.html" target="_blank">nircmd</a></li>
@@ -1848,6 +2026,7 @@ Source code for ModMii itself is available is available at <a href="https://gith
 <li><a href="https://wit.wiimm.de/" target="_blank">wit</a>: still used but no longer Bundled with ModMii since v8.0.0</li>
 <li><a href="https://www.rarlab.com/rar_add.htm" target="_blank">UnRAR</a>: Still used but no longer Bundled with ModMii since v4.7.0</li>
 <li><a href="https://www.autoitscript.com/site/autoit/" target="_blank">AutoIt3</a>: Still used but no longer Bundled With ModMii since v4.5.7</li>
+<li> <a href="https://github.com/NinjaCheetah/WiiPy" target="_blank">WiiPy: Not used since v8.0.6 (i.e. only used in ModMii v8.0.0 - v8.0.6)</a></li>
 <li>NusFileGrabber by Leathl, Mod by XFlak and TheShadowEevee - requires libWiiSharp.dll: Not used since v7.0.3</li>
 <li>patchIOS by Leathl, Mod by scooby74029 - requires libWiiSharp.dll: Not used since v7.0.3</li>
 <li><a href="https://www.mediafire.com/?bogjind5oe3" target="_blank">WadMii (aka WadMiiIsh)</a> by cwstjdenobs - requires libWiiSharp.dll: Not used since v7.0.3</li>
@@ -1857,7 +2036,7 @@ Source code for ModMii itself is available is available at <a href="https://gith
 <li>SMW-Mod; ShowMiiWads by Leathl, Sneek Mod by RetroHead: Not used since v7.0.3</li>
 <li>settings.exe v1.0 by cwstjdenobs and v1.1 mod by obcd: Not used since v7.0.3</li>
 <li><a href="https://github.com/mogzol/sharpii" target="_blank">Sharpii</a> by person66: Not used since v7.0.3</li>
-<li><a href="https://www.dunyazad-library.net/software/hypatia/index.htm" target="_blank">hy</a>: Not bundled with ModMii since v4.7.0  and no longer used at all since v7.0.3</li>
+<li><a href="https://www.dunyazad-library.net/software/hypatia/index.htm" target="_blank">hy</a>: Not bundled with ModMii since v4.7.0 and no longer used at all since v7.0.3</li>
 <li><a href="https://sourceforge.net/projects/fileverifier/files/fileverifier/0.6.3.5830" target="_blank">fvc</a>: Not used since v7.0.0</li>
 </ul>
 
@@ -1866,9 +2045,9 @@ Source code for ModMii itself is available is available at <a href="https://gith
 
 
 <!-------------------------------------Support ModMii / XFlak is below------------------------------------------->
-<font size="6"><li><a name="Support">Support ModMii</a></li></font><br>
+<font size="6" id="support"><li><a href="#support" class="anchor-link">Support ModMii</a></li></font><br>
 
-ModMii started out as a small side-project back in 2010 as a simple NUS Auto Downloader script, and now the changelog is taller than me! I started this project in my 20s in my spare time and since then I've gotten married and had not 1, not 2, not 3, but FOUR boys, all ~2 years apart. I love being able to share my love for gaming and for the Wii with them, and with all of you! This is a passion project that has easily taken over 9000-10000 hours of just my time alone, and that's not counting all the hours spent from the legions of devs and testers who've supported ModMii over the years.<br>
+ModMii started out as a small side-project back in 2010 as a simple NUS Auto Downloader script, and now the changelog is taller than me! I started this project in my 20s in my spare time and since then I've gotten married and had not 1, not 2, not 3, but FOUR boys, all ~2 years apart. I love being able to share my love for gaming and for the Wii with them, and with all of you! This is a passion project that has easily taken over 10,000 hours of just my time alone, and that's not counting all the hours spent from the legions of devs and testers who've supported ModMii over the years.<br>
 <br>
 Not knowing that much about computers other than some excel tricks, I slowly built more advanced features on top of my original less efficient code that I'd love to rewrite if it wasn't such a daunting task. Throughout the journey I learned a lot from not just those in the credits list, but the incredibly supportive Wii community as a whole. I've gone from just being a "numbers guy" to my family's go to "tech guy", and I have this project, community and followers to thank for it.<br>
 <br>
