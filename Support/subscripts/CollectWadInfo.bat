@@ -34,11 +34,19 @@ set FSpatch=
 set ESpatch=
 set NPpatch=
 set VPpatch=
+set WADmd5=
+set WADsha1=
+set wadtype=
 
-%WiiPy% info "%WadInput%">temp\WADinfo.txt
+support\rustwii.exe info "%WadInput%">temp\WADinfo.txt 2>&1
 
-::check if file is empty, if empty it means WiiPy errored; likely with "This is not a valid WAD file!"
->nul findstr "^" "temp\WADinfo.txt" || set wadtype=Invalid
+if /i "%errorlevel%" NEQ "0" set wadtype=Invalid
+
+::If /i "%wadtype%" NEQ "Invalid" goto:skip
+::findStr /I /C:"Error: out of memory" temp\WADinfo.txt >nul
+::IF NOT ERRORLEVEL 1 set wadtype=TooLarge
+:::skip
+
 If /i "%wadtype%" EQU "Invalid" goto:fin2
 
 ::below fixes output that has 00 bytes (or 10 bytes) for IOSs - should no longer be necessary
@@ -46,18 +54,18 @@ If /i "%wadtype%" EQU "Invalid" goto:fin2
 
 ::get Title: WADtit
 support\sfk filter -quiet temp\WADinfo.txt -ls+"  Channel Name: " -rep _"  Channel Name: "__ >temp\WADinfo2.txt
-set /p WADtit= <temp\WADinfo2.txt
+set /p WADtit=<temp\WADinfo2.txt
 ::if not "%WADtit%"=="" echo Title: %WADtit%
 
 ::Full Title ID
 support\sfk filter -quiet temp\WADinfo.txt -ls+"  Title ID: " -rep _"  Title ID: "__ -rep _" *"__ >temp\WADinfo2.txt
-set /p TitIDhex= <temp\WADinfo2.txt
+set /p TitIDhex=<temp\WADinfo2.txt
 set channelpath=%TitIDhex:~0,8%
 set TitIDhex=%TitIDhex:~8,8%
 
 ::Get channelpath. hidden channels will have 00010008 in tmd at offset 0x18C (len 4), or offset at 0xE8C of wad (offset is 0xD00 or 3328 greater in WAD than tmd)
 ::support\sfk hexdump -pure -nofile -offlen 0xE8C 0x04 "%WadInput%">temp\hexdump.txt
-::set /p channelpath= <temp\hexdump.txt
+::set /p channelpath=<temp\hexdump.txt
 
 ::"Essential System Titles"
 set wadtype=Invalid
@@ -83,7 +91,7 @@ If /i "%wadtype%" NEQ "hidden" goto:skip
 :doit
 ::get banner bytes
 support\sfk filter temp\WADinfo.txt -nocheck -inc "Content Index: 0" to "Content Hash" -and+"Content Size: " -rep _*": "__ -rep _" "*__>"temp\WADinfo2.txt"
-set /p WadBannerless= <temp\WADinfo2.txt
+set /p WadBannerless=<temp\WADinfo2.txt
 if %WadBannerless% LEQ 64 (set "WadBannerless= [Minimalist Banner]") & (goto:skip)
 set WadBannerless=
 If /i "%wadtype:~0,7%" EQU "channel" goto:skip
@@ -93,7 +101,7 @@ set "WadBannerless= [Full Banner]"
 
 ::check if fakesigned (SigningStatus)
 support\sfk filter temp\WADinfo.txt -nocheck -inc "WAD Info" to "Signing Status:" -and+"Signing Status: " -rep _*": "__>"temp\WADinfo2.txt"
-set /p SigningStatus= <temp\WADinfo2.txt
+set /p SigningStatus=<temp\WADinfo2.txt
 
 ::if not "%SigningStatus%"=="" echo Signing Status: %SigningStatus%
 
@@ -109,10 +117,10 @@ support\sfk filter -quiet temp\hexdump.txt -no-empty-lines -no-blank-lines -writ
 ::check if file is empty, if empty it means it's fakesigned
 >nul findstr "^" "temp\hexdump.txt" || set cIOSChecks=Y
 
-::DISABLED deepcheck since now using WiiPy to do it
+::DISABLED deepcheck since now using rustwii to do it
 goto:skipdeepcheck
 If /i "%cIOSChecks%" NEQ "Y" goto:skipdeepcheck
-if not exist "%homedrive%\Windows\System32\certutil.exe" goto:skipdeepcheck
+if not exist "%systemdrive%\Windows\System32\certutil.exe" goto:skipdeepcheck
 ::conduct checks even if poorly fakesigned
 set cIOSChecks=Y
 set TMDlen=
@@ -123,10 +131,10 @@ set SHA1=
 
 if exist temp\hexdump.txt del temp\hexdump.txt>nul
 support\sfk hexdump -pure -nofile -offlen 0x14 0x04 "%WadInput%">temp\hexdump.txt
-set /p TMDlen= <temp\hexdump.txt
+set /p TMDlen=<temp\hexdump.txt
 ::add 0xD00 to get TMD end position in WAD
 support\sfk calc -hex 0x%TMDlen%+0xD00>temp\hexdump.txt
-set /p TMDend= <temp\hexdump.txt
+set /p TMDend=<temp\hexdump.txt
 
 ::extract tmd body from WAD, starting at 0xE40 of WAD and ending at %TMDend%
 if exist "temp\body.tmd" del "temp\body.tmd">nul
@@ -135,7 +143,7 @@ support\sfk partcopy "%WadInput%" -fromto 0xE40 %TMDend% "temp\body.tmd" -yes >n
 ::calculate sha1 of "temp\body.tmd" to confirm it begins with 00
 certutil -hashfile "temp\body.tmd" SHA1>temp\hexdump.txt
 support\sfk filter -quiet temp\hexdump.txt -!"temp\body.tmd" -!"CertUtil" -write -yes
-set /p SHA1= <temp\hexdump.txt
+set /p SHA1=<temp\hexdump.txt
 If /i "%SHA1:~0,2%" EQU "00" (set SigningStatus=Fakesigned) else (set SigningStatus=Not-Fakesigned)
 
 ::if not "%SigningStatus%"=="" echo Signing Status: %SigningStatus%
@@ -145,21 +153,21 @@ If /i "%SHA1:~0,2%" EQU "00" (set SigningStatus=Fakesigned) else (set SigningSta
 
 ::module count
 support\sfk filter -quiet temp\WADinfo.txt -ls+"  Total Contents: " -rep _"  Total Contents: "__ -rep _" *"__ >temp\WADinfo2.txt
-set /p WadContents= <temp\WADinfo2.txt
+set /p WadContents=<temp\WADinfo2.txt
 
 ::::module count (in hex) in tmd at offset 0x1DE (len 2), or offset 0xEDE of wad (offset is 0xD00 or 3328 greater in WAD than tmd)
 ::if exist temp\hexdump.txt del temp\hexdump.txt>nul
 ::support\sfk hexdump -pure -nofile -offlen 0xEDE 0x02 "%WadInput%">temp\hexdump.txt
-::set /p WadContents= <temp\hexdump.txt
+::set /p WadContents=<temp\hexdump.txt
 ::support\sfk dec %WadContents%>temp\hexdump.txt
-::set /p WadContents= <temp\hexdump.txt
+::set /p WadContents=<temp\hexdump.txt
 ::set WadContents=%WadContents:~0,-1%
 ::::if not "%WadContents%"=="" echo Content Files: %WadContents%
 
 
 ::Title ID
 support\sfk filter -quiet temp\WADinfo.txt -ls+"  Title ID: " -rep _"*("__ -rep _")*"__ -rep _" "__ >temp\WADinfo2.txt
-set /p TitID= <temp\WADinfo2.txt
+set /p TitID=<temp\WADinfo2.txt
 If /i "%TitID:~3,1%" EQU "" set TitID=
 If /i "%TitID:~4,1%" NEQ "" set TitID=
 ::if not "%TitID%"=="" support\sfk echo Title ID: "%TitID%"
@@ -167,11 +175,11 @@ If /i "%TitID:~4,1%" NEQ "" set TitID=
 ::::Title ID will be at tmd offset 0x190, 0xE90 of wad (len 4)
 ::if exist temp\hexdump.txt del temp\hexdump.txt>nul
 ::support\sfk hexdump -pure -nofile -offlen 0xE90 0x04 "%WadInput%">temp\hexdump.txt
-::set /p TitIDhex= <temp\hexdump.txt
+::set /p TitIDhex=<temp\hexdump.txt
 ::::convert hex to ascii
 ::support\sfk num -hex %TitIDhex%>temp\hexdump.txt
 ::support\sfk filter -quiet temp\hexdump.txt -rep _"*>"__ -rep _"<*"__ -write -yes
-::set /p TitID= <temp\hexdump.txt
+::set /p TitID=<temp\hexdump.txt
 ::::IOS60 includes a "<" sign and is being stripped to become ... instead of .... ; correct it below 
 ::If /i "%TitID:~3,1%" EQU "" set TitID=
 ::If /i "%TitID:~0,3%" EQU "..." set TitID=
@@ -182,7 +190,7 @@ If /i "%TitID:~4,1%" NEQ "" set TitID=
 ::Required IOS
 ::  Required IOS: IOS37 (0000000100000025)
 support\sfk filter -quiet temp\WADinfo.txt -ls+"  Required IOS: " -rep _"*IOS"__ -rep _": N/A"__ -rep _" "*__>temp\WADinfo2.txt
-set /p iosslot= <temp\WADinfo2.txt
+set /p iosslot=<temp\WADinfo2.txt
 if "%iosslot%"=="" (set wadtype=ios) & (set TitID=)
 
 ::if not "%iosslot%"=="" echo Required IOS: %iosslot%
@@ -191,9 +199,9 @@ if "%iosslot%"=="" (set wadtype=ios) & (set TitID=)
 ::::Required IOS will be at tmd offset 0x18B, 0xE8B of wad (len 1), titles will list the required IOS slot # (00 for IOS wads)
 ::if exist temp\hexdump.txt del temp\hexdump.txt>nul
 ::support\sfk hexdump -pure -nofile -offlen 0xE8B 0x01 "%WadInput%">temp\hexdump.txt
-::set /p iosslot= <temp\hexdump.txt
+::set /p iosslot=<temp\hexdump.txt
 ::support\sfk dec %iosslot%>temp\hexdump.txt
-::set /p iosslot= <temp\hexdump.txt
+::set /p iosslot=<temp\hexdump.txt
 ::set iosslot=%iosslot:~0,-1%
 ::If /i "%iosslot%" EQU "0" (set wadtype=ios) & (set TitID=)
 ::If /i "%iosslot%" EQU "00" (set wadtype=ios) & (set TitID=)
@@ -209,7 +217,7 @@ goto:skip
 :doit
 if exist temp\hexdump.txt del temp\hexdump.txt>nul
 support\sfk hexdump -pure -nofile -offlen 0xEDB 0x01 "%WadInput%">temp\hexdump.txt
-set /p AccessRightsHex= <temp\hexdump.txt
+set /p AccessRightsHex=<temp\hexdump.txt
 
 If /i "%AccessRightsHex%" EQU "00" (set AccessRightsBin=00000000) & (set ahbprot=Disabled) & (set DVDvid=Disabled) & (goto:skip)
 
@@ -220,7 +228,7 @@ If /i "%AccessRightsHex%" EQU "00" (set AccessRightsBin=00000000) & (set ahbprot
 ::other position impacts unknown
 support\sfk num -single 0x%AccessRightsHex%>temp\hexdump.txt
 support\sfk filter -quiet temp\hexdump.txt -rep _" >*"__ -rep _"* "__ -write -yes
-set /p AccessRightsBin= <temp\hexdump.txt
+set /p AccessRightsBin=<temp\hexdump.txt
 set AccessRightsBin=%AccessRightsBin:~-8%
 ::echo AccessRightsBin: "%AccessRightsBin%"
 If /i "%AccessRightsBin:~-1%" EQU "1" (set ahbprot=Enabled) else (set ahbprot=Disabled)
@@ -232,20 +240,20 @@ If /i "%AccessRightsBin:~-2,1%" EQU "1" (set DVDvid=Enabled) else (set DVDvid=Di
 
 ::get WAD size in bytes, megabytes and blocks
 support\sfk filter -quiet temp\WADinfo.txt -ls+"  Installed Size: " -rep _*": "__>temp\WADinfo2.txt
-set /p WadBlocks= <temp\WADinfo2.txt
+set /p WadBlocks=<temp\WADinfo2.txt
 
 support\sfk filter -quiet temp\WADinfo.txt -ls+"  Installed Size (MB): " -rep _*": "__>temp\WADinfo2.txt
-set /p GetFileSizeMB= <temp\WADinfo2.txt
+set /p GetFileSizeMB=<temp\WADinfo2.txt
 
 support\sfk stat "%WadInput%">"temp\tmp.txt"
 support\sfk filter "temp\tmp.txt" -rep _" bytes*"__ -rep _"* "__ >temp\hexdump.txt
-set /p GetFileSize= <temp\hexdump.txt
+set /p GetFileSize=<temp\hexdump.txt
 
 ::support\sfk calc "%GetFileSize%/1048576" -dig=2 >temp\hexdump.txt
-::set /p GetFileSizeMB= <temp\hexdump.txt
+::set /p GetFileSizeMB=<temp\hexdump.txt
 
 ::support\sfk calc %GetFileSize%/131072 -dig=0 >temp\hexdump.txt
-::set /p WadBlocks= <temp\hexdump.txt
+::set /p WadBlocks=<temp\hexdump.txt
 
 
 
@@ -263,7 +271,7 @@ If /i "%channelpath%" NEQ "00010004" goto:skip
 ::unpack WAD to temp dir
 if exist "temp\__channel" rd /s /q "temp\__channel"> nul
 mkdir "temp\__channel"
-Support\wiipy\wiipy.exe wad unpack --skip-hash "%WadInput%" "temp\__channel">nul
+support\rustwii.exe wad unpack --skip-hash "%WadInput%" "temp\__channel">nul
 if not exist "temp\__channel\00000001.app" goto:skip
 set "ImageDol=temp\__channel\00000001.app"
 set str1=5439800000508BC00E99498000500CC00E906980009949800090E98000994980009109800041820040
@@ -329,13 +337,13 @@ If /i "%wadtype%" EQU "ios" goto:skip
 If /i "%wadtype%" EQU "system" goto:skip
 
 support\sfk filter -quiet temp\WADinfo.txt -ls+"  Region: " -rep _*": "__>temp\WADinfo2.txt
-set /p WADregion= <temp\WADinfo2.txt
+set /p WADregion=<temp\WADinfo2.txt
 If /i "%WADregion%" EQU "None" set WADregion=Free
 
 ::::Region info in tmd at offset 0x19C (len 2), or offset 0xE9C of wad (offset is 0xD00 or 3328 greater in WAD than tmd)
 ::::Region (0: Japan, 1: USA, 2: Europe, 3: Region Free, 4: Korea)
 ::support\sfk hexdump -pure -nofile -offlen 0xE9C 0x02 "%WadInput%">temp\hexdump.txt
-::set /p WADregion= <temp\hexdump.txt
+::set /p WADregion=<temp\hexdump.txt
 ::If /i "%WADregion%" EQU "0000" set WADregion=JPN
 ::If /i "%WADregion%" EQU "0001" set WADregion=USA
 ::If /i "%WADregion%" EQU "0002" set WADregion=PAL
@@ -356,7 +364,7 @@ IF ERRORLEVEL 1 (set iostype=Wii) else (set iostype=vWii)
 ::::vWii IOS has 01 at offset 0x183 of tmd, 0xE83 of wad
 ::if exist temp\hexdump.txt del temp\hexdump.txt>nul
 ::support\sfk hexdump -pure -nofile -offlen 0xE83 0x01 "%WadInput%">temp\hexdump.txt
-::findStr /I /B /C:"01" temp\hexdump.txt >nul
+::findStr /I /R /C:"^01" temp\hexdump.txt >nul
 ::IF ERRORLEVEL 1 (set iostype=Wii) else (set iostype=vWii)
 ::echo iostype: %iostype%
 
@@ -364,9 +372,9 @@ IF ERRORLEVEL 1 (set iostype=Wii) else (set iostype=vWii)
 ::IOS slot is at tmd offset 0x193, 0xE93 of wad (len 1), i.e. FF is 255
 if exist temp\hexdump.txt del temp\hexdump.txt>nul
 support\sfk hexdump -pure -nofile -offlen 0xE93 0x01 "%WadInput%">temp\hexdump.txt
-set /p iosslot= <temp\hexdump.txt
+set /p iosslot=<temp\hexdump.txt
 support\sfk dec %iosslot%>temp\hexdump.txt
-set /p iosslot= <temp\hexdump.txt
+set /p iosslot=<temp\hexdump.txt
 set iosslot=%iosslot:~0,-1%
 
 If /i "%iosslot%" EQU "1" (set wadtype=mios) & (set TitID=)
@@ -388,11 +396,11 @@ echo 77dd7139c399237426f80f66e3f855721a9a531b Swiss r1788 cMIOS[10] >>"temp\cMIO
 
 ::get Content Index 1 hash
 support\sfk filter temp\WADinfo.txt -nocheck -inc "   Content Index: 1" to "Content Hash" -and+"Content Hash: " -rep _*": "__>"temp\WADinfo2.txt"
-set /p md5= <temp\WADinfo2.txt
+set /p md5=<temp\WADinfo2.txt
 
 ::check against cMIOS hashtable
 support\sfk filter -quiet "temp\cMIOS1.hash" -ls+"%md5% " -lsrep _"%md5% "__ -lerep _" "__ >"temp\cMIOS.txt"
-set /p cIOSinfo= <temp\cMIOS.txt
+set /p cIOSinfo=<temp\cMIOS.txt
 ::if not "%cIOSinfo%"=="" echo cMIOS Info: %cIOSinfo%
 :skipCMIOS
 
@@ -430,7 +438,7 @@ If /i "%cIOSChecks%" NEQ "Y" goto:versioninfo
 ::unpack WAD to temp dir
 if exist "temp\__channel" rd /s /q "temp\__channel"> nul
 mkdir "temp\__channel"
-Support\wiipy\wiipy.exe wad unpack --skip-hash "%WadInput%" "temp\__channel">nul
+support\rustwii.exe wad unpack --skip-hash "%WadInput%" "temp\__channel">nul
 
 if not exist temp\__channel\00000000.app goto:versioninfo
 
@@ -449,7 +457,7 @@ support\sfk hexfind -binary /45533A/ -dir "temp\__channel" -file .app >temp\hexd
 IF NOT ERRORLEVEL 1 goto:skipESchecks
 
 support\sfk -spat filter -quiet temp\hexdump.txt -+"1 hits" -+"hit at offset" -rep _"*\x5f\x5fchannel\x5c"__ -rep _".app*"_".app"_ -write -yes
-set /p ESmodule= <temp\hexdump.txt
+set /p ESmodule=<temp\hexdump.txt
 ::echo ESmodule:"%ESmodule%"
 
 if "%ESmodule%"=="" goto:skipESchecks
@@ -485,7 +493,7 @@ If /i "%VPpatch%" EQU "Y" if "%ESpatches%"=="" (set "ESpatches=Version") else (s
 ::tag only valid if first 8 bytes of 00000000.app are 1EE7C10500000001
 if exist temp\hexdump.txt del temp\hexdump.txt>nul
 support\sfk hexdump -pure -nofile -offlen 0x00 0x08 "temp\__channel\00000000.app">temp\hexdump.txt
-findStr /I /B /C:"1EE7C10500000001" temp\hexdump.txt >nul
+findStr /I /R /C:"^1EE7C10500000001" temp\hexdump.txt >nul
 IF ERRORLEVEL 1 goto:versioninfo
 ::echo AHB Access: %ahbprot%
 
@@ -493,18 +501,18 @@ IF ERRORLEVEL 1 goto:versioninfo
 ::<patch offset="0x0c" size="4"  originalbytes="0x31,0x30,0x30,0x33" newbytes="0x00,0x00,0x00,0x38"/>
 if exist temp\hexdump.txt del temp\hexdump.txt>nul
 support\sfk hexdump -pure -nofile -offlen 0x0c 0x04 "temp\__channel\00000000.app">temp\hexdump.txt
-set /p WadBaseIOS= <temp\hexdump.txt
+set /p WadBaseIOS=<temp\hexdump.txt
 support\sfk dec %WadBaseIOS%>temp\hexdump.txt
-set /p WadBaseIOS= <temp\hexdump.txt
+set /p WadBaseIOS=<temp\hexdump.txt
 set "WadBaseIOS=[%WadBaseIOS:~0,-1%]"
 ::if not "%WadBaseIOS%"=="" echo WadBaseIOS: %WadBaseIOS%
 
 ::cIOS version number at 0x08 len 0x04 (need to convert from hex to dec)
 if exist temp\hexdump.txt del temp\hexdump.txt>nul
 support\sfk hexdump -pure -nofile -offlen 0x08 0x04 "temp\__channel\00000000.app">temp\hexdump.txt
-set /p WadVersion= <temp\hexdump.txt
+set /p WadVersion=<temp\hexdump.txt
 support\sfk dec %WadVersion%>temp\hexdump.txt
-set /p WadVersion= <temp\hexdump.txt
+set /p WadVersion=<temp\hexdump.txt
 set "WadVersion=%WadVersion:~0,-1%"
 ::if not "%WadVersion%"=="" echo WadVersion: %WadVersion%
 
@@ -513,24 +521,24 @@ set "WadVersion=%WadVersion:~0,-1%"
 ::cIOSFamilyName at 0x10 len 0x16 (need to convert from hex to ascii)
 if exist temp\hexdump.txt del temp\hexdump.txt>nul
 support\sfk hexdump -pure -nofile -offlen 0x10 0x16 "temp\__channel\00000000.app">temp\hexdump.txt
-set /p cIOSFamilyNameHex= <temp\hexdump.txt
+set /p cIOSFamilyNameHex=<temp\hexdump.txt
 
 ::convert hex to ascii, but can only do 4 bytes at a time
 support\sfk num -hex %cIOSFamilyNameHex:~0,8%>temp\hexdump.txt
 support\sfk filter -quiet temp\hexdump.txt -rep _"*>"__ -rep _"<*"__ -write -yes
-set /p cIOSFamilyName= <temp\hexdump.txt
+set /p cIOSFamilyName=<temp\hexdump.txt
 
 support\sfk num -hex %cIOSFamilyNameHex:~8,8%>temp\hexdump.txt
 support\sfk filter -quiet temp\hexdump.txt -rep _"*>"__ -rep _"<*"__ -write -yes
-set /p cIOSFamilyName2= <temp\hexdump.txt
+set /p cIOSFamilyName2=<temp\hexdump.txt
 
 support\sfk num -hex %cIOSFamilyNameHex:~16,8%>temp\hexdump.txt
 support\sfk filter -quiet temp\hexdump.txt -rep _"*>"__ -rep _"<*"__ -write -yes
-set /p cIOSFamilyName3= <temp\hexdump.txt
+set /p cIOSFamilyName3=<temp\hexdump.txt
 
 support\sfk num -hex %cIOSFamilyNameHex:~24,8%>temp\hexdump.txt
 support\sfk filter -quiet temp\hexdump.txt -rep _"*>"__ -rep _"<*"__ -write -yes
-set /p cIOSFamilyName4= <temp\hexdump.txt
+set /p cIOSFamilyName4=<temp\hexdump.txt
 
 set "cIOSFamilyName=%cIOSFamilyName%%cIOSFamilyName2%%cIOSFamilyName3%%cIOSFamilyName4%"
 set "cIOSFamilyName=%cIOSFamilyName:.=%"
@@ -544,24 +552,24 @@ If /i "%WadBaseIOS%" EQU "[75]" set "WadBaseIOS=[38+37]"
 ::cIOS version string at 0x20 len 0x16 (need to convert from hex to ascii)
 if exist temp\hexdump.txt del temp\hexdump.txt>nul
 support\sfk hexdump -pure -nofile -offlen 0x20 0x16 "temp\__channel\00000000.app">temp\hexdump.txt
-set /p cIOSVerStringHex= <temp\hexdump.txt
+set /p cIOSVerStringHex=<temp\hexdump.txt
 
 ::convert hex to ascii, but can only do 4 bytes at a time
 support\sfk num -hex %cIOSVerStringHex:~0,8%>temp\hexdump.txt
 support\sfk filter -quiet temp\hexdump.txt -rep _"*>"__ -rep _"<*"__ -write -yes
-set /p cIOSVerString= <temp\hexdump.txt
+set /p cIOSVerString=<temp\hexdump.txt
 
 support\sfk num -hex %cIOSVerStringHex:~8,8%>temp\hexdump.txt
 support\sfk filter -quiet temp\hexdump.txt -rep _"*>"__ -rep _"<*"__ -write -yes
-set /p cIOSVerString2= <temp\hexdump.txt
+set /p cIOSVerString2=<temp\hexdump.txt
 
 support\sfk num -hex %cIOSVerStringHex:~16,8%>temp\hexdump.txt
 support\sfk filter -quiet temp\hexdump.txt -rep _"*>"__ -rep _"<*"__ -write -yes
-set /p cIOSVerString3= <temp\hexdump.txt
+set /p cIOSVerString3=<temp\hexdump.txt
 
 support\sfk num -hex %cIOSVerStringHex:~24,8%>temp\hexdump.txt
 support\sfk filter -quiet temp\hexdump.txt -rep _"*>"__ -rep _"<*"__ -write -yes
-set /p cIOSVerString4= <temp\hexdump.txt
+set /p cIOSVerString4=<temp\hexdump.txt
 
 set "cIOSVerString=%cIOSVerString%%cIOSVerString2%%cIOSVerString3%%cIOSVerString4%"
 set "cIOSVerString=%cIOSVerString:.=%"
@@ -576,19 +584,19 @@ if not "%cIOSinfo%"=="" set "cIOSinfo=%cIOSFamilyName%-v%WadVersion%%cIOSVerStri
 
 :versioninfo
 support\sfk filter temp\WADinfo.txt -nocheck -inc "Title Info" to "Title Version" -and+"Title Version: " -rep _*": "__>"temp\WADinfo2.txt"
-set /p iosversionfull= <temp\WADinfo2.txt
+set /p iosversionfull=<temp\WADinfo2.txt
 ::echo iosversionfull: %iosversionfull%
 
 support\sfk filter -quiet temp\WADinfo2.txt -rep _" "*__ -write -yes
-set /p iosversion= <temp\WADinfo2.txt
+set /p iosversion=<temp\WADinfo2.txt
 ::echo iosversion: %iosversion%
 
 ::::version number is at tmd offset 0x1DC (len 2), or offset 0xEDC of wad (offset is 0xD00 or 3328 greater in WAD than tmd) i.e. FFFF is 65535
 ::if exist temp\hexdump.txt del temp\hexdump.txt>nul
 ::support\sfk hexdump -pure -nofile -offlen 0xEDC 0x02 "%WadInput%">temp\hexdump.txt
-::set /p iosversion= <temp\hexdump.txt
+::set /p iosversion=<temp\hexdump.txt
 ::support\sfk dec %iosversion%>temp\hexdump.txt
-::set /p iosversion= <temp\hexdump.txt
+::set /p iosversion=<temp\hexdump.txt
 ::set iosversion=%iosversion:~0,-1%
 
 :fin

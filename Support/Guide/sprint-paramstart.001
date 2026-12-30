@@ -1,18 +1,193 @@
-<!----------Custom Printing CSS that doesn't print images--------------->
-<style type="text/css" media="print">
-.printbutton {
-  visibility: hidden;
-  display: none;
+<link rel="icon" type="image/ico" href="https://raw.githubusercontent.com/modmii/modmii.github.io/master/Support/icon.ico">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<style>
+/* General styling */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  font-family: Calibri, Arial, Helvetica, "Century Gothic", sans-serif;
+  max-width: 100%;
+  overflow-wrap: break-word;
 }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 70px;
+}
+
+ol > li::marker { font-weight: bold; }
+
+code { font-family: 'Courier New', Courier, monospace; }
+
+pre {
+  padding: 20px;
+  color: #222;
+  background: #efefef;
+  max-width: 100%;
+  overflow-x: auto;
+  white-space: pre;
+  -webkit-overflow-scrolling: touch;
+}
+
+img, video, iframe {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Spoiler contents */
+ .alt2 {
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+}
+
+/* Heading anchor links */
+ .anchor-link {
+  color: inherit;
+  text-decoration: none;
+  position: relative;
+}
+
+ .anchor-link::after {
+  content: "#";
+  position: absolute;
+  left: 100%;
+  margin-left: 8px;
+  opacity: 0;
+  color: #888;
+  transition: opacity 0.15s ease;
+}
+
+ .anchor-link:hover::after,
+ .anchor-link:focus-visible::after {
+  opacity: 1;
+}
+
+/* Mobile navigation */
+#mobile-nav {
+  position: sticky;
+  top: 0;
+  z-index: 9999;
+  margin: 0 -5px 12px -35px;
+  padding: 7px 10px;
+  background: #f3f3f3;
+  border-bottom: 1px solid #ccc;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+#mobile-nav-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 42px;
+  padding: 7px 12px;
+  border: 1px solid #aaa;
+  border-radius: 5px;
+  background: #fff;
+  color: #222;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+#mobile-nav-toggle .hamburger {
+  font-size: 22px;
+  line-height: 1;
+}
+
+#mobile-nav-links {
+  display: none;
+  padding: 6px 0 2px;
+}
+
+#mobile-nav-links.open {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+#mobile-nav-links a {
+  display: block;
+  padding: 11px 10px;
+  color: #0645ad;
+  text-decoration: none;
+  border-radius: 4px;
+}
+
+#mobile-nav-links a:hover,
+#mobile-nav-links a:focus {
+  background: #e3e3e3;
+}
+
+/* Mobile adjustments */
+@media (max-width: 700px) {
+  body {
+    margin: 8px !important;
+    width: auto !important;
+  }
+
+  #mobile-nav {
+    margin: 0 -8px 12px;
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  p { max-width: 100%; }
+
+  input[type="button"], button {
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  ol, ul { padding-left: 1.5em; }
+
+  font[size="10"] { font-size: clamp(1.7rem, 7vw, 3rem); }
+  font[size="6"] { font-size: 1.35rem; }
+  font[size="5"] { font-size: 1.15rem; }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  .anchor-link::after { transition: none; }
+}
+
+/* Printing */
 @media print {
-  img {
-    display: none !important;
-  }
-  * {
-    background-image: none !important;
-  }
+  .printbutton { display: none !important; }
+  img { display: none !important; }
+  * { background-image: none !important; }
 }
 </style>
+
+</head>
+<body id="top" style="margin:5px 5px 5px 35px;">
+
+<script>
+(function () {
+  var toggle = document.getElementById('mobile-nav-toggle');
+  var links = document.getElementById('mobile-nav-links');
+
+  if (!toggle || !links) return;
+
+  toggle.addEventListener('click', function () {
+    var expanded = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!expanded));
+    links.classList.toggle('open', !expanded);
+  });
+
+  links.addEventListener('click', function (event) {
+    if (event.target.closest('a')) {
+      links.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+    }
+  });
+})();
+</script>
+
 <!----------Print button disabled--------
 <script>
 document.write("<input type='button' " +
@@ -25,7 +200,7 @@ document.write("<input type='button' " +
 
 <!--------------Title, pic and scam warning below------------------>
 <p style="text-align:center">
-<font face="Arial Black" size="10">ModMii for Windows</font><br><font size="6">by XFlak</font><br>
+<font face="Arial Black" size="10">ModMii <i>not just</i> for Windows</font><br><font size="6">by XFlak</font><br>
 <a href="https://modmii.github.io" target="_blank"><img src="https://modmii.github.io/Images/modmiibanner.png" border="0"/></a><br>
 This software is not for sale. If you paid for this software or a "bundle" you have been scammed.<br><br>
 
@@ -42,6 +217,6 @@ USE THIS AT YOUR OWN RISK!</b>
 
 
 <!-------------------------Chosen options chapter below--------------------->
-<font size="6"><li>Your chosen options</li></font><br>
+<font size="6" id="options"><li><a href="#options" class="anchor-link">Your chosen options</a></li></font><br>
 This guide was generated using the following parameters:<br>
 <ul style=align="left" type="disc">

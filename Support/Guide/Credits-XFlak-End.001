@@ -1,5 +1,5 @@
 <!---------------------------------------Credits, apps, and sources are below---------------------------------------------->
-<font size="6"><li><a name="Credits">Credits, Supporting Apps, and Sources</a></li></font><br>
+<font size="6" id="credits"><li><a href="#credits" class="anchor-link">Credits, Supporting Apps, and Sources</a></li></font><br>
 ModMii was written entirely by yours truly, XFlak. Trust me, no one else is crazy enough to try to maintain a batch file that has grown so large and 'all over the place'. But without the help of many other very talented people ModMii would not exist. Some people have contributed supporting files or programs, others have shared their knowledge, some have provided ideas and others have given their time.<br>
 <br>
 I have tried my best to recognize everyone's contribution to ModMii regardless of how big or small it is. If I've forgotten someone, please notify me and I'll add them to the credits as quickly as possible.<br><br>
@@ -16,7 +16,7 @@ Thanks to Team Twiizers for creating the revolutionary HackMii Installer. Withou
 I especially want to thank Bushing (may he rest in peace), who before his untimely passing gave ModMii his blessing to download and use the HackMii Installer.</li><br>
 
 <li><b><font size="4">Giantpune</font></b><br>
-Giantpune is a legend in the Wii Scene and I consider him to be a good friend of mine. He created many exploits, including the Smash Stack exploit for PAL and KOR Wii's (which is maybe still the only method to fix 003 bricked Wii's), the Channel Forwarder dol, USB Loader GX, and many other computer programs to repair or virginize Wii's.<br><br>
+Giantpune is a legend in the Wii Scene and I consider him to be a good friend of mine. He created many exploits, including the Smash Stack exploit for PAL and KOR Wii's (which is maybe still the only method to fix 003 bricked Wii's), the Channel Forwarder DOL, USB Loader GX, and many other computer programs to repair or virginize Wii's.<br><br>
 
 He's contributed code to more projects than I even know about, so its impossible for me to truly convey his impact on the scene. He even took the time to explain a few things to me about cIOSs when ModMii was in its early stages and still known as NUS Auto Downloader.</li><br>
 
@@ -28,6 +28,9 @@ What can I say about THE "DeadlyFoez" on a personal level. He's always getting m
 <li><b><font size="4">Violator</font></b><br>
 He's my bro, my cuz, my best man and the reason I ever bought or modded a Wii. "XFlak" would have died many years ago if not for him. Thanks Violator, for getting me interested in this stuff, and for all the awesome music you recorded for ModMii and my <a href="https://gbatemp.net/threads/x-flaks-top-wii-channels.205622/" target="_blank">Top Wii Channels</a>.</li><br>
 
+<li><b><font size="4">Korbo</font></b><br>
+Korbo reached out to me in 2026 with a passion to make ModMii wine compatible for the benefit of non-Windows users. He's one of few whom I've encountered that are actually willing and able to make sense of the source and work with it. He helped build ModMii v8.1.0's new download pages, new (un)installer and played a huge role in wine testing.</li><br>
+
 <li><b><font size="4">JoostinOnline</font></b><br>
 Thanks for his work developing KoreanKii (with tueidj), SysCheck HD Edition, sharing his webhosting space with me, and for all his jokes; I'll never get tired of our endless patriotic "debates".</li><br>
 
@@ -35,7 +38,7 @@ Thanks for his work developing KoreanKii (with tueidj), SysCheck HD Edition, sha
 The above people all had a hand in creating Priiloader. This was another revolutionary tool mainly because it was the first to offer some level of protection to newer Wii's that were unable to install Bootmii at boot2. Crediar developed the original preloader as well as s/uneek, Nintendont, NMM, DML, etc. Special thanks to Daco Taco for being the last man standing in terms of actively improving/maintaining Priiloader, not to mention developing OpenDolBoot and just generally being very helpful and knowledgeable.</li><br>
 
 <li><b><font size="4">NinjaCheetah</font></b><br>
-Thanks for his work on libWiiPy, WiiPy, NUSGet and more! It was a pleasure working with him to test his tools and he was always very open to feedback and feature requests.</li><br>
+Thanks for his work on rustwii, libWiiPy, WiiPy, NUSGet and more! It was a pleasure working with him to test his tools and he was always very open to feedback and feature requests.</li><br>
 
 <li><b><font size="4">Comex</font></b><br>
 In addition to being a member of Team Twiizers and contributing to the HackMii Installer, Comex created the heavily utilized bannerbomb exploit. This exploit is what allows Wii's on firmwares 3.0-4.2 to be softmodded with only an SD Card instead of needing one of a few specific Wii Games.</li><br>
@@ -55,14 +58,17 @@ These developers worked together to modify Waninkoko's rev21 cIOS and created a 
 <li><b><font size="4">Fullmetal5</font></b><br>
 Thanks for his work developing the str2hax and bluebomb exploits.</li><br>
 
+<li><b><font size="4">Layle</font></b><br>
+Thanks for his work developing the amazing <a href="https://github.com/ioncodes/wii-exploits#contentbomb" target="_blank">Contentbomb exploit</a>, which works universally on all System Menu versions for both Wii and vWii!</li><br>
+
 <li><b><font size="4">WiiGator</font></b><br>
-WiiGator created a cMIOS and Gamecube Backup Launcher. Any GameCube fans owe a big thank you to WiiGator for his work.</li><br>
+WiiGator created a cMIOS and GameCube Backup Launcher. Any GameCube fans owe a big thank you to WiiGator for his work.</li><br>
 
 <li><b><font size="4">cwstjdenobs</font></b><br>
 cwstjdenobs is one of the few people I've encountered in the Wii scene that I would love to treat to a beer. He was always very supportive of me and encouraged me to ask him as many questions as I'd like. He is probably most well known for YAWMM (Yet Another Wad Manager Mod) which was the first Wad Manager to add brick protection by restricting users from making silly mistakes like uninstalling or stubbing a crucial file. He's also made and modified apps specifically for ModMii. For example, he modified WadMii so it doesn't timestamp WADs and he also made a setting.txt builder for ModMii's NAND builder.</li><br>
 
 <li><b><font size="4">Leathl</font></b><br>
-Leathl is another awesome developer who supported me before I became well known by expanding upon his apps to further support ModMii. Leathl has created many Wii apps including ShowMiiWads, CustomizeMii, libWiiSharp, patchios, nusfilegrabber, etc. Despite his recent inactivity, his apps are still highly used today... just goes to show you that quality work never gets old. I also want to thank RetroHead for his Mod of ShowMiiWads which ModMii uses to build emulated nands without requiring any input from the user. libWiiSharp.dll is based on wii.py, the wii.py devs are Megazig, Omega, Xuzz, SquidMan, Matt_P and The Lemon Man. Also thanks to Daeken for writing Struct.py and marcan for his LZ77 code.</li><br>
+Leathl is another awesome developer who supported me before I became well known by expanding upon his apps to further support ModMii. Leathl has created many Wii apps including ShowMiiWads, CustomizeMii, libWiiSharp, patchios, nusfilegrabber, etc. Despite his recent inactivity, his apps are still highly used today... just goes to show you that quality work never gets old. I also want to thank RetroHead for his Mod of ShowMiiWads which ModMii uses to build emulated NANDs without requiring any input from the user. libWiiSharp.dll is based on wii.py, the wii.py devs are Megazig, Omega, Xuzz, SquidMan, Matt_P and The Lemon Man. Also thanks to Daeken for writing Struct.py and marcan for his LZ77 code.</li><br>
 
 <li><b><font size="4">scooby74029</font></b><br>
 scooby74029's most well known for sneeky compiler, which is able to build multiple different versions of s\uneek. ModMii will always construct the latest version of s\uneek available on his sneeky compiler google code webpage. This means he has total control over what version of s\uneek ModMii will construct. He also created modifications of Leathl's libWiiSharp.dll and patchios.exe to further support ModMii. Additionally, he's modified other apps like Any Region Changer ModMii Edition, JoyFlow, JoyLoader GX, JoyLoader CFG, etc. On top of all that, he's an all around awesome person and I'm proud to be on his friends list.</li><br>
@@ -75,7 +81,7 @@ Thanks for trading little bits of batch coding knowledge with me. It's great hav
 WiiPower created Neogamma which is hands down the best backup disc loader for the Wii. He also contributed code to many other popular usb-loaders and had a hand in adding IOS Reloading support to the d2x cIOSs. Furthermore he also modified WiiGators cMIOS, which was later further modded by shoutplenty to include Swiss, and is considered the ultimate cMIOS today.</li><br>
 
 <li><b><font size="4">OverjoY and obcd</font></b><br>
-OverjoY created JoyFlow, a modification of WiiFlow that runs on s\uneek. He then teamed up with obcd to accomplish some seriously amazing things, like building their mod of s\uneek, NEEK2O, that allows it to load games in wbfs format and select from multiple emulated NANDs.</li><br>
+OverjoY created JoyFlow, a modification of WiiFlow that runs on s\uneek. He then teamed up with obcd to accomplish some seriously amazing things, like building their mod of s\uneek, NEEK2O, that allows it to load games in WBFS format and select from multiple emulated NANDs.</li><br>
 
 <li><b><font size="4">Maeson and NoobletCheese</font></b><br>
 Thanks for researching video filters in such detail to get Deflicker video filter mods working just right!</li><br>
@@ -146,9 +152,7 @@ Thanks for recording, editing or upscaling many of the Youtube videos used by Mo
 <li><b><font size="4">WiiShizzza, pepxl, RobGee789, M3RK, AuroraNemoia and emilydaemon</font></b><br>
 Thanks to WiiShizzza for creating ModMii's new icon and to pepxl for creating ModMii's original icon. I want to thank everyone who created a ModMii icon and submitted it into <a href="https://gbatemp.net/threads/new-modmii-icon-logo-candidates.296772/" target="_blank">ModMii's new icon competition</a>.<br><br>
 
-RobGee789 and M3RK made ModMii Skin's original graphics. AuroraNemoia made ModMii Skin's new (2022) <a href="https://github.com/modmii/modmii.github.io/tree/master/Support/Skins/Default" target="_blank">default\Nebula theme</a>. It was a pleasure working with them, they were all very open to feedback and willing to "go back to the drawing board", so to speak, as many times as it took to get it perfect. Thanks guys!<br><br>
-
-emilydaemon made <a href="https://raw.githubusercontent.com/modmii/modmii.github.io/refs/heads/master/Support/Skins/Default/splash.png" target="_blank">ModMii's WiiU\Aroma splash screen</a> as well as maintains the <a href="https://wilbrand.donut.eu.org" target="_blank">Wilbrand Web website</a>.</li><br>
+RobGee789 and M3RK made ModMii Skin's original graphics. AuroraNemoia made ModMii Skin's new (2022) <a href="https://github.com/modmii/modmii.github.io/tree/master/Support/Skins/Default" target="_blank">default\Nebula theme</a>. emilydaemon made <a href="https://raw.githubusercontent.com/modmii/modmii.github.io/refs/heads/master/Support/Skins/Default/splash.png" target="_blank">ModMii's WiiU\Aroma splash screen</a> It was a pleasure working with them, they were all very open to feedback and willing to "go back to the drawing board", so to speak, as many times as it took to get it perfect. Thanks guys!</li><br>
 
 <li><b><font size="4">dhtdht020, Gabubu, Artuto and the Open Shop Channel team</font></b><br>
 Thanks for maintaining oscwii.org! Special thanks to dhtdht020 for refreshing the ModMii icons in 2022; now I have a rainbow of icons to choose from should the need arise.</li><br>
@@ -166,7 +170,7 @@ Thanks in particular go out to Peter0x44, Larsenv and KcrPL. Brainstorming and c
 Thanks for helping me understand the structure of a cIOS so I could better recreate it in WAD form. For those of you who don't know him, DaMysteryMan is most well known for his ever controversial app - DarkCorp (formerly known as cIOSCorp).</li><br>
 
 <li><b><font size="4">Gannon</font></b><br>
-Thanks to Gannon for bootopera, which I was able to mod to create the URL loader base dol.</li><br>
+Thanks to Gannon for bootopera, which I was able to mod to create the URL loader base DOL.</li><br>
 
 <li><b><font size="4">Devnol</font></b><br>
 Thanks to Devnol for properly modifying the Open HBC to use the same title ID as the official HBC (LULZ).</li><br>
@@ -177,14 +181,14 @@ Thanks for their tutorials on how to use a larger than 2TB Hard Drive on a Wii a
 <li><b><font size="4">All My Beta Testers!</font></b><br>
 It's because of you guys that ModMii is as stable as it is. Considering that ModMii is developed entirely in notepad without any kind of debugger or developer tools; it's pretty remarkable that ModMii has always been bug-free (albeit with a couple minor exceptions). Thanks for your never-ending devotion to quality control!<br>
 
-Here's a list of some of ModMii's beta testers (in no particular order): scooby74029, DeadlyFoez, redia, Etheboss, JoostinOnline, person66, brausm08, geovalley, undeadsquirrel, mauifrog, FIX94, wolf, Larsenv, Peter0x44, Alexander1970, Cyan, Damaj301damaj, Function, forseenink, jeannotte, saulfabreg, Vila, ca032769, godreborn, KleinesSinchen, RunningSnakes, Scooty, bibarub, Aep, Isla, beta215, Binsky, CoolMe, forseenink, Maeson, grandosegood, and last but certainly not least, Denver Gamer and Clutz450. @Clutz450 and Denver Gamer, you guys rock, I really enjoyed discussing your ModMii tutorial videos and your ideas on the little ways ModMii could be made even better.</li><br>
+Here's a list of some of ModMii's beta testers (in no particular order): scooby74029, DeadlyFoez, redia, Etheboss, JoostinOnline, person66, brausm08, geovalley, undeadsquirrel, mauifrog, FIX94, wolf, Larsenv, Peter0x44, Alexander1970, Cyan, Damaj301damaj, Function, forseenink, jeannotte, saulfabreg, Vila, ca032769, godreborn, KleinesSinchen, RunningSnakes, Scooty, bibarub, Aep, beta215, Binsky, CoolMe, forseenink, Maeson, grandosegood, GABO1423, Julienraptor01, raxadian, and last but certainly not least, Denver Gamer and Clutz450. @Clutz450 and Denver Gamer, you guys rock, I really enjoyed discussing your ModMii tutorial videos and your ideas on the little ways ModMii could be made even better.</li><br>
 
 <li><b><font size="4">You!</font></b><br>
 Without you, there would be no reason for ModMii to exist. Thanks for using ModMii for all your Wii\WiiU softmodding needs!</li>
 </ul>
 <br>
 
-<font size="5"><u>Supporting Apps and Sources</u></font><br>
+<font size="5" id="source"><li><a href="#source" class="anchor-link">Supporting Apps and Sources</a></li></font><br>
 <br>
 Below is a list of the supporting apps bundled with ModMii and their sources. If a link is missing or broken, you can still get it from <a href="https://mega.nz/folder/YsphyYBQ#UOe3xmXPwldtKo6WF-sfXA" target="_blank">ModMii's Supporting Files Archive</a>.<br>
 
@@ -193,7 +197,7 @@ Source code for ModMii itself is available is available at <a href="https://gith
 
 
 <ul style=align="left" type="disc">
-<li> <a href="https://github.com/NinjaCheetah/WiiPy" target="_blank">WiiPy</a></li>
+<li> <a href="https://github.com/NinjaCheetah/rustwii" target="_blank">rustwii: Bundled with ModMii since v8.1.0</a></li>
 <li> <a href="https://ftp.gnu.org/gnu/wget/" target="_blank">wget</a></li>
 <li><a href="https://sourceforge.net/projects/sevenzip/" target="_blank">7za</a></li>
 <li><a href="https://www.nirsoft.net/utils/nircmd.html" target="_blank">nircmd</a></li>
@@ -212,6 +216,7 @@ Source code for ModMii itself is available is available at <a href="https://gith
 <li><a href="https://wit.wiimm.de/" target="_blank">wit</a>: still used but no longer Bundled with ModMii since v8.0.0</li>
 <li><a href="https://www.rarlab.com/rar_add.htm" target="_blank">UnRAR</a>: Still used but no longer Bundled with ModMii since v4.7.0</li>
 <li><a href="https://www.autoitscript.com/site/autoit/" target="_blank">AutoIt3</a>: Still used but no longer Bundled With ModMii since v4.5.7</li>
+<li> <a href="https://github.com/NinjaCheetah/WiiPy" target="_blank">WiiPy: Not used since v8.0.6 (i.e. only used in ModMii v8.0.0 - v8.0.6)</a></li>
 <li>NusFileGrabber by Leathl, Mod by XFlak and TheShadowEevee - requires libWiiSharp.dll: Not used since v7.0.3</li>
 <li>patchIOS by Leathl, Mod by scooby74029 - requires libWiiSharp.dll: Not used since v7.0.3</li>
 <li><a href="https://www.mediafire.com/?bogjind5oe3" target="_blank">WadMii (aka WadMiiIsh)</a> by cwstjdenobs - requires libWiiSharp.dll: Not used since v7.0.3</li>
@@ -221,7 +226,7 @@ Source code for ModMii itself is available is available at <a href="https://gith
 <li>SMW-Mod; ShowMiiWads by Leathl, Sneek Mod by RetroHead: Not used since v7.0.3</li>
 <li>settings.exe v1.0 by cwstjdenobs and v1.1 mod by obcd: Not used since v7.0.3</li>
 <li><a href="https://github.com/mogzol/sharpii" target="_blank">Sharpii</a> by person66: Not used since v7.0.3</li>
-<li><a href="https://www.dunyazad-library.net/software/hypatia/index.htm" target="_blank">hy</a>: Not bundled with ModMii since v4.7.0  and no longer used at all since v7.0.3</li>
+<li><a href="https://www.dunyazad-library.net/software/hypatia/index.htm" target="_blank">hy</a>: Not bundled with ModMii since v4.7.0 and no longer used at all since v7.0.3</li>
 <li><a href="https://sourceforge.net/projects/fileverifier/files/fileverifier/0.6.3.5830" target="_blank">fvc</a>: Not used since v7.0.0</li>
 </ul>
 
@@ -230,9 +235,9 @@ Source code for ModMii itself is available is available at <a href="https://gith
 
 
 <!-------------------------------------Support ModMii / XFlak is below------------------------------------------->
-<font size="6"><li><a name="Support">Support ModMii</a></li></font><br>
+<font size="6" id="support"><li><a href="#support" class="anchor-link">Support ModMii</a></li></font><br>
 
-ModMii started out as a small side-project back in 2010 as a simple NUS Auto Downloader script, and now the changelog is taller than me! I started this project in my 20s in my spare time and since then I've gotten married and had not 1, not 2, not 3, but FOUR boys, all ~2 years apart. I love being able to share my love for gaming and for the Wii with them, and with all of you! This is a passion project that has easily taken over 9000-10000 hours of just my time alone, and that's not counting all the hours spent from the legions of devs and testers who've supported ModMii over the years.<br>
+ModMii started out as a small side-project back in 2010 as a simple NUS Auto Downloader script, and now the changelog is taller than me! I started this project in my 20s in my spare time and since then I've gotten married and had not 1, not 2, not 3, but FOUR boys, all ~2 years apart. I love being able to share my love for gaming and for the Wii with them, and with all of you! This is a passion project that has easily taken over 10,000 hours of just my time alone, and that's not counting all the hours spent from the legions of devs and testers who've supported ModMii over the years.<br>
 <br>
 Not knowing that much about computers other than some excel tricks, I slowly built more advanced features on top of my original less efficient code that I'd love to rewrite if it wasn't such a daunting task. Throughout the journey I learned a lot from not just those in the credits list, but the incredibly supportive Wii community as a whole. I've gone from just being a "numbers guy" to my family's go to "tech guy", and I have this project, community and followers to thank for it.<br>
 <br>

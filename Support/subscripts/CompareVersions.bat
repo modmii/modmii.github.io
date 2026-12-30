@@ -17,9 +17,14 @@ set "v2=%v2: =%"
 ::default comparison result for valid inputs
 set "CompareResult=EQU"
 
+::normalize leading decimal points
+if "!v1:~0,1!"=="." set "v1=0!v1!"
+if "!v2:~0,1!"=="." set "v2=0!v2!"
+
 ::loop through each segment
 :compareloop
 ::extract first segment of v1
+set "s1=0"
 for /F "tokens=1* delims=." %%A in ("!v1!") do (
     set "s1=%%A"
     set "v1=%%B"
@@ -27,6 +32,7 @@ for /F "tokens=1* delims=." %%A in ("!v1!") do (
 if "!s1!"=="" set "s1=0"
 
 ::extract first segment of v2
+set "s2=0"
 for /F "tokens=1* delims=." %%A in ("!v2!") do (
     set "s2=%%A"
     set "v2=%%B"

@@ -59,3 +59,4 @@ set wadfolder=
 set vWiiIOS=
 set basewad=none
 set basewadb=none
+set zipname=

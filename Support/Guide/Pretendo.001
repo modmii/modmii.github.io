@@ -1,6 +1,6 @@
 <!---------------------------Pretendo Steps below------------------------------>
-<font size="5"><li>Configure Pretendo (Optional)</li></font><br>
-<!--<A href="" onClick="popup = window.open('https://www.youtube-nocookie.com/embed/ecUTd0Tiim4?rel=0', 'PopupPage', 'height=360,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/Priiloader.gif" border="0"/></a><br>-->
+<font size="5" id="pretendo"><li><a href="#pretendo" class="anchor-link">Configure Pretendo (Optional)</a></li></font><br>
+<!--<A href="" onClick="popup = window.open('https://www.youtube.com/watch?v=ecUTd0Tiim4', 'PopupPage', 'height=300,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/Priiloader.gif" border="0"/></a><br>-->
 
 <i>Pretendo is a replacement service for the Nintendo Network, which brings back online services (including Miiverse) as they have been discontinued by Nintendo.</i><br>
 <br>
@@ -15,8 +15,8 @@ CAUTION: A Pretendo Network ID (PNID) may not use the same username as an accoun
 <br>
 
 <ol type="A">
-<li>Launch <kbd>SaveMii Mod - WUT Port</kbd> from the WiiU Menu.
-<li>Select <kbd>Wii U Save Management</kbd>. You should now see a list of installed games. Find and select the game you would like to transfer the save data of.
+<li>Launch <kbd>SaveMii /ProcessMod</kbd> from the WiiU Menu.
+<li>Select <kbd>Wii U Save Management</kbd>. You should now see a list of installed games. Find and select the game save you would like to backup.
 <li>Select <kbd>Backup savedata</kbd>.
 <li>Select a new slot to backup the save data to. If you select a non-empty slot, the backup data in that slot will be overwritten.
 <li>Select the profile to backup the save data from. This should be your <i>Nintendo</i> Network ID.
@@ -62,5 +62,7 @@ Once completed, exit SaveMii and ensure the game you transferred works properly 
 <li>Once your account is registered, link it to your console as you would a Nintendo Network ID following <a href="https://www.nintendo.com/en-za/Support/Nintendo-Network-ID/About-Nintendo-Network-ID/Tutorial-How-to-register-a-Nintendo-Network-ID-on-Wii-U/Tutorial-How-to-register-a-Nintendo-Network-ID-on-Wii-U-841650.html" target="_blank">these steps</a>.
 </ul>
 
+<br>
+<i>Note: The <a href="https://protarium.online/" target="_blank">Protarium Network</a> can be used to enable online play for Black Ops 2 and other WiiU games that Pretendo does not support.</i><br>
 <br>
 <!---------------------------Pretendo Steps above------------------------------>

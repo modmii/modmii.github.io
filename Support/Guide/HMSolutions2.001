@@ -26,7 +26,7 @@
 <br>
 
 
-<font size="5"><li>Installing the Homebrew Channel (HBC) And Bootmii</li></font><br>
+<font size="5" id="hbc"><li><a href="#hbc" class="anchor-link">Installing the Homebrew Channel (HBC) And Bootmii</a></li></font><br>
 
 <i>After you have completed this step and successfully (re)installed the HBC and Bootmii, you are finished with this guide and should continue with the main ModMii Wizard to update the rest of your softmods, starting with making a NAND backup.</i><br>
 

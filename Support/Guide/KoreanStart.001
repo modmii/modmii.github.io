@@ -4,8 +4,8 @@ This will launch YAWM ModMii Edition unless you are using str2hax without an SD 
 If you don't have an SD Card, the HBC or a Forwarder Channel then either perform an official update to 4.3 and repeat the ModMii Wizard, or get an SD Card, or try your luck and see if the HackMii Installer will run on your Wii as is without first installing IOS58. If you are able to skip installing IOS58 and manage to install the HBC and Bootmii, be sure to also install IOS58 when you get to the Install WADs step later.<br>
 
 <br>
-<font size="5"><li>Install IOS58 using YAWM ModMii Edition</li></font><br>
-<A href="" onClick="popup = window.open('https://www.youtube-nocookie.com/embed/HesGMJllPdM?rel=0', 'PopupPage', 'height=360,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/IOS58.gif" border="0"/></a><br>
+<font size="5" id="58"><li><a href="#58" class="anchor-link">Install IOS58 using YAWM ModMii Edition</a></li></font><br>
+<A href="" onClick="popup = window.open('https://www.youtube.com/watch?v=HesGMJllPdM', 'PopupPage', 'height=300,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/IOS58.gif" border="0"/></a><br>
 
 <i>YAWM ModMii Edition stands for Yet Another Wad Manager ModMii Edition (aka yawmME). A WAD Manager will allow you to install "WADs" containing things like updates and other content for your console, like IOSs, custom IOSs (or cIOSs), or other downloadable content, which can be all packed into WADs and installed to your Wii. Think of a WAD like a zip file but for the Wii.</i><br>
 <br>

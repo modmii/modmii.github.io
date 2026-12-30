@@ -32,8 +32,7 @@ If /i "%wadtype:~0,2%" EQU "BC" echo WAD Info: %iostype% %wadtype% v%iosversionf
 If /i "%wadtype%" NEQ "ios" goto:skip
 if not "%WadStub%"=="" (support\sfk echo [%yellowtext%]Warning: This IOS is stubbed) & (echo.)
 
-if "%SendWad%"=="" echo WAD Info: %iostype% IOS%iosslot%%WadBaseIOS% v%iosversion%%WadStub%
-if not "%SendWad%"=="" echo Input WAD Info: %iostype% IOS%iosslot%%WadBaseIOS% v%iosversion%%WadStub%
+echo WAD Info: %iostype% IOS%iosslot%%WadBaseIOS% v%iosversion%%WadStub%
 
 if not "%cIOSinfo%"=="" echo cIOS Info: %cIOSinfo%
 if not "%ESpatches%"=="" echo ES Module Patches: %ESpatches%
@@ -54,4 +53,6 @@ if not "%DVDvid%"=="" echo DVD Video Access: %DVDvid%
 if not "%WadNL%"=="" echo NandLoader: %WadNL%
 if not "%WADdeflicker%"=="" echo Deflicker: %WADdeflicker%
 if not "%N64ExpPatch%"=="" echo N64 Expansion Pak: %N64ExpPatch%
+if not "%WADsha1%"=="" echo SHA1: %WADsha1%
+if not "%WADmd5%"=="" echo MD5: %WADmd5%
 :fin

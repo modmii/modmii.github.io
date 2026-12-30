@@ -1,7 +1,7 @@
 @echo off
 setlocal
 
-::KeepInvalidOverride=Y will automatically be added\removed from settings.bat before\after running this script
+::KeepInvalidOverride & LegacyCIOS will automatically be added\removed from settings.bat before\after running this script, and MaxAttempts will only be removed so it defaults to 2
 
 
 ::chdir /d "%~dp0"
@@ -9,7 +9,7 @@ pushd "%~dp0"
 cls
 if not exist support cd..
 
-set PATH=%SystemRoot%\system32;%SystemRoot%\system32\wbem;%SystemRoot%;%homedrive%\ModMii\temp
+set PATH=%SystemRoot%\system32;%SystemRoot%\system32\wbem;%SystemRoot%;%systemdrive%\ModMii\temp
 chcp 437>nul
 
 
@@ -24,7 +24,9 @@ echo The 1st time ModMii runs the cIOSs will be invalid and open a text window
 echo The 2nd time ModMii runs the cIOSs should be valid and not open a text window
 echo.
 
-if not exist Support\d2x-beta\d2x-beta.bat (echo Error: Missing Support\d2x-beta\d2x-beta.bat) & (@ping 127.0.0.1 -n 2 -w 1000> nul) & (exit)
+if not exist Support\d2x-beta\d2x-beta.bat (echo ERROR: Missing Support\d2x-beta\d2x-beta.bat) & (@ping 127.0.0.1 -n 2 -w 1000> nul) & (exit)
+
+if not exist support\wiipy\wiipy.exe (echo MISSING Support\wiipy\wiipy.exe! Add it to optionally calculate alt hashes for ModMii v8.0.0 - v8.0.6) & (pause)
 
 if not exist temp\DownloadQueues mkdir temp\DownloadQueues
 
@@ -38,6 +40,9 @@ if exist Support\settings.bat support\sfk filter -spat Support\settings.bat -!"\
 
 ::remove LegacyCIOS=Y from ModMii settings if not enabled in this script yet
 if /i "%LegacyCIOS%" NEQ "Y" support\sfk filter "Support\settings.bat" -ls!"Set LegacyCIOS=" -write -yes>nul
+
+::force default 2 attempts
+support\sfk filter "Support\settings.bat" -ls!"Set MaxAttempts=" -write -yes>nul
 
 if exist Support\settings.bat call Support\settings.bat
 
@@ -60,65 +65,42 @@ echo set AdvNumber=0 >temp\DownloadQueues\d2xAll.bat
 echo if /i '?GetAdvNumberOnly?' EQU 'Y' goto:endofqueue>>temp\DownloadQueues\d2xAll.bat
 echo Set ROOTSAVE=off>>temp\DownloadQueues\d2xAll.bat
 
-echo Set cIOS249[37]-d2x-v10-beta52=*>>temp\DownloadQueues\d2xAll.bat
-echo dummy>"%DRIVE%\WAD\cIOS249[37]-d2x-v%d2x-beta-rev%.wad"
-echo Set cIOS250[37]-d2x-v10-beta52=*>>temp\DownloadQueues\d2xAll.bat
-echo dummy>"%DRIVE%\WAD\cIOS250[37]-d2x-v%d2x-beta-rev%.wad"
+::skip if cIOS not listed in d2x-beta.bat
+findStr /I /C:"cIOS249[37]" "Support\d2x-beta\d2x-beta.bat" >nul
+IF NOT ERRORLEVEL 1 (echo Set cIOS249[37]-d2x-v10-beta52=*>>temp\DownloadQueues\d2xAll.bat) & (echo dummy>"%DRIVE%\WAD\cIOS249[37]-d2x-v%d2x-beta-rev%.wad") & (echo Set cIOS250[37]-d2x-v10-beta52=*>>temp\DownloadQueues\d2xAll.bat) & (echo dummy>"%DRIVE%\WAD\cIOS250[37]-d2x-v%d2x-beta-rev%.wad")
 
-echo Set cIOS248[38]-d2x-v10-beta52=*>>temp\DownloadQueues\d2xAll.bat
-echo dummy>"%DRIVE%\WAD\cIOS248[38]-d2x-v%d2x-beta-rev%.wad"
-echo Set cIOS249[38]-d2x-v10-beta52=*>>temp\DownloadQueues\d2xAll.bat
-echo dummy>"%DRIVE%\WAD\cIOS249[38]-d2x-v%d2x-beta-rev%.wad"
-echo Set cIOS250[38]-d2x-v10-beta52=*>>temp\DownloadQueues\d2xAll.bat
-echo dummy>"%DRIVE%\WAD\cIOS250[38]-d2x-v%d2x-beta-rev%.wad"
+findStr /I /C:"cIOS248[38]" "Support\d2x-beta\d2x-beta.bat" >nul
+IF NOT ERRORLEVEL 1 (echo Set cIOS248[38]-d2x-v10-beta52=*>>temp\DownloadQueues\d2xAll.bat) & (echo dummy>"%DRIVE%\WAD\cIOS248[38]-d2x-v%d2x-beta-rev%.wad")
 
-echo Set cIOS249[56]-d2x-v10-beta52=*>>temp\DownloadQueues\d2xAll.bat
-echo dummy>"%DRIVE%\WAD\cIOS249[56]-d2x-v%d2x-beta-rev%.wad"
-echo Set cIOS250[56]-d2x-v10-beta52=*>>temp\DownloadQueues\d2xAll.bat
-echo dummy>"%DRIVE%\WAD\cIOS250[56]-d2x-v%d2x-beta-rev%.wad"
+findStr /I /C:"cIOS249[38]" "Support\d2x-beta\d2x-beta.bat" >nul
+IF NOT ERRORLEVEL 1 (echo Set cIOS249[38]-d2x-v10-beta52=*>>temp\DownloadQueues\d2xAll.bat) & (echo dummy>"%DRIVE%\WAD\cIOS249[38]-d2x-v%d2x-beta-rev%.wad") & (echo Set cIOS250[38]-d2x-v10-beta52=*>>temp\DownloadQueues\d2xAll.bat) & (echo dummy>"%DRIVE%\WAD\cIOS250[38]-d2x-v%d2x-beta-rev%.wad")
 
-echo Set cIOS249[53]-d2x-v10-beta52=*>>temp\DownloadQueues\d2xAll.bat
-echo dummy>"%DRIVE%\WAD\cIOS249[53]-d2x-v%d2x-beta-rev%.wad"
-echo Set cIOS250[53]-d2x-v10-beta52=*>>temp\DownloadQueues\d2xAll.bat
-echo dummy>"%DRIVE%\WAD\cIOS250[53]-d2x-v%d2x-beta-rev%.wad"
+findStr /I /C:"cIOS249[53]" "Support\d2x-beta\d2x-beta.bat" >nul
+IF NOT ERRORLEVEL 1 (echo Set cIOS249[53]-d2x-v10-beta52=*>>temp\DownloadQueues\d2xAll.bat) & (echo dummy>"%DRIVE%\WAD\cIOS249[53]-d2x-v%d2x-beta-rev%.wad") & (echo Set cIOS250[53]-d2x-v10-beta52=*>>temp\DownloadQueues\d2xAll.bat) & (echo dummy>"%DRIVE%\WAD\cIOS250[53]-d2x-v%d2x-beta-rev%.wad")
 
-echo Set cIOS249[55]-d2x-v10-beta52=*>>temp\DownloadQueues\d2xAll.bat
-echo dummy>"%DRIVE%\WAD\cIOS249[55]-d2x-v%d2x-beta-rev%.wad"
-echo Set cIOS250[55]-d2x-v10-beta52=*>>temp\DownloadQueues\d2xAll.bat
-echo dummy>"%DRIVE%\WAD\cIOS250[55]-d2x-v%d2x-beta-rev%.wad"
+findStr /I /C:"cIOS249[55]" "Support\d2x-beta\d2x-beta.bat" >nul
+IF NOT ERRORLEVEL 1 (echo Set cIOS249[55]-d2x-v10-beta52=*>>temp\DownloadQueues\d2xAll.bat) & (echo dummy>"%DRIVE%\WAD\cIOS249[55]-d2x-v%d2x-beta-rev%.wad") & (echo Set cIOS250[55]-d2x-v10-beta52=*>>temp\DownloadQueues\d2xAll.bat) & (echo dummy>"%DRIVE%\WAD\cIOS250[55]-d2x-v%d2x-beta-rev%.wad")
 
-echo Set cIOS249[57]-d2x-v10-beta52=*>>temp\DownloadQueues\d2xAll.bat
-echo dummy>"%DRIVE%\WAD\cIOS249[57]-d2x-v%d2x-beta-rev%.wad"
-echo Set cIOS250[57]-d2x-v10-beta52=*>>temp\DownloadQueues\d2xAll.bat
-echo dummy>"%DRIVE%\WAD\cIOS250[57]-d2x-v%d2x-beta-rev%.wad"
+findStr /I /C:"cIOS249[56]" "Support\d2x-beta\d2x-beta.bat" >nul
+IF NOT ERRORLEVEL 1 (echo Set cIOS249[56]-d2x-v10-beta52=*>>temp\DownloadQueues\d2xAll.bat) & (echo dummy>"%DRIVE%\WAD\cIOS249[56]-d2x-v%d2x-beta-rev%.wad") & (echo Set cIOS250[56]-d2x-v10-beta52=*>>temp\DownloadQueues\d2xAll.bat) & (echo dummy>"%DRIVE%\WAD\cIOS250[56]-d2x-v%d2x-beta-rev%.wad")
 
-echo Set cIOS249[58]-d2x-v10-beta52=*>>temp\DownloadQueues\d2xAll.bat
-echo dummy>"%DRIVE%\WAD\cIOS249[58]-d2x-v%d2x-beta-rev%.wad"
-echo Set cIOS250[58]-d2x-v10-beta52=*>>temp\DownloadQueues\d2xAll.bat
-echo dummy>"%DRIVE%\WAD\cIOS250[58]-d2x-v%d2x-beta-rev%.wad"
-echo Set cIOS251[58]-d2x-v10-beta52=*>>temp\DownloadQueues\d2xAll.bat
-echo dummy>"%DRIVE%\WAD\cIOS251[58]-d2x-v%d2x-beta-rev%.wad"
+findStr /I /C:"cIOS249[57]" "Support\d2x-beta\d2x-beta.bat" >nul
+IF NOT ERRORLEVEL 1 (echo Set cIOS249[57]-d2x-v10-beta52=*>>temp\DownloadQueues\d2xAll.bat) & (echo dummy>"%DRIVE%\WAD\cIOS249[57]-d2x-v%d2x-beta-rev%.wad") & (echo Set cIOS250[57]-d2x-v10-beta52=*>>temp\DownloadQueues\d2xAll.bat) & (echo dummy>"%DRIVE%\WAD\cIOS250[57]-d2x-v%d2x-beta-rev%.wad")
 
+findStr /I /C:"cIOS249[58]" "Support\d2x-beta\d2x-beta.bat" >nul
+IF NOT ERRORLEVEL 1 (echo Set cIOS249[58]-d2x-v10-beta52=*>>temp\DownloadQueues\d2xAll.bat) & (echo dummy>"%DRIVE%\WAD\cIOS249[58]-d2x-v%d2x-beta-rev%.wad") & (echo Set cIOS250[58]-d2x-v10-beta52=*>>temp\DownloadQueues\d2xAll.bat) & (echo dummy>"%DRIVE%\WAD\cIOS250[58]-d2x-v%d2x-beta-rev%.wad")
 
-::skip if cIOS not listed in d2x-beta.bat (check only needed for bases 60/70/80 which don't exist if older than v8 beta 42)
+findStr /I /C:"cIOS251[58]" "Support\d2x-beta\d2x-beta.bat" >nul
+IF NOT ERRORLEVEL 1 (echo Set cIOS251[58]-d2x-v10-beta52=*>>temp\DownloadQueues\d2xAll.bat) & (echo dummy>"%DRIVE%\WAD\cIOS251[58]-d2x-v%d2x-beta-rev%.wad")
+
 findStr /I /C:"cIOS249[60]" "Support\d2x-beta\d2x-beta.bat" >nul
-IF ERRORLEVEL 1 goto:notfound
+IF NOT ERRORLEVEL 1 (echo Set cIOS249[60]-d2x-v10-beta52=*>>temp\DownloadQueues\d2xAll.bat) & (echo dummy>"%DRIVE%\WAD\cIOS249[60]-d2x-v%d2x-beta-rev%.wad") & (echo Set cIOS250[60]-d2x-v10-beta52=*>>temp\DownloadQueues\d2xAll.bat) & (echo dummy>"%DRIVE%\WAD\cIOS250[60]-d2x-v%d2x-beta-rev%.wad")
 
-echo Set cIOS249[60]-d2x-v10-beta52=*>>temp\DownloadQueues\d2xAll.bat
-echo dummy>"%DRIVE%\WAD\cIOS249[60]-d2x-v%d2x-beta-rev%.wad"
-echo Set cIOS250[60]-d2x-v10-beta52=*>>temp\DownloadQueues\d2xAll.bat
-echo dummy>"%DRIVE%\WAD\cIOS250[60]-d2x-v%d2x-beta-rev%.wad"
+findStr /I /C:"cIOS249[70]" "Support\d2x-beta\d2x-beta.bat" >nul
+IF NOT ERRORLEVEL 1 (echo Set cIOS249[70]-d2x-v10-beta52=*>>temp\DownloadQueues\d2xAll.bat) & (echo dummy>"%DRIVE%\WAD\cIOS249[70]-d2x-v%d2x-beta-rev%.wad") & (echo Set cIOS250[70]-d2x-v10-beta52=*>>temp\DownloadQueues\d2xAll.bat) & (echo dummy>"%DRIVE%\WAD\cIOS250[70]-d2x-v%d2x-beta-rev%.wad")
 
-echo Set cIOS249[70]-d2x-v10-beta52=*>>temp\DownloadQueues\d2xAll.bat
-echo dummy>"%DRIVE%\WAD\cIOS249[70]-d2x-v%d2x-beta-rev%.wad"
-echo Set cIOS250[70]-d2x-v10-beta52=*>>temp\DownloadQueues\d2xAll.bat
-echo dummy>"%DRIVE%\WAD\cIOS250[70]-d2x-v%d2x-beta-rev%.wad"
-
-echo Set cIOS249[80]-d2x-v10-beta52=*>>temp\DownloadQueues\d2xAll.bat
-echo dummy>"%DRIVE%\WAD\cIOS249[80]-d2x-v%d2x-beta-rev%.wad"
-echo Set cIOS250[80]-d2x-v10-beta52=*>>temp\DownloadQueues\d2xAll.bat
-echo dummy>"%DRIVE%\WAD\cIOS250[80]-d2x-v%d2x-beta-rev%.wad"
-:notfound
+findStr /I /C:"cIOS249[80]" "Support\d2x-beta\d2x-beta.bat" >nul
+IF NOT ERRORLEVEL 1 (echo Set cIOS249[80]-d2x-v10-beta52=*>>temp\DownloadQueues\d2xAll.bat) & (echo dummy>"%DRIVE%\WAD\cIOS249[80]-d2x-v%d2x-beta-rev%.wad") & (echo Set cIOS250[80]-d2x-v10-beta52=*>>temp\DownloadQueues\d2xAll.bat) & (echo dummy>"%DRIVE%\WAD\cIOS250[80]-d2x-v%d2x-beta-rev%.wad")
 
 
 ::skip vWii if not supported by this beta
@@ -164,15 +146,12 @@ ModMii.exe L d2xALL
 
 if exist Support\settings.bat call Support\settings.bat
 if "%Drive%"=="" set Drive=COPY_TO_SD
-::::old way dependent upon fvc.exe, delete later
-::if exist d2xALL.md5 del d2xALL.md5>nul
-::support\fvc -c -a MD5 -r "%DRIVE%"\WAD\*.wad>>d2xALL.md5
 
 echo Updating d2x MD5s...
 echo.
 call Support\d2x-beta\d2x-beta.bat
 
-copy /y Support\d2x-beta\d2x-beta.bat Support\d2x-beta\d2x-beta.bak>nul
+if /i "%LegacyCIOS%" NEQ "Y" copy /y Support\d2x-beta\d2x-beta.bat Support\d2x-beta\d2x-beta.bak>nul
 
 set number=0
 
@@ -205,18 +184,15 @@ if /i "%number%" EQU "24" set cios=cIOS250[57]-d2x-v%d2x-beta-rev%-vWii.wad
 if /i "%number%" EQU "25" set cios=cIOS251[58]-d2x-v%d2x-beta-rev%-vWii.wad
 if /i "%number%" EQU "26" set cios=cIOS248[38]-d2x-v%d2x-beta-rev%-vWii.wad
 
-::::old way dependent upon fvc.exe, delete later
-::copy /y d2xALL.md5 temp\d2xALL.txt>nul
-::support\sfk filter -spat temp\d2xALL.txt -+"%cios%" -rep _" *"__ -write -yes>nul
-::set /p ciosmd5= <temp\d2xALL.txt
 
-echo Updating %number% of 26: %cios%
+
+if /i "%LegacyCIOS%" NEQ "Y" (echo Updating %number% of 26: %cios%) else (echo Updating %number% of 22: %cios%)
 
 if not exist "%DRIVE%\WAD\%cios%" (echo Not applicable and or doesn't exist, skipping...) & (echo.) & (goto:skiphashes)
 
 support\sfk md5 "%DRIVE%\WAD\%cios%">temp\cios.md5
-set /p ciosmd5= <"temp\cios.md5"
-echo MD5 = %ciosmd5%
+set /p ciosmd5=<"temp\cios.md5"
+echo      MD5 = %ciosmd5%
 
 if /i "%LegacyCIOS%" EQU "Y" goto:altonly
 
@@ -225,10 +201,38 @@ if /i "%cios:~-9%" NEQ "-vWii.wad" support\sfk filter -spat Support\d2x-beta\d2x
 if /i "%cios:~-9%" EQU "-vWii.wad" support\sfk filter -spat Support\d2x-beta\d2x-beta.bat -rep _"\x22\x25name\x3a\x7e0,17\x25\x22 EQU \x22%cios:~0,17%\x22 set md5="*_"\x22\x25name\x3a\x7e0,17\x25\x22 EQU \x22%cios:~0,17%\x22 set md5=%ciosmd5%"_ -write -yes
 
 :altonly
-
 if /i "%cios:~-9%" NEQ "-vWii.wad" support\sfk filter -spat Support\d2x-beta\d2x-beta.bat -rep _"\x22\x25wadname\x3a\x7e0,17\x25\x22 EQU \x22%cios:~0,17%\x22 set md5alt="*_"\x22\x25wadname\x3a\x7e0,17\x25\x22 EQU \x22%cios:~0,17%\x22 set md5alt=%ciosmd5%"_ -write -yes
 
-if /i "%cios:~-9%" EQU "-vWii.wad" support\sfk filter -spat Support\d2x-beta\d2x-beta.bat -rep _"\x22\x25name\x3a\x7e0,17\x25\x22 EQU \x22%cios:~0,17%\x22 set md5alt="*_"\x22\x25name\x3a\x7e0,17\x25\x22 EQU \x22%cios:~0,17%\x22 set md5alt=%ciosmd5%"_ -write -yes
+::if /i "%cios:~-9%" EQU "-vWii.wad" support\sfk filter -spat Support\d2x-beta\d2x-beta.bat -rep _"\x22\x25name\x3a\x7e0,17\x25\x22 EQU \x22%cios:~0,17%\x22 set md5alt="*_"\x22\x25name\x3a\x7e0,17\x25\x22 EQU \x22%cios:~0,17%\x22 set md5alt=%ciosmd5%"_ -write -yes
+
+
+::fakesigning rustwii cIOSs using WiiPy will give the same hash as cIOSs built using WiiPy with ModMii 8.0.0-8.0.6
+if /i "%LegacyCIOS%" EQU "Y" goto:skip
+if not exist support\wiipy\wiipy.exe (set ciosmd5=nul) & (goto:WiiPyPatch)
+
+echo Fakesigning using WiiPy to get alt hash
+support\wiipy\wiipy.exe fakesign -o "%DRIVE%\WAD\%cios:~0,-4%-WiiPy.wad" "%DRIVE%\WAD\%cios%"
+if not exist "%DRIVE%\WAD\%cios:~0,-4%-WiiPy.wad" (echo WiiPy error...) & (set ciosmd5=nul) & (goto:WiiPyPatch)
+
+support\sfk md5 "%DRIVE%\WAD\%cios:~0,-4%-WiiPy.wad">temp\cios.md5
+set /p ciosmd5w=<"temp\cios.md5"
+echo WiiPyMD5 = %ciosmd5w%
+
+if /i "%ciosmd5w%" NEQ "%ciosmd5%" goto:WiiPyPatch
+
+echo rustwii and WiiPy output identical, removing duplicate hash
+if /i "%cios:~-9%" NEQ "-vWii.wad" support\sfk filter -spat Support\d2x-beta\d2x-beta.bat -!"\x22\x25wadname\x3a\x7e0,17\x25\x22 EQU \x22%cios:~0,17%\x22 if \x25current" -write -yes
+if /i "%cios:~-9%" EQU "-vWii.wad" support\sfk filter -spat Support\d2x-beta\d2x-beta.bat -!"\x22\x25name\x3a\x7e0,17\x25\x22 EQU \x22%cios:~0,17%\x22 if \x25current" -write -yes
+
+:WiiPyPatch
+if /i "%cios:~-9%" NEQ "-vWii.wad" support\sfk filter -spat Support\d2x-beta\d2x-beta.bat -rep _"\x22\x25wadname\x3a\x7e0,17\x25\x22 EQU \x22%cios:~0,17%\x22 if \x25current"*_"\x22\x25wadname\x3a\x7e0,17\x25\x22 EQU \x22%cios:~0,17%\x22 if \x25currentversion\x25 LSS 8.0.7 \x28set md5=%ciosmd5w%\x29"_ -write -yes
+if /i "%cios:~-9%" EQU "-vWii.wad" support\sfk filter -spat Support\d2x-beta\d2x-beta.bat -rep _"\x22\x25name\x3a\x7e0,17\x25\x22 EQU \x22%cios:~0,17%\x22 if \x25current"*_"\x22\x25name\x3a\x7e0,17\x25\x22 EQU \x22%cios:~0,17%\x22 if \x25currentversion\x25 LSS 8.0.7 \x28set md5=%ciosmd5w%\x29"_ -write -yes
+support\sfk filter -spat Support\d2x-beta\d2x-beta.bat -rep _"%ciosmd5w%\x29"_"%ciosmd5w%\x29 else \x28set md5=\x25md5\x25,%ciosmd5w%\x29"_ -write -yes
+echo.
+del "%DRIVE%\WAD\%cios:~0,-4%-WiiPy.wad">nul
+:skip
+
+
 
 
 
@@ -249,8 +253,8 @@ patchios "%Driveadj%\WAD\%cios%" -slot 251 -v %ciosversion%
 cd..
 
 support\sfk md5 "%DRIVE%\WAD\%cios%">temp\cios.md5
-set /p ciosmd5= <"temp\cios.md5"
-echo MD5 = %ciosmd5%
+set /p ciosmd5=<"temp\cios.md5"
+echo      MD5 = %ciosmd5%
 
 support\sfk filter -spat Support\d2x-beta\d2x-beta.bat -rep _"\x22\x25wadname\x3a\x7e0,17\x25\x22 EQU \x22%cios:~0,17%\x22 set md5="*_"\x22\x25wadname\x3a\x7e0,17\x25\x22 EQU \x22%cios:~0,17%\x22 set md5=%ciosmd5%"_ -write -yes
 echo.
@@ -317,6 +321,7 @@ exit
 
 
 :success
+if exist temp\cios.md5 del temp\cios.md5>nul
 if /i "%LegacyCIOS%" EQU "Y" goto:success2
 echo SUCCESS!
 echo.
@@ -355,7 +360,7 @@ goto:Repeat
 
 
 :success2
-echo Legacy CIOS md5s updated successfully!
+echo SUCCESS! Legacy CIOS md5s updated successfully!
 echo.
 echo Press any key to exit
 pause>nul

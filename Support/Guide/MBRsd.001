@@ -3,7 +3,7 @@
 <ul style=align="left" type="disc">
 <li><b>First, plug your SD Card into your PC and check if it's Partition style is already MBR.</b>
 </li>
-<A href="" onClick="popup = window.open('https://www.youtube-nocookie.com/embed/XyTaMT5yhAY?rel=0', 'PopupPage', 'height=360,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/MBR_Check.gif" border="0"/></a><br>
+<A href="" onClick="popup = window.open('https://www.youtube.com/watch?v=XyTaMT5yhAY', 'PopupPage', 'height=300,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/MBR_Check.gif" border="0"/></a><br>
 	<ol type="A">
 	<li>Right-click "This PC" or "My Computer" and select "Manage", a new window will open, on left panel click "Disk Management".
 		<ul style=align="left" type="square">
@@ -29,7 +29,7 @@
 
 
 <div id="MINITOOLSD" class="StyleGroupSD">
-<b><u>Method 1: MiniTool Partition Wizard</u></b><br>
+<u><b>Method 1: MiniTool Partition Wizard</b></u><br>
 	<ul style=align="left" type="square">
 	<li>If you have files on the SD Card you want to keep, you can convert the Partition style to MBR without losing data using MiniTool Partition Wizard.
 	<li>Even though your data should be preserved, there are no guarantees and you should still back up your files.
@@ -40,7 +40,7 @@
 <ol type="A">
 	<li><a href="https://tiny.cc/minitoolfree" target="_blank">Download MiniTool Partition Wizard</a>, install it and start the program.
 	</li>
-<A href="" onClick="popup = window.open('https://www.youtube-nocookie.com/embed/_YY-FKA5GaQ?rel=0', 'PopupPage', 'height=360,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/MiniTool.gif" border="0"/></a><br>
+<A href="" onClick="popup = window.open('https://www.youtube.com/watch?v=_YY-FKA5GaQ', 'PopupPage', 'height=300,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/MiniTool.gif" border="0"/></a><br>
 
 	<li>Within the MiniTool window, right-click the GPT disk you want to convert and choose "Convert GPT Disk to MBR Disk".
 	<li>Click the "Apply" button in the toolbar.
@@ -52,11 +52,11 @@
 
 <!--------------------------------------DISKPART----------------------------------->
 <div id="DISKPARTSD" class="StyleGroupSD">
-<b><u>Method 2: DiskPart</u></b><br>
+<u><b>Method 2: DiskPart</b></u><br>
 
 <ol type="A">
 <li><b>Back up any data on the disk before continuing! This will wipe all data on the disk!</b>
-<!--</li><A href="" onClick="popup = window.open('https://www.youtube-nocookie.com/embed/nObWgTrvEMo?rel=0', 'PopupPage', 'height=360,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/MBR_WDM.gif" border="0"/></a><br>-->
+<!--</li><A href="" onClick="popup = window.open('https://www.youtube.com/watch?v=nObWgTrvEMo', 'PopupPage', 'height=300,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/MBR_WDM.gif" border="0"/></a><br>-->
 <li>Press <kbd>⊞ Win</kbd>+<kbd>R</kbd> and enter "cmd" to open Command Prompt.
 <li>Then type the following commands and press "Enter" after each.
 	<ul style=align="left" type="disc">

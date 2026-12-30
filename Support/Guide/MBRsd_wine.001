@@ -1,0 +1,50 @@
+<!--------------------------------------MBRsd_wine Stuff BELOW----------------------------------->
+
+<ul style=align="left" type="disc">
+<li>Insert your SD Card into your PC and check if it's Partition style is already Master Boot Record (MBR) following <a href="https://sysadminsage.com/how-to-check-mbr-or-gpt/#:~:text=Check%20Disk%20Type%20on%20macOS%20and%20Linux" target="_blank">this procedure</a>.
+<li>Then check if it is already FAT32 following <a href="https://sysadminsage.com/how-to-tell-if-usb-is-fat32" target="_blank">these steps</a>.
+
+	<ul style=align="left" type="square">
+	<li><b>If the device is already MBR and FAT32, you can skip the rest of this step.</b>
+	</ul>
+<br>
+
+<li><b>If you have anything saved to the device, you should back it up now as all the data will be lost once you format it.</b></li>
+<br>
+
+<div style><div class="spoilerfont">
+<input value="  Click for Linux steps to Wipe and Format Drive  " style="margin: 0px; padding: 0px; font-size: x-large;" onclick="if (this.parentNode.parentNode.getElementsByTagName('div')[1].getElementsByTagName('div')[0].style.display != '') { this.parentNode.parentNode.getElementsByTagName('div')[1].getElementsByTagName('div')[0].style.display = ''; this.innerText = ''; this.value = '          Click to hide Linux steps          '; } else { this.parentNode.parentNode.getElementsByTagName('div')[1].getElementsByTagName('div')[0].style.display = 'none'; this.innerText = ''; this.value = '  Click for Linux steps to Wipe and Format Drive  '; }" type="button"></div>
+<div class="alt2" style="border: 0px inset ; margin: 0px; padding: 6px;"><div style="display: none;">
+Open the terminal and input the following:
+<pre><code>lsblk</code></pre>
+This lists the names of connected drives and their sizes. Make note of the disk name you'd like to format.<br>
+<br>
+Replace <kbd class="keyboard-key nowrap" style="border: 1px solid #aaa; border-radius: 0.2em; box-shadow: 0.1em 0.1em 0.2em rgba(0,0,0,0.1); background-color: #f9f9f9; background-image: linear-gradient(to bottom, #eee, #f9f9f9, #eee); color: #000; padding: 0.1em 0.3em; font-family: inherit; font-size: 0.85em;">name</kbd> in the below commands with the correct disk name<br>
+<pre><code>sudo umount /dev/name*
+sudo wipefs -a /dev/name
+printf ',,c\n' | sudo sfdisk -X dos /dev/name
+sudo mkfs.fat -F 32 -s 64 /dev/name1</code></pre>
+This erases the entire selected device, sets it up to use MBR (DOS), and then formats the drive as a single FAT32 partition with the cluster size set to 32KB.
+</div></div></div>
+<br>
+
+<div style><div class="spoilerfont">
+<input value="  Click for macOS steps to Wipe and Format Drive  " style="margin: 0px; padding: 0px; font-size: x-large;" onclick="if (this.parentNode.parentNode.getElementsByTagName('div')[1].getElementsByTagName('div')[0].style.display != '') { this.parentNode.parentNode.getElementsByTagName('div')[1].getElementsByTagName('div')[0].style.display = ''; this.innerText = ''; this.value = '          Click to hide macOS steps          '; } else { this.parentNode.parentNode.getElementsByTagName('div')[1].getElementsByTagName('div')[0].style.display = 'none'; this.innerText = ''; this.value = '  Click for macOS steps to Wipe and Format Drive  '; }" type="button"></div>
+<div class="alt2" style="border: 0px inset ; margin: 0px; padding: 6px;"><div style="display: none;">
+Open the terminal and input the following:
+<pre><code>diskutil list</code></pre>
+This lists the names of connected drives and their sizes. Make note of the disk name\number you'd like to format.<br>
+<br>
+Replace <kbd>disk#</kbd> in the below command with the correct disk name\number<br>
+<br>
+<pre><code>sudo diskutil eraseDisk FAT32 USBMEMORY MBRFormat /dev/disk#</code></pre>
+<br>
+This erases the entire selected device, sets it up to use MBR (DOS), and then formats the drive as a single FAT32 partition.
+</div></div></div>
+
+
+<br>
+
+<li>Copy the files ModMii downloaded to your device.<br>
+<br>
+<!--------------------------------------MBRsd_wine Stuff ABOVE----------------------------------->

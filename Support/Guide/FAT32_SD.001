@@ -1,8 +1,7 @@
 
-<br>
 <ol type="A">
 <li>First, insert your SD Card into your PC and determine if it needs to be formatted by checking the current Format\File-System of the SD Card.</li>
-<A href="" onClick="popup = window.open('https://www.youtube-nocookie.com/embed/KwoLWwUmswE?rel=0', 'PopupPage', 'height=360,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/format.gif" border="0"/></a><br>
+<A href="" onClick="popup = window.open('https://www.youtube.com/watch?v=KwoLWwUmswE', 'PopupPage', 'height=300,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/format.gif" border="0"/></a><br>
 
 
 	<ul style=align="left" type="disc">
@@ -22,7 +21,7 @@
 	<li>If you need to format the drive that the application is saved to, copy it to a different drive and launch it from there.
 	</ul>formatwarning-->
 
-<A href="" onClick="popup = window.open('https://www.youtube-nocookie.com/embed/oLA47xjGPVQ?rel=0', 'PopupPage', 'height=360,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/fat32sd.gif" border="0"/></a><br>
+<A href="" onClick="popup = window.open('https://www.youtube.com/watch?v=oLA47xjGPVQ', 'PopupPage', 'height=300,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/fat32sd.gif" border="0"/></a><br>
 <ul style=align="left" type="disc">
 
 

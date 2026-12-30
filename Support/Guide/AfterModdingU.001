@@ -1,7 +1,7 @@
 <li>You're all set! Enjoy your modded console and I'd love it if you'd consider <a href="https://modmii.github.io/donations.html" target="_blank">buying me a coffee</a>!
-
-<li>ModMii has already saved the WiiU Disc Dumper (wudd) and WUP Installer GX2 apps to your SD Card to support backing up WiiU discs. See <a href="https://wiiu.hacks.guide/dump-games" target="_blank">this page</a> for a tutorial on Dumping and Installing WiiU Discs.
-
+<!------WiiUredundant3-->
+<li>ModMii has already saved the WiiU Disc Dumper (wudd) and WUP Installer GX2 apps to your SD Card to support backing up WiiU discs. See <a href="https://wiiu.hacks.guide/dump-games" target="_blank">this page</a> for a tutorial on Dumping and Installing WiiU Discs, or this <a href="https://cemu.cfw.guide/using-dumpling" target="_blank">Dumpling tutorial</a> on making backups to use with CEMU (WiiU emulator for PC; available on ModMii Classic's Download Page 5).
+<!--WiiUredundant3------>
 <li>Access the Aroma plugin menu by pressing <kbd>L</kbd> + <kbd>Down</kbd> + <kbd>SELECT (-)</kbd> on the WiiU GamePad. The plugin menu can be used to configure plugins like Inkay (Pretendo), Bloopair, etc.
 	<ul style=align="left" type="square">
 	<li>Optionally enable the plugin to "Avoid 'Format' dialog on Wii U Menu (UStealth)" to skip the 'Format' prompt when launching the WiiU Menu with a non-WiiU-formatted external drive (e.g. FAT32 formatted drive for vWii).</li>
@@ -17,7 +17,6 @@
 	<li>Download apps or PC tools from ModMii Classic's Download Pages.
 	<li>Grab the <a href="https://hb-app.store/wiiu/appstore" target="_blank">WiiU Homebrew App Store</a> from ModMii or the provided link to easily download many other popular apps right from your WiiU!</li>
 	</ul>
-<li>Check out <a href="https://github.com/RiiConnect24/UTag" target="_blank">UTag</a>: a customizable and dynamic gamertag to automatically update your Discord status with what you've been playing on your WiiU.
 <!--
 </ul>
 <br>

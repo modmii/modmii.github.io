@@ -1,7 +1,7 @@
 <!-----------------------vWii Hackmii installer below----------------------------------->
 <br>
-<b>Use the HackMii Installer to install the HBC</b><br>
-<!--<A href="" onClick="popup = window.open('https://www.youtube-nocookie.com/embed/gR4zcvFnfbE?rel=0', 'PopupPage', 'height=360,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/HackMii.gif" border="0"/></a><br>-->
+<font size="5" id="hackmii"><li><a href="#hackmii" class="anchor-link">Use the HackMii Installer to install the HBC</a></li></font><br>
+<!--<A href="" onClick="popup = window.open('https://www.youtube.com/watch?v=gR4zcvFnfbE', 'PopupPage', 'height=300,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/HackMii.gif" border="0"/></a><br>-->
 <i>The HackMii installer will enable you to install the Homebrew Channel.<br>
 The Homebrew Channel allows you to launch Wii\vWii homebrew applications off your SD card or Hard Drive.</i><br>
 <br>
@@ -22,7 +22,7 @@ The Homebrew Channel allows you to launch Wii\vWii homebrew applications off you
 <!--------------------------vWii hackmii installer above-------------------------------->
 
 <!-----------------------nanddumper@IOS NAND steps below----------------------------------->
-<!--vWiiNAND--<font size=5><li>Make a vWii NAND backup</li></font><br>--vWiiNAND-->
+<font size="5" id="backup"><li><a href="#backup" class="anchor-link">Make a vWii NAND backup</a></li></font><br>
 <b>Use nanddumper@IOS to Make a NAND backup</b><br>
 <i>Creating a NAND backup is similar to creating a system restore point in Windows. Should you ever brick your console, restoring a NAND backup is like taking it back in time to before the problem occurred. NAND backups are console specific, so you cannot restore a backup from a different console.</i><br>
 <br>
@@ -38,11 +38,11 @@ The Homebrew Channel allows you to launch Wii\vWii homebrew applications off you
 	<li>Do not power off your console or remove your device.
 	<li>This process takes 4-5 minutes to complete.
 	</ul>
-<li>At this point, or immediately following the completion of this guide, you should remove the device from the console (it is safe to do so while inside the HBC), backup the nand.bin and keys.bin files from /wii/backups/ on your device to your PC, the cloud, or anywhere safe. You might need these in case of emergencies, so don't lose them. Optionally erase them from the device after backing them up to free up space. When done, safely remove your device from your computer and reinsert it into your console and proceed to the next step.
+<li>At this point, or immediately following the completion of this guide, you should remove the device from the console (it is safe to do so while inside the HBC), backup the NAND.bin and keys.bin files from /wii/backups/ on your device to your PC, the cloud, or anywhere safe. You might need these in case of emergencies, so don't lose them. Optionally erase them from the device after backing them up to free up space. When done, safely remove your device from your computer and reinsert it into your console and proceed to the next step.
 </ol>
 
 <br>
-<i>Fun Fact! You can extract the contents of your nand.bin by opening it with ModMii, then save it to a hard drive or SD Card to act as a vWii Emulated NAND (or virtual NAND), allowing you switch between the vWii's real NAND and one or more Emulated NANDs. Emulated NANDs can provide much more storage space than the vWii's internal memory.</i><br>
+<i>Fun Fact! You can extract the contents of your NAND.bin by opening it with ModMii, then save it to a hard drive or SD Card to act as a vWii Emulated NAND (or virtual NAND), allowing you switch between the vWii's real NAND and one or more Emulated NANDs. Emulated NANDs can provide much more storage space than the vWii's internal memory.</i><br>
 <br>
 <!--------------------------nanddumper@IOS NAND steps above-------------------------------->
 

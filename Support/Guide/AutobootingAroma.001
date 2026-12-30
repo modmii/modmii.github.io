@@ -1,6 +1,6 @@
 <!---------------------------Autobooting Aroma Steps below------------------------------>
-<font size="5"><li>Autoboot Aroma (Optional)</li></font><br>
-<!--<A href="" onClick="popup = window.open('https://www.youtube-nocookie.com/embed/ecUTd0Tiim4?rel=0', 'PopupPage', 'height=360,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/Priiloader.gif" border="0"/></a><br>-->
+<font size="5" id="aroma"><li><a href="#aroma" class="anchor-link">Autoboot Aroma (Optional)</a></li></font><br>
+<!--<A href="" onClick="popup = window.open('https://www.youtube.com/watch?v=ecUTd0Tiim4', 'PopupPage', 'height=300,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/Priiloader.gif" border="0"/></a><br>-->
 
 <i>Currently, every time you want to launch Aroma you will have to launch the Health and Safety information app.<br>
 If you wish to automatically launch into Aroma on every boot complete this step.<br>

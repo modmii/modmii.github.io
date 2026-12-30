@@ -1,35 +1,27 @@
 </ul><br>
 
-<font size="5"><b>Wii Backup Manager</b></font><br>
-<i>Wii Backup Manager (WBM) is a Windows program to help transfer Wii games to and from hard drives and SD cards.<br>It can also download game covers, list your games, identify what games are missing between devices, and more.</i><br>
+<font size="5" id="twbm"><a href="#twbm" class="anchor-link"><b>Tiny Wii Backup Manager</b></a></font><br>
+<i>Tiny Wii Backup Manager (TWBM) is a cross-platform application to manage Wii/GameCube games, Wii Homebrew apps, covers and cheats to and from hard drives and SD cards.</i><br>
 <br>
 <ul style=align="left" type="disc">
-<li>You can use this program to manage/transfer your backup copies of Wii Games (.WBFS/.ISO/.CISO).
-<li>It is very simple to use, but a detailed tutorial on using Wii Backup Manager can be found <a href="https://wii.hacks.guide/wii-backups#using-wii-backup-manager" target="_blank">here</a>.
+<li>It is very simple to use, but a detailed tutorial on using TWBM can be found <a href="https://wii.hacks.guide/backups.html?tab=windows#using-tinywiibackupmanager" target="_blank">here</a>.<br>
+<br>
 <li>Wii Game Directory Structure:
 	<ul style=align="left" type="square">
-	<li>Below is a single WBFS example, and a split WBFS example. A WBFS file needs to be split if it is over 4GB and your storage device is formatted as FAT32. During transfer operations WBM can automatically split games and set up the directory structure for you.<br>
+	<li>Below is a single WBFS example, and a split WBFS example. A WBFS file needs to be split if it is over 4GB and your storage device is formatted as FAT32. During transfer operations TWBM will automatically split games and set up the directory structure for you.<br>
 	<br>
 	💾 SD Card or USB Drive<br>
-	┗ 📂wbfs<br>
+	┗ 📂WBFS<br>
 	&nbsp; &nbsp; &nbsp; ┣ 📂<i>GameName [GameID]</i><br>
 	&nbsp; &nbsp; &nbsp; ┃  ┗ 📜<i>GameID</i>.wbfs (for non-split titles)<br>
 	&nbsp; &nbsp; &nbsp; ┗ 📂<i>GameName [GameID]</i><br>
 	&nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp; ┣ 📜<i>GameID</i>.wbfs<br>
 	&nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp; ┗ 📜<i>GameID</i>.wbf1<br>
 	</ul>
-</ul>
 <br>
-
-<font size="5"><b>GameCube Backup Manager</b></font><br>
-<i>GameCube Backup Manager (GCBM) is a Windows program to help transfer GameCube games to and from hard drives and SD cards.<br>The interface is very similar to the popular Wii Backup Manager program making it easy to use.</i><br><br>
-
-<ul style=align="left" type="disc">
-<li>You can use this program to manage/transfer your backup copies of GameCube Games (.ISO/.CISO/.GCM and extracted FST format).
-<li>More detailed usage information on GameCube Backup Manager can be found <a href="https://wii.hacks.guide/gc-backups.html" target="_blank">here</a>.
-<li>Gamecube (Nintendont) Game Directory Structure:
+<li>GameCube (Nintendont) Game Directory Structure:
 	<ul style=align="left" type="square">
-	<li>Below is a single disc game example, and 2-disc game example. Subdirectories are optional for 1-disc games in ISO/GCM and CISO format. During transfer operations GCBM can automatically and correctly set up the directory structure for you.<br>
+	<li>Below is a single disc game example, and 2-disc game example. Subdirectories are optional for 1-disc games in ISO/GCM and CISO format. During transfer operations TWBM will automatically set up the directory structure correctly.<br>
 	<br>
 	💾 SD Card or USB Drive<br>
 	┗ 📂games<br>
@@ -42,7 +34,7 @@
 </ul>
 <br>
 
-<font size="5"><b>NKit Processing App</b></font><br>
+<font size="5" id="nkit"><a href="#nkit" class="anchor-link"><b>NKit Processing App</b></a></font><br>
 <i>NKit is a Nintendo ToolKit that can Recover and Preserve Wii and GameCube disc images.</i><br><br>
 <ul style=align="left" type="disc">
 <li>Practically speaking you will only need this app if you encounter an "NKit.iso" or "NKit.gcz" game backup, which are not supported by WBM or GCBM.
@@ -59,13 +51,13 @@
 	<li>When finished, the converted game will be saved to: ..\NKit\Processed\Wii_MatchFail\
 	</ol>
 	<ul style=align="left" type="square">
-	<li>Click <A href="" onClick="popup = window.open('https://www.youtube-nocookie.com/embed/IrzE23XuFJU?rel=0', 'PopupPage', 'height=360,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank">here</a> for a short video tutorial.
+	<li>Click <A href="" onClick="popup = window.open('https://www.youtube.com/watch?v=IrzE23XuFJU', 'PopupPage', 'height=300,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank">here</a> for a short video tutorial.
 	</ul>
 <br>
 <li>After converting from NKit to ISO, backups can be handled by WBM and GCBM like normal.
 </ul>
 <br>
 
-<font size="5"><b>How to Backup Original Discs</b></font><br>
+<font size="5" id="rip"><a href="#rip" class="anchor-link"><b>How to Backup Original Discs</b></a></font><br>
 
 <i>Ripping <u>original</u> Wii discs cannot be done on a computer without one of the rare disc drives that are capable of doing so (most are LG branded).</i><br><br>

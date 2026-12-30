@@ -1,9 +1,9 @@
 <!--------------------------------------MBR Stuff BELOW----------------------------------->
-<font size="5"><li>Set External Hard Drive Partition Style to MBR (if applicable)</li></font><br>
+<font size="5" id="usbmbr"><li><a href="#usbmbr" class="anchor-link">Set External Hard Drive Partition Style to MBR (if applicable)</a></li></font><br>
 <ul style=align="left" type="disc">
 <li><b>First, plug your hard drive into your PC and check if it's Partition style is already MBR.</b>
 </li>
-<A href="" onClick="popup = window.open('https://www.youtube-nocookie.com/embed/XyTaMT5yhAY?rel=0', 'PopupPage', 'height=360,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/MBR_Check.gif" border="0"/></a><br>
+<A href="" onClick="popup = window.open('https://www.youtube.com/watch?v=XyTaMT5yhAY', 'PopupPage', 'height=300,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/MBR_Check.gif" border="0"/></a><br>
 	<ol type="A">
 	<li>Right-click "This PC" or "My Computer" and select "Manage", a new window will open, on left panel click "Disk Management".
 		<ul style=align="left" type="square">
@@ -44,7 +44,7 @@
 <ol type="A">
 	<li><a href="https://tiny.cc/minitoolfree" target="_blank">Download MiniTool Partition Wizard</a>, install it and start the program.
 	</li>
-<A href="" onClick="popup = window.open('https://www.youtube-nocookie.com/embed/_YY-FKA5GaQ?rel=0', 'PopupPage', 'height=360,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/MiniTool.gif" border="0"/></a><br>
+<A href="" onClick="popup = window.open('https://www.youtube.com/watch?v=_YY-FKA5GaQ', 'PopupPage', 'height=300,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/MiniTool.gif" border="0"/></a><br>
 
 	<li>Within the MiniTool window, right-click the GPT disk you want to convert and choose "Convert GPT Disk to MBR Disk".
 	<li>Click the "Apply" button in the toolbar.
@@ -62,7 +62,7 @@
 <li>Open Disk Management following the same procedure above and locate the disk drive you want to use.
 
 </li>
-<A href="" onClick="popup = window.open('https://www.youtube-nocookie.com/embed/nObWgTrvEMo?rel=0', 'PopupPage', 'height=360,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/MBR_WDM.gif" border="0"/></a><br>
+<A href="" onClick="popup = window.open('https://www.youtube.com/watch?v=nObWgTrvEMo', 'PopupPage', 'height=300,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/MBR_WDM.gif" border="0"/></a><br>
 
 <li>Right-click the partition(s) on the drive (make sure you select the right drive!) and select "Delete Volume" or "Delete Partition" to remove them. Repeat this process for each partition on that disk.
 
@@ -93,7 +93,7 @@
 <b><u>Method 3: DiskPart</u></b><br>
 <ol type="A">
 <li><b>Back up any data on the disk before continuing! This will wipe all data on the disk!</b>
-<!--</li><A href="" onClick="popup = window.open('https://www.youtube-nocookie.com/embed/nObWgTrvEMo?rel=0', 'PopupPage', 'height=360,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/MBR_WDM.gif" border="0"/></a><br>-->
+<!--</li><A href="" onClick="popup = window.open('https://www.youtube.com/watch?v=nObWgTrvEMo', 'PopupPage', 'height=300,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/MBR_WDM.gif" border="0"/></a><br>-->
 <li>Press <kbd>⊞ Win</kbd>+<kbd>R</kbd> and enter "cmd" to open Command Prompt.
 <li>Then type the following commands and press "Enter" after each.
 	<ul style=align="left" type="disc">
@@ -118,7 +118,7 @@
 
 <!--------------------------------------Side Spoiler Buttons----------------------------------->
 
-<font size="5"><li>Partition and Format the External Hard Drive (if applicable)</li></font><br>
+<font size="5" id="usbformat"><li><a href="#usbformat" class="anchor-link">Partition and Format the External Hard Drive (if applicable)</a></li></font><br>
 Choose a format option using the buttons below. FAT32 is generally recommended but you can click other buttons to see pros and cons of each.<br>
 <br>
 <div style>
@@ -137,7 +137,7 @@ Choose a format option using the buttons below. FAT32 is generally recommended b
 Pros:<br>
 <ul style=align="left" type="disc">
 <li>The Wii can access apps, games, covers, media and other files stored on FAT32 without requiring an SD card.
-<li>Compatible with playing Gamecube games.
+<li>Compatible with playing GameCube games.
 <li>Compatible with SNEEK/Nand Emulation.
 </ul>
 Cons:<br>
@@ -149,7 +149,7 @@ Cons:<br>
 <ol type="A">
 <li>First, plug your hard drive into your PC and determine if it needs to be formatted by checking the current Format\File-System of the drive.</li>
 
-<A href="" onClick="popup = window.open('https://www.youtube-nocookie.com/embed/KwoLWwUmswE?rel=0', 'PopupPage', 'height=360,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/format.gif" border="0"/></a><br>
+<A href="" onClick="popup = window.open('https://www.youtube.com/watch?v=KwoLWwUmswE', 'PopupPage', 'height=300,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/format.gif" border="0"/></a><br>
 	<ul style=align="left" type="square">
 	<li>Open "This PC" or "My Computer", right-click the external hard drive you want to use, then select "Properties".
 		<ul style=align="left" type="square">
@@ -164,7 +164,7 @@ Cons:<br>
 	<!--formatwarning<ul style=align="left" type="square">
 	<li>If you need to format the drive that the application is saved to, copy it to a different drive and launch it from there.
 	</ul>formatwarning-->
-<A href="" onClick="popup = window.open('https://www.youtube-nocookie.com/embed/oLA47xjGPVQ?rel=0', 'PopupPage', 'height=360,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/FAT32.gif" border="0"/></a><br>
+<A href="" onClick="popup = window.open('https://www.youtube.com/watch?v=oLA47xjGPVQ', 'PopupPage', 'height=300,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/FAT32.gif" border="0"/></a><br>
 
 <li>Carefully select the correct drive letter corresponding to your external hard drive.
 <li>You may optionally uncheck the "Quick Format" box, then click "Start".
@@ -190,7 +190,7 @@ Pros:<br>
 Cons:<br>
 <ul style=align="left" type="disc">
 <li>The HBC cannot load apps stored on NTFS, so an SD card or modern forwarder channel is required to run USB-Loaders.
-<li>Incompatible with playing Gamecube games.
+<li>Incompatible with playing GameCube games.
 <li>Incompatible with SNEEK/Nand Emulation.
 </ul>
 <br>
@@ -200,7 +200,7 @@ Cons:<br>
 <ol type="A">
 <li>First, plug your hard drive into your PC and determine if it needs to be formatted by checking the current Format\File-System of the drive.
 </li>
-<A href="" onClick="popup = window.open('https://www.youtube-nocookie.com/embed/KwoLWwUmswE?rel=0', 'PopupPage', 'height=360,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/format.gif" border="0"/></a><br>
+<A href="" onClick="popup = window.open('https://www.youtube.com/watch?v=KwoLWwUmswE', 'PopupPage', 'height=300,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/format.gif" border="0"/></a><br>
 	<ul style=align="left" type="square">
 
 	<li>Open "This PC" or "My Computer", right-click the external hard drive you want to use, then select "Properties".
@@ -214,7 +214,7 @@ Cons:<br>
 
 <li>Right-click "My Computer" and select "Manage", a new window will open, on left panel click "Disk Management".
 </li>
-<A href="" onClick="popup = window.open('https://www.youtube-nocookie.com/embed/s_bT5qRJi98?rel=0', 'PopupPage', 'height=360,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/NTFS.gif" border="0"/></a><br>
+<A href="" onClick="popup = window.open('https://www.youtube.com/watch?v=s_bT5qRJi98', 'PopupPage', 'height=300,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/NTFS.gif" border="0"/></a><br>
 <li>Right-click the drive you want to format (make sure you select the right drive!), then select "Format..."
 <li>Select "NTFS" as the File system to use and input a name for the Hard-Drive/Volume.
 <li>You may optionally uncheck the "Perform a quick format" box, then click "OK", then click "OK" again.
@@ -235,7 +235,7 @@ Pros:<br>
 Cons:<br>
 <ul style=align="left" type="disc">
 <li>WBFS can ONLY store Wii Games, so an SD card is generally required to run apps.
-<li>Incompatible with playing Gamecube games.
+<li>Incompatible with playing GameCube games.
 <li>Incompatible with SNEEK/Nand Emulation.
 <li>Windows Explorer cannot open WBFS drives and may prompt you to format it, careful not to do so accidentally.
 	<ul style=align="left" type="square">
@@ -257,7 +257,7 @@ Cons:<br>
 	<li>If you need to format the drive that the application is saved to, copy it to a different drive and launch it from there.
 	</ul>formatwarning-->
 
-<A href="" onClick="popup = window.open('https://www.youtube-nocookie.com/embed/JClxKhiC_18?rel=0', 'PopupPage', 'height=360,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/WBFS.gif" border="0"/></a><br>
+<A href="" onClick="popup = window.open('https://www.youtube.com/watch?v=JClxKhiC_18', 'PopupPage', 'height=300,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/WBFS.gif" border="0"/></a><br>
 
 <li>In the Wii Backup Manager window, click the "Tools" menu and select "Format drives".
 <li>Carefully select the correct drive letter corresponding to your external hard drive.
@@ -290,7 +290,7 @@ Cons:<br>
 Pros:<br>
 <ul style=align="left" type="disc">
 <li>FAT32 partition can be used to launch apps without requiring an SD card.
-<li>FAT32 partition is compatible with playing Gamecube games.
+<li>FAT32 partition is compatible with playing GameCube games.
 <li>FAT32 partition is compatible with SNEEK/Nand Emulation.
 <li>NTFS partition can be used to save files greater than 4GB.
 </ul>
@@ -308,7 +308,7 @@ Cons:<br>
 		<ul style=align="left" type="square">
 		<li>If "This PC" or "My Computer" is not on the desktop it can be accessed using the <kbd>⊞ Win</kbd>+<kbd>E</kbd> keyboard combination.
 		</ul>
-<A href="" onClick="popup = window.open('https://www.youtube-nocookie.com/embed/WgEbG5jH7Fs?rel=0', 'PopupPage', 'height=360,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/FAT32NTFS.gif" border="0"/></a><br>
+<A href="" onClick="popup = window.open('https://www.youtube.com/watch?v=WgEbG5jH7Fs', 'PopupPage', 'height=300,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/FAT32NTFS.gif" border="0"/></a><br>
 <li>Right-click the partition(s) on the drive (make sure you select the right drive!) and select "Delete Volume" or "Delete Partition" to remove them. Repeat this process for each partition on that disk.
 <li>On the lower half menu of the window, locate the unallocated space, right-click it, and select "New Simple Volume..."
 <li>Enter the "volume size" you want your FAT32 partition to be, and click "Next".
@@ -372,7 +372,7 @@ If you were able to format the first partition as FAT32, then you can skip the r
 Pros:<br>
 <ul style=align="left" type="disc">
 <li>FAT32 partition can be used to launch apps without requiring an SD card.
-<li>FAT32 partition is compatible with playing Gamecube games.
+<li>FAT32 partition is compatible with playing GameCube games.
 <li>FAT32 partition is compatible with SNEEK/Nand Emulation.
 <li>WBFS has greater compatibility with hard drives, especially small thumb drives. If loading backups using other formats doesn't work you can try WBFS before getting a new hard drive.
 
@@ -399,7 +399,7 @@ Cons:<br>
 		<li>If "This PC" or "My Computer" is not on the desktop it can be accessed using the <kbd>⊞ Win</kbd>+<kbd>E</kbd> keyboard combination.
 		</ul>
 
-<A href="" onClick="popup = window.open('https://www.youtube-nocookie.com/embed/PfqyvqJIbfc?rel=0', 'PopupPage', 'height=360,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/FAT32WBFS.gif" border="0"/></a><br>
+<A href="" onClick="popup = window.open('https://www.youtube.com/watch?v=PfqyvqJIbfc', 'PopupPage', 'height=300,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/FAT32WBFS.gif" border="0"/></a><br>
 <li>Right-click the partition(s) on the drive (make sure you select the right drive!) and select "Delete Volume" or "Delete Partition" to remove them. Repeat this process for each partition on that disk.		
 <li>On the lower half menu of the window, locate the unallocated space, right-click it, and select "New Simple Volume..."
 <li>Enter the "volume size" you want your FAT32 partition to be, and click "Next".

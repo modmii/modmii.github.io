@@ -71,51 +71,54 @@ if /i "%usbfolder%" EQU "*" del "temp\contents\usb-loader.oscmeta">nul
 if /i "%csminstaller%" EQU "*" del "temp\contents\csm-installer.oscmeta">nul
 if /i "%DumpMii%" EQU "*" del "temp\contents\nanddumper_ios.oscmeta">nul
 if /i "%BlueMii%" EQU "*" del "temp\contents\bluemii.oscmeta">nul
+if /i "%KK%" EQU "*" del "temp\contents\KoreanKii.oscmeta">nul
 
 ::also exclude postloader if toggled as the versions provided by ModMii are better
-if /i "%postLoader%" EQU "*" del "temp\contents\postloader.oscmeta">nul
+if /i "%PL%" EQU "*" del "temp\contents\postloader.oscmeta">nul
 
 :keepcontents
 ::if also doing file cleanup, don't update certain apps from OSCwii
 if /i "%OSCmode%" NEQ "update" goto:skip
 if /i "%clean%" NEQ "B" goto:skip
 if not exist temp\CleanItems.txt goto:skip
-findStr /X /C:"\apps\Priiloader" "temp\CleanItems.txt" >nul
+findStr /R /C:"^\\apps\\Priiloader$" "temp\CleanItems.txt" >nul
 IF NOT ERRORLEVEL 1 if exist "temp\contents\priiloader.oscmeta" del "temp\contents\priiloader.oscmeta">nul
-findStr /X /C:"\apps\LoadPriiloader" "temp\CleanItems.txt" >nul
+findStr /R /C:"^\\apps\\LoadPriiloader$" "temp\CleanItems.txt" >nul
 IF NOT ERRORLEVEL 1 if exist "temp\contents\LoadPriiloader.oscmeta" del "temp\contents\LoadPriiloader.oscmeta">nul
-findStr /X /C:"\apps\homebrew_browser" "temp\CleanItems.txt" >nul
+findStr /R /C:"^\\apps\\homebrew_browser$" "temp\CleanItems.txt" >nul
 IF NOT ERRORLEVEL 1 if exist "temp\contents\homebrew_browser.oscmeta" del "temp\contents\homebrew_browser.oscmeta">nul
-findStr /X /C:"\apps\WiiXplorer" "temp\CleanItems.txt" >nul
+findStr /R /C:"^\\apps\\WiiXplorer$" "temp\CleanItems.txt" >nul
 IF NOT ERRORLEVEL 1 if exist "temp\contents\wiixplorer.oscmeta" del "temp\contents\wiixplorer.oscmeta">nul
-findStr /X /C:"\apps\WiiModLite" "temp\CleanItems.txt" >nul
+findStr /R /C:"^\\apps\\WiiModLite$" "temp\CleanItems.txt" >nul
 IF NOT ERRORLEVEL 1 if exist "temp\contents\WiiModLite.oscmeta" del "temp\contents\WiiModLite.oscmeta">nul
-findStr /X /C:"\apps\MyMenuifyMod" "temp\CleanItems.txt" >nul
+findStr /R /C:"^\\apps\\MyMenuifyMod$" "temp\CleanItems.txt" >nul
 IF NOT ERRORLEVEL 1 if exist "temp\contents\MyMenuifyMod.oscmeta" del "temp\contents\MyMenuifyMod.oscmeta">nul
-findStr /X /C:"\apps\csm-installer" "temp\CleanItems.txt" >nul
+findStr /R /C:"^\\apps\\csm-installer$" "temp\CleanItems.txt" >nul
 IF NOT ERRORLEVEL 1 if exist "temp\contents\csm-installer.oscmeta" del "temp\contents\csm-installer.oscmeta">nul
-findStr /X /C:"\apps\some-yawmm-mod" "temp\CleanItems.txt" >nul
+findStr /R /C:"^\\apps\\some-yawmm-mod$" "temp\CleanItems.txt" >nul
 IF NOT ERRORLEVEL 1 if exist "temp\contents\some-yawmm-mod.oscmeta" del "temp\contents\some-yawmm-mod.oscmeta">nul
-findStr /X /C:"\apps\AnyGlobe_Changer" "temp\CleanItems.txt" >nul
+findStr /R /C:"^\\apps\\AnyGlobe_Changer$" "temp\CleanItems.txt" >nul
 IF NOT ERRORLEVEL 1 if exist "temp\contents\AnyGlobe_Changer.oscmeta" del "temp\contents\AnyGlobe_Changer.oscmeta">nul
-findStr /X /C:"\apps\AnyTitleDeleterMOD" "temp\CleanItems.txt" >nul
+findStr /R /C:"^\\apps\\AnyTitleDeleterMOD$" "temp\CleanItems.txt" >nul
 IF NOT ERRORLEVEL 1 if exist "temp\contents\AnyTitleDeleterMOD.oscmeta" del "temp\contents\AnyTitleDeleterMOD.oscmeta">nul
-findStr /X /C:"\apps\Wii_Mini_Ethernet_Enable" "temp\CleanItems.txt" >nul
+findStr /R /C:"^\\apps\\Wii_Mini_Ethernet_Enable$" "temp\CleanItems.txt" >nul
 IF NOT ERRORLEVEL 1 if exist "temp\contents\Wii_Mini_Ethernet_Enable.oscmeta" del "temp\contents\Wii_Mini_Ethernet_Enable.oscmeta">nul
-findStr /X /C:"\apps\ForecastPatcher" "temp\CleanItems.txt" >nul
+findStr /R /C:"^\\apps\\ForecastPatcher$" "temp\CleanItems.txt" >nul
 IF NOT ERRORLEVEL 1 if exist "temp\contents\ForecastPatcher.oscmeta" del "temp\contents\ForecastPatcher.oscmeta">nul
-findStr /X /C:"\apps\WiiLink-NC-Patcher" "temp\CleanItems.txt" >nul
+findStr /R /C:"^\\apps\\WiiLink-NC-Patcher$" "temp\CleanItems.txt" >nul
 IF NOT ERRORLEVEL 1 if exist "temp\contents\WiiLink-NC-Patcher.oscmeta" del "temp\contents\WiiLink-NC-Patcher.oscmeta">nul
-findStr /X /C:"\apps\wiixplorer-ss" "temp\CleanItems.txt" >nul
+findStr /R /C:"^\\apps\\wiixplorer-ss$" "temp\CleanItems.txt" >nul
 IF NOT ERRORLEVEL 1 if exist "temp\contents\wiixplorer-ss.oscmeta" del "temp\contents\wiixplorer-ss.oscmeta">nul
-findStr /X /C:"\apps\ARCME" "temp\CleanItems.txt" >nul
+findStr /R /C:"^\\apps\\ARCME$" "temp\CleanItems.txt" >nul
 IF NOT ERRORLEVEL 1 if exist "temp\contents\ARCME.oscmeta" del "temp\contents\ARCME.oscmeta">nul
-findStr /X /C:"\apps\yawmME" "temp\CleanItems.txt" >nul
+findStr /R /C:"^\\apps\\yawmME$" "temp\CleanItems.txt" >nul
 IF NOT ERRORLEVEL 1 if exist "temp\contents\yawmME.oscmeta" del "temp\contents\yawmME.oscmeta">nul
-findStr /X /C:"\apps\d2x-cios-installer" "temp\CleanItems.txt" >nul
+findStr /R /C:"^\\apps\\d2x-cios-installer$" "temp\CleanItems.txt" >nul
 IF NOT ERRORLEVEL 1 if exist "temp\contents\d2x-cios-installer.oscmeta" del "temp\contents\d2x-cios-installer.oscmeta">nul
-findStr /X /C:"\apps\d2x-cios-installer-vwii" "temp\CleanItems.txt" >nul
+findStr /R /C:"^\\apps\\d2x-cios-installer-vwii$" "temp\CleanItems.txt" >nul
 IF NOT ERRORLEVEL 1 if exist "temp\contents\d2x-cios-installer-vwii.oscmeta" del "temp\contents\d2x-cios-installer-vwii.oscmeta">nul
+findStr /R /C:"^\\apps\\KoreanKii$" "temp\CleanItems.txt" >nul
+IF NOT ERRORLEVEL 1 if exist "temp\contents\KoreanKii.oscmeta" del "temp\contents\KoreanKii.oscmeta">nul
 :skip
 
 
@@ -251,7 +254,7 @@ if /i "%CurrentAppVersion%" EQU "%LatestVersion%" (goto:UpToDate) else (goto:not
 ::below fixes meta's that have 00 bytes and may make the OHBC 1.1.4 or ModMii crash upon inspecting the meta
 support\sfk replace "%DRIVE%\apps\%CurrentApp%\meta.xml" -binary /00// -yes>nul
 support\sfk filter -quiet "%DRIVE%\apps\%CurrentApp%\meta.xml" -+"/version" -rep _"*<version>"__ -rep _"</version*"__ -rep _"&"__ >temp\version.txt
-set /p CurrentAppVersion= <temp\version.txt
+set /p CurrentAppVersion=<temp\version.txt
 if /i "%CurrentAppVersion:~0,1%" EQU "v" set "CurrentAppVersion=%CurrentAppVersion:~1%"
 if exist temp\version.txt del temp\version.txt>nul
 
@@ -277,7 +280,7 @@ if not exist temp\meta.xml goto:downloadOSC
 ::below fixes meta's that have 00 bytes and may make the OHBC 1.1.4 or ModMii crash upon inspecting the meta
 support\sfk replace "temp\meta.xml" -binary /00// -yes>nul
 support\sfk filter -quiet "temp\meta.xml" -+"/version" -rep _"*<version>"__ -rep _"</version*"__ -rep _"&"__ >temp\version.txt
-set /p LatestVersion= <temp\version.txt
+set /p LatestVersion=<temp\version.txt
 if /i "%LatestVersion:~0,1%" EQU "v" set "LatestVersion=%LatestVersion:~1%"
 
 if exist temp\version.txt del temp\version.txt>nul
@@ -318,11 +321,15 @@ set "CurrentAppVersionZ=%CurrentAppVersion:.=%"
 set "LatestVersionZ=%LatestVersion:.=%"
 
 ::get string length
-(echo "%CurrentAppVersionZ%" & echo.) | findstr /O . | more +1 | (set /P RESULT= & call exit /B %%RESULT%%)
-set /A str1len=%ERRORLEVEL%-5
+for /f %%A in ('support\sfk strlen "%CurrentAppVersionZ%"') do set "str1len=%%A"
+for /f %%A in ('support\sfk strlen "%LatestVersionZ%"') do set "str2len=%%A"
 
-(echo "%LatestVersionZ%" & echo.) | findstr /O . | more +1 | (set /P RESULT= & call exit /B %%RESULT%%)
-set /A str2len=%ERRORLEVEL%-5
+::old method: more & findstr /O fail in wine 11
+::(echo "%CurrentAppVersionZ%" & echo.) | findstr /O . | more +1 | (set /P RESULT= & call exit /B %%RESULT%%)
+::set /A str1len=%ERRORLEVEL%-5
+::(echo "%LatestVersionZ%" & echo.) | findstr /O . | more +1 | (set /P RESULT= & call exit /B %%RESULT%%)
+::set /A str2len=%ERRORLEVEL%-5
+
 
 :checkagain
 if /i %str1len% LSS %str2len% (set /A str1len+=1) & (set "CurrentAppVersionZ=0%CurrentAppVersionZ%")
@@ -383,7 +390,7 @@ support\7za e -aoa "temp\%CurrentApp%.zip" -o"temp" meta.xml -r>nul
 if not exist temp\meta.xml goto:nocached
 support\sfk replace "temp\meta.xml" -binary /00// -yes>nul
 support\sfk filter -quiet "temp\meta.xml" -+"/version" -rep _"*<version>"__ -rep _"</version*"__ -rep _"&"__ >temp\version.txt
-set /p CachedVersion= <temp\version.txt
+set /p CachedVersion=<temp\version.txt
 if /i "%CachedVersion:~0,1%" EQU "v" set "CachedVersion=%CachedVersion:~1%"
 if exist temp\version.txt del temp\version.txt>nul
 if exist temp\meta.xml del temp\meta.xml>nul
@@ -427,11 +434,9 @@ set "CurrentAppVersionZ=%CurrentAppVersion:.=%"
 set "CachedVersionZ=%CachedVersion:.=%"
 
 ::get string length
-(echo "%CurrentAppVersionZ%" & echo.) | findstr /O . | more +1 | (set /P RESULT= & call exit /B %%RESULT%%)
-set /A str1len=%ERRORLEVEL%-5
+for /f %%A in ('support\sfk strlen "%CurrentAppVersionZ%"') do set "str1len=%%A"
+for /f %%A in ('support\sfk strlen "%CachedVersionZ%"') do set "str2len=%%A"
 
-(echo "%CachedVersionZ%" & echo.) | findstr /O . | more +1 | (set /P RESULT= & call exit /B %%RESULT%%)
-set /A str2len=%ERRORLEVEL%-5
 
 :checkagain2
 if /i %str1len% LSS %str2len% (set /A str1len+=1) & (set "CurrentAppVersionZ=0%CurrentAppVersionZ%")
@@ -476,7 +481,7 @@ if not exist temp\meta.xml (set "LatestVersion=%CachedVersion%") & (goto:nocache
 ::below fixes meta's that have 00 bytes and may make the OHBC 1.1.4 or ModMii crash upon inspecting the meta
 support\sfk replace "temp\meta.xml" -binary /00// -yes>nul
 support\sfk filter -quiet "temp\meta.xml" -+"/version" -rep _"*<version>"__ -rep _"</version*"__ -rep _"&"__ >temp\version.txt
-set /p LatestVersion= <temp\version.txt
+set /p LatestVersion=<temp\version.txt
 if /i "%LatestVersion:~0,1%" EQU "v" set "LatestVersion=%LatestVersion:~1%"
 if exist temp\version.txt del temp\version.txt>nul
 if exist temp\meta.xml del temp\meta.xml>nul
@@ -494,7 +499,7 @@ if not "%gxURL%"=="" goto:halfjump
 if exist "temp\gx.json" del "temp\gx.json">nul
 support\wget --no-check-certificate -q -t 3 -O "temp\gx.json" "https://api.github.com/repos/wiidev/usbloadergx/releases/latest"
 support\sfk filter "temp\gx.json" -+"browser_download_url" +filter -spat -le+".zip\x22" -rep _*http_http_ -rep _\x22__ > temp\latest2.json
-set /p gxURL= <"temp\latest2.json"
+set /p gxURL=<"temp\latest2.json"
 if "%gxURL%"=="" set "gxURL=https://hbb1.oscwii.org/api/contents/%CurrentApp%/%CurrentApp%.zip"
 if exist "temp\gx.json" del "temp\gx.json">nul
 if exist "temp\latest2.json" del "temp\latest2.json">nul

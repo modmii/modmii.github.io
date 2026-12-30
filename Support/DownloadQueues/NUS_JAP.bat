@@ -1,4 +1,4 @@
-::ModMii v6.6.4 - Download Queue - Tue 02/21/2023 -  9:09:56.21
+::ModMii v8.1.0
 set AdvNumber=0
 if /i "%GetAdvNumberOnly%" EQU "Y" goto:endofqueue
 ::Queue Settings
@@ -50,9 +50,9 @@ SET IOS59=*
 SET IOS61=*
 SET IOS62=*
 SET IOS80=*
-SET A78=*
-SET A84=*
-SET A94=*
+SET O_4.1J=*
+SET O_4.2J=*
+SET O_4.3J=*
 SET cIOS222[38]-v4=*
 SET cIOS223[37-38]-v4=*
 SET cIOS202[60]-v5.1R=*

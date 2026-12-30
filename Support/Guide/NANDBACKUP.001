@@ -1,9 +1,9 @@
 <!------------------------------Nand backup section below-------------------------->
-<font size="5"><li>Make a NAND backup</li></font><br>
-<A href="" onClick="popup = window.open('https://www.youtube-nocookie.com/embed/dRfaFIxTlTU?rel=0', 'PopupPage', 'height=360,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/NANDBackup.gif" border="0"/></a><br>
+<font size="5" id="backup"><li><a href="#backup" class="anchor-link">Make a NAND backup</a></li></font><br>
+<A href="" onClick="popup = window.open('https://www.youtube.com/watch?v=dRfaFIxTlTU', 'PopupPage', 'height=300,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/NANDBackup.gif" border="0"/></a><br>
 <i>Creating a NAND backup is similar to creating a system restore point in Windows. Should you ever semi-brick your Wii but can still access Bootmii, restoring a NAND backup is like taking your Wii back in time to before the problem occurred. NAND backups are console specific, so you generally cannot restore a backup from a different Wii.<br>
 <br>
-Note that Bootmii requires an SD Card. If you're missing an SD Card or your SD Card reader is broken, skip the Bootmii steps below and instead save <a href="https://hbb1.oscwii.org/api/contents/nanddumper_ios/nanddumper_ios.zip" target="_blank">nanddumper@IOS</a> to your USB Hard Drive (also available on ModMii Classic's Download Page 2) and launch it from the HBC to create a Bootmii compatible nand backup saved to USB:/wii/backups/.</i><br>
+Note that Bootmii requires an SD Card. If you're missing an SD Card or your SD Card reader is broken, skip the Bootmii steps below and instead save <a href="https://hbb1.oscwii.org/api/contents/nanddumper_ios/nanddumper_ios.zip" target="_blank">nanddumper@IOS</a> to your USB Hard Drive (also available on ModMii Classic's Download Page 2) and launch it from the HBC to create a Bootmii compatible NAND backup saved to USB:/wii/backups/.</i><br>
 <br>
 
 <ul style=align="left" type="disc">
@@ -30,7 +30,7 @@ Note that Bootmii requires an SD Card. If you're missing an SD Card or your SD C
 
 <li><b>Press any button on the console</b> to exit the NAND backup screen.
 <li><b>Exit Bootmii and launch the HBC</b> by pressing the <kbd>Power</kbd> button on the Wii console 3 times to advance to the last option (the one with the back arrow), then press the <kbd>Reset</kbd> button to select it. Then press <kbd>Power</kbd> 1 time to advance to the Homebrew Channel, then press the <kbd>Reset</kbd> button to launch it.
-<li>At this point, or immediately following the completion of this guide, you should remove the SD card from the Wii (it is safe to do so while inside the HBC), backup the Bootmii folder, nand.bin, and keys.bin from your SD to a hard drive, the cloud, or anywhere safe. You might need these in case of emergencies, so don't lose them. Optionally erase them from the SD card after backing them up to free up space, or rename the Bootmii folder to avoid autobooting into Bootmii at startup for consoles with Bootmii installed to boot2 (or customize it's bootmii.ini config file using ModMii). When done, safely remove your SD Card from your computer and reinsert it into your Wii and proceed to the next step.
+<li>At this point, or immediately following the completion of this guide, you should remove the SD card from the Wii (it is safe to do so while inside the HBC), backup the Bootmii folder, NAND.bin, and keys.bin from your SD to a hard drive, the cloud, or anywhere safe. You might need these in case of emergencies, so don't lose them. Optionally erase them from the SD card after backing them up to free up space, or rename the Bootmii folder to avoid autobooting into Bootmii at startup for consoles with Bootmii installed to boot2 (or customize it's bootmii.ini config file using ModMii). When done, safely remove your SD Card from your computer and reinsert it into your Wii and proceed to the next step.
 </ol>
 
 <br>
@@ -41,9 +41,9 @@ Note that Bootmii requires an SD Card. If you're missing an SD Card or your SD C
 
 <p style="border:3px; border-style:solid; padding: 1em;">
 
-<i>Fun Fact! If you ever need to restore a NAND backup, you can do so by launching Bootmii with an SD card containing the appropriately named Bootmii folder, nand.bin, and keys.bin, and follow the procedure described above except this time select the option with the red arrow going the other direction.<br>
+<i>Fun Fact! If you ever need to restore a NAND backup, you can do so by launching Bootmii with an SD card containing the appropriately named Bootmii folder, NAND.bin, and keys.bin, and follow the procedure described above except this time select the option with the red arrow going the other direction.<br>
 <br>
-Another Fun Fact! You can extract the contents of your nand.bin by opening it with ModMii or other tools like ShowMiiWads (see ModMii Classic's Download Page 5), then save it to a hard drive or SD Card to act as an Emulated NAND (or virtual NAND), allowing you switch between the Wii's real NAND and one or more Emulated NANDs. Emulated NANDs can provide much more storage space than the Wii's 500MB. ModMii can help generate brand new Emulated NANDs free of any game saves or other settings if you prefer a fresh start. For more help on this, after completing this guide, check out ModMii's SNEEK Installation and EmuNAND features.</i><br>
+Another Fun Fact! You can extract the contents of your NAND.bin by opening it with ModMii or other tools like ShowMiiWads (see ModMii Classic's Download Page 5), then save it to a hard drive or SD Card to act as an Emulated NAND (or virtual NAND), allowing you switch between the Wii's real NAND and one or more Emulated NANDs. Emulated NANDs can provide much more storage space than the Wii's 500MB. ModMii can help generate brand new Emulated NANDs free of any game saves or other settings if you prefer a fresh start. For more help on this, after completing this guide, check out ModMii's SNEEK Installation and EmuNAND features.</i><br>
 
 </p>
 </div></div></div>

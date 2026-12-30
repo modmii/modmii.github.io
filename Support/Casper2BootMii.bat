@@ -6,7 +6,7 @@ pushd "%~dp0"
 cls
 if not exist support cd..
 
-set PATH=%SystemRoot%\system32;%SystemRoot%\system32\wbem;%SystemRoot%;%homedrive%\ModMii\temp
+set PATH=%SystemRoot%\system32;%SystemRoot%\system32\wbem;%SystemRoot%;%systemdrive%\ModMii\temp
 chcp 437>nul
 
 ::remove setting path's with an & symbol and force default

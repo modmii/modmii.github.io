@@ -11,7 +11,7 @@ support\sfk echo [Red]ModMii MultiDrop
 echo.
 echo To interrupt sending dropped files to ModMii, close this window.
 echo.
-echo If you manually close ModMii but want to continue sending dropped files, enter N when asked to terminate batch job
+echo If you manually close ModMii but want to continue sending dropped files, enter N if asked to terminate batch job
 echo.
 ::for /f %%a in (temp\MultiDrop.txt) do (set /a TotalItems+=1)
 
@@ -44,8 +44,11 @@ set command=%*
 set "command=!command:^^=^!"
 set "command=!command:~1,-1!"
 set /a Item=%Item%+1
+
+if /i "%Item%" NEQ "1" if defined WINELOADER (echo Press Any Key to send the next command...) & (pause>nul)
 echo %Item% of %TotalItems%: "!command!"
 start /WAIT ModMii.exe "!command!"
+
 goto:EOF
 :quickskip
 ::setlocal DISABLEDELAYEDEXPANSION

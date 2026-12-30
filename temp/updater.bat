@@ -1,7 +1,7 @@
 ::get info and return to caller UNLESS temp\currentversion.txt is detected, not currentversionInfo.txt
 @echo off
 if not exist Support\ModMii.bat cd..
-set newversion=8.0.6
+set newversion=8.1.0
 set changelogURL=https://modmii.github.io/changelog.html
 set "wabmplast=%wabmp%"
 
@@ -16,7 +16,7 @@ if /i "%debug%" EQU "on" if exist "Updatetemp.bat" copy "Updatetemp.bat" "Update
 
 ::do not change the below from 6.6.3 for the foreseable future, effective 6.6.4 variable will get updated
 if "%currentversion%"=="" set currentversion=6.6.3
-if exist temp\currentversionInfo.txt set /p currentversion= <temp\currentversionInfo.txt
+if exist temp\currentversionInfo.txt set /p currentversion=<temp\currentversionInfo.txt
 if exist temp\skin.txt (set updatermode=skin) else (set updatermode=classic)
 
 ::recommended d2x version check
@@ -152,7 +152,7 @@ if /i "%CurDate:~-4%" NEQ "0401" goto:skip0401
 echo.
 support\sfk echo Easter Egg Cheat Code Hint: [%redtext%]MUSIC
 echo.
-if /i "%updatermode%" NEQ "skin" color A0
+if not defined WINELOADER if /i "%updatermode%" NEQ "skin" color A0
 set "whitetext=0"
 set "backgroundcolor=A"
 set "greentext=Blue"
@@ -172,97 +172,6 @@ if exist "Support\Skins\aluben\settings0401.bat" (copy /y "Support\Skins\aluben\
 :skip0401
 
 
-
-
-::min requirements check
-if %currentversion% GEQ %newversion% goto:continue
-
-if exist "temp\temp.txt" del "temp\temp.txt">nul
-ver>temp\temp.txt
-findStr /I /C:" 8.1" "temp\temp.txt" >nul
-IF NOT ERRORLEVEL 1 (set winver=9) & (goto:continue)
-support\sfk filter -quiet "temp\temp.txt" -rep _*" "__ -rep _"."*__ -write -yes
-support\sfk filter -quiet "temp\temp.txt" -no-empty-lines -no-blank-lines -write -yes
-set /p winver= <temp\temp.txt
-
-::echo %winver%
-
-if not exist "%homedrive%\Program Files (x86)" goto:winwarning
-if /i %winver% GEQ 9 goto:continue
-:winwarning
-
-::if exists it means this msg has been seen already and the user is ready to update to 7.0.3
-
-if exist temp\currentversion.txt (set newversion=7.0.3) & (goto:continue)
-if /i "%updatermode%" EQU "skin" goto:skinWarning
-
-
-
-cls
-echo                                        ModMii                                v%currentversion%
-echo                                       by XFlak
-echo.
-echo.
-echo Unfortunately this PC does not meet ModMii's minimum system requirements.
-echo.
-echo ModMii v8.0.0 and above requires 64-bit Windows 8.1 or higher.
-echo.
-echo You can manually install the latest ModMii but many features will not work.
-echo.
-
-if %currentversion% LSS 7.0.3 goto:tinyskip
-echo Press any key to return to ModMii v%currentversion%...
-pause>nul
-echo.
-echo Ignore any messages indicating your ModMii is up to date...
-echo.
-set "newversion=%currentversion%"
-goto:ReturnToCaller
-:tinyskip
-
-echo Press any key to update ModMii to v7.0.3 which is the last update
-echo that does not require 64-bit Windows 8.1 or higher
-echo.
-pause
-set newversion=7.0.3
-goto:continue
-
-
-:skinWarning
-
-::make cmd window transparent and hidden
-if /i "%ModMiiverbose%" NEQ "on" support\nircmd.exe win trans ititle "ModMiiUpdater" 0
-if /i "%ModMiiverbose%" NEQ "on" support\nircmd.exe win hide ititle "ModMiiUpdater"
-
-
-if exist "Support\Skins\Default\UPDATECHECK.bmp" (set "wabmp=Support\Skins\Default\UPDATECHECK.bmp") else (set wabmp=support\bmp\UPDATECHECK.bmp)
-if exist "Support\Skins\%skin%\UPDATECHECK.bmp" set "wabmp=Support\Skins\%skin%\UPDATECHECK.bmp"
-
-set watext=Unfortunately this PC does not meet ModMii's minimum system requirements.~~ModMii v8.0.0 and above requires 64-bit Windows 8.1 or higher.~~You can manually install the latest ModMii but many features will not work.
-
-if %currentversion% GEQ 7.0.3 set "watext=%watext%~~Click any button to return to ModMiiSkin v%currentversion%"
-
-if %currentversion% LSS 7.0.3 set "watext=%watext%~~Click Cancel to return to ModMiiSkin v%currentversion%, or click Next to update to v7.0.3 which is the last update that does not require 64-bit Windows 8.1 or higher."
-
-set "newversion=%currentversion%"
-
-start support\wizapp PB UPDATE 100
-start support\wizapp PB CLOSE
-
-start /w support\wizapp NOBACK TB
-if not errorlevel 2 goto:not2
-goto:ReturnToCaller
-:not2
-
-if %currentversion% GEQ 7.0.3 goto:ReturnToCaller
-
-set newversion=7.0.3
-::goto:continue
-
-
-:continue
-
-
 if not exist temp\currentversion.txt goto:ReturnToCaller
 
 ::workaround for 8.0.1 & 8.0.2 autoupdate bug (reversal)
@@ -272,7 +181,7 @@ setlocal
 chcp 437>nul
 
 
-set /p currentversion= <temp\currentversion.txt
+set /p currentversion=<temp\currentversion.txt
 
 if exist Support\settings.bat call Support\settings.bat
 IF "%AudioOption%"=="" set AudioOption=on
@@ -288,7 +197,7 @@ set watitle=ModMii Updater
 title ModMiiUpdater
 set UPDATENAME=ModMii
 
-if /i "%updatermode%" EQU "classic" color 1f
+if not defined WINELOADER if /i "%updatermode%" EQU "classic" color 1f
 
 
 

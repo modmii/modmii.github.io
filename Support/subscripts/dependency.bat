@@ -3,11 +3,11 @@ set dependency=
 if "%~1"=="" goto:fin
 
 if /i "%~1" NEQ "wit" goto:skip
-if exist "%homedrive%\Program Files (x86)" (set "wit=temp\wit64\bin\wit.exe") else (set "wit=temp\wit32\bin\wit.exe")
+if exist "%systemdrive%\Program Files (x86)" (set "wit=temp\wit64\bin\wit.exe") else (set "wit=temp\wit32\bin\wit.exe")
 if exist "%wit%" goto:fin
 echo.
 echo Downloading wit...
-if exist "%homedrive%\Program Files (x86)" (set witver=wit-v3.05a-r8638-cygwin64) else (set witver=wit-v3.05a-r8638-cygwin32)
+if exist "%systemdrive%\Program Files (x86)" (set witver=wit-v3.05a-r8638-cygwin64) else (set witver=wit-v3.05a-r8638-cygwin32)
 support\wget --no-check-certificate -q --show-progress -t 3 -O "temp\%witver%.zip" "https://wit.wiimm.de/download/%witver%.zip"
 
 ::delete if file is empty (if empty)
@@ -19,19 +19,26 @@ del "temp\%witver%.zip">nul
 
 if not exist "temp\%witver%\" (set dependency=F) & (goto:fin)
 
-if exist "%homedrive%\Program Files (x86)" move /y "temp\%witver%" "temp\wit64">nul
-if not exist "%homedrive%\Program Files (x86)" move /y "temp\%witver%" "temp\wit32">nul
+if exist "%systemdrive%\Program Files (x86)" move /y "temp\%witver%" "temp\wit64">nul
+if not exist "%systemdrive%\Program Files (x86)" move /y "temp\%witver%" "temp\wit32">nul
 
 if not exist %wit% (set dependency=F) & (goto:fin)
-if exist "%homedrive%\Program Files (x86)" (echo %witver% >temp\wit64\witver.txt) else (echo %witver% >temp\wit32\witver.txt)
+if exist "%systemdrive%\Program Files (x86)" (echo %witver% >temp\wit64\witver.txt) else (echo %witver% >temp\wit32\witver.txt)
 goto:fin
 :skip
 
 
 if /i "%~1" NEQ "ODB" goto:skip
-if exist temp\OpenDolBoot.exe goto:fin
+if not exist temp\OpenDolBoot.exe goto:getODB
+::check for outdated versions and redownload if needed, md5 below is for v0.4, older versions would never have been downloaded by ModMii
+echo ,74d07320464bcbc314996148874cd190,>temp\md5.txt
+::if\when ODB v0.5 gets deprecated replace the above line with the one below
+::echo ,74d07320464bcbc314996148874cd190,8c601701a928649c51943d2a57625253,>temp\md5.txt
+for /f "tokens=1" %%A in ('support\sfk md5 "temp\OpenDolBoot.exe"') do findstr /i ",%%A,"  "temp\md5.txt" >nul || goto:fin
+:getODB
 echo.
-echo Downloading OpenDolBoot...
+if not exist temp\OpenDolBoot.exe echo Downloading OpenDolBoot...
+if exist temp\OpenDolBoot.exe echo Updating OpenDolBoot...
 support\wget --no-check-certificate -q --show-progress -t 3 -O "temp\OpenDolBoot.zip" "https://wiibrew.org/w/images/3/37/OpenDolBoot.zip"
 if exist temp\OpenDolBoot.zip support\7za e -aoa "temp\OpenDolBoot.zip" -o"temp" OpenDolBoot.exe -r >nul
 if exist temp\OpenDolBoot.zip del temp\OpenDolBoot.zip>nul
@@ -68,7 +75,7 @@ if /i "%~1" NEQ "UnRAR" goto:skip
 if exist temp\UnRAR.exe goto:fin
 echo.
 echo Downloading UnRAR...
-support\wget --no-check-certificate -q --show-progress -t 3 -O "temp\UnRAR.exe" "https://netix.dl.sourceforge.net/project/menuui/UnRAR.exe?viasf=1"
+support\wget --no-check-certificate -q --show-progress -t 3 -O "temp\UnRAR.exe" "https://sourceforge.net/projects/menuui/files/latest/download"
 
 ::delete if file is empty (if empty)
 >nul findstr "^" "temp\UnRAR.exe" || del "temp\UnRAR.exe"
@@ -90,8 +97,8 @@ goto:fin
 
 if /i "%~1" NEQ "wiiload" goto:skip
 if not exist temp\wiiload.exe goto:force
-if exist "%homedrive%\Program Files (x86)" if exist temp\wiiload_x32.exe goto:fin
-if not exist "%homedrive%\Program Files (x86)" if exist temp\wiiload_x64.exe goto:fin
+if exist "%systemdrive%\Program Files (x86)" if exist temp\wiiload_x32.exe goto:fin
+if not exist "%systemdrive%\Program Files (x86)" if exist temp\wiiload_x64.exe goto:fin
 :force
 echo.
 echo Downloading wiiload v0.5.3-1...
@@ -100,7 +107,7 @@ if not exist temp\wiiload_0.5.3-1.zip support\wget --no-check-certificate -q --s
 if exist temp\wiiload_0.5.3-1.zip support\7za e -aoa temp\wiiload_0.5.3-1.zip -o"temp" *.* -r >nul
 if exist temp\wiiload_0.5.3-1.zip del temp\wiiload_0.5.3-1.zip>nul
 if not exist temp\wiiload_x32.exe (set dependency=F) & (goto:fin)
-if not exist "%homedrive%\Program Files (x86)" (move /y temp\wiiload.exe temp\wiiload_x64.exe>nul) & (move /y temp\wiiload_x32.exe temp\wiiload.exe>nul)
+if not exist "%systemdrive%\Program Files (x86)" (move /y temp\wiiload.exe temp\wiiload_x64.exe>nul) & (move /y temp\wiiload_x32.exe temp\wiiload.exe>nul)
 if not exist temp\wiiload.exe set dependency=F
 goto:fin
 :skip
@@ -130,21 +137,14 @@ goto:fin
 :skip
 
 
-if /i "%~1" NEQ "nand-tools" goto:skip
-::if not exist temp\nand-tools\nand-aes-dump.exe goto:DL
-if not exist temp\nand-tools\NAND-bin2raw.exe goto:DL
-if exist temp\nand-tools\zestig.exe goto:fin
-:DL
+if /i "%~1" NEQ "wii-tools" goto:skip
+if exist temp\zestig.exe goto:fin
 echo.
-echo Downloading nand-tools...
-support\wget --no-check-certificate -q --show-progress -t 3 -O "temp\nand-tools.zip" "https://raw.githubusercontent.com/modmii/modmii.github.io/master/temp/nand-tools.zip"
-if exist temp\nand-tools.zip support\7za x -aoa "temp\nand-tools.zip" -o"temp\nand-tools" -r >nul
-if exist temp\nand-tools.zip del temp\nand-tools.zip>nul
-
-::if not exist temp\nand-tools\nand-aes-dump.exe set dependency=F
-if not exist temp\nand-tools\NAND-bin2raw.exe set dependency=F
-if not exist temp\nand-tools\zestig.exe set dependency=F
-
+echo Downloading wii-tools...
+support\wget --no-check-certificate -q --show-progress -t 3 -O "temp\wii-tools-windows.zip" "https://github.com/modmii/wii-tools/releases/latest/download/wii-tools-windows.zip"
+if exist temp\wii-tools-windows.zip support\7za x -aoa "temp\wii-tools-windows.zip" "zestig.exe" -o"temp" -r >nul
+if exist temp\wii-tools-windows.zip del temp\wii-tools-windows.zip>nul
+if not exist temp\zestig.exe set dependency=F
 goto:fin
 :skip
 
@@ -260,87 +260,6 @@ if not exist temp\optional_spinning_outline_.mym set dependency=F
 if not exist temp\optional_fast_spinning_outline.mym set dependency=F
 goto:fin
 :skip
-
-
-
-
-
-if /i "%~1" NEQ "themewii" goto:skip
-set FrameworkAttempt=0
-if not exist temp\themewii\themewii.exe goto:downloadit
-if not exist temp\themewii\ASH.exe goto:downloadit
-goto:framework45
-:downloadit
-echo.
-echo Downloading themewii.exe (.NET Framework 4.5 version)...
-
-support\wget --no-check-certificate -q --show-progress -t 3 -O "temp\themewii_dotnet45.zip" "https://raw.githubusercontent.com/modmii/modmii.github.io/master/temp/themewii_dotnet45.zip"
-
-::delete if file is empty (if empty)
->nul findstr "^" "temp\themewii_dotnet45.zip" || del "temp\themewii_dotnet45.zip"
-if not exist "temp\themewii_dotnet45.zip" (set dependency=F) & (goto:fin)
-
-if not exist temp\themewii\ mkdir temp\themewii
-
-support\7za x -aoa "temp\themewii_dotnet45.zip" -o"temp\themewii" -r >nul
-del "temp\themewii_dotnet45.zip">nul
-
-if not exist temp\themewii\themewii.exe (set dependency=F) & (goto:fin)
-if not exist temp\themewii\ASH.exe (set dependency=F) & (goto:fin)
-
-:framework45
-::confirm net framework 4.5 or above installed
-if exist "temp\4.reg" del "temp\4.reg">nul
-START /MIN /WAIT REG EXPORT "HKLM\Software\Microsoft\NET Framework Setup\NDP\v4\Full" "temp\4.reg" /Y
-if not exist "temp\4.reg" goto:NETFRAMEWORK4
-
-cmd /a /c type "temp\4.reg">"temp\4.reg.txt"
-support\sfk filter -quiet -spat -nocheck "temp\4.reg.txt" -inc "[HKEY_LOCAL_MACHINE\Software\Microsoft\NET Framework Setup\NDP\v4\Full]" to "\x22Version\x22=\x22" -+"\x22Version\x22=\x22" -rep _*=__ -rep _\x22__ -write -yes
-set FrameworkVer=
-set /p FrameworkVer= <"temp\4.reg.txt"
-set FrameworkVer=%FrameworkVer:~0,3%
-
-del "temp\4.reg">nul
-if exist "temp\4.reg.txt" del "temp\4.reg.txt">nul
-
-if %FrameworkVer% GEQ 4.5 goto:fin
-
-
-
-:NETFRAMEWORK4
-if /i "%FrameworkAttempt%" EQU "3" goto:GiveUpOnFramework4
-SET /a FrameworkAttempt=%FrameworkAttempt%+1
-if exist "temp\dotNetFx45_Full_setup.exe" goto:semiskip
-echo.
-echo Downloading .NET Framework 4.5 Installer
-support\wget --no-check-certificate -q --show-progress -t 3 -O "temp\dotNetFx45_Full_setup.exe" "https://download.microsoft.com/download/B/A/4/BA4A7E71-2906-4B2D-A0E1-80CF16844F5F/dotNetFx45_Full_setup.exe"
-
-::delete if file is empty (if empty)
->nul findstr "^" "temp\dotNetFx45_Full_setup.exe" || del "temp\dotNetFx45_Full_setup.exe"
-if exist "temp\dotNetFx45_Full_setup.exe" goto:semiskip
-
-goto:NETFRAMEWORK4
-:semiskip
-echo Launching installer and waiting for installation to finish...
-echo.
-start /wait temp\dotNetFx45_Full_setup.exe
-
-del "temp\dotNetFx45_Full_setup.exe">nul
-
-::check again
-goto:framework45
-
-
-:GiveUpOnFramework4
-set dependency=F
-echo.
-echo .NET Framework 4.5 Installation Failed Multiple Times
-echo.
-echo ModMii's theme building method will not work properly without .NET Framework 4.5-4.8.1
-echo.
-goto:fin2
-:skip
-
 
 
 

@@ -1,7 +1,8 @@
 <br>
 <!---------------------------ANY REGION CHANGER SECTION BELOW------------------------------>
-<font size="5"><li>Optional: Add the Korean Key</li></font><br>
-<A href="" onClick="popup = window.open('https://www.youtube-nocookie.com/embed/03xX0WAb4lo?rel=0', 'PopupPage', 'height=360,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/KKadd.gif" border="0"/></a><br>
+<font size="5" id="kkey"><li><a href="#kkey" class="anchor-link">Optional: Add the Korean Key</a></li></font><br>
+
+<A href="" onClick="popup = window.open('https://www.youtube.com/watch?v=03xX0WAb4lo', 'PopupPage', 'height=300,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/KKadd.gif" border="0"/></a><br>
 <i>With KoreanKii, you can add or remove the Korean key from your SEEPROM. This eliminates the need for patching IOS60 into system menu IOS slots if you have a region changed Korean Wii. This program comes with no warranty. You, and you alone are responsible if this damages your Wii in any way. Nothing, not even Bootmii installed to boot2, will save your Wii if this corrupts your SEEPROM.<br>
 <br>
 The Korean Key is required to play Korean games from the disc channel, although there are some other ways to accomplish the same thing, a stock Korean Wii would have the Korean Key so perhaps you want to install it for a more complete region change.<br></i>

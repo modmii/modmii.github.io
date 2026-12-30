@@ -1,9 +1,8 @@
 <!---------------------------Payload-Loader Steps below------------------------------>
 
 <font size="5"><li>Install Payload-Loader</li></font><br><i>Installing the Payload-Loader will let you access Aroma just by running the Health and Safety Information app.</i><br><br>
-
-<b>Browser Exploit to launch Environment Loader & Aroma</b><br>
-<!--<A href="" onClick="popup = window.open('https://www.youtube-nocookie.com/embed/ecUTd0Tiim4?rel=0', 'PopupPage', 'height=360,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/Priiloader.gif" border="0"/></a><br>-->
+<font id="browserexploit"><a href="#browserexploit" class="anchor-link"><b>Browser Exploit to launch Environment Loader & Aroma</b></a></font><br>
+<!--<A href="" onClick="popup = window.open('https://www.youtube.com/watch?v=ecUTd0Tiim4', 'PopupPage', 'height=300,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/Priiloader.gif" border="0"/></a><br>-->
 Requirements: an internet connection on your WiiU and an SD card.<br>
 <br>
 <i>An environment is a collection of "setup modules", which will be run in a certain order when launched. Examples of WiiU environments are Aroma and Tiramisu. Setup modules are small pieces of homebrew/code that are executed once to set up an environment.</i><br>
@@ -32,9 +31,7 @@ Requirements: an internet connection on your WiiU and an SD card.<br>
 <br>
 
 
-
-
-<b>Payload-Loader Installer Steps</b>
+<font id="payload"><a href="#payload" class="anchor-link"><b>Payload-Loader Installer Steps</b></a></font>
 <ol type="A">
 <li>Launch the newly appeared <kbd>Payload-Loader Installer</kbd> channel from the WiiU Menu.
 <li>Press the <kbd>A</kbd> button to check if you can install the Payload-Loader.
@@ -68,7 +65,7 @@ Requirements: an internet connection on your WiiU and an SD card.<br>
 To complete these steps, first confirm Aroma, Environment Loader and Payload-Loader Installer are still saved to your WiiU's SD Card. If missing, get them from ModMii or from <a href="https://aroma.foryour.cafe/" target="_blank">aroma.foryour.cafe</a> and <a href="https://github.com/wiiu-env/PayloadLoaderInstaller/releases" target="_blank">github</a>.<br>
 <br>
 
-<u><b>Uninstall Payload-Loader</b></u><br>
+<font id="uninstallpayload"><a href="#uninstallpayload" class="anchor-link"><u><b>Uninstall Payload-Loader</b></u></a></font><br>
 <ol type="A">
 <li>If not autobooting into Aroma, launch it via the <kbd>Health & Safety Application</kbd>.
 <li>Launch the <kbd>Payload-Loader Installer</kbd> from the WiiU Menu.

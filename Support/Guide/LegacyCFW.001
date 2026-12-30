@@ -1,5 +1,5 @@
 <!---------------------------Before Starting LegacyCFW below------------------------------>
-<font size="5"><li>Before Starting</li></font><br>
+<font size="5" id="before"><li><a href="#before" class="anchor-link">Before Starting</a></li></font><br>
 
 If you have an existing legacy Custom Firmware (CFW) setup, uninstall it before proceeding. Choose which legacy CFW to uninstall using the buttons below.<br>
 

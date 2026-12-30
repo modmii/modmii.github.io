@@ -1,0 +1,17 @@
+<div id="Contentbomb" class="ExploitTab">
+<b>Contentbomb</b><br>
+<A href="" onClick="popup = window.open('https://www.youtube.com/watch?v=iCwaPCUy8KM', 'PopupPage', 'height=300,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/Contentbomb.gif" border="0"/></a><br>
+<i>Contentbomb is a neat exploit developed by Layle. More information for those interested can be found in the <a href="https://layle.me/posts/contentbomb" target="_blank">Original Post</a>, <a href="https://layle.me/posts/contentbomb-update" target="_blank">Update Post</a> and <a href="https://github.com/ioncodes/wii-exploits" target="_blank">GitHub</a>.</i><br>
+Requirements: <=2GB SD Card; larger SDHC and SDXC also work if on System Menu 4.0 or higher. Works on all Wii & vWii System Menu versions. Can launch both DOLs and ELFs.<br>
+<br>
+<ul style=align="left" type="disc">
+<li>Run Contentbomb by going to <kbd>Wii Options</kbd>, <kbd>Data Management</kbd>, <kbd>Channels</kbd>, then select the <kbd>SD Card</kbd> tab.
+	<ul style=align="left" type="square">
+	<li>IMPORTANT: If you do not see at least two Contentbomb channels, flip the page to the right until you do.
+	</ul>
+<li>Trigger the exploit by selecting the <kbd>Back</kbd> button.
+<li>Choose <kbd>Yes</kbd> when asked to Run Contentbomb.
+	<ul style=align="left" type="square">
+	<li>To prevent Contentbomb from popping up when accessing the SD Card Menu, you can remove it from your SD card after following this guide using ModMii's File Checkup feature or by manually deleting the A000, A001 & A002 folders where Contentbomb is saved (SD:\private\wii\title).
+	</ul>
+</ul>

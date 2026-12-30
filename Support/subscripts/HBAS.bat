@@ -73,7 +73,15 @@ support\sfk filter -spat -quiet "temp\repo.json" -+"\x22name\x22: \x22" -rep _"*
 ::support\sfk filter -spat -quiet "temp\repo.summary" -+"\x22: [" -rep _"\x22: [*"_?_ -rep _"*\x22"_?_ >temp\HBASname.txt
 
 ::preserve numbered order, useful later
-findstr /N . temp\HBASname.txt>temp\HBASnameNumbered.txt
+::findstr /N . temp\HBASname.txt>temp\HBASnameNumbered.txt
+
+::FINDSTR /N doesn't work in wine
+set /a n=0
+(for /f "usebackq delims=" %%A in ("temp\HBASname.txt") do (
+    set /a n+=1
+    call echo %%n%%:%%A
+)) > temp\HBASnameNumbered.txt
+
 
 ::sort, cuz why not
 sort temp\HBASname.txt /o temp\HBASname.txt
@@ -107,7 +115,7 @@ set CurrentApp=
 if /i "%Bloopair%" EQU "*" support\sfk filter -spat -quiet "temp\HBASname.txt" -le!"\x3fBloopair-Tiramisu\x3f" -write -yes
 if /i "%AccountSwap%" EQU "*" support\sfk filter -spat -quiet "temp\HBASname.txt" -le!"\x3fWii-U-Account-Swap\x3f" -write -yes
 if /i "%appstore%" EQU "*" support\sfk filter -spat -quiet "temp\HBASname.txt" -le!"\x3fappstore\x3f" -write -yes
-if /i "%SaveMiiModWUTPort%" EQU "*" support\sfk filter -spat -quiet "temp\HBASname.txt" -le!"\x3fSaveMiiModWUTPort\x3f" -write -yes
+if /i "%SaveMiiModWUTPort%" EQU "*" support\sfk filter -spat -quiet "temp\HBASname.txt" -le!"\x3fSaveMiiProcessMod\x3f" -write -yes
 if /i "%CompatTitleInstaller%" EQU "*" support\sfk filter -spat -quiet "temp\HBASname.txt" -le!"\x3fCompatTitleInstaller\x3f" -write -yes
 if /i "%Screenshot_WUPS%" EQU "*" support\sfk filter -spat -quiet "temp\HBASname.txt" -le!"\x3fScreenshot_WUPS\x3f" -write -yes
 if /i "%evWii%" EQU "*" support\sfk filter -spat -quiet "temp\HBASname.txt" -le!"\x3fevWii\x3f" -write -yes
@@ -117,6 +125,7 @@ if /i "%WiiVCLaunch%" EQU "*" support\sfk filter -spat -quiet "temp\HBASname.txt
 if /i "%WiiUIdent%" EQU "*" support\sfk filter -spat -quiet "temp\HBASname.txt" -le!"\x3fWiiUIdent\x3f" -write -yes
 if /i "%Inkay%" EQU "*" support\sfk filter -spat -quiet "temp\HBASname.txt" -le!"\x3fInkay\x3f" -write -yes
 if /i "%GiveMiiYouTube%" EQU "*" support\sfk filter -spat -quiet "temp\HBASname.txt" -le!"\x3fGiveMiiYouTube\x3f" -write -yes
+if /i "%Tiramisu%" EQU "*" support\sfk filter -spat -quiet "temp\HBASname.txt" -le!"\x3fhomebrew_launcher\x3f" -write -yes
 
 :keepcontents
 ::if also doing file cleanup, don't update certain apps from HBAS
@@ -124,25 +133,25 @@ if /i "%HBASmode%" NEQ "update" goto:skip
 if /i "%clean%" NEQ "B" goto:skip
 if not exist temp\CleanItems.txt goto:skip
 
-findStr /X /C:"\wiiu\apps\UFDiine" "temp\CleanItems.txt" >nul
+findStr /R /C:"^\\wiiu\\apps\\UFDiine$" "temp\CleanItems.txt" >nul
 IF NOT ERRORLEVEL 1 support\sfk filter -spat -quiet "temp\HBASname.txt" -le!"\x3fUFDiine-wuhb\x3f" -write -yes
-findStr /X /C:"\wiiu\apps\wim" "temp\CleanItems.txt" >nul
+findStr /R /C:"^\\wiiu\\apps\\wim$" "temp\CleanItems.txt" >nul
 IF NOT ERRORLEVEL 1 support\sfk filter -spat -quiet "temp\HBASname.txt" -le!"\x3fwim\x3f" -write -yes
-findStr /X /C:"\wiiu\apps\Wii-U-Account-Swap" "temp\CleanItems.txt" >nul
+findStr /R /C:"^\\wiiu\\apps\\Wii-U-Account-Swap$" "temp\CleanItems.txt" >nul
 IF NOT ERRORLEVEL 1 support\sfk filter -spat -quiet "temp\HBASname.txt" -le!"\x3fWii-U-Account-Swap\x3f" -write -yes
-findStr /X /C:"\wiiu\apps\compat_installer" "temp\CleanItems.txt" >nul
+findStr /R /C:"^\\wiiu\\apps\\compat_installer$" "temp\CleanItems.txt" >nul
 IF NOT ERRORLEVEL 1 support\sfk filter -spat -quiet "temp\HBASname.txt" -le!"\x3fCompatTitleInstaller\x3f" -write -yes
-findStr /X /C:"\wiiu\apps\vwii-compat-installer" "temp\CleanItems.txt" >nul
+findStr /R /C:"^\\wiiu\\apps\\vwii-compat-installer$" "temp\CleanItems.txt" >nul
 IF NOT ERRORLEVEL 1 support\sfk filter -spat -quiet "temp\HBASname.txt" -le!"\x3fvwii-compat-installer\x3f" -write -yes
-findStr /X /C:"\wiiu\apps\wupymod" "temp\CleanItems.txt" >nul
+findStr /R /C:"^\\wiiu\\apps\\wupymod$" "temp\CleanItems.txt" >nul
 IF NOT ERRORLEVEL 1 support\sfk filter -spat -quiet "temp\HBASname.txt" -le!"\x3fwupymod\x3f" -write -yes
-findStr /X /C:"\wiiu\apps\wup_installer_gx2_mod" "temp\CleanItems.txt" >nul
+findStr /R /C:"^\\wiiu\\apps\\wup_installer_gx2_mod$" "temp\CleanItems.txt" >nul
 IF NOT ERRORLEVEL 1 support\sfk filter -spat -quiet "temp\HBASname.txt" -le!"\x3fwup_installer_gx2_mod\x3f" -write -yes
-findStr /X /C:"\wiiu\apps\wup_installer_gx2" "temp\CleanItems.txt" >nul
+findStr /R /C:"^\\wiiu\\apps\\wup_installer_gx2$" "temp\CleanItems.txt" >nul
 IF NOT ERRORLEVEL 1 support\sfk filter -spat -quiet "temp\HBASname.txt" -le!"\x3fwup_installer_gx2_wuhb\x3f" -write -yes
-findStr /X /C:"\wiiu\apps\wup_installer_gx2" "temp\CleanItems.txt" >nul
+findStr /R /C:"^\\wiiu\\apps\\wup_installer_gx2$" "temp\CleanItems.txt" >nul
 IF NOT ERRORLEVEL 1 support\sfk filter -spat -quiet "temp\HBASname.txt" -le!"\x3fwup_installer_gx2\x3f" -write -yes
-findStr /X /C:"\wiiu\apps\wupinstaller" "temp\CleanItems.txt" >nul
+findStr /R /C:"^\\wiiu\\apps\\wupinstaller$" "temp\CleanItems.txt" >nul
 IF NOT ERRORLEVEL 1 support\sfk filter -spat -quiet "temp\HBASname.txt" -le!"\x3fwupinstaller\x3f" -write -yes
 :skip
 
@@ -176,7 +185,7 @@ if exist temp\temp.txt del temp\temp.txt>nul
 set WiiUpriorNum=
 findStr /I /C:"?%WiiUappName%?" "temp\HBASnameNumbered.txt">temp\temp.txt
 support\sfk filter -quiet "temp\temp.txt" -rep _":?*"__ -write -yes
-set /p WiiUpriorNum= <temp\temp.txt
+set /p WiiUpriorNum=<temp\temp.txt
 set /a WiiUpriorNum=%WiiUpriorNum%-1
 ::echo WiiUpriorNum: %WiiUpriorNum%
 if exist temp\temp.txt del temp\temp.txt>nul
@@ -184,10 +193,10 @@ if exist temp\temp.txt del temp\temp.txt>nul
 
 if /i "%WiiUpriorNum%" EQU "0" (set PriorWiiUappName=) & (goto:skip)
 
-findStr /I /B /C:"%WiiUpriorNum%:" "temp\HBASnameNumbered.txt">temp\temp.txt
+findStr /I /R /C:"^%WiiUpriorNum%:" "temp\HBASnameNumbered.txt">temp\temp.txt
 support\sfk filter -quiet "temp\temp.txt" -rep _"*:?"__ -write -yes
 
-set /p PriorWiiUappName= <temp\temp.txt
+set /p PriorWiiUappName=<temp\temp.txt
 set "PriorWiiUappName=%PriorWiiUappName:~0,-1%"
 ::echo PriorWiiUappName: %PriorWiiUappName%
 if exist temp\temp.txt del temp\temp.txt>nul
@@ -196,8 +205,8 @@ if exist temp\temp.txt del temp\temp.txt>nul
 
 
 
-if "%PriorWiiUappName%"=="" support\sfk filter -spat -quiet "temp\repo.json" -cut "*" to "\x22packages\x22: [" +filter -cut- "*" to "{" +filter -cut- "*}," to "*" -rep _"*},*"_"}"_ -rep _"*{"_"{"_ -lsrep _"          "__ >temp\HBASinfo.json
-if not "%PriorWiiUappName%"=="" support\sfk filter -spat -quiet "temp\repo.json" -cut "*" to "\x22name\x22: \x22%PriorWiiUappName%\x22," +filter -cut- "*" to "{" +filter -cut- "*}," to "*" -rep _"*},*"_"}"_ -rep _"*{"_"{"_ -lsrep _"          "__ >temp\HBASinfo.json
+if "%PriorWiiUappName%"=="" support\sfk filter -spat -quiet "temp\repo.json" -cut "*" to "\x22packages\x22: [" +filter -cut- "*" to " {" +filter -cut- "*}," to "*" -rep _"*},*"_"}"_ -rep _"*{"_"{"_ -lsrep _"          "__ >temp\HBASinfo.json
+if not "%PriorWiiUappName%"=="" support\sfk filter -spat -quiet "temp\repo.json" -cut "*" to "\x22name\x22: \x22%PriorWiiUappName%\x22," +filter -cut- "*" to " {" +filter -cut- "*}," to "*" -rep _"*},*"_"}"_ -rep _"*{"_"{"_ -lsrep _"          "__ >temp\HBASinfo.json
 
 
 
@@ -208,11 +217,11 @@ IF ERRORLEVEL 1 goto:skipmeta
 ::get meta path
 
 support\sfk filter -quiet "temp\HBASmanifest.install" -+"meta.xml" -rep _"*: "__ -rep _/_\_ >temp\temp.txt
-set /p file2check= <temp\temp.txt
+set /p file2check=<temp\temp.txt
 ::echo %file2check%
 
 support\sfk filter -quiet -spat "temp\temp.txt" -rep _"\meta.xml*"__ -rep _"*\x5c"__ -write -yes
-set /p CurrentApp= <temp\temp.txt
+set /p CurrentApp=<temp\temp.txt
 
 
 if exist temp\temp.txt del temp\temp.txt >nul
@@ -256,7 +265,7 @@ support\sfk filter -spat -quiet "temp\HBASinfo.json" -ls+"*\x22binary\x22: \x22"
 ::skip if empty
 >nul findstr "^" "temp\temp.txt" || goto:skipthis
 
-set /p file2check= <temp\temp.txt
+set /p file2check=<temp\temp.txt
 if /i "%file2check:~0,1%" EQU "/" set "file2check=%file2check:~1%"
 ::echo %file2check%
 
@@ -264,7 +273,7 @@ if /i "%file2check%" NEQ "none" goto:SkipFile2Check
 :skipthis
 
 support\sfk filter -spat -quiet "temp\HBASmanifest.install" -!".png\x22" -!"wiiu/themes/THIS IS WHERE THE THEMES GO" -rep _"*: "__ >temp\temp.txt
-set /p file2check= <temp\temp.txt
+set /p file2check=<temp\temp.txt
 ::echo %file2check%
 
 :SkipFile2Check
@@ -323,6 +332,7 @@ goto:EOF
 
 
 :CompareMetas
+
 if /i "%HBASmode%" EQU "list" echo    App Detected, checking for updates...
 
 if exist temp\7zalog.txt del temp\7zalog.txt>nul
@@ -350,16 +360,16 @@ set filedate=%filedate:~3,3%%filedate:~0,3%%filedate:~6,4%
 cd /d "%ModMiiDir%"
 
 :skip
+
 if /i "%AUSKIP%" EQU "ON" goto:downloadHBAS
 goto:GetLatestVersion
-
 
 :checkSDmeta
 
 ::below fixes meta's that have 00 bytes and may make the OHBC 1.1.4 or ModMii crash upon inspecting the meta
 support\sfk replace "%DRIVE%\wiiu\apps\%CurrentApp%\meta.xml" -binary /00// -yes>nul
 support\sfk filter -quiet "%DRIVE%\wiiu\apps\%CurrentApp%\meta.xml" -+"/version" -rep _"*<version>"__ -rep _"</version*"__ -rep _"&"__ >temp\version.txt
-set /p CurrentAppVersion= <temp\version.txt
+set /p CurrentAppVersion=<temp\version.txt
 if /i "%CurrentAppVersion:~0,1%" EQU "v" set "CurrentAppVersion=%CurrentAppVersion:~1%"
 if exist temp\version.txt del temp\version.txt>nul
 if /i "%HBASmode%" NEQ "list" echo Found version: %CurrentAppVersion%
@@ -368,7 +378,7 @@ if /i "%AUSKIP%" EQU "ON" goto:downloadHBAS
 
 :GetLatestVersion
 support\sfk filter -spat -quiet "temp\HBASinfo.json" -ls+"*\x22version\x22: \x22" -rep _"*version\x22: \x22"__ -rep _"\x22,*"__ >temp\version.txt
-set /p LatestVersion= <temp\version.txt
+set /p LatestVersion=<temp\version.txt
 if /i "%LatestVersion:~0,1%" EQU "v" set "LatestVersion=%LatestVersion:~1%"
 if exist temp\version.txt del temp\version.txt>nul
 if exist temp\meta.xml del temp\meta.xml>nul
@@ -378,7 +388,7 @@ if exist temp\meta.xml del temp\meta.xml>nul
 if "%Filedate%"=="" goto:skip
 ::get date
 support\sfk filter -spat -quiet "temp\HBASinfo.json" -ls+"*\x22appCreated\x22: \x22" -rep _"*appCreated\x22: \x22"__ -rep _"\x22,*"__ >temp\temp.txt
-set /p LatestFiledate= <temp\temp.txt
+set /p LatestFiledate=<temp\temp.txt
 if exist temp\temp.txt del temp\temp.txt>nul
 ::echo Actual Filedate: %Filedate%
 ::echo Date from repo.json and info.json: %LatestFiledate%
@@ -440,11 +450,8 @@ set "CurrentAppVersionZ=%CurrentAppVersion:.=%"
 set "LatestVersionZ=%LatestVersion:.=%"
 
 ::get string length
-(echo "%CurrentAppVersionZ%" & echo.) | findstr /O . | more +1 | (set /P RESULT= & call exit /B %%RESULT%%)
-set /A str1len=%ERRORLEVEL%-5
-
-(echo "%LatestVersionZ%" & echo.) | findstr /O . | more +1 | (set /P RESULT= & call exit /B %%RESULT%%)
-set /A str2len=%ERRORLEVEL%-5
+for /f %%A in ('support\sfk strlen "%CurrentAppVersionZ%"') do set "str1len=%%A"
+for /f %%A in ('support\sfk strlen "%LatestVersionZ%"') do set "str2len=%%A"
 
 :checkagain3
 if /i %str1len% LSS %str2len% (set /A str1len+=1) & (set "CurrentAppVersionZ=0%CurrentAppVersionZ%")
@@ -567,7 +574,7 @@ support\sfk filter -spat -quiet "temp\info.json" -ls+"*\x22version\x22: \x22" -r
 
 
 :SetCachedVersion
-set /p CachedVersion= <temp\version.txt
+set /p CachedVersion=<temp\version.txt
 if /i "%CachedVersion:~0,1%" EQU "v" set "CachedVersion=%CachedVersion:~1%"
 if exist temp\version.txt del temp\version.txt>nul
 if exist temp\meta.xml del temp\meta.xml>nul
@@ -578,7 +585,7 @@ if "%Filedate%"=="" goto:skip
 ::get date
 support\7za l "temp\HBAS\%WiiUappName%.zip" >temp\zip.txt
 support\sfk filter -quiet "temp\zip.txt" -cut "*" to "----" -ls!"Listing archive:" -ls!"Path = " -le!"manifest.install" -le!"info.json" -le!"meta.xml" -le!"icon.png" -rep _-_/_ -rep _" *"__ -write -yes
-set /p CachedFiledate= <temp\zip.txt
+set /p CachedFiledate=<temp\zip.txt
 if exist temp\zip.txt del temp\zip.txt>nul
 
 ::echo Actual Filedate: %Filedate%
@@ -629,11 +636,8 @@ set "CurrentAppVersionZ=%CurrentAppVersion:.=%"
 set "CachedVersionZ=%CachedVersion:.=%"
 
 ::get string length
-(echo "%CurrentAppVersionZ%" & echo.) | findstr /O . | more +1 | (set /P RESULT= & call exit /B %%RESULT%%)
-set /A str1len=%ERRORLEVEL%-5
-
-(echo "%CachedVersionZ%" & echo.) | findstr /O . | more +1 | (set /P RESULT= & call exit /B %%RESULT%%)
-set /A str2len=%ERRORLEVEL%-5
+for /f %%A in ('support\sfk strlen "%CurrentAppVersionZ%"') do set "str1len=%%A"
+for /f %%A in ('support\sfk strlen "%CachedVersionZ%"') do set "str2len=%%A"
 
 :checkagain4
 if /i %str1len% LSS %str2len% (set /A str1len+=1) & (set "CurrentAppVersionZ=0%CurrentAppVersionZ%")
@@ -722,7 +726,7 @@ goto:nocached
 if not "%LatestVersion%"=="" goto:nocached
 
 support\sfk filter -spat -quiet "temp\HBASinfo.json" -ls+"*\x22version\x22: \x22" -rep _"*version\x22: \x22"__ -rep _"\x22,*"__ >temp\version.txt
-set /p LatestVersion= <temp\version.txt
+set /p LatestVersion=<temp\version.txt
 
 if /i "%LatestVersion:~0,1%" EQU "v" set "LatestVersion=%LatestVersion:~1%"
 if exist temp\version.txt del temp\version.txt>nul
@@ -734,8 +738,12 @@ set /a HBAScount=%HBAScount%+1
 if not exist temp\HBAS mkdir temp\HBAS
 if /i "%LatestVersion%" NEQ "%CachedVersion%" support\wget --no-check-certificate -q --show-progress -t 3 -O "temp\HBAS\%WiiUappName%.zip" "https://wiiu.cdn.fortheusers.org/zips/%WiiUappName%.zip"
 
-if exist "temp\HBAS\%WiiUappName%.zip" support\7za x -aoa "temp\HBAS\%WiiUappName%.zip" -o"%Drive%" -x!info.json -x!manifest.install -x!"screen*.png" -r >temp\7zalog.txt
+::unzip override to skip Tiramisu folder for Bloopair, but only if using a modmii wizard
+if /i "%code1%" EQU "Bloopair-Tiramisu" if /i "%MENU1%" EQU "W" if exist "temp\HBAS\%WiiUappName%.zip" support\7za x -aoa "temp\HBAS\%WiiUappName%.zip" -o"%Drive%" -x!info.json -x!manifest.install -x!"screen*.png" -x!tiramisu -r >temp\7zalog.txt
+if /i "%code1%" EQU "Bloopair-Tiramisu" if /i "%MENU1%" EQU "W" goto:skipunzip
 
+if exist "temp\HBAS\%WiiUappName%.zip" support\7za x -aoa "temp\HBAS\%WiiUappName%.zip" -o"%Drive%" -x!info.json -x!manifest.install -x!"screen*.png" -r >temp\7zalog.txt
+:skipunzip
 
 if not exist temp\7zalog.txt goto:fail
 findStr /I /C:"Everything is Ok" "temp\7zalog.txt" >nul

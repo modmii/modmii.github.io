@@ -1,4 +1,4 @@
-<font size="5"><li>Configure/Customize Your USB-Loader (optional)</li></font><br>
+<font size="5" id="cfg"><li><a href="#cfg" class="anchor-link">Configure/Customize Your USB-Loader (optional)</a></li></font><br>
 <ul style=align="left" type="disc">
 <li>Start your preferred USB-Loader from the HBC, or a forwarder channel, or set Priiloader to autoboot it at startup.
 

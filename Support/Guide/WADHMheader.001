@@ -1,6 +1,6 @@
 <!-------------------------Installing WADs section below--------------------------->
-<font size="5"><li>Install WADs</li></font><br>
-<A href="" onClick="popup = window.open('https://www.youtube-nocookie.com/embed/eTODLzI_Hsk?rel=0', 'PopupPage', 'height=360,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/yawmME.gif" border="0"/></a><br>
+<font size="5" id="wad"><li><a href="#wad" class="anchor-link">Install WADs</a></li></font><br>
+<A href="" onClick="popup = window.open('https://www.youtube.com/watch?v=eTODLzI_Hsk', 'PopupPage', 'height=300,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/yawmME.gif" border="0"/></a><br>
 <i>YAWM ModMii Edition stands for Yet Another Wad Manager ModMii Edition (aka yawmME). A WAD Manager will allow you to install "WADs" containing things like updates and other content for your console, like IOSs, custom IOSs (or cIOSs), or other downloadable content, which can be all packed into WADs and installed to your console. Think of a WAD like a zip file but for the Wii.</i><br>
 <br>
 

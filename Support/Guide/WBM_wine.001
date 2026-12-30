@@ -1,0 +1,39 @@
+</ul><br>
+
+<font size="5" id="twbm"><a href="#twbm" class="anchor-link"><b>Tiny Wii Backup Manager</b></a></font><br>
+<i>Tiny Wii Backup Manager (TWBM) is a cross-platform application to manage Wii/GameCube games, Wii Homebrew apps, covers and cheats to and from hard drives and SD cards.</i><br>
+<br>
+<ul style=align="left" type="disc">
+<li>It is very simple to use, but a detailed tutorial on using TWBM as well as download links can be found <a href="https://wii.hacks.guide/backups.html?tab=linux#using-tinywiibackupmanager" target="_blank">here</a>.<br>
+<br>
+<li>Wii Game Directory Structure:
+	<ul style=align="left" type="square">
+	<li>Below is a single WBFS example, and a split WBFS example. A WBFS file needs to be split if it is over 4GB and your storage device is formatted as FAT32. During transfer operations TWBM will automatically split games and set up the directory structure for you.<br>
+	<br>
+	💾 SD Card or USB Drive<br>
+	┗ 📂WBFS<br>
+	&nbsp; &nbsp; &nbsp; ┣ 📂<i>GameName [GameID]</i><br>
+	&nbsp; &nbsp; &nbsp; ┃  ┗ 📜<i>GameID</i>.wbfs (for non-split titles)<br>
+	&nbsp; &nbsp; &nbsp; ┗ 📂<i>GameName [GameID]</i><br>
+	&nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp; ┣ 📜<i>GameID</i>.wbfs<br>
+	&nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp; ┗ 📜<i>GameID</i>.wbf1<br>
+	</ul>
+<br>
+<li>GameCube (Nintendont) Game Directory Structure:
+	<ul style=align="left" type="square">
+	<li>Below is a single disc game example, and 2-disc game example. Subdirectories are optional for 1-disc games in ISO/GCM and CISO format. During transfer operations TWBM will automatically set up the directory structure correctly.<br>
+	<br>
+	💾 SD Card or USB Drive<br>
+	┗ 📂games<br>
+	&nbsp; &nbsp; &nbsp; ┣ 📂<i>GameName [GameID]</i><br>
+	&nbsp; &nbsp; &nbsp; ┃  ┗ 📜game.ciso (for single disc games)<br>
+	&nbsp; &nbsp; &nbsp; ┗ 📂<i>GameName [GameID]</i><br>
+	&nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp; ┣ 📜game.iso<br>
+	&nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp; ┗ 📜disc2.iso<br>
+	</ul>
+</ul>
+<br>
+
+<font size="5" id="rip"><a href="#rip" class="anchor-link"><b>How to Backup Original Discs</b></a></font><br>
+
+<i>Ripping <u>original</u> Wii discs cannot be done on a computer without one of the rare disc drives that are capable of doing so (most are LG branded).</i><br><br>

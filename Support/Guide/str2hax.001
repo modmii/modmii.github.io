@@ -1,12 +1,13 @@
+<div id="str2hax" class="ExploitTab">
 <b>str2hax</b><br>
-<A href="" onClick="popup = window.open('https://www.youtube-nocookie.com/embed/iHKsa8clcgI?rel=0', 'PopupPage', 'height=360,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/str2hax.gif" border="0"/></a><br>
-Requirements: an internet connection on your Wii, but does not require an SD card to launch the HackMii Installer. Will prioritize launching SD:\boot.elf if found. Cannot launch dols. Works on Wii only.<br>
+<A href="" onClick="popup = window.open('https://www.youtube.com/watch?v=iHKsa8clcgI', 'PopupPage', 'height=300,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/str2hax.gif" border="0"/></a><br>
+Requirements: an internet connection on your Wii, but does not require an SD card to launch the HackMii Installer. Will prioritize launching SD:\boot.elf if found. Cannot launch DOLs. Works on Wii only.<br>
 <br>
 <ol type="A">
 <li><a href="https://en-americas-support.nintendo.com/app/answers/detail/a_id/2679/~/how-to-connect-a-wii-console-to-the-internet" target="_blank">Connect your Wii to the internet</a> if you have not done so already.<br>
 	<ul style=align="left" type="disc">
 	<li>If prompted, choose to not perform an update.
-	<li>If you have connection issues ensure your router is supported by the Wii and configured in line with <a href="https://www.nintendo.com/en-gb/Support/Wii/Setup-amp-Connect/Online-Connection/Choosing-a-Wireless-Router/Choosing-a-Wireless-Router-240422.html" target="_blank">these guidelines</a>.
+	<li>If you have connection issues ensure your router is supported by the Wii and configured in line with <a href="https://web.archive.org/web/20250708121549/ttps://www.nintendo.com/en-gb/Support/Wii/Setup-amp-Connect/Online-Connection/Choosing-a-Wireless-Router/Choosing-a-Wireless-Router-240422.html" target="_blank">these guidelines</a>.
 	</ul>
 <li>Go to the "Wii Options" Menu, then select "Wii Settings", then go to Page 2 and select "Internet", select "Connection Settings", then choose your active connection.<br>
 <li>Select "Change settings" and scroll 3 times to the right to select "Auto-Obtain DNS" (Not IP Address)<br>
@@ -37,3 +38,4 @@ Requirements: an internet connection on your Wii, but does not require an SD car
 
 <br>
 <i>Fun Facts about str2hax! If a boot.elf file is detected on the root of your SD card, str2hax will launch it instead of automatically downloading then launching the HackMii Installer. And did you know when str2hax is finished, it will reset your DNS to Google's 8.8.8.8 and 8.8.4.4? You can leave it this way or re-enable Auto-Obtain DNS, or change it to Cloudflare's 1.1.1.1, or use <a href="https://wiilink.ca/guide/wii/" target="_blank">WiiLink's DNS</a>, the choice is yours!</i><br>
+</div>

@@ -1,8 +1,8 @@
 <!---------------------------Install Priiloader below------------------------------>
-<font size="5"><li>Install and Configure Priiloader</li></font><br>
-<A href="" onClick="popup = window.open('https://www.youtube-nocookie.com/embed/4uXUWKme_90?rel=0', 'PopupPage', 'height=360,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/Priiloader.gif" border="0"/></a><br>
+<font size="5" id="priiloader"><li><a href="#priiloader" class="anchor-link">Install and Configure Priiloader</a></li></font><br>
+<A href="" onClick="popup = window.open('https://www.youtube.com/watch?v=4uXUWKme_90', 'PopupPage', 'height=300,width=480,scrollbars=yes,resizable=yes'); return false" target="_blank"><img src="https://modmii.github.io/Images/gifs/Priiloader.gif" border="0"/></a><br>
 
-<i>Priiloader loads just before the Wii System Menu and is invisible unless you hold down the reset button or the ESC key on a USB connected keyboard while powering on the console. Not only is Priiloader a great form of brick protection, it can be customized to automatically boot straight to the System Menu (default behavior) with patched features (aka "System Menu Hacks"), or directly to the HBC or a user defined homebrew (e.g. a USB-Loader, <a href="https://gbatemp.net/threads/x-flaks-crazy-intro-videos.189411" target="_blank">Crazy Intro Videos</a>, etc). Click <a href="https://sites.google.com/site/completesg/system-hacks/priiloader" target="_blank">here</a> for directions on "Installing a file" (aka "dol" or "elf" file) in Priiloader to launch user defined homebrew. Custom forwarder dols that are compatible with Priiloader can be built from ModMii's Advanced Downloads menu. More Priiloader information can be found in its <a href="https://dacotaco.github.io/priiloader/docs/FAQ.html" target="_blank">FAQ</a>.</i><br>
+<i>Priiloader loads just before the Wii System Menu and is invisible unless you hold down the reset button or the ESC key on a USB connected keyboard while powering on the console. Not only is Priiloader a great form of brick protection, it can be customized to automatically boot straight to the System Menu (default behavior) with patched features (aka "System Menu Hacks"), or directly to the HBC or a user defined homebrew (e.g. a USB-Loader, <a href="https://gbatemp.net/threads/x-flaks-crazy-intro-videos.189411" target="_blank">Crazy Intro Videos</a>, etc). Click <a href="https://wii.hacks.guide/priiloader-usage.html#autobooting-a-homebrew-application" target="_blank">here</a> for directions on "Installing a file" (aka "DOL" or "ELF" file) in Priiloader to launch user defined homebrew. Custom forwarder DOLs that are compatible with Priiloader can be built from ModMii's Advanced Downloads menu. More Priiloader information can be found in its <a href="https://dacotaco.github.io/priiloader/docs/FAQ.html" target="_blank">FAQ</a>.</i><br>
 <br>
 
 
@@ -71,9 +71,9 @@
 <li>Scroll down to "save settings" and press <kbd>A</kbd>, then press <kbd>B</kbd> to go back to Priiloader's main menu.
 <li>Optional: Autoboot a USB-Loader Channel instead of the System Menu.
 	<ul style=align="left" type="square">
-	<li>Select "Load/Install File". Select your forwarder dol (e.g. USBLoader_IDCL_Channel_Forwarder.dol) and press <kbd>A</kbd> to install it. Wait for it to install and return to the main menu.</li>
+	<li>Select "Load/Install File". Select your forwarder DOL (e.g. USBLoader_IDCL_Channel_Forwarder.dol) and press <kbd>A</kbd> to install it. Wait for it to install and return to the main menu.</li>
 		<ul style=align="left" type="square">
-		<li><i>Did you know that custom forwarder dols can be built from ModMii's Advanced Downloads menu?</i></li>
+		<li><i>Did you know that custom forwarder DOLs can be built from ModMii's Advanced Downloads menu?</i></li>
 		</ul>
 	<li>Navigate to "Settings" and change "Autoboot" to "Installed File".</li>
 	</ul>

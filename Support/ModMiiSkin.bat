@@ -14,7 +14,7 @@ if not exist support cd..
 title ModMiiSkinCMD
 
 ::make cmd window transparent and hidden
-support\nircmd.exe win trans ititle "ModMiiSkinCMD" 0
+::support\nircmd.exe win trans ititle "ModMiiSkinCMD" 0
 support\nircmd.exe win hide ititle "ModMiiSkinCMD"
 
 set redtext=Red
@@ -25,41 +25,7 @@ set magentatext=Magenta
 set cyantext=Cyan
 set backgroundcolor=1
 set whitetext=f
-
-
-::-------------------CMD LINE SUPPORT----------------------
-::pass all arguments to modmii classic
-
-set "one=%~1"
-if "%one%"=="" (goto:notcmd)
-
-set cmdinput=%*
-set "cmdinput=%cmdinput:"=%"
-
-::ModMii.exe %cmdinput%
-start ModMii.exe "%cmdinput%"
-Exit
-
-:notcmd
-
-::----------------------------------------------------------
-
-set currentversion=8.0.6
-if exist Support\settings.bat call Support\settings.bat
-set d2x-bundled=11-beta3
-set d2x-beta-rev=%d2x-bundled%
-if exist support\d2x-beta\d2x-beta.bat call support\d2x-beta\d2x-beta.bat
-
-set currentversioncopy=%currentversion%
-set agreedversion=
-set "WiiPy=Support\wiipy\wiipy.exe"
-
-echo ModMiiSkinCMD v%currentversion%
-echo.
-echo If you close this window, ModMii Skin will stop working.
-echo To hide this window, disable the (V)erbose for ModMii Skin Option (under Other Misc Options)
-echo.
-
+set "Audio=support\nircmd.exe mediaplay 5000"
 
 NET SESSION >nul 2>&1
 IF %ERRORLEVEL% EQU 0 (set adminmode=Y) else (set adminmode=N)
@@ -82,8 +48,10 @@ if exist temp\test\test.txt goto:donecheck
 :WriteError
 
 ::for skin mode, force screen to be visible
-support\nircmd.exe win activate ititle "ModMiiSkinCMD"
-support\nircmd.exe win trans ititle "ModMiiSkinCMD" 255
+::support\nircmd.exe win activate ititle "ModMiiSkinCMD"
+if defined WINELOADER (start support\subscripts\unhide.exe ModMiiSkinCMD) else (support\nircmd.exe win activate ititle "ModMiiSkinCMD")
+::support\nircmd.exe win trans ititle "ModMiiSkinCMD" 255
+if defined WINELOADER start /wait support\subscripts\ShowSkinCMD.exe
 
 cls
 echo ModMii needs to be run as an Administrator if saved to this directory.
@@ -111,9 +79,43 @@ exit
 if exist "temp\test" rd /s /q "temp\test"> nul
 
 
+::-------------------CMD LINE SUPPORT----------------------
+::pass all arguments to modmii classic
 
+set "one=%~1"
+if "%one%"=="" goto:notcmd
+set "one=%one:/=\%"
+if /i "%one%" EQU "\" (set "cmdinput=") & (goto:notcmd)
 
+set cmdinput=%*
+set "cmdinput=%cmdinput:"=%"
+call set "cmdinput=%cmdinput%"
+set "cmdinput=%cmdinput:/=\%"
+::ModMii.exe %cmdinput%
+start ModMii.exe "%cmdinput%"
+Exit
 
+:notcmd
+
+::----------------------------------------------------------
+
+set currentversion=8.1.0
+if exist Support\settings.bat call Support\settings.bat
+set d2x-bundled=11-beta3
+set d2x-beta-rev=%d2x-bundled%
+if exist support\d2x-beta\d2x-beta.bat call support\d2x-beta\d2x-beta.bat
+
+set currentversioncopy=%currentversion%
+set agreedversion=
+
+echo ModMiiSkinCMD v%currentversion%
+echo.
+echo If you close this window, ModMii Skin will stop working.
+echo To hide this window, disable the (V)erbose for ModMii Skin Option (under Other Misc Options)
+echo.
+if /i "%debug%" EQU "on" echo Debug Mode Enabled
+if /i "%debug%" EQU "on" if /i "%ModMiiverbose%" NEQ "on" echo Enabling Verbose Option
+if /i "%debug%" EQU "on" (set "ModMiiverbose=on") & (echo.)
 
 set SkinMode=Y
 
@@ -130,21 +132,21 @@ if exist Support\DownloadQueues\* move /y Support\DownloadQueues\* temp\Download
 if exist Support\DownloadQueues rd /s /q "Support\DownloadQueues">nul
 ::if not exist Support\More-cIOSs mkdir Support\More-cIOSs
 
-::check for InstallForge Uninstall.exe, uninstall.dat and uninstall_l.ifl then move\rename to Support folder
-if not exist uninstall.dat goto:skip
-if exist uninstall.dat move /y uninstall.dat Support\uninstall.dat>nul
-if exist uninstall_l.ifl move /y uninstall_l.ifl Support\uninstall_l.ifl>nul
-if exist Uninstall.exe move /y Uninstall.exe Support\Uninstall2.exe>nul
-:skip
+::cleanup legacy InstallForge items, would only appear here if the old installer was used but ModMii was never run before updating
+if exist uninstall.dat del uninstall.dat>nul
+if exist uninstall_l.ifl del uninstall_l.ifl>nul
+
 if exist "support\subscripts\Uninstaller.exe" move /y "support\subscripts\Uninstaller.exe" Uninstall.exe>nul
 
 if not exist "%appdata%\Microsoft\Windows\Start Menu\Programs\ModMii\" goto:skip
 if not exist "%appdata%\Microsoft\Windows\Start Menu\Programs\ModMii\ModMii.lnk" support\nircmd.exe shortcut "%cd%\ModMii.exe" "~$folder.programs$\ModMii" "ModMii"
 if not exist "%appdata%\Microsoft\Windows\Start Menu\Programs\ModMii\ModMii Skin.lnk" support\nircmd.exe shortcut "%cd%\ModMiiSkin.exe" "~$folder.programs$\ModMii" "ModMii Skin"
 if not exist "%appdata%\Microsoft\Windows\Start Menu\Programs\ModMii\Uninstall.lnk" support\nircmd.exe shortcut "%cd%\Uninstall.exe" "~$folder.programs$\ModMii" "Uninstall"
-if not exist "%appdata%\Microsoft\Windows\Start Menu\Programs\ModMii\Website & Help.lnk" support\nircmd.exe shortcut "https://modmii.github.io" "~$folder.programs$\ModMii" "Website & Help"
+if not exist "%appdata%\Microsoft\Windows\Start Menu\Programs\ModMii\Website & Help.lnk" if not exist "%appdata%\Microsoft\Windows\Start Menu\Programs\ModMii\Website & Help.url" support\nircmd.exe shortcut "https://modmii.github.io" "~$folder.programs$\ModMii" "Website & Help"
 if not exist "%appdata%\Microsoft\Windows\Start Menu\Programs\ModMii\Open ModMii Folder.lnk" support\nircmd.exe shortcut "%windir%\explorer.exe" "~$folder.programs$\ModMii" "Open ModMii Folder" "%cd%\"
 :skip
+if defined WINELOADER if exist "%userprofile%\Desktop\ModMii.lnk" if exist "%userprofile%\Desktop\ModMii.desktop" del "%userprofile%\Desktop\ModMii.lnk" >nul
+if defined WINELOADER if exist "%userprofile%\Desktop\ModMii Skin.lnk" if exist "%userprofile%\Desktop\ModMii Skin.desktop" del "%userprofile%\Desktop\ModMii Skin.lnk" >nul
 
 set UPDATENAME=ModMii
 ::set UPDATENAME=ModMii_IT_
@@ -172,6 +174,7 @@ set UPDATENAME=ModMii
 
 ::----LOAD SETTINGS (if exist)----
 if exist Support\settings.bat call Support\settings.bat
+if /i "%debug%" EQU "on" set "ModMiiverbose=on"
 call support\subscripts\Skins.bat
 ::-----default settings (default applies even if a single variable is missing from settings.bat)------
 IF "%ROOTSAVE%"=="" set ROOTSAVE=off
@@ -184,8 +187,10 @@ IF "%CMIOSOPTION%"=="" set CMIOSOPTION=off
 IF "%hermesOPTION%"=="" set hermesOPTION=off
 IF "%FWDOPTION%"=="" set FWDOPTION=on
 IF "%ExtraProtectionOPTION%"=="" set ExtraProtectionOPTION=on
-IF "%Drive%"=="" set "Drive=%cd%\COPY_TO_SD"
-IF "%DriveU%"=="" set "DRIVEU=%cd%\COPY_TO_USB"
+if not defined WINELOADER IF "%Drive%"=="" set "Drive=%cd%\COPY_TO_SD"
+if not defined WINELOADER IF "%DriveU%"=="" set "DRIVEU=%cd%\COPY_TO_USB"
+if defined WINELOADER IF "%Drive%"=="" set "Drive=%USERPROFILE%\Desktop\COPY_TO_SD"
+if defined WINELOADER IF "%DriveU%"=="" set "DRIVEU=%USERPROFILE%\Desktop\COPY_TO_USB"
 IF "%ACTIVEIOS%"=="" set ACTIVEIOS=on
 IF "%AUSKIP%"=="" set AUSKIP=off
 IF "%AUTOUPDATE%"=="" set AUTOUPDATE=on
@@ -204,16 +209,18 @@ IF "%SNKFONT%"=="" set SNKFONT=B
 
 ::convert drive to absolute path if applicable, and if second char is ":" check if drive exists
 if /i "%DRIVE:~1,1%" NEQ ":" set "DRIVE=%cd%\%DRIVE%"
-if not exist "%DRIVE:~0,2%" set "DRIVE=%cd%\COPY_TO_SD"
+if not defined WINELOADER if not exist "%DRIVE:~0,2%" set "DRIVE=%cd%\COPY_TO_SD"
+if defined WINELOADER if not exist "%DRIVE:~0,2%" set "DRIVE=%USERPROFILE%\Desktop\COPY_TO_SD"
 
 if /i "%DRIVEU:~1,1%" NEQ ":" set "DRIVEU=%cd%\%DRIVEU%"
-if not exist "%DRIVEU:~0,2%" set "DRIVEU=%cd%\COPY_TO_USB"
+if not defined WINELOADER if not exist "%DRIVEU:~0,2%" set "DRIVEU=%cd%\COPY_TO_USB"
+if defined WINELOADER if not exist "%DRIVEU:~0,2%" set "DRIVEU=%USERPROFILE%\Desktop\COPY_TO_USB"
 
 
+if /i "%ModMiiverbose%" EQU "on" if defined WINELOADER (start support\subscripts\unhide.exe ModMiiSkinCMD) else (support\nircmd.exe win activate ititle "ModMiiSkinCMD")
 
-
-if /i "%ModMiiverbose%" EQU "on" support\nircmd.exe win activate ititle "ModMiiSkinCMD"
-if /i "%ModMiiverbose%" EQU "on" support\nircmd.exe win trans ititle "ModMiiSkinCMD" 255
+::if /i "%ModMiiverbose%" EQU "on" support\nircmd.exe win activate ititle "ModMiiSkinCMD"
+::if /i "%ModMiiverbose%" EQU "on" support\nircmd.exe win trans ititle "ModMiiSkinCMD" 255
 
 if /i "%debug%" EQU "on" goto:skip
 if exist Updatetemp.bat attrib -h Updatetemp.bat
@@ -237,7 +244,7 @@ set "wabmp=%default.bmp%"
 if not exist support\hexalter.exe (echo One or more of ModMii's supporting files are missing, redownloading...) & (set currentversion=0.0.0) & (goto:UpdateModMii)
 if not exist support\nircmd.exe (echo One or more of ModMii's supporting files are missing, redownloading...) & (set currentversion=0.0.0) & (goto:UpdateModMii)
 if not exist support\sfk.exe (echo One or more of ModMii's supporting files are missing, redownloading...) & (set currentversion=0.0.0) & (goto:UpdateModMii)
-if not exist %WiiPy% (echo One or more of ModMii's supporting files are missing, redownloading...) & (set currentversion=0.0.0) & (goto:UpdateModMii)
+if not exist support\rustwii.exe (echo One or more of ModMii's supporting files are missing, redownloading...) & (set currentversion=0.0.0) & (goto:UpdateModMii)
 ::if not exist support\wget.exe (echo One or more of ModMii's supporting files are missing, redownloading...) & (set currentversion=0.0.0) & (goto:UpdateModMii)
 ::if not exist support\7za.exe (echo One or more of ModMii's supporting files are missing, redownloading...) & (set currentversion=0.0.0) & (goto:UpdateModMii)
 if not exist support\jptch.exe (echo One or more of ModMii's supporting files are missing, redownloading...) & (set currentversion=0.0.0) & (goto:UpdateModMii)
@@ -307,49 +314,55 @@ Exit
 if exist Support\settings.bat support\sfk filter -quiet Support\settings.bat -ls!"set AGREEDVERSION=" -write -yes
 echo set AGREEDVERSION=%currentversion%>> Support\settings.bat
 
+if defined WINELOADER (
+    set winver=11
+    goto:continue
+)
 
-
-::get windows version, only 8.1 and above supported effective ModMii 8.0.0
-if exist "temp\temp.txt" del "temp\temp.txt">nul
-ver>temp\temp.txt
-findStr /I /C:" 8.1" "temp\temp.txt" >nul
-IF NOT ERRORLEVEL 1 (set winver=9) & (goto:continue)
-support\sfk filter -quiet "temp\temp.txt" -rep _*" "__ -rep _"."*__ -write -yes
-support\sfk filter -quiet "temp\temp.txt" -no-empty-lines -no-blank-lines -write -yes
-set /p winver= <temp\temp.txt
+::get windows version: Win7+ supported in v8.1.0+ (Win8.1+ required for v8.0.0-8.0.6), XP and older can try v7.0.3
+set "winver=-1"
+set "build="
+for /f "tokens=3" %%a in ('reg query "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion" /v CurrentBuildNumber 2^>nul ^| findstr /r "[0-9]"') do set "build=%%a"
+if not defined build goto:done
+if %build% GEQ 22000 (
+    set "winver=11"
+) else if %build% GEQ 10240 (
+    set "winver=10"
+) else if %build% GEQ 9200 (
+    set "winver=8"
+) else if %build% GEQ 7600 (
+    set "winver=7"
+) else (
+    set "winver=0"
+)
+:done
 ::echo %winver%
-if not exist "%homedrive%\Program Files (x86)" goto:winwarning
-if /i %winver% GEQ 9 goto:continue
-:winwarning
-echo ModMii v8.0.0 and above requires 64-bit Windows 8.1 or higher
-echo Some ModMii features will not work properly (i.e. NUS downloading, WAD (un)packing, building some non-d2x cIOSs, some EmuNANDs features, theme building, WAD editing, etc.)
+::pause
+
+if /i %winver% GEQ 7 goto:continue
+echo ModMii v8.1.0 and above requires Windows 7 or newer.
 echo.
 
 set "wabmp=%default.bmp%"
-set watext=ModMii v8.0.0 and above requires 64-bit Windows 8.1 or higher~~Some ModMii features will not work properly (i.e. NUS downloading, WAD (un)packing, building some non-d2x cIOSs, some EmuNANDs features, theme building, WAD editing, etc.)~~Click "Next" to use ModMii anyway.
+set watext=ModMii v8.1.0 and above requires Windows 7 or newer.~~Click "Next" to view the last compatible version for your OS then exit.~~Or click "Cancel" to just exit.
 start /w support\wizapp NOBACK TB
 if errorlevel 2 EXIT
-::echo Hit any key to use ModMii anyway
-::pause>nul
-
-if exist Support\settings.bat support\sfk filter Support\settings.bat -ls!"Set LegacyCIOS=" -write -yes>nul
-Set LegacyCIOS=Y
-echo Set LegacyCIOS=Y>>Support\settings.bat
-
+start "" "https://github.com/modmii/modmii.github.io/releases/tag/7.0.3"
+exit
 :continue
 
 ::check for "microsoft visual c++ 2015-2022"
-::if exist "%homedrive%\Program Files (x86)" (set dlname=hashmyfiles-x64.zip) else (set dlname=hashmyfiles.zip)
+::if exist "%systemdrive%\Program Files (x86)" (set dlname=hashmyfiles-x64.zip) else (set dlname=hashmyfiles.zip)
 set MVCattempt=1
 :MVC
 if exist "temp\temp.reg" del "temp\temp.reg">nul
 if exist "temp\temp.txt" del "temp\temp.txt">nul
-if exist "%homedrive%\Program Files (x86)" START /MIN /WAIT REG EXPORT HKLM\SOFTWARE\WOW6432Node\Microsoft\VisualStudio\14.0\VC\Runtimes\X64 "temp\temp.reg" /Y
-if not exist "%homedrive%\Program Files (x86)" START /MIN /WAIT REG EXPORT HKLM\SOFTWARE\WOW6432Node\Microsoft\VisualStudio\14.0\VC\Runtimes\X86 "temp\temp.reg" /Y
+if exist "%systemdrive%\Program Files (x86)" START /MIN /WAIT REG EXPORT HKLM\SOFTWARE\WOW6432Node\Microsoft\VisualStudio\14.0\VC\Runtimes\X64 "temp\temp.reg" /Y
+if not exist "%systemdrive%\Program Files (x86)" START /MIN /WAIT REG EXPORT HKLM\SOFTWARE\Microsoft\VisualStudio\14.0\VC\Runtimes\X86 "temp\temp.reg" /Y
 ::if not exist temp\temp.reg (set MVCversion=0) & (goto:skip)
 ::cmd /a /c type "temp\temp.reg">"temp\temp.txt"
 ::support\sfk filter -spat -quiet "temp\temp.txt" -+"Version\x22=" -rep _"*=\x22v"__ -rep _"\x22"__ -write -yes
-::set /p MVCversion= <temp\temp.txt
+::set /p MVCversion=<temp\temp.txt
 ::if exist "temp\temp.txt" del "temp\temp.txt">nul
 
 if exist temp\temp.reg goto:skip
@@ -358,14 +371,14 @@ if /i "%MVCattempt%" EQU "2" goto:MVCfail
 
 ::missing "microsoft visual c++ 2015-2022"
 ::https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-170&wt.mc_id=studentamb_203301#latest-microsoft-visual-c-redistributable-version
-if exist "%homedrive%\Program Files (x86)" set "code2=https://aka.ms/vs/17/release/vc_redist.x64.exe" & set "dlname=vc_redist.x64.exe"
-if not exist "%homedrive%\Program Files (x86)" set "code2=https://aka.ms/vs/17/release/vc_redist.x86.exe" & set "dlname=vc_redist.x86.exe"
+if exist "%systemdrive%\Program Files (x86)" set "code2=https://aka.ms/vs/17/release/vc_redist.x64.exe" & set "dlname=vc_redist.x64.exe"
+if not exist "%systemdrive%\Program Files (x86)" set "code2=https://aka.ms/vs/17/release/vc_redist.x86.exe" & set "dlname=vc_redist.x86.exe"
 
-echo ModMii v8.0.0 and above ^& WiiPy requires Microsoft Visual C++ 2015-2022
+echo ModMii v8.0.0 and above ^& rustwii requires Microsoft Visual C++ 2015-2022
 echo Downloading and launching installer...
 echo.
 set "wabmp=%default.bmp%"
-set watext=~ModMii v8.0.0 and above as well as WiiPy requires Microsoft Visual C++ 2015-2022~~ModMii will download and start the installer and continue afterwards.
+set watext=~ModMii v8.0.0 and above as well as rustwii requires Microsoft Visual C++ 2015-2022~~ModMii will download and start the installer and continue afterwards.
 
 start support\wizapp PB OPEN
 
@@ -432,7 +445,7 @@ if exist "temp\temp.reg" del "temp\temp.reg">nul
 ::recommended d2x version check = "RecD2XcIOS", but check no more than once per day
 FOR /F "tokens=*" %%g IN ('support\sfk date') do (SET CurDate=%%g)
 if not exist temp\d2xSkinCheck.txt echo whatever>temp\d2xSkinCheck.txt
-findStr /I /X /C:"%CurDate% " "temp\d2xSkinCheck.txt" >nul
+findStr /R /I /C:"^%CurDate% $" "temp\d2xSkinCheck.txt" >nul
 IF NOT ERRORLEVEL 1 goto:proceed
 if exist temp\RecD2XcIOS.txt del temp\RecD2XcIOS.txt>nul
 support\wget --no-check-certificate -q --show-progress -t 3 -O "temp\RecD2XcIOS.txt" "https://github.com/xflak/stats/releases/latest/download/skin.txt"
@@ -440,7 +453,7 @@ support\wget --no-check-certificate -q --show-progress -t 3 -O "temp\RecD2XcIOS.
 ::delete if file is empty (if empty)
 if exist "temp\RecD2XcIOS.txt" >nul findstr "^" "temp\RecD2XcIOS.txt" || del "temp\RecD2XcIOS.txt"
 if not exist temp\RecD2XcIOS.txt goto:proceed
-set /p RecD2XcIOS= <temp\RecD2XcIOS.txt
+set /p RecD2XcIOS=<temp\RecD2XcIOS.txt
 del "temp\RecD2XcIOS.txt">nul
 if exist "Support\settings.bat" support\sfk filter -spat "Support\settings.bat" -ls!"set \x22RecD2XcIOS=" -write -yes>nul
 echo Set "RecD2XcIOS=%RecD2XcIOS%">> Support\settings.bat
@@ -457,6 +470,7 @@ if /i "%AUTOUPDATE%" EQU "on" goto:UpdateModMii
 ::calling settings.bat probably is unnecessary here... but a nice 0401 trigger...
 set skin=Default
 if exist Support\settings.bat call Support\settings.bat
+if /i "%debug%" EQU "on" set "ModMiiverbose=on"
 call support\subscripts\Skins.bat
 
 set MENU1=
@@ -488,7 +502,6 @@ set Shop=
 set Speak=
 set USBGUIDE=
 set LOADER=
-set EXPLOIT=
 set REGIONCHANGE=
 set SNEEKSELECT=
 set SNKS2U=
@@ -505,7 +518,6 @@ set consoleMarked=
 set SNKVERSIONMarked=
 set REGIONMarked=
 set SNKREGIONMarked=
-set EXPLOITMarked=
 set FIRMMarked=
 set ThemeSelectionMarked=
 set USBGUIDEMarked=
@@ -515,7 +527,7 @@ set USBCONFIGMarked=
 set SNEEKSELECTMarked=
 set SNEEKTYPEMarked=
 set SNKcBCMarked=
-set macaddress=
+
 
 
 set watext=                           Choose an activity:~~~Start with the ModMii Wizard to softmod your Wii or WiiU. All Wizard activities will build a custom guide for you based on your answers to a few simple questions.
@@ -536,7 +548,7 @@ set MenuMarked=%waoutnum%
 if /i "%waoutnum%" EQU "0" (set Menu1=W) & (set "wabmp=%WIZARD.bmp%") & (goto:WPAGE0)
 
 if /i "%waoutnum%" EQU "1" (set Menu1=U) & (set "wabmp=%USB.bmp%") & (goto:UPAGE1b)
-if /i "%waoutnum%" EQU "2" (set Menu1=H) & (set "wabmp=%HackMii.bmp%") & (goto:WPAGE2)
+if /i "%waoutnum%" EQU "2" (set Menu1=H) & (set "wabmp=%HackMii.bmp%") & (set BACKB4DRIVE=MENU) & (goto:DRIVECHANGE)
 if /i "%waoutnum%" EQU "3" (set Menu1=S) & (set SNEEKSELECT=3) & (set AbstinenceWiz=Y) & (set "wabmp=%ABSTINENCE.bmp%") & (goto:WPAGE2)
 if /i "%waoutnum%" EQU "4" (set Menu1=RC) & (set "wabmp=%RegionChange.bmp%") & (goto:RCPAGE1)
 if /i "%waoutnum%" EQU "5" (set Menu1=L) & (set "wabmp=%DLQUEUE.bmp%") & (goto:PICKDOWNLOADQUEUE)
@@ -544,10 +556,10 @@ if /i "%waoutnum%" EQU "6" (set Menu1=S) & (set "wabmp=%SNEEK.bmp%") & (goto:SNK
 if /i "%waoutnum%" EQU "7" (set Menu1=O) & (set "wabmp=%OPTIONS.bmp%") & (goto:OPTIONS)
 
 
-if /i "%waoutnum%" EQU "8" (start https://modmii.github.io) & (goto:MENU)
+if /i "%waoutnum%" EQU "8" (start https://modmii.github.io) & (set MenuMarked=) & (goto:MENU)
 
 
-if /i "%waoutnum%" EQU "9" (set SkinMode=) & (start ModMii.exe) & (exit)
+if /i "%waoutnum%" EQU "9" (set SkinMode=) & (set MenuMarked=) & (start ModMii.exe) & (exit)
 
 
 ::...................................PICK Download Queue...............................
@@ -600,13 +612,25 @@ support\sfk filter -spat "temp\temp.txt" -lsrep _\x22__ -lerep _\x22__ -write -y
 
 
 support\sfk filter -quiet temp\temp.txt -rep _*\__ -rep _.bat*__ -write -yes
-set /p DLQUEUE= <temp\temp.txt
+set /p DLQUEUE=<temp\temp.txt
 
 
 if not exist "%DRIVE%" mkdir "%DRIVE%"
 
 set "classicCMD=L %DLQUEUE%"
 
+findstr /i /c:"md5=" "temp\DownloadQueues\%DLQUEUE%.bat" >nul && (
+    powershell -NoProfile -Command "if ((Get-Content -Raw 'temp\DownloadQueues\%DLQUEUE%.bat') -match 'ModMii v(\d+\.\d+\.\d+)' -and [version]$Matches[1] -le [version]'8.0.6') { exit 0 } else { exit 1 }"
+    if not errorlevel 1 goto:queuewarning
+)
+goto:StartModMiiClassic
+
+:queuewarning
+set watext=~~~WARNING: Queue contains advanced items from an older version of ModMii.~~Errors are likely invalid and can probably be ignored, but consider updating your queue.~~Click "Finish" to proceed, otherwise click "Back" or "Cancel".
+
+start /w support\wizapp FINISH TB
+if errorlevel 1 goto:PICKDOWNLOADQUEUE
+if errorlevel 2 goto:PICKDOWNLOADQUEUE
 goto:StartModMiiClassic
 
 
@@ -732,7 +756,7 @@ start support\wizapp PB UPDATE 100
 start support\wizapp PB CLOSE
 
 if exist "Support\Skins\%SelectedSkin%\default.bmp" goto:localskin
-if /i "%AudioOption%" NEQ "off" start support\nircmd.exe mediaplay 3000 "%FAIL.mp3%"
+if /i "%AudioOption%" NEQ "off" start %Audio% "%FAIL.mp3%"
 goto:OPTIONS
 
 
@@ -758,10 +782,12 @@ if exist support\d2x-beta rd /s /q support\d2x-beta
 
 Set LegacyCIOS=N
 set KeepInvalidOverride=N
+set MaxAttempts=2
 Set AutoDetectNL=
 Set AutoDetectDF=
 Set WiiPyInfo=
 Set ODBinfo=
+Set HashInfo=
 
 if not exist Support\settings_skipped_apps.txt goto:notall
 ::Loop through the following once for EACH line in *.txt
@@ -795,10 +821,10 @@ set CMIOSOPTION=off
 set hermesOPTION=off
 set FWDOPTION=on
 set ExtraProtectionOPTION=on
-set "DRIVE=%cd%\COPY_TO_SD"
-
-set "DRIVEU=%cd%\COPY_TO_USB"
-
+if not defined WINELOADER set "DRIVE=%cd%\COPY_TO_SD"
+if not defined WINELOADER set "DRIVEU=%cd%\COPY_TO_USB"
+if defined WINELOADER set "DRIVE=%USERPROFILE%\Desktop\COPY_TO_SD"
+if defined WINELOADER set "DRIVEU=%USERPROFILE%\Desktop\COPY_TO_USB"
 set ACTIVEIOS=on
 set AUSKIP=off
 set AUTOUPDATE=on
@@ -859,9 +885,10 @@ echo Set FWDOPTION=%FWDOPTION%>> Support\settings.bat
 echo Set ExtraProtectionOPTION=%ExtraProtectionOPTION%>> Support\settings.bat
 
 ::HARDCODED Defaults
-echo Set "Drive=COPY_TO_SD">> Support\settings.bat
-echo Set "DriveU=COPY_TO_USB">> Support\settings.bat
-
+if not defined WINELOADER echo Set "Drive=COPY_TO_SD">> Support\settings.bat
+if not defined WINELOADER echo Set "DriveU=COPY_TO_USB">> Support\settings.bat
+if defined WINELOADER echo Set "Drive=%USERPROFILE%\Desktop\COPY_TO_SD">> Support\settings.bat
+if defined WINELOADER echo Set "DriveU=%USERPROFILE%\Desktop\COPY_TO_USB">> Support\settings.bat
 echo Set ACTIVEIOS=%ACTIVEIOS%>> Support\settings.bat
 echo Set AUSKIP=%AUSKIP%>> Support\settings.bat
 echo Set AUTOUPDATE=%AUTOUPDATE%>> Support\settings.bat
@@ -878,10 +905,13 @@ if not "%AutoDetectNL%"=="" echo set AutoDetectNL=%AutoDetectNL%>> Support\setti
 if not "%AutoDetectDF%"=="" echo set AutoDetectDF=%AutoDetectDF%>> Support\settings.bat
 
 if /i "%KeepInvalidOverride%" EQU "Y" echo set KeepInvalidOverride=Y>> Support\settings.bat
+if /i "%MaxAttempts%" NEQ "2" echo set MaxAttempts=%MaxAttempts%>> Support\settings.bat
 if not "%LegacyCIOS%"=="" echo set LegacyCIOS=%LegacyCIOS%>> Support\settings.bat
 
 if /i "%WiiPyInfo%" EQU "Y" echo set WiiPyInfo=Y>> Support\settings.bat
 if /i "%ODBinfo%" EQU "Y" echo set ODBinfo=Y>> Support\settings.bat
+if /i "%HashInfo%" EQU "Y" echo set HashInfo=Y>> Support\settings.bat
+if /i "%LogInfo%" EQU "Y" echo set LogInfo=Y>> Support\settings.bat
 if /i "%debug%" EQU "on" echo set debug=on>> Support\settings.bat
 
 echo set AGREEDVERSION=%currentversion%>> Support\settings.bat
@@ -896,7 +926,7 @@ if /i "%whitetext%" NEQ "f" echo set "whitetext=%whitetext%">> Support\settings.
 
 if /i "%ModMiiverbose%" EQU "%ModMiiverboseOld%" goto:skip
 ::make cmd window transparent and hidden
-support\nircmd.exe win trans ititle "ModMiiSkinCMD" 0
+::support\nircmd.exe win trans ititle "ModMiiSkinCMD" 0
 support\nircmd.exe win hide ititle "ModMiiSkinCMD"
 :skip
 
@@ -947,7 +977,7 @@ goto:OPTIONS
 set waoutnum=
 set waoutput=
 
-set watext=~~                       PC Programs Save Location~~If Auto is selected PC programs saved locally to %homedrive% with shortcuts if running ModMii from %homedrive% and PC programs saved portably if not running ModMii from %homedrive%
+set watext=~~                       PC Programs Save Location~~If Auto is selected PC programs saved locally to %systemdrive% with shortcuts if running ModMii from %systemdrive% and PC programs saved portably if not running ModMii from %systemdrive%
 
 set wainput= ^&Auto; ^&Local; ^&Portable
 
@@ -992,7 +1022,7 @@ set watext=~~~~                   Other Miscellaneous Options
 ::option1 disabled
 ::set wainput= ^&Auto-Update ModMii at program start; c^&MIOS included with recommended Wii cIOSs; USB-Loader ^&Forwarder included in Wizard; ^&Update Active IOSs in Wizard/SysCheck-Updater; ^&Verbose for ModMii Skin and nandBinCheck; ^&Hermes Wii cIOSs will also be recommended; ^&Extra Brick Protection in ModMii Wizard Wii Guides; Save 0000000^&1 folder for IOSs\SMs\etc; Save ^&NUS\00000001x folder for IOSs\SMs\etc; ^&Generate Guide Only (only for functions with guides)
 
-set wainput= ^&Auto-Update ModMii at program start; c^&MIOS included with recommended Wii cIOSs; USB-Loader ^&Forwarder included in Wizard; ^&Update Active IOSs in Wizard/SysCheck-Updater; ^&Verbose for ModMii Skin and nandBinCheck; ^&Hermes Wii cIOSs will also be recommended; ^&Extra Brick Protection in ModMii Wizard Wii Guides; ^&Generate Guide Only (only for functions with guides)
+set wainput= ^&Auto-Update ModMii at program start; c^&MIOS included with recommended Wii cIOSs; USB-Loader ^&Forwarder included in Wizard; ^&Update Active IOSs in Wizard/SysCheck-Updater; ^&Verbose for ModMii Skin and nandBinCheck; ^&Hermes Wii cIOSs will also be recommended; ^&Extra Brick Protection (patched system IOS); ^&Generate Guide Only (only for functions with guides)
 
 
 
@@ -1065,12 +1095,13 @@ echo Set ModMiiverbose=%ModMiiverbose%>> Support\settings.bat
 if /i "%ModMiiverbose%" EQU "%ModMiiverboseOld%" goto:skip
 if /i "%ModMiiverbose%" EQU "off" goto:hide
 ::for skin mode, force screen to be visible
-support\nircmd.exe win activate ititle "ModMiiSkinCMD"
-support\nircmd.exe win trans ititle "ModMiiSkinCMD" 255
+if defined WINELOADER (start support\subscripts\unhide.exe ModMiiSkinCMD) else (support\nircmd.exe win activate ititle "ModMiiSkinCMD")
+::support\nircmd.exe win activate ititle "ModMiiSkinCMD"
+::support\nircmd.exe win trans ititle "ModMiiSkinCMD" 255
 goto:skip
 :hide
 ::make cmd window transparent and hidden
-support\nircmd.exe win trans ititle "ModMiiSkinCMD" 0
+::support\nircmd.exe win trans ititle "ModMiiSkinCMD" 0
 support\nircmd.exe win hide ititle "ModMiiSkinCMD"
 :skip
 
@@ -1368,12 +1399,12 @@ call "%wabat%"
 set FIRMSTARTMarked=%waoutnum%
 
 if /i "%AbstinenceWiz%" NEQ "Y" goto:NotAbstinenceWiz
-if /i "%waoutnum%" EQU "0" (set FIRMSTART=4.3) & (goto:WPAGE3)
+if /i "%waoutnum%" EQU "0" (set FIRMSTART=4.3) & (goto:NEEKrevSelect)
 if /i "%waoutnum%" EQU "1" (set FIRMSTART=4.2) & (goto:NEEKrevSelect)
 if /i "%waoutnum%" EQU "2" (set FIRMSTART=4.1) & (goto:NEEKrevSelect)
 if /i "%waoutnum%" EQU "3" (set FIRMSTART=4.0) & (goto:NEEKrevSelect)
 if /i "%waoutnum%" EQU "4" (set FIRMSTART=3.X) & (goto:NEEKrevSelect)
-if /i "%waoutnum%" EQU "5" (set FIRMSTART=O) & (goto:WPAGE3)
+if /i "%waoutnum%" EQU "5" (set FIRMSTART=O) & (goto:NEEKrevSelect)
 :NotAbstinenceWiz
 
 if /i "%waoutnum%" EQU "0" (set FIRMSTART=4.3) & (goto:WPAGE3)
@@ -1385,7 +1416,7 @@ if /i "%waoutnum%" EQU "5" (set FIRMSTART=O) & (goto:WPAGE3)
 if /i "%waoutnum%" EQU "6" set FIRMSTART=HELP
 
 if /i "%FIRMSTART%" NEQ "Help" goto:nohelp
-start https://www.youtube.com/embed/1Z2MtFcllTY
+start https://www.youtube.com/watch?v=1Z2MtFcllTY
 :nohelp
 goto:WPAGE2
 
@@ -1396,7 +1427,6 @@ goto:WPAGE2
 
 if /i "%FIRMSTART%" EQU "4.3" goto:WPAGE3hard
 if /i "%FIRMSTART%" EQU "o" goto:WPAGE3hard
-if /i "%MENU1%" EQU "H" (set BACKB4DRIVE=WPAGE2) & (goto:DRIVECHANGE)
 :WPAGE3hard
 
 
@@ -1455,301 +1485,25 @@ if /i "%REGION%" EQU "J" goto:WPAGE4
 :notRC
 
 if /i "%FIRMSTART%" EQU "U2" goto:U2
-if /i "%FIRMSTART%" EQU "v" goto:vWii
+if /i "%FIRMSTART%" EQU "v" goto:U2
 
 ::Wii
-if /i "%REGION%" EQU "U" goto:WPAGE3C
-if /i "%REGION%" EQU "E" goto:WPAGE3C
-if /i "%REGION%" EQU "K" goto:WPAGE3C
-if /i "%REGION%" EQU "J" goto:WPAGE3C
+if /i "%REGION%" EQU "U" goto:WPAGE4
+if /i "%REGION%" EQU "E" goto:WPAGE4
+if /i "%REGION%" EQU "K" goto:WPAGE4
+if /i "%REGION%" EQU "J" goto:WPAGE4
 
 :U2
 if /i "%REGION%" EQU "U" goto:WPAGE21
 if /i "%REGION%" EQU "E" goto:WPAGE21
 if /i "%REGION%" EQU "J" goto:WPAGE21
-goto:notvWii
-
-
-:vWii
-if /i "%REGION%" EQU "U" goto:WPAGE3Cv
-if /i "%REGION%" EQU "E" goto:WPAGE3Cv
-if /i "%REGION%" EQU "J" goto:WPAGE3Cv
-:notvWii
 
 if /i "%REGION%" NEQ "Help" goto:nohelp
 if /i "%FIRMSTART%" EQU "U2" goto:nohelp
 if /i "%FIRMSTART%" EQU "v" goto:nohelp
-start https://www.youtube.com/embed/1Z2MtFcllTY
+start https://www.youtube.com/watch?v=1Z2MtFcllTY
 goto:WPAGE3
 :nohelp
-
-
-
-
-::...................................Wizard Page3C - Exploit...............................
-:WPAGE3Cv
-set waoutnum=
-set waoutput=
-SET EXPLOIT=default
-set exploitselection=yes
-
-::recall checked items, EXPLOIT & EXPLOITMarked shared with :WPAGE3C
-if not "%EXPLOITMarked%"=="" set waoutnum=%EXPLOITMarked%
-
-set watext=~~Select the exploit you would like to use to mod your vWii.~~Choose "Browser" if your WiiU is already modded and running Aroma. Internet will not be required on the console if it already has Aroma installed.
-
-set wainput= Browser (no disc needed but needs internet on WiiU); ^&Super Smash Brothers Brawl; LEGO ^&Indiana Jones; LEGO ^&Batman; LEGO Star ^&Wars; ^&Yu-Gi-Oh! 5D's; ^&Tales of Symphonia: Dawn of the New World; ^&All Above Exploits (decide later)
-
-::support\nircmd.exe win activate ititle "ModMiiSkinCMD"
-::if /i "%ModMiiverbose%" NEQ "on" support\nircmd.exe win hide ititle "ModMiiSkinCMD"
-start /w support\wizapp RB
-
-if errorlevel 2 goto:MENU
-
-if errorlevel 1 goto:WPAGE3
-
-call "%wabat%"
-
-set EXPLOITMarked=%waoutnum%
-
-if "%waoutnum%"=="" goto:WPAGE3Cv
-
-if /i "%waoutnum%" EQU "0" set EXPLOIT=BE
-if /i "%waoutnum%" EQU "1" set EXPLOIT=S
-if /i "%waoutnum%" EQU "2" set EXPLOIT=L
-if /i "%waoutnum%" EQU "3" set EXPLOIT=LB
-if /i "%waoutnum%" EQU "4" set EXPLOIT=LS
-if /i "%waoutnum%" EQU "5" set EXPLOIT=Y
-if /i "%waoutnum%" EQU "6" set EXPLOIT=TOS
-if /i "%waoutnum%" EQU "7" set EXPLOIT=?
-goto:WPAGE21
-
-
-
-
-::...................................Wizard Page3C - Exploit...............................
-:WPAGE3C
-set waoutnum=
-set waoutput=
-SET EXPLOIT=default
-set exploitselection=
-if /i "%VIRGIN%" EQU "N" goto:WPAGE4
-
-
-if /i "%FIRMSTART%" EQU "4.3" goto:WPAGE3Cnext
-if /i "%FIRMSTART%" EQU "o" goto:WPAGE3Cnext
-goto:WPAGE4
-:WPAGE3Cnext
-
-
-::recall checked items
-if not "%EXPLOITMarked%"=="" set waoutnum=%EXPLOITMarked%
-
-
-::set backb4HACKMIISOLUTION=WPAGE3c
-
-
-set exploitselection=yes
-
-
-set watext=~~~~Select the exploit you would like to use to mod your Wii.
-
-set wainput=
-
-if /i "%FIRMSTART%" EQU "4.3" goto:list4.3
-if /i "%REGION%" EQU "K" set wainput= ^&str2hax (no disc\SD needed, requires internet on Wii); ^&Twilight Princess: The Legend of Zelda; ^&Super Smash Brothers Brawl; ^&All Above Exploits (decide later)
-if /i "%REGION%" NEQ "K" set wainput= ^&str2hax (no disc\SD needed, requires internet on Wii); ^&Twilight Princess: The Legend of Zelda; ^&Super Smash Brothers Brawl; LEGO ^&Indiana Jones; LEGO ^&Batman; LEGO Star ^&Wars; ^&Yu-Gi-Oh! 5D's; Tales of Symphonia: ^&Dawn of the New World; ^&All Above Exploits (decide later)
-goto:skip4.3
-
-:list4.3
-if /i "%REGION%" EQU "K" set wainput= ^&str2hax (no disc\SD needed, requires internet on Wii); ^&Wilbrand (no disc needed, but requires SD card); ^&Super Smash Brothers Brawl; ^&All Above Exploits (decide later)
-if /i "%REGION%" NEQ "K" set wainput= ^&str2hax (no disc\SD needed, requires internet on Wii); ^&Wilbrand (no disc needed, but requires SD card); ^&Super Smash Brothers Brawl; LEGO ^&Indiana Jones; LEGO ^&Batman; LEGO Star ^&Wars; ^&Yu-Gi-Oh! 5D's; ^&Tales of Symphonia: Dawn of the New World; ^&All Above Exploits (decide later)
-:skip4.3
-
-::support\nircmd.exe win activate ititle "ModMiiSkinCMD"
-::if /i "%ModMiiverbose%" NEQ "on" support\nircmd.exe win hide ititle "ModMiiSkinCMD"
-start /w support\wizapp RB
-
-if errorlevel 2 goto:MENU
-if errorlevel 1 goto:WPAGE3
-
-
-call "%wabat%"
-
-set EXPLOITMarked=%waoutnum%
-
-if "%waoutnum%"=="" goto:WPAGE3c
-
-
-if /i "%FIRMSTART%" EQU "4.3" goto:list4.3
-
-if /i "%REGION%" NEQ "K" goto:notKOR
-::set wainput= ^&Twilight Princess: The Legend of Zelda; ^&Super Smash Brothers Brawl; ^&All Above Exploits
-if /i "%waoutnum%" EQU "0" set EXPLOIT=X
-if /i "%waoutnum%" EQU "1" set EXPLOIT=T
-if /i "%waoutnum%" EQU "2" set EXPLOIT=S
-if /i "%waoutnum%" EQU "3" set EXPLOIT=?
-goto:gotexploit
-
-
-:notKOR
-::set wainput= ^&Twilight Princess: The Legend of Zelda; ^&Super Smash Brothers Brawl; ^&LEGO Indiana Jones; ^&LEGO Batman; ^&LEGO Star Wars; ^&Yu-Gi-Oh! 5D's; ^&Tales of Symphonia: Dawn of the New World; ^&All Above Exploits
-if /i "%waoutnum%" EQU "0" set EXPLOIT=X
-if /i "%waoutnum%" EQU "1" set EXPLOIT=T
-if /i "%waoutnum%" EQU "2" set EXPLOIT=S
-if /i "%waoutnum%" EQU "3" set EXPLOIT=L
-if /i "%waoutnum%" EQU "4" set EXPLOIT=LB
-if /i "%waoutnum%" EQU "5" set EXPLOIT=LS
-if /i "%waoutnum%" EQU "6" set EXPLOIT=Y
-if /i "%waoutnum%" EQU "7" set EXPLOIT=TOS
-if /i "%waoutnum%" EQU "8" set EXPLOIT=?
-goto:gotexploit
-
-
-:list4.3
-if /i "%REGION%" NEQ "K" goto:KOR4.3
-::set wainput= ^&Wilbrand (Discless); ^&Super Smash Brothers Brawl
-if /i "%waoutnum%" EQU "0" set EXPLOIT=X
-if /i "%waoutnum%" EQU "1" set EXPLOIT=W
-if /i "%waoutnum%" EQU "2" set EXPLOIT=S
-if /i "%waoutnum%" EQU "3" set EXPLOIT=?
-goto:gotexploit
-
-
-:KOR4.3
-if /i "%waoutnum%" EQU "0" set EXPLOIT=X
-if /i "%waoutnum%" EQU "1" set EXPLOIT=W
-if /i "%waoutnum%" EQU "2" set EXPLOIT=S
-if /i "%waoutnum%" EQU "3" set EXPLOIT=L
-if /i "%waoutnum%" EQU "4" set EXPLOIT=LB
-if /i "%waoutnum%" EQU "5" set EXPLOIT=LS
-if /i "%waoutnum%" EQU "6" set EXPLOIT=Y
-if /i "%waoutnum%" EQU "7" set EXPLOIT=TOS
-if /i "%waoutnum%" EQU "8" set EXPLOIT=?
-goto:gotexploit
-
-
-:gotexploit
-
-
-
-if /i "%FIRMSTART%" NEQ "4.3" goto:skip
-if /i "%EXPLOIT%" EQU "W" (set beforemacaddy=WPAGE3C) & (goto:macaddress)
-if /i "%EXPLOIT%" EQU "?" (set beforemacaddy=WPAGE3C) & (goto:macaddress)
-:skip
-
-
-if /i "%MENU1%" EQU "H" (set BACKB4DRIVE=WPAGE3C) & (goto:DRIVECHANGE)
-if /i "%AbstinenceWiz%" EQU "Y" goto:NEEKrevSelect
-goto:WPAGE4
-
-
-
-::----------------------------------------MAC ADDRESS---------------------------------
-:macaddress
-
-set waoutnum=
-set waoutput=
-
-if not "%macaddress%"=="" set waoutput=%macaddress%
-
-set watext=                     Enter your Wii's MAC address~~Examples:    AABBCCDDEEFF     ,   11-22-33-44-55-66~To find your MAC address, click the Wii button in the bottom left of the main system menu, then click Wii Settings, then Internet, then Console Information (enter "Help" for an instructional video).~Or enter "S" to skip this for now and enter it later.
-
-start /w support\wizapp EB
-
-
-if errorlevel 2 goto:MENU
-if errorlevel 1 goto:%beforemacaddy%
-
-call "%wabat%"
-
-
-if "%waoutput%"=="" goto:macaddress
-
-
-if /i "%waoutput%" NEQ "Help" goto:nohelp
-start https://www.youtube.com/embed/V52piPXM1tE
-goto:macaddress
-:nohelp
-
-
-if /i "%waoutput%" EQU "S" goto:quickskip
-
-
-echo %waoutput% >temp\temp.txt
-
-support\sfk filter "temp\temp.txt" -rep _" "__ -rep _"-"__ -rep _":"__ -write -yes>nul
-
-set /p waoutput= <temp\temp.txt
-
-::confirm 12 digits
-if "%waoutput:~11%"=="" goto:macaddress
-if not "%waoutput:~12%"=="" goto:macaddress
-
-
-::confirm MAC addy is hex chars
-
-echo.
-echo Validating MAC address...
-echo.
-
-set digit=0
-
-:confirmMACaddy
-
-set /a digit=%digit%+1
-set testme=
-if /i "%digit%" EQU "1" set testme=%waoutput:~0,1%
-if /i "%digit%" EQU "2" set testme=%waoutput:~1,1%
-if /i "%digit%" EQU "3" set testme=%waoutput:~2,1%
-if /i "%digit%" EQU "4" set testme=%waoutput:~3,1%
-if /i "%digit%" EQU "5" set testme=%waoutput:~4,1%
-if /i "%digit%" EQU "6" set testme=%waoutput:~5,1%
-if /i "%digit%" EQU "7" set testme=%waoutput:~6,1%
-if /i "%digit%" EQU "8" set testme=%waoutput:~7,1%
-if /i "%digit%" EQU "9" set testme=%waoutput:~8,1%
-if /i "%digit%" EQU "10" set testme=%waoutput:~9,1%
-if /i "%digit%" EQU "11" set testme=%waoutput:~10,1%
-if /i "%digit%" EQU "12" set testme=%waoutput:~11,1%
-
-if "%testme%"=="" goto:quickskip
-
-if /i "%testme%" EQU "0" goto:confirmMACaddy
-if /i "%testme%" EQU "1" goto:confirmMACaddy
-if /i "%testme%" EQU "2" goto:confirmMACaddy
-if /i "%testme%" EQU "3" goto:confirmMACaddy
-if /i "%testme%" EQU "4" goto:confirmMACaddy
-if /i "%testme%" EQU "5" goto:confirmMACaddy
-if /i "%testme%" EQU "6" goto:confirmMACaddy
-if /i "%testme%" EQU "7" goto:confirmMACaddy
-if /i "%testme%" EQU "8" goto:confirmMACaddy
-if /i "%testme%" EQU "9" goto:confirmMACaddy
-if /i "%testme%" EQU "a" goto:confirmMACaddy
-if /i "%testme%" EQU "b" goto:confirmMACaddy
-if /i "%testme%" EQU "c" goto:confirmMACaddy
-if /i "%testme%" EQU "d" goto:confirmMACaddy
-if /i "%testme%" EQU "e" goto:confirmMACaddy
-if /i "%testme%" EQU "f" goto:confirmMACaddy
-
-goto:macaddress
-:quickskip
-
-set macaddress=%waoutput%
-::echo %macaddress%
-
-
-if /i "%MENU1%" EQU "H" (set BACKB4DRIVE=macaddress) & (goto:DRIVECHANGE)
-
-if /i "%AbstinenceWiz%" EQU "Y" goto:NEEKrevSelect
-
-goto:WPAGE4
-
-
-
-
-::...................................Wizard Page3D - Active IOSs...............................
-::change WPAGE3D with WPAGE4
-
 
 
 
@@ -1786,17 +1540,7 @@ if not "%FIRMMarked%"=="" set waoutnum=%FIRMMarked%
 start /w support\wizapp RB
 
 if errorlevel 2 goto:MENU
-
-if not errorlevel 1 goto:notback
-if /i "%MENU1%" EQU "RC" goto:WPAGE3
-if /i "%VIRGIN%" EQU "N" goto:WPAGE3
-if /i "%FIRMSTART%" EQU "o" goto:wpage3c
-if /i "%EXPLOIT%" EQU "?" goto:macaddress
-if /i "%EXPLOIT%" EQU "W" goto:macaddress
-if /i "%FIRMSTART%" EQU "4.3" goto:wpage3c
-goto:wpage3
-:notback
-
+if errorlevel 1 goto:WPAGE3
 
 call "%wabat%"
 
@@ -1830,7 +1574,7 @@ set waoutput=
 if not "%ChannelsMarked%"=="" set waoutnum=%ChannelsMarked%
 
 
-set watext=               Select which of the following channels~                          you would like to install~~Note: since Nintendo has shut down WiiConnect24 other channels like News, Wii Speak, etc. require WiiLink. These can be installed later using the WiiLink Patcher from ModMii Classic's Download Page 5 or https://wiilink24.com
+set watext=               Select which of the following channels~                          you would like to install~~Note: since Nintendo has shut down WiiConnect24 other channels like News, Wii Speak, etc. require WiiLink. These can be installed later using the WiiLink Patcher from ModMii Classic's Download Page 5 or https://wiilink.ca
 
 
 ::set wainput= ^&Photo; ^&Mii; ^&Shop (with IOS56); ^&Internet; ^&Weather^^; ^&News^^; ^&Wii Speak^^^^
@@ -1992,7 +1736,7 @@ if not "%ThemeSelectionMarked%"=="" set waoutnum=%ThemeSelectionMarked%
 
 if /i "%ctype%" NEQ "WiiU" set watext=~~~   Would you like to install a custom Theme on your Wii?~~    Choose from 3 effects: No-Spin, Spin and Fast-Spin
 
-if /i "%ctype%" EQU "WiiU" set watext=Would you like to install a custom vWii theme or fix* the aspect ratio for EverybodyVotes ^& CheckMiiOut channels?~~*43DB fixes included in all vWii themes built by ModMii, including the boring Default, and any csm's built by user provided *.mym themes~~    Choose from 3 effects: No-Spin, Spin and Fast-Spin
+if /i "%ctype%" EQU "WiiU" set watext=Would you like to install a custom vWii theme or fix* the aspect ratio for EverybodyVotes ^& CheckMiiOut channels?~~*43DB fixes included in all vWii themes built by ModMii, including the boring Default, and any CSMs built by user provided *.mym themes~~    Choose from 3 effects: No-Spin, Spin and Fast-Spin
 
 set wainput= View Themes and Channel Effects on ^&Youtube; Change Channel ^&Effect - Current Effect: %effect%; DarkWii ^&Red Theme - %effect%; DarkWii ^&Green Theme - %effect%; DarkWii ^&Blue Theme - %effect%; DarkWii ^&Orange Theme - %effect%; ^&No, do not change the theme; ^&Default theme, restore original theme
 if /i "%ctype%" EQU "WiiU" set "wainput=%wainput% && apply 43DB fix"
@@ -2087,7 +1831,7 @@ start /w support\wizapp RB
 if errorlevel 2 goto:MENU
 if not errorlevel 1 goto:notback
 if /i "%FIRMSTART%" EQU "U2" goto:WPAGE3
-if /i "%FIRMSTART%" EQU "V" goto:WPAGE3Cv
+if /i "%FIRMSTART%" EQU "V" goto:WPAGE3
 goto:WPAGE20
 :notback
 
@@ -2161,11 +1905,12 @@ if /i "%fixslash%" EQU "yes" goto:doublecheck
 :skip
 
 set "DRIVETEMP=%DRIVETEMP:/=\%"
-
+if /i "%DRIVETEMP%" EQU "\" set "DRIVETEMP=\\"
 ::if second char is ":" check if drive exists
 if /i "%DRIVETEMP:~1,1%" NEQ ":" goto:skipcheck
 if exist "%DRIVETEMP:~0,2%" (goto:skipcheck) else (echo.)
 echo "%DRIVETEMP:~0,2%" doesn't exist, please try again...
+if /i "%AudioOption%" NEQ "off" start %Audio% "%FAIL.mp3%"
 goto:DRIVECHANGE
 :skipcheck
 
@@ -2173,7 +1918,7 @@ goto:DRIVECHANGE
 
 ::try making directory, and if fails, don't use this setting
 if not exist "%DRIVETEMP%" mkdir "%DRIVETEMP%"
-if not exist "%DRIVETEMP%" (echo You Have Entered an Incorrect Key or need Admin rights for this location) & (if /i "%AudioOption%" NEQ "off" start support\nircmd.exe mediaplay 3000 "%FAIL.mp3%") & (goto:DRIVECHANGE)
+if not exist "%DRIVETEMP%" (echo You Have Entered an Incorrect Key or need Admin rights for this location) & (if /i "%AudioOption%" NEQ "off" start %Audio% "%FAIL.mp3%") & (goto:DRIVECHANGE)
 
 
 ::check for write access
@@ -2187,7 +1932,7 @@ if exist "%DRIVETEMP%\test.txt" goto:donecheck
 
 :WriteError
 echo You need Admin rights to use this location
-if /i "%AudioOption%" NEQ "off" start support\nircmd.exe mediaplay 3000 "%FAIL.mp3%"
+if /i "%AudioOption%" NEQ "off" start %Audio% "%FAIL.mp3%"
 ::@ping 127.0.0.1 -n 2 -w 1000> nul
 goto:DRIVECHANGE
 
@@ -2319,19 +2064,20 @@ if /i "%fixslash%" EQU "yes" set "DRIVEUTEMP=%DRIVEUTEMP:~0,-1%"
 if /i "%fixslash%" EQU "yes" goto:doublecheckU
 
 set "DRIVEUTEMP=%DRIVEUTEMP:/=\%"
-
+if /i "%DRIVEUTEMP%" EQU "\" set "DRIVEUTEMP=\\"
 ::if second char is ":" check if drive exists
 if /i "%DRIVEUTEMP:~1,1%" NEQ ":" goto:skipcheck
 if exist "%DRIVEUTEMP:~0,2%" (goto:skipcheck) else (echo.)
 echo "%DRIVEUTEMP:~0,2%" doesn't exist, please try again...
-goto:DRIVECHANGE
+if /i "%AudioOption%" NEQ "off" start %Audio% "%FAIL.mp3%"
+goto:DriveUChange
 :skipcheck
 
 
 
 ::try making directory, and if fails, don't use this setting
 if not exist "%DRIVEUTEMP%" mkdir "%DRIVEUTEMP%"
-if not exist "%DRIVEUTEMP%" (echo You Have Entered an Incorrect Key or need Admin rights for this location) & (if /i "%AudioOption%" NEQ "off" start support\nircmd.exe mediaplay 3000 "%FAIL.mp3%") & (goto:DRIVEUCHANGE)
+if not exist "%DRIVEUTEMP%" (echo You Have Entered an Incorrect Key or need Admin rights for this location) & (if /i "%AudioOption%" NEQ "off" start %Audio% "%FAIL.mp3%") & (goto:DRIVEUCHANGE)
 
 
 ::check for write access
@@ -2345,7 +2091,7 @@ if exist "%DRIVEUTEMP%\test.txt" goto:donecheck
 
 :WriteError
 echo You need Admin rights to use this location
-if /i "%AudioOption%" NEQ "off" start support\nircmd.exe mediaplay 3000 "%FAIL.mp3%"
+if /i "%AudioOption%" NEQ "off" start %Audio% "%FAIL.mp3%"
 ::@ping 127.0.0.1 -n 2 -w 1000> nul
 goto:DRIVEUCHANGE
 
@@ -2436,7 +2182,7 @@ if exist "temp\currentversion.txt" del "temp\currentversion.txt">nul
 if exist "temp\currentversionInfo.txt" del "temp\currentversionInfo.txt">nul
 echo %currentversion%>temp\skin.txt
 
-if /i "%debug%" EQU "on" goto:skip
+if /i "%debug%" EQU "on" if exist temp\updater.bat (echo Debug mode enabled, using local temp\updater.bat instead...) & (goto:skip)
 if exist temp\updater.bat attrib -h temp\updater.bat
 if exist temp\updater.bat del temp\updater.bat>nul
 
@@ -2475,7 +2221,7 @@ start support\wizapp PB CLOSE
 
 if %currentversion% LSS %newversion% goto:openchangelog
 
-if /i "%debug%" EQU "on" goto:debugskip
+if /i "%debug%" EQU "on" if exist temp\updater.bat (echo Debug mode enabled, so I won't delete temp\updater.bat...) & (goto:debugskip)
 if exist temp\updater.bat attrib -h temp\updater.bat
 if exist temp\updater.bat del temp\updater.bat>nul
 :debugskip
@@ -2620,16 +2366,7 @@ if /i "%GUIDEONLY%" EQU "on" set wainput=%wainput%~* Generate Guide Only Option 
 :guideNOTavailable
 
 
-if /i "%MENU1%" EQU "H" set wainput=%wainput%~* Current System Menu is %FIRMSTART%%REGION%
-
-if /i "%MENU1%" EQU "W" goto:skip
-if /i "%macaddress%" EQU "S" goto:skip
-if /i "%FIRMSTART%" NEQ "4.3" goto:skip
-if "%macaddress%"=="" goto:skip
-if /i "%EXPLOIT%" EQU "W" set wainput=%wainput%~* MAC Address: %macaddress%
-if /i "%EXPLOIT%" EQU "?" set wainput=%wainput%~* MAC Address: %macaddress%
-:skip
-
+if /i "%MENU1%" EQU "H" set wainput=%wainput%~* Console Type: Wii
 
 if /i "%MENU1%" EQU "H" goto:skipusb
 
@@ -2715,7 +2452,6 @@ if /i "%FIRMSTART%" EQU "V" (set wainput=%wainput%~* Install\update recommended 
 goto:wiiinfo
 :moreinfo
 if not "%REGION%"=="" set wainput=%wainput%~* Console Region is %REGION%
-if /i "%FIRMSTART%" EQU "V" goto:listexploits
 goto:themeconfirm
 :wiiinfo
 
@@ -2732,31 +2468,6 @@ if /i "%FIRMSTART%" EQU "o" set wainput=%wainput%~* Current System Menu is less 
 :skipcurrentSM
 
 set wainput=%wainput%~* Desired System Menu is %FIRM%%REGION%
-
-
-:listexploits
-if /i "%EXPLOIT%" EQU "BE" set wainput=%wainput%~* Browser Exploit selected
-if /i "%EXPLOIT%" EQU "S" set wainput=%wainput%~* Super Smash Brothers Brawl exploit selected
-if /i "%EXPLOIT%" EQU "L" set wainput=%wainput%~* LEGO Indiana Jones exploit selected
-if /i "%EXPLOIT%" EQU "Y" set wainput=%wainput%~* Yu-Gi-Oh! 5D's exploit selected
-if /i "%EXPLOIT%" EQU "LB" set wainput=%wainput%~* LEGO Batman exploit selected
-if /i "%EXPLOIT%" EQU "LS" set wainput=%wainput%~* LEGO Star Wars exploit selected
-if /i "%EXPLOIT%" EQU "TOS" set wainput=%wainput%~* Tales of Symphonia Dawn of the New World exploit selected
-if /i "%EXPLOIT%" EQU "T" set wainput=%wainput%~* Twilight Princess: The Legend of Zelda exploit selected
-if /i "%EXPLOIT%" EQU "W" set wainput=%wainput%~* Wilbrand\LetterBomb exploit selected
-if /i "%EXPLOIT%" EQU "X" set wainput=%wainput%~* str2hax exploit selected
-if /i "%EXPLOIT%" EQU "?"  set wainput=%wainput%~* Download all available exploits
-if /i "%FIRMSTART%" EQU "V" goto:themeconfirm
-
-
-
-if /i "%macaddress%" EQU "S" goto:skip
-if /i "%FIRMSTART%" NEQ "4.3" goto:skip
-if "%macaddress%"=="" goto:skip
-if /i "%EXPLOIT%" EQU "W" set wainput=%wainput%~* MAC Address: %macaddress%
-if /i "%EXPLOIT%" EQU "?" set wainput=%wainput%~* MAC Address: %macaddress%
-:skip
-
 
 set wainput=%wainput%~
 if /i "%PIC%" EQU "Y" set wainput=%wainput%~* Install the Photo Channel
@@ -2837,7 +2548,7 @@ set waoutput=
 ::recall checked items or set default
 if not "%LOADERMarked%"=="" (set waoutnum=%LOADERMarked%) else (set waoutnum=0)
 
-set watext=~           What USB-Loader would you like to use?~~Note: The ^"Nintendont^" Gamecube plugin is supported by all of these loaders and will also be downloaded.
+set watext=~           What USB-Loader would you like to use?~~Note: The ^"Nintendont^" GameCube plugin is supported by all of these loaders and will also be downloaded.
 
 set wainput= ^&USB-Loader GX (Recommended); ^&Configurable USB-Loader; ^&WiiFlow; ^&All of the above
 
@@ -2905,7 +2616,7 @@ if /i "%MENU1%" EQU "W" (set BACKB4DRIVE=UPAGE2) & (set BACKB4DRIVEU=DRIVECHANGE
 
 if /i "%USBCONFIG%" EQU "USB" (set BACKB4DRIVEU=UPAGE2) & (goto:DRIVEUCHANGE)
 
-if /i "%USBCONFIG%" EQU "SD" (call Support\settings.bat) & (set BACKB4DRIVE=UPAGE2) & (goto:DRIVECHANGE)
+if /i "%USBCONFIG%" EQU "SD" (call Support\settings.bat) & (set BACKB4DRIVE=UPAGE2) (if /i "%debug%" EQU "on" set "ModMiiverbose=on") & (goto:DRIVECHANGE)
 
 
 
@@ -3066,12 +2777,7 @@ start /w support\wizapp LB SINGLE
 if errorlevel 2 goto:MENU
 if not errorlevel 1 goto:notback
 :back
-if /i "%AbstinenceWiz%" NEQ "Y" goto:NotAbstinenceWiz
-::if /i "%neekrev%" NEQ "B" goto:NotAbstinenceWiz
-if /i "%FIRMSTART%" EQU "4.3" goto:WPAGE3C
-if /i "%FIRMSTART%" EQU "o" goto:WPAGE3C
-goto:WPAGE2
-:NotAbstinenceWiz
+if /i "%AbstinenceWiz%" EQU "Y" goto:WPAGE2
 goto:SNKPAGE1
 :notback
 
@@ -3145,7 +2851,7 @@ if /i "%SNEEKTYPE%" EQU "UD" set BACKB4DRIVE=SNKPAGE2
 if /i "%SNEEKTYPE%" EQU "SD" goto:DRIVECHANGE
 if /i "%SNEEKTYPE%" EQU "S" goto:DRIVECHANGE
 
-::if only building nand, no need to set drive, only driveU
+::if only building NAND, no need to set drive, only driveU
 if /i "%SNEEKSELECT%" EQU "2" goto:skip
 if /i "%SNEEKTYPE%" EQU "UD" goto:DRIVECHANGE
 if /i "%SNEEKTYPE%" EQU "U" goto:DRIVECHANGE
@@ -3161,7 +2867,7 @@ if /i "%SNEEKTYPE%" EQU "UD" goto:DRIVEUCHANGE
 ::------------------neek type info----------------
 :neekinfo
 
-set watext=~UNEEK+DI~* Emulated nand/memory is on FAT32 External HDD~* Load Wii games off your FAT32 External Hard Drive~* You can load apps off an SD Card~* DVD-Drive disabled for games but not for apps~~SNEEK+DI~* Emulated nand/memory is on SD Card~* Load Wii games off your FAT32 External Hard Drive~* Load GameCube games off your SD Card using DML~* You can load apps off a FAT32 USB HDD~* DVD-Drive disabled for games but not for apps~~UNEEK~* Same as UNEEK+DI but DVD-Drive is enabled and~  cannot load games off a FAT32 HDD~~SNEEK~* Same as SNEEK+DI but DVD-Drive is enabled and~  cannot load games off a FAT32 HDD
+set watext=~UNEEK+DI~* Emulated NAND/memory is on FAT32 External HDD~* Load Wii games off your FAT32 External Hard Drive~* You can load apps off an SD Card~* DVD-Drive disabled for games but not for apps~~SNEEK+DI~* Emulated NAND/memory is on SD Card~* Load Wii games off your FAT32 External Hard Drive~* Load GameCube games off your SD Card using DML~* You can load apps off a FAT32 USB HDD~* DVD-Drive disabled for games but not for apps~~UNEEK~* Same as UNEEK+DI but DVD-Drive is enabled and~  cannot load games off a FAT32 HDD~~SNEEK~* Same as SNEEK+DI but DVD-Drive is enabled and~  cannot load games off a FAT32 HDD
 
 ::support\nircmd.exe win activate ititle "ModMiiSkinCMD"
 ::if /i "%ModMiiverbose%" NEQ "on" support\nircmd.exe win hide ititle "ModMiiSkinCMD"
@@ -3303,19 +3009,19 @@ if /i "%SNEEKTYPE%" NEQ "SD" set wainput=%wainput%; No ?More Memory-Cards (NMM)
 ::if /i "%SNEEKTYPE:~0,1%" NEQ "U" goto:notUneek
 set wainput=%wainput%; ?WiiFlow (USB-Loader)
 if /i "%AbstinenceWiz%" EQU "Y" goto:notUneek
-if /i "%neek2o%" EQU "off" set wainput=%wainput%; ?Switch2Uneek (uneek/real nand switcher)
+if /i "%neek2o%" EQU "off" set wainput=%wainput%; ?Switch2Uneek (uneek/real NAND switcher)
 :notUneek
 
-set wainput=%wainput%; ?Open Homebrew Channel; n?Switch Channel (neek/real nand switcher)
+set wainput=%wainput%; ?Open Homebrew Channel; n?Switch Channel (neek/real NAND switcher)
 
 echo %wainput%>temp\temp.txt
 
 support\sfk filter -spat temp\temp.txt -rep _"\x3f"_"\x5e\x26"_ -write -yes>nul
-set /p wainput= <temp\temp.txt
+set /p wainput=<temp\temp.txt
 set wainput=%wainput%
 
 if /i "%SNKVERSION%" EQU "V" set watext=~~~Select which of the following to install to your Emulated NAND?
-if /i "%SNKVERSION%" EQU "V" set wainput= System Menu ^&Theme; Post^&Loader (App\Channel); Custom ^&Folder of WADs; ^&WiiFlow (USB-Loader); ^&Open Homebrew Channel; n^&Switch Channel (neek/real nand switcher)
+if /i "%SNKVERSION%" EQU "V" set wainput= System Menu ^&Theme; Post^&Loader (App\Channel); Custom ^&Folder of WADs; ^&WiiFlow (USB-Loader); ^&Open Homebrew Channel; n^&Switch Channel (neek/real NAND switcher)
 
 
 ::support\nircmd.exe win activate ititle "ModMiiSkinCMD"
@@ -3637,34 +3343,6 @@ if /i "%USBCONFIG%" EQU "USB" set "classicCMD=%classicCMD% USBConfig"
 if /i "%USBCONFIG%" EQU "SD" set "classicCMD=%classicCMD% SDConfig"
 :nousb
 
-::---------EXPLOITCHECK-----------
-if /i "%FIRMSTART%" EQU "4.3" goto:exploitcheck
-if /i "%FIRMSTART%" EQU "o" goto:exploitcheck
-if /i "%FIRMSTART%" EQU "v" goto:exploitcheck
-goto:skipexploitcheck
-
-:exploitcheck
-if /i "%EXPLOIT%" EQU "BE" set "classicCMD=%classicCMD% Browser"
-if /i "%EXPLOIT%" EQU "T" set "classicCMD=%classicCMD% Twilight"
-if /i "%EXPLOIT%" EQU "S" set "classicCMD=%classicCMD% SmashStack"
-if /i "%EXPLOIT%" EQU "L" set "classicCMD=%classicCMD% IndianaPwns"
-if /i "%EXPLOIT%" EQU "LB" set "classicCMD=%classicCMD% Bathaxx"
-if /i "%EXPLOIT%" EQU "LS" set "classicCMD=%classicCMD% ROTJ"
-if /i "%EXPLOIT%" EQU "Y" set "classicCMD=%classicCMD% YuGiOwned"
-if /i "%EXPLOIT%" EQU "TOS" set "classicCMD=%classicCMD% EriHakawai"
-if /i "%EXPLOIT%" EQU "?" set "classicCMD=%classicCMD% AllExploits"
-if /i "%EXPLOIT%" EQU "X" set "classicCMD=%classicCMD% str2hax"
-
-if /i "%EXPLOIT%" NEQ "W" goto:skip
-if /i "%macaddress%" NEQ "S" set "classicCMD=%classicCMD% MAC:%macaddress%"
-if /i "%macaddress%" EQU "S" set "classicCMD=%classicCMD% LetterBomb"
-:skip
-
-
-if /i "%FIRMSTART%" NEQ "4.3" goto:skipexploitcheck
-if /i "%EXPLOIT%" EQU "?" set "classicCMD=%classicCMD% MAC:%macaddress%"
-:skipexploitcheck
-
 
 if /i "%GUIDEONLY%" EQU "on" set "classicCMD=%classicCMD% Guide"
 
@@ -3725,24 +3403,7 @@ goto:sendCMD
 ::-----------HackMii Solutions Wizard----------------
 if /i "%MENU1%" NEQ "H" goto:nothackmiisolutions
 
-set "classicCMD=HS %FIRMSTART%"
-
-::---------EXPLOITCHECK-----------
-if /i "%FIRMSTART%" EQU "4.3" goto:exploitcheck
-if /i "%FIRMSTART%" EQU "o" goto:exploitcheck
-goto:skipexploitcheck
-
-:exploitcheck
-if /i "%EXPLOIT%" EQU "T" set "classicCMD=%classicCMD% Twilight"
-if /i "%EXPLOIT%" EQU "S" set "classicCMD=%classicCMD% SmashStack"
-if /i "%EXPLOIT%" EQU "L" set "classicCMD=%classicCMD% IndianaPwns"
-if /i "%EXPLOIT%" EQU "LB" set "classicCMD=%classicCMD% Bathaxx"
-if /i "%EXPLOIT%" EQU "LS" set "classicCMD=%classicCMD% ROTJ"
-if /i "%EXPLOIT%" EQU "Y" set "classicCMD=%classicCMD% YuGiOwned"
-if /i "%EXPLOIT%" EQU "TOS" set "classicCMD=%classicCMD% EriHakawai"
-if /i "%EXPLOIT%" EQU "?" set "classicCMD=%classicCMD% AllExploits"
-if /i "%EXPLOIT%" EQU "W" set "classicCMD=%classicCMD% MAC:%macaddress%"
-:skipexploitcheck
+set "classicCMD=HS"
 
 if /i "%GUIDEONLY%" EQU "on" set "classicCMD=%classicCMD% Guide"
 
@@ -3764,23 +3425,6 @@ if /i "%AbstinenceWiz%" NEQ "Y" goto:notAW
 
 set "classicCMD=AW %FIRMSTART% %SNEEKTYPE% %SNKVERSION% %SNKREGION% REV:%CurrentRev% SN:%SNKSERIAL%"
 
-
-::---------EXPLOITCHECK-----------
-if /i "%FIRMSTART%" EQU "4.3" goto:exploitcheck
-if /i "%FIRMSTART%" EQU "o" goto:exploitcheck
-goto:skipexploitcheck
-
-:exploitcheck
-if /i "%EXPLOIT%" EQU "T" set "classicCMD=%classicCMD% Twilight"
-if /i "%EXPLOIT%" EQU "S" set "classicCMD=%classicCMD% SmashStack"
-if /i "%EXPLOIT%" EQU "L" set "classicCMD=%classicCMD% IndianaPwns"
-if /i "%EXPLOIT%" EQU "LB" set "classicCMD=%classicCMD% Bathaxx"
-if /i "%EXPLOIT%" EQU "LS" set "classicCMD=%classicCMD% ROTJ"
-if /i "%EXPLOIT%" EQU "Y" set "classicCMD=%classicCMD% YuGiOwned"
-if /i "%EXPLOIT%" EQU "TOS" set "classicCMD=%classicCMD% EriHakawai"
-if /i "%EXPLOIT%" EQU "?" set "classicCMD=%classicCMD% AllExploits"
-if /i "%EXPLOIT%" EQU "W" set "classicCMD=%classicCMD% MAC:%macaddress%"
-:skipexploitcheck
 
 if /i "%GUIDEONLY%" EQU "on" set "classicCMD=%classicCMD% Guide"
 
@@ -3864,8 +3508,10 @@ if exist temp\ModMii_CMD_LINE_NEEK_Errors.txt del temp\ModMii_CMD_LINE_NEEK_Erro
 :::skipforcewait
 
 echo ModMii.exe %classicCMD% Skin:E
-
-ModMii.exe %classicCMD% Skin:E
+if defined WINELOADER echo @echo off>temp\ModMiiSkinRun.bat
+if defined WINELOADER echo call Support\ModMii.bat %classicCMD% Skin:E>>temp\ModMiiSkinRun.bat
+if defined WINELOADER start "ModMii" /wait cmd /c temp\ModMiiSkinRun.bat
+if not defined WINELOADER ModMii.exe %classicCMD% Skin:E
 start support\wizapp PB CLOSE
 goto:FINISH
 
@@ -3922,8 +3568,8 @@ echo   it could take a long time to load the System Menu,>>%wafile%
 echo   but it will be much quicker the second time around.>>%wafile%
 echo.>>%wafile%
 echo * If you have problems loading your Emulated NAND,>>%wafile%
-echo   copy cert.sys from an original nand dump to your>>%wafile%
-echo   emulated nand's sys folder.>>%wafile%
+echo   copy cert.sys from an original NAND dump to your>>%wafile%
+echo   emulated NAND's sys folder.>>%wafile%
 echo.>>%wafile%
 echo * You can manually override Bootmii to launch neek>>%wafile%
 echo   by renaming your BootmiiNeek folder to SD:\Bootmii>>%wafile%
@@ -3991,7 +3637,7 @@ echo * To add Games to the Game/DI Menu, you can use>>%wafile%
 echo   ModMii, WiiBackupManager or wit.exe to extract>>%wafile%
 echo   Games in neek format to your FAT32 USB Hard Drive.>>%wafile%
 if /i "%neek2o%" EQU "on" echo   neek2o is also able to load standard game file>>%wafile%
-if /i "%neek2o%" EQU "on" echo   formats from USB:\WBFS.>>%wafile%
+if /i "%neek2o%" EQU "on" echo   formats from USB:\wbfs.>>%wafile%
 echo.>>%wafile%
 
 
@@ -4004,7 +3650,7 @@ echo.>>%wafile%
 :skipDIComments
 
 echo * ShowMiiWads can be used to decrypt your real>>%wafile%
-echo   Wii's Bootmii NAND dump (nand.bin) to use as an>>%wafile%
+echo   Wii's Bootmii NAND dump (NAND.bin) to use as an>>%wafile%
 echo   EmuNAND, and it can add custom channels/WADs>>%wafile%
 echo   to an EmuNAND. See ModMii's Download Page 5.>>%wafile%
 echo.>>%wafile%
@@ -4069,7 +3715,7 @@ if /i "%MENU1%" EQU "RC" set "watext=%watext%~~Files saved to: %Drive%"
 
 
 if /i "%AudioOption%" NEQ "on" goto:noaudio
-if /i "%problematicDLs%" EQU "0" (start support\nircmd.exe mediaplay 3000 "%Success.mp3%") else (start support\nircmd.exe mediaplay 3000 "%FAIL.mp3%")
+if /i "%problematicDLs%" EQU "0" (start %Audio% "%Success.mp3%") else (start %Audio% "%FAIL.mp3%")
 :noaudio
 
 

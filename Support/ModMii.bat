@@ -21,15 +21,17 @@ chcp 437>nul
 ::chcp 850>nul
 ::chcp 1252>nul
 
+title ModMii
+
 ::PUSHD "%cd%"
 ::::PUSHD "%~dp0"
 ::POPD
 
-set currentversion=8.0.6
+set currentversion=8.1.0
 set d2x-bundled=11-beta3
 set currentversioncopy=%currentversion%
 set agreedversion=
-set "WiiPy=Support\wiipy\wiipy.exe"
+::set "WiiPy=Support\wiipy\wiipy.exe"
 
 ::let's make this easy
 set redtext=Red
@@ -40,98 +42,7 @@ set magentatext=Magenta
 set cyantext=Cyan
 set backgroundcolor=1
 set whitetext=f
-
-
-
-::-------------------CMD LINE SUPPORT----------------------
-::getting args sent to ModMii, if applicable
-::"ModMii" a b c d e f g h i
-::equals
-::"ModMii" %1 %2 %3 %4 %5 %6 %7 %8 %9
-set one=
-set "one=%~1"
-::if not "%one%"=="" set cmdlinemode=Y \\ this check crashes if variable contains a single quote (as sometimes will happen when dragging a drive letter onto ModMii.exe, fixed below)
-::instead check if ONE is defined by set (search for "one=") then set cmd line mode and remove quotes only if it exists
-set|findstr /I /B /C:"one=">nul
-IF NOT ERRORLEVEL 1 set cmdlinemode=Y
-if /i "%cmdlinemode%" EQU "Y" set one=%one:"=%
-
-set "two=%~2"
-set "three=%~3"
-set "four=%~4"
-set "five=%~5"
-set "six=%~6"
-set "seven=%~7"
-set "eight=%~8"
-set "nine=%~9"
-::one-nine will change single carets (^) to double (^^) ONLY when run via EXE (i.e. when ModMii.lnk exists), fixed below
-if not exist Support\ModMii.lnk goto:nofix
-set "one=%one:^^=^%"
-set "two=%two:^^=^%"
-set "three=%three:^^=^%"
-set "four=%four:^^=^%"
-set "five=%five:^^=^%"
-set "six=%six:^^=^%"
-set "seven=%seven:^^=^%"
-set "eight=%eight:^^=^%"
-set "nine=%nine:^^=^%"
-:nofix
-if exist Support\ModMii.lnk del Support\ModMii.lnk>nul
-
-setlocal enableDelayedExpansion
-set cmdinput="
-set "cmdinput=!cmdcmdline!"
-
-::if ONE is a function and not a dropped file, then revert to secondary method [set cmdinput=%*] primary method only works if calling the exe, not the bat
-if /i "%one%" EQU "help" set cmdinput=%*
-if /i "%one%" EQU "O" set cmdinput=%*
-if /i "%one%" EQU "D" set cmdinput=%*
-if /i "%one%" EQU "W" set cmdinput=%*
-if /i "%one%" EQU "HS" set cmdinput=%*
-if /i "%one%" EQU "RC" set cmdinput=%*
-if /i "%one%" EQU "S" set cmdinput=%*
-if /i "%one%" EQU "SE" set cmdinput=%*
-if /i "%one%" EQU "U" set cmdinput=%*
-if /i "%one%" EQU "E" set cmdinput=%*
-if /i "%one%" EQU "AW" set cmdinput=%*
-if /i "%one%" EQU "L" set cmdinput=%*
-if /i "%one%" EQU "SU" set cmdinput=%*
-
-::slash is wrong direction when launched via exe, correct it here:
-set "cmdinput=!cmdinput:/Support/ModMii.bat=\Support\ModMii.bat!"
-::remove bat name from cmdinput, appears sometimes depending how it's launched, actually replace with " to be removed later
-set "cmdinput=!cmdinput:*%~f0="!"
-
-::remove first term "C:\WINDOWS\system32\cmd.exe"
-::set "cmdinput=!cmdinput:* =!"
-::remove 2nd term "/c"
-::set "cmdinput=!cmdinput:* =!"
-
-::strip out unnecessary chars at start, disabled is it removed the first arg from cmdinput
-::set "cmdinput=!cmdinput:*" =!"
-
-::remove quotes
-set "cmdinput=!cmdinput:"=!"
-setlocal DISABLEDELAYEDEXPANSION
-
-::remove leading space if applicable
-if "%cmdinput%"=="" goto:skipfix
-if /i "%cmdinput:~0,1%" EQU " " set "cmdinput=%cmdinput:~1%"
-:skipfix
-
-::in some cases above method will yield "C:\Windows\System32\cmd.exe", for these fall back on secondary method
-if /i "%cmdinput%" NEQ "%homedrive%\Windows\System32\cmd.exe" goto:skipfix
-set cmdinput=%*
-set "cmdinput=%cmdinput:"=%"
-:skipfix
-
-set "cmdinput=%cmdinput:/=\%"
-
-::echo cmdinput: "%cmdinput%"
-::echo      one: "%one%"
-::pause
-
-::multidrop stuff done later!
+set "Audio=support\nircmd.exe mediaplay 5000"
 
 NET SESSION >nul 2>&1
 IF %ERRORLEVEL% EQU 0 (set adminmode=Y) else (set adminmode=N)
@@ -181,6 +92,135 @@ exit
 :donecheck
 if exist "temp\test" rd /s /q "temp\test"> nul
 
+::-------------------CMD LINE SUPPORT----------------------
+::getting args sent to ModMii, if applicable
+::"ModMii" a b c d e f g h i
+::equals
+::"ModMii" %1 %2 %3 %4 %5 %6 %7 %8 %9
+set one=
+set "one=%~1"
+::if not "%one%"=="" set cmdlinemode=Y \\ this check crashes if variable contains a single quote (as sometimes will happen when dragging a drive letter onto ModMii.exe, fixed below)
+::instead check if ONE is defined by set (search for "one=") then set cmd line mode and remove quotes only if it exists
+
+set|findstr /I /R /C:"^one=">nul
+IF NOT ERRORLEVEL 1 set cmdlinemode=Y
+if /i "%cmdlinemode%" EQU "Y" set "one=%one:"=%"
+set "two=%~2"
+set "three=%~3"
+set "four=%~4"
+set "five=%~5"
+set "six=%~6"
+set "seven=%~7"
+set "eight=%~8"
+set "nine=%~9"
+::one-nine will change single carets (^) to double (^^) ONLY when run via EXE (i.e. when ModMii.lnk exists), fixed below
+if not exist Support\ModMii.lnk goto:nofix
+set "one=%one:^^=^%"
+set "two=%two:^^=^%"
+set "three=%three:^^=^%"
+set "four=%four:^^=^%"
+set "five=%five:^^=^%"
+set "six=%six:^^=^%"
+set "seven=%seven:^^=^%"
+set "eight=%eight:^^=^%"
+set "nine=%nine:^^=^%"
+:nofix
+if exist Support\ModMii.lnk del Support\ModMii.lnk>nul
+
+setlocal enableDelayedExpansion
+set cmdinput="
+set "cmdinput=!cmdcmdline!"
+
+::if ONE is a function and not a dropped file, then revert to secondary method [set cmdinput=%*] primary method only works if calling the exe, not the bat
+if /i "%one%" EQU "help" set cmdinput=%*
+if /i "%one%" EQU "O" set cmdinput=%*
+if /i "%one%" EQU "D" set cmdinput=%*
+if /i "%one%" EQU "W" set cmdinput=%*
+if /i "%one%" EQU "HS" set cmdinput=%*
+if /i "%one%" EQU "RC" set cmdinput=%*
+if /i "%one%" EQU "S" set cmdinput=%*
+if /i "%one%" EQU "SE" set cmdinput=%*
+if /i "%one%" EQU "U" set cmdinput=%*
+if /i "%one%" EQU "E" set cmdinput=%*
+if /i "%one%" EQU "AW" set cmdinput=%*
+if /i "%one%" EQU "L" set cmdinput=%*
+if /i "%one%" EQU "SU" set cmdinput=%*
+
+if not defined WINELOADER (
+    ::slash is wrong direction when launched via exe, correct it here:
+    set "cmdinput=!cmdinput:/Support/ModMii.bat=\Support\ModMii.bat!"
+    ::remove bat name from cmdinput, appears sometimes depending how it's launched, actually replace with " to be removed later
+    set "cmdinput=!cmdinput:*%~f0="!"
+)
+
+::remove quotes
+if defined cmdinput set "cmdinput=!cmdinput:"=!"
+
+::remove first term "C:\WINDOWS\system32\cmd.exe"
+::set "cmdinput=!cmdinput:* =!"
+::remove 2nd term "/c"
+::set "cmdinput=!cmdinput:* =!"
+
+::strip out unnecessary chars at start, disabled is it removed the first arg from cmdinput
+::set "cmdinput=!cmdinput:*" =!"
+
+setlocal DISABLEDELAYEDEXPANSION
+
+::remove leading space if applicable
+if "%cmdinput%"=="" goto:skipfix
+if /i "%cmdinput:~0,1%" EQU " " set "cmdinput=%cmdinput:~1%"
+:skipfix
+
+::in some cases above method will yield "C:\Windows\System32\cmd.exe", for these fall back on secondary method
+if /i "%cmdinput%" NEQ "%SystemRoot%\System32\cmd.exe" (
+    if not defined WINELOADER goto:skipfix
+)
+set cmdinput=%*
+set "cmdinput=%cmdinput://=??%"
+set "cmdinput=%cmdinput:" "/=" "Z:/%"
+set "cmdinput=%cmdinput:??=//%"
+set "cmdinput=%cmdinput:"=%"
+call set "cmdinput=%cmdinput%"
+:skipfix
+
+::replace all instances of /home/username/.wine/drive_c in path(s) with C: ( where WINE_HOST_HOME=/home/username ) (1 of 2)
+if exist temp\temp.bat del temp\temp.bat>nul
+if defined WINELOADER echo set "cmdinput=%%cmdinput:%WINE_HOST_HOME%/.wine/drive_c=C:%%">>temp\temp.bat
+if defined WINELOADER echo set "one=%%one:%WINE_HOST_HOME%/.wine/drive_c=C:%%">>temp\temp.bat
+::save forced relative path to block modmii from tampering with itself
+echo set "oneRel=%%one:%cd%=%%">>temp\temp.bat
+call temp\temp.bat
+
+::fix slash direction if applicable
+set "cmdinput=%cmdinput:/=\%"
+if defined WINELOADER if /i "%cmdinput:~0,2%" NEQ "\\" if /i "%cmdinput:~0,1%" EQU "\" set "cmdinput=Z:%cmdinput%"
+
+set "one=%one:/=\%"
+if defined WINELOADER if /i "%one:~0,2%" NEQ "\\" if /i "%one:~0,1%" EQU "\" set "one=Z:%one%"
+
+set "oneRel=%oneRel:/=\%"
+if defined WINELOADER if /i "%oneRel:~0,2%" NEQ "\\" if /i "%oneRel:~0,1%" EQU "\" set "oneRel=Z:%oneRel%"
+
+::block modmii from tampering with itself
+if /i "%oneRel%" EQU "\" (set "cmdinput=") & (set "two=") & (goto:cmdlinehelp)
+if /i "%oneRel:~0,8%" EQU "Support\" (set "cmdinput=") & (set "two=") & (goto:cmdlinehelp)
+if /i "%oneRel:~0,9%" EQU "\Support\" (set "cmdinput=") & (set "two=") & (goto:cmdlinehelp)
+if /i "%oneRel:~0,8%" EQU "temp\" (set "cmdinput=") & (set "two=") & (goto:cmdlinehelp)
+if /i "%oneRel:~0,9%" EQU "\temp\" (set "cmdinput=") & (set "two=") & (goto:cmdlinehelp)
+if /i "%oneRel:~-13%" EQU "Uninstall.exe" (set "cmdinput=") & (set "two=") & (goto:cmdlinehelp)
+if /i "%oneRel:~-10%" EQU "ModMii.exe" (set "cmdinput=") & (set "two=") & (goto:cmdlinehelp)
+if /i "%oneRel:~-14%" EQU "ModMiiSkin.exe" (set "cmdinput=") & (set "two=") & (goto:cmdlinehelp)
+if /i "%oneRel%" EQU "?" (set "cmdinput=") & (set "two=") & (goto:cmdlinehelp)
+if /i "%oneRel%" EQU ">" (set "cmdinput=") & (set "two=") & (goto:cmdlinehelp)
+if /i "%oneRel%" EQU "<" (set "cmdinput=") & (set "two=") & (goto:cmdlinehelp)
+
+::echo      one: "%one%"
+::echo cmdinput: "%cmdinput%"
+::pause
+
+::multidrop stuff done later!
+
+
 IF "%AudioOption%"=="" set AudioOption=on
 if "%ModMiiverbose%"=="" set ModMiiverbose=off
 if "%skin%"=="" set skin=Default
@@ -191,7 +231,8 @@ if exist "Support\Skins\%skin%\splash.png" (set "splash.png=Support\Skins\%skin%
 set CurrentDLNAME=
 call "Support\subscripts\DB.bat"
 
-if "%DRIVE%"=="" set DRIVE=COPY_TO_SD
+if not defined WINELOADER IF "%DRIVE%"=="" set DRIVE=COPY_TO_SD
+if defined WINELOADER IF "%DRIVE%"=="" set "DRIVE=%USERPROFILE%\Desktop\COPY_TO_SD"
 ::check if drive folder exists--if second char is ":" check if drive exists
 if /i "%DRIVE:~1,1%" NEQ ":" goto:skipcheck
 if exist Support\settings.bat support\sfk filter -spat Support\settings.bat -lsrep _"Set*Drive=%cd:_=\x5f%\\"_"Set Drive="_ -write -yes>nul
@@ -202,12 +243,15 @@ if exist Support\settings.bat support\sfk filter -spat Support\settings.bat -lsr
 if exist Support\settings.bat call Support\settings.bat
 if /i "%DRIVE:~1,1%" NEQ ":" goto:skipcheck
 
-if exist "%DRIVE:~0,2%" (goto:skipcheck) else (set DRIVE=COPY_TO_SD)
+if exist "%DRIVE:~0,2%" goto:skipcheck
+if not defined WINELOADER set Drive=COPY_TO_SD
+if defined WINELOADER set "Drive=%USERPROFILE%\Desktop\COPY_TO_SD"
 if exist Support\settings.bat support\sfk filter Support\settings.bat -ls!"Set*Drive=" -write -yes>nul
 echo Set "Drive=%DRIVE%">>Support\settings.bat
 :skipcheck
 
-if "%DRIVEU%"=="" set DRIVEU=COPY_TO_USB
+if not defined WINELOADER IF "%DRIVEU%"=="" set DRIVEU=COPY_TO_USB
+if defined WINELOADER IF "%DRIVEU%"=="" set "DRIVEU=%USERPROFILE%\Desktop\COPY_TO_USB"
 ::check if DRIVEU folder exists--if second char is ":" check if DRIVEU exists
 if /i "%DRIVEU:~1,1%" NEQ ":" goto:skipcheck
 ::if /i "%DRIVEU%" EQU "%cd%\COPY_TO_USB" set DRIVEU=COPY_TO_USB
@@ -217,7 +261,9 @@ if exist Support\settings.bat support\sfk filter Support\settings.bat -lsrep _"S
 if exist Support\settings.bat call Support\settings.bat
 if /i "%DriveU:~1,1%" NEQ ":" goto:skipcheck
 
-if exist "%DRIVEU:~0,2%" (goto:skipcheck) else (set DRIVEU=COPY_TO_USB)
+if exist "%DRIVEU:~0,2%" goto:skipcheck
+if not defined WINELOADER set DRIVEU=COPY_TO_USB
+if defined WINELOADER set "DRIVEU=%USERPROFILE%\Desktop\COPY_TO_USB"
 if exist Support\settings.bat support\sfk filter Support\settings.bat -ls!"Set*DriveU=" -write -yes>nul
 echo Set "DriveU=%DRIVEU%">>Support\settings.bat
 :skipcheck
@@ -226,45 +272,53 @@ echo Set "DriveU=%DRIVEU%">>Support\settings.bat
 set d2x-beta-rev=%d2x-bundled%
 if exist support\d2x-beta\d2x-beta.bat call support\d2x-beta\d2x-beta.bat
 
-::get windows version, only 8.1 and above supported effective ModMii 8.0.0
-if exist "temp\temp.txt" del "temp\temp.txt">nul
-ver>temp\temp.txt
-findStr /I /C:" 8.1" "temp\temp.txt" >nul
-IF NOT ERRORLEVEL 1 (set winver=9) & (goto:continue)
-support\sfk filter -quiet "temp\temp.txt" -rep _*" "__ -rep _"."*__ -write -yes
-support\sfk filter -quiet "temp\temp.txt" -no-empty-lines -no-blank-lines -write -yes
-set /p winver= <temp\temp.txt
+if defined WINELOADER (
+    set winver=11
+    goto:continue
+)
+
+::get windows version: Win7+ supported in v8.1.0+ (Win8.1+ required for v8.0.0-8.0.6), XP and older can try v7.0.3
+set "winver=-1"
+set "build="
+for /f "tokens=3" %%a in ('reg query "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion" /v CurrentBuildNumber 2^>nul ^| findstr /r "[0-9]"') do set "build=%%a"
+if not defined build goto:done
+if %build% GEQ 22000 (
+    set "winver=11"
+) else if %build% GEQ 10240 (
+    set "winver=10"
+) else if %build% GEQ 9200 (
+    set "winver=8"
+) else if %build% GEQ 7600 (
+    set "winver=7"
+) else (
+    set "winver=0"
+)
+:done
 ::echo %winver%
+::pause
 
-if not exist "%homedrive%\Program Files (x86)" goto:winwarning
-if /i %winver% GEQ 9 goto:continue
-:winwarning
-echo ModMii v8.0.0 and above requires 64-bit Windows 8.1 or higher
+if /i %winver% GEQ 7 goto:continue
+echo ModMii v8.1.0 and above requires Windows 7 or newer.
 echo.
-echo Some ModMii features will not work properly (i.e. NUS downloading, WAD (un)packing, building some non-d2x cIOSs, some EmuNANDs features, theme building, WAD editing, etc.)
+echo Press any key to view the last compatible version for your OS then exit.
 echo.
-
-echo Hit any key to use ModMii anyway
 pause>nul
-
-if exist Support\settings.bat support\sfk filter Support\settings.bat -ls!"Set LegacyCIOS=" -write -yes>nul
-Set LegacyCIOS=Y
-echo Set LegacyCIOS=Y>>Support\settings.bat
-
+start "" "https://github.com/modmii/modmii.github.io/releases/tag/7.0.3"
+exit
 :continue
 
 ::check for "microsoft visual c++ 2015-2022"
-::if exist "%homedrive%\Program Files (x86)" (set dlname=hashmyfiles-x64.zip) else (set dlname=hashmyfiles.zip)
+::if exist "%systemdrive%\Program Files (x86)" (set dlname=hashmyfiles-x64.zip) else (set dlname=hashmyfiles.zip)
 set MVCattempt=1
 :MVC
 if exist "temp\temp.reg" del "temp\temp.reg">nul
 if exist "temp\temp.txt" del "temp\temp.txt">nul
-if exist "%homedrive%\Program Files (x86)" START /MIN /WAIT REG EXPORT HKLM\SOFTWARE\WOW6432Node\Microsoft\VisualStudio\14.0\VC\Runtimes\X64 "temp\temp.reg" /Y
-if not exist "%homedrive%\Program Files (x86)" START /MIN /WAIT REG EXPORT HKLM\SOFTWARE\WOW6432Node\Microsoft\VisualStudio\14.0\VC\Runtimes\X86 "temp\temp.reg" /Y
+if exist "%systemdrive%\Program Files (x86)" START /MIN /WAIT REG EXPORT HKLM\SOFTWARE\WOW6432Node\Microsoft\VisualStudio\14.0\VC\Runtimes\X64 "temp\temp.reg" /Y
+if not exist "%systemdrive%\Program Files (x86)" START /MIN /WAIT REG EXPORT HKLM\SOFTWARE\Microsoft\VisualStudio\14.0\VC\Runtimes\X86 "temp\temp.reg" /Y
 ::if not exist temp\temp.reg (set MVCversion=0) & (goto:skip)
 ::cmd /a /c type "temp\temp.reg">"temp\temp.txt"
 ::support\sfk filter -spat -quiet "temp\temp.txt" -+"Version\x22=" -rep _"*=\x22v"__ -rep _"\x22"__ -write -yes
-::set /p MVCversion= <temp\temp.txt
+::set /p MVCversion=<temp\temp.txt
 ::if exist "temp\temp.txt" del "temp\temp.txt">nul
 if exist temp\temp.reg goto:skip
 
@@ -272,10 +326,10 @@ if /i "%MVCattempt%" EQU "2" goto:MVCfail
 
 ::missing "microsoft visual c++ 2015-2022"
 ::https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-170&wt.mc_id=studentamb_203301#latest-microsoft-visual-c-redistributable-version
-if exist "%homedrive%\Program Files (x86)" set "code2=https://aka.ms/vs/17/release/vc_redist.x64.exe" & set "dlname=vc_redist.x64.exe"
-if not exist "%homedrive%\Program Files (x86)" set "code2=https://aka.ms/vs/17/release/vc_redist.x86.exe" & set "dlname=vc_redist.x86.exe"
+if exist "%systemdrive%\Program Files (x86)" set "code2=https://aka.ms/vs/17/release/vc_redist.x64.exe" & set "dlname=vc_redist.x64.exe"
+if not exist "%systemdrive%\Program Files (x86)" set "code2=https://aka.ms/vs/17/release/vc_redist.x86.exe" & set "dlname=vc_redist.x86.exe"
 
-echo ModMii v8.0.0 and above ^& WiiPy requires Microsoft Visual C++ 2015-2022
+echo ModMii v8.0.0 and above ^& rustwii requires Microsoft Visual C++ 2015-2022
 echo.
 echo Downloading and launching installer...
 echo.
@@ -288,7 +342,7 @@ if exist "temp\%dlname%" goto:MVCinstall
 
 echo Download Failed, check your connection or install it manually
 echo.
-echo Some ModMii features will not work properly (i.e. NUS downloading, WAD (un)packing, building some non-d2x cIOSs, some EmuNANDs features, theme building, WAD editing, etc.)
+echo Some ModMii features will not work properly (i.e. NUS downloading, WAD (un)packing, building some non-d2x cIOSs, some EmuNAND features, theme building, WAD editing, etc.)
 echo.
 echo Hit any key to use ModMii anyway
 pause>nul
@@ -297,7 +351,7 @@ goto:skip
 :MVCfail
 echo Installation Failed, try installing it manually
 echo.
-echo Some ModMii features will not work properly (i.e. NUS downloading, WAD (un)packing, building some non-d2x cIOSs, some EmuNANDs features, theme building, WAD editing, etc.)
+echo Some ModMii features will not work properly (i.e. NUS downloading, WAD (un)packing, building some non-d2x cIOSs, some EmuNAND features, theme building, WAD editing, etc.)
 echo.
 echo Hit any key to use ModMii anyway
 pause>nul
@@ -331,12 +385,10 @@ if exist Support\DownloadQueues\* move /y Support\DownloadQueues\* temp\Download
 if exist Support\DownloadQueues rd /s /q "Support\DownloadQueues">nul
 if not exist Support\More-cIOSs mkdir Support\More-cIOSs
 
-::check for InstallForge Uninstall.exe, uninstall.dat and uninstall_l.ifl then move\rename to Support folder
-if not exist uninstall.dat goto:skip
-if exist uninstall.dat move /y uninstall.dat Support\uninstall.dat>nul
-if exist uninstall_l.ifl move /y uninstall_l.ifl Support\uninstall_l.ifl>nul
-if exist Uninstall.exe move /y Uninstall.exe Support\Uninstall2.exe>nul
-:skip
+::cleanup legacy InstallForge items, would only appear here if the old installer was used but ModMii was never run before updating
+if exist uninstall.dat del uninstall.dat>nul
+if exist uninstall_l.ifl del uninstall_l.ifl>nul
+
 if exist "support\subscripts\Uninstaller.exe" move /y "support\subscripts\Uninstaller.exe" Uninstall.exe>nul
 
 
@@ -344,9 +396,12 @@ if not exist "%appdata%\Microsoft\Windows\Start Menu\Programs\ModMii\" goto:skip
 if not exist "%appdata%\Microsoft\Windows\Start Menu\Programs\ModMii\ModMii.lnk" support\nircmd.exe shortcut "%cd%\ModMii.exe" "~$folder.programs$\ModMii" "ModMii"
 if not exist "%appdata%\Microsoft\Windows\Start Menu\Programs\ModMii\ModMii Skin.lnk" support\nircmd.exe shortcut "%cd%\ModMiiSkin.exe" "~$folder.programs$\ModMii" "ModMii Skin"
 if not exist "%appdata%\Microsoft\Windows\Start Menu\Programs\ModMii\Uninstall.lnk" support\nircmd.exe shortcut "%cd%\Uninstall.exe" "~$folder.programs$\ModMii" "Uninstall"
-if not exist "%appdata%\Microsoft\Windows\Start Menu\Programs\ModMii\Website & Help.lnk" support\nircmd.exe shortcut "https://modmii.github.io" "~$folder.programs$\ModMii" "Website & Help"
+if not exist "%appdata%\Microsoft\Windows\Start Menu\Programs\ModMii\Website & Help.lnk" if not exist "%appdata%\Microsoft\Windows\Start Menu\Programs\ModMii\Website & Help.url" support\nircmd.exe shortcut "https://modmii.github.io" "~$folder.programs$\ModMii" "Website & Help"
 if not exist "%appdata%\Microsoft\Windows\Start Menu\Programs\ModMii\Open ModMii Folder.lnk" support\nircmd.exe shortcut "%windir%\explorer.exe" "~$folder.programs$\ModMii" "Open ModMii Folder" "%cd%\"
 :skip
+
+if defined WINELOADER if exist "%userprofile%\Desktop\ModMii.lnk" if exist "%userprofile%\Desktop\ModMii.desktop" del "%userprofile%\Desktop\ModMii.lnk" >nul
+if defined WINELOADER if exist "%userprofile%\Desktop\ModMii Skin.lnk" if exist "%userprofile%\Desktop\ModMii Skin.desktop" del "%userprofile%\Desktop\ModMii Skin.lnk" >nul
 
 
 set UPDATENAME=ModMii
@@ -364,7 +419,7 @@ if exist "temp\d2xlist*.txt" del /f /q "temp\d2xlist*.txt"
 
 ::set to Y to keep some invalid files for debug purposes (or add "set KeepInvalidOverride=Y" to settings.bat), be sure to revert afterwards
 if "%KeepInvalidOverride%"=="" set KeepInvalidOverride=N
-
+if "%MaxAttempts%"=="" set MaxAttempts=2
 
 if /i "%LegacyCIOS%" NEQ "Y" goto:skip
 
@@ -409,6 +464,8 @@ if /i "%one%" EQU "SU" goto:hardcodedoptions
 
 ::---pure drag and drop stuff below---
 
+::convert relative paths to absolute if applicable
+if not "%cmdinput%"=="" if exist "%cmdinput%" if /i "%cmdinput:~1,1%" NEQ ":" if /i "%cmdinput:~0,2%" NEQ "\\" set "cmdinput=%cd%\%cmdinput%"
 
 ::multidrop support, insert line breaks to split different dragged files arguments
 
@@ -416,21 +473,28 @@ if /i "%one%" EQU "SU" goto:hardcodedoptions
 set "string=%cmdinput%"
 set /a filecount=0
 setlocal EnableDelayedExpansion
-if defined string (set ^"strtmp=!string::=^
-%= empty string =%
-!^") else set "strtmp="
-for /F %%C in ('cmd /V /C echo(^^!strtmp^^!^| find /C /V ""') do set /A "filecount=%%C-1"
+
+:coloncount
+for /f "tokens=1* delims=:" %%A in ("!string!") do (
+    if "%%B"=="" goto:skip
+    set /a filecount+=1
+    set "string=%%B"
+    goto:coloncount
+)
+:skip
+::echo filecount = %filecount%
 setlocal DISABLEDELAYEDEXPANSION
+
 ::echo "!string!" contains %filecount% files
 if %filecount% LSS 2 goto:notMulti
 
-
 echo "%cmdinput%">temp\MultiDrop.txt
 support\sfk -spat filter temp\MultiDrop.txt -rep _\x22__ -rep _" A:"_"\nA:"_ -rep _" B:"_"\nB:"_ -rep _" C:"_"\nC:"_ -rep _" D:"_"\nD:"_ -rep _" E:"_"\nE:"_ -rep _" F:"_"\nF:"_ -rep _" G:"_"\nG:"_ -rep _" H:"_"\nH:"_ -rep _" I:"_"\nI:"_ -rep _" J:"_"\nJ:"_ -rep _" K:"_"\nK:"_ -rep _" L:"_"\nL:"_ -rep _" M:"_"\nM:"_ -rep _" N:"_"\nN:"_ -rep _" O:"_"\nO:"_ -rep _" P:"_"\nP:"_ -rep _" Q:"_"\nQ:"_ -rep _" R:"_"\nR:"_ -rep _" S:"_"\nS:"_ -rep _" T:"_"\nT:"_ -rep _" U:"_"\nU:"_ -rep _" V:"_"\nV:"_ -rep _" W:"_"\nW:"_ -rep _" X:"_"\nX:"_ -rep _" Y:"_"\nY:"_ -rep _" Z:"_"\nZ:"_ -rep _"^^"_"^"_ -write -yes>nul
-set /p testme= <temp\MultiDrop.txt
+set /p testme=<temp\MultiDrop.txt
 if not exist "%testme%" goto:cmdlinehelp
 
-start support\subscripts\MultiDrop.exe
+if not defined WINELOADER start support\subscripts\MultiDrop.exe
+if defined WINELOADER start support\subscripts\MultiDrop.bat
 exit
 :notMulti
 
@@ -439,22 +503,22 @@ exit
 if not exist "%cmdinput%" goto:proceed
 FOR /F "tokens=*" %%g IN ('support\sfk date') do (SET CurDate=%%g)
 if not exist temp\d2xClassicCheck.txt echo whatever>temp\d2xClassicCheck.txt
-findStr /I /X /C:"%CurDate% " "temp\d2xClassicCheck.txt" >nul
+support\sfk filter -justrc "temp\d2xClassicCheck.txt" -+"%CurDate% "
 IF NOT ERRORLEVEL 1 goto:proceed
-if exist temp\RecD2XcIOS.txt del temp\RecD2XcIOS.txt>nul
+
+if exist temp\RecD2XcIOS.txt del /q temp\RecD2XcIOS.txt>nul
 support\wget --no-check-certificate -q -t 3 -O "temp\RecD2XcIOS.txt" "https://github.com/xflak/stats/releases/latest/download/classic.txt"
 ::delete if file is empty (if empty)
-if exist "temp\RecD2XcIOS.txt" >nul findstr "^" "temp\RecD2XcIOS.txt" || del "temp\RecD2XcIOS.txt"
+if exist "temp\RecD2XcIOS.txt" >nul findstr "^" "temp\RecD2XcIOS.txt" || del /q "temp\RecD2XcIOS.txt"
 if not exist temp\RecD2XcIOS.txt goto:proceed
-set /p RecD2XcIOS= <temp\RecD2XcIOS.txt
-del "temp\RecD2XcIOS.txt">nul
+set /p RecD2XcIOS=<temp\RecD2XcIOS.txt
+del /q "temp\RecD2XcIOS.txt">nul
 if exist "Support\settings.bat" support\sfk filter -spat "Support\settings.bat" -ls!"set \x22RecD2XcIOS=" -write -yes>nul
 echo Set "RecD2XcIOS=%RecD2XcIOS%">> Support\settings.bat
 echo %CurDate% >temp\d2xClassicCheck.txt
 :proceed
 
-
-
+if defined WINELOADER if /i "%cmdinput:~0,2%" NEQ "\\" if /i "%cmdinput:~0,1%" EQU "\" set "cmdinput=Z:%cmdinput%"
 
 ::syscheck updater drag and drop
 if /i "%cmdinput:~-4%" EQU ".csv" (set one=SU) & (set cmdlinemodeswitchoff=Y) & (goto:hardcodedoptions)
@@ -478,12 +542,15 @@ goto:hardcodedoptions
 
 
 
-::---------------ModMii nand tools---------------
+::---------------ModMii NAND tools---------------
 if /i "%cmdinput:~-4%" NEQ ".bin" goto:notbin
 if not exist "%cmdinput%" goto:notbin
-if exist "%cmdinput%\" goto:notbin
-title ModMii nand tools
 
+::the following command to identify folders vs files doesn't work with UNC network paths, using powershell instead
+::if exist "%cmdinput%\" goto:notbin
+for /f %%A in ('powershell -NoProfile -Command "if (Test-Path -LiteralPath '%cmdinput%' -PathType Container) {'folder'} else {'notfolder'}"') do if "%%A"=="folder" goto:notbin
+title ModMii NAND tools
+if defined WINELOADER support\nircmd.exe win setsize ititle "ModMii NAND tools" 0 0 1000 520
 
 ::Checking files size...
 for %%A in ("%cmdinput%") do set binsize=%%~zA
@@ -491,13 +558,13 @@ for %%A in ("%cmdinput%") do set binsize=%%~zA
 if /i "%binsize%" EQU "553649152" goto:binDrop
 if /i "%binsize%" EQU "553648128" goto:nandfix
 
-::bin file is not a nand
+::bin file is not a NAND
 cls
-support\sfk echo [%redtext%]ModMii v%currentversion% nand tools
+support\sfk echo [%redtext%]ModMii v%currentversion% NAND tools
 echo.
 support\sfk echo [%bluetext%]"%cmdinput%"
 echo.
-support\sfk echo [%yellowtext%]*This file is not a Wii nand.bin backup! Filesize is %binsize% bytes [553649152 expected]
+support\sfk echo [%yellowtext%]*This file is not a Wii NAND.bin backup! Filesize is %binsize% bytes [553649152 expected]
 echo.
 echo You can close this window now, or press any key to calculate the hash of this file...
 pause> nul
@@ -506,48 +573,60 @@ goto:HashMyFiles
 
 :nandfix
 cls
-support\sfk echo [%redtext%]ModMii v%currentversion% nand tools
+support\sfk echo [%redtext%]ModMii v%currentversion% NAND tools
 echo.
 support\sfk echo [%bluetext%]"%cmdinput%"
 echo.
-support\sfk echo [%yellowtext%]Incomplete nand detected! Missing keys!
+support\sfk echo [%yellowtext%]Incomplete NAND detected! Missing keys!
 echo.
-echo Older versions of bootmii created nand backups without embedding the Wii's keys.
-echo Similarly vWii nand backups made by nanddumper are created without embedded keys.
-echo These broken nand backups cannot be restored or used for some other purposes without fixing it first.
+echo Older versions of bootmii created NAND backups without embedding the Wii's keys.
+echo Similarly vWii NAND backups made by nanddumper are created without embedded keys.
+echo These broken NAND backups cannot be restored or used for some other purposes without fixing it first.
 echo.
-if /i "%adminmode%" EQU "N" support\sfk.exe echo [%bluetext%]To fix your nand backup, drag the keys.bin or otp.bin file for THE SAME console onto this window and press enter
-if /i "%adminmode%" EQU "Y" support\sfk.exe echo [%bluetext%]To fix your nand backup, enter the path to the keys.bin or otp.bin file for THE SAME console
+support\sfk echo [%bluetext%]To fix your NAND backup, enter the path to the keys.bin or otp.bin file for THE SAME console
+
+if defined WINELOADER goto:tinyskip
+if /i "%adminmode%" NEQ "N" goto:tinyskip
+support\sfk echo [%bluetext%] or drop it onto this window to save yourself having to manually type it.
+:tinyskip
 
 echo Note that ModMii will NOT overwrite the original file
 echo.
-support\sfk echo [%yellowtext%]Warning! Make sure you provide the keys.bin or otp.bin file for THE SAME console this nand was dumped from!
+support\sfk echo [%yellowtext%]Warning! Make sure you provide the keys.bin or otp.bin file for THE SAME console this NAND was dumped from!
 echo.
 
 
 set nandkeys="
-set /p nandkeys=Enter Selection Here: 
+set /p nandkeys=Enter Selection Here:
 set "nandkeys=%nandkeys:"=%"
+call set "nandkeys=%nandkeys%"
 
 ::echo nandkeys "%nandkeys%"
 ::echo mympath "%mympath%"
 
 if "%nandkeys%"=="" (echo You Have Entered an Incorrect Key) & (@ping 127.0.0.1 -n 2 -w 1000> nul) & (goto:nandfix)
+if /i "%nandkeys%" EQU "?" (echo You Have Entered an Incorrect Key) & (@ping 127.0.0.1 -n 2 -w 1000> nul) & (goto:nandfix)
+if /i "%nandkeys%" EQU "<" (echo You Have Entered an Incorrect Key) & (@ping 127.0.0.1 -n 2 -w 1000> nul) & (goto:nandfix)
+if /i "%nandkeys%" EQU ">" (echo You Have Entered an Incorrect Key) & (@ping 127.0.0.1 -n 2 -w 1000> nul) & (goto:nandfix)
 
 set "nandkeys=%nandkeys:/=\%"
-
+if defined WINELOADER if /i "%nandkeys:~0,2%" NEQ "\\" if /i "%nandkeys:~0,1%" EQU "\" set "nandkeys=Z:%nandkeys%"
+if /i "%nandkeys%" EQU "\" set "nandkeys=\\"
 if not exist "%nandkeys%" (echo You Have Entered an Incorrect Key) & (@ping 127.0.0.1 -n 2 -w 1000> nul) & (goto:nandfix)
 
 If /i "%nandkeys:~-4%" NEQ ".bin" (echo This isn't a bin file, try again...) & (@ping 127.0.0.1 -n 2 -w 1000> nul) & (goto:nandfix)
+
+::convert relative paths to absolute if applicable
+if /i "%nandkeys:~1,1%" NEQ ":" set "nandkeys=%cd%\%nandkeys%"
 
 :checkkey
 for %%A in ("%nandkeys%") do set keyssize=%%~zA
 ::echo file size: %keyssize% bytes
 if /i "%keyssize%" NEQ "1024" (echo This isn't the right filesize [1024 bytes], try again...) & (@ping 127.0.0.1 -n 3 -w 1000> nul) & (goto:nandfix)
 
-::check for "ConsoleID" in keys file hex search hex 
+::check for "ConsoleID" in keys file hex search hex
 set ERRORLEVEL=
-support\sfk.exe hexfind "%nandkeys%" -pat /ConsoleID/ >nul
+support\sfk hexfind "%nandkeys%" -pat /ConsoleID/ >nul
 ::ERRORLEVEL 1 means "ConsoleID" found, 0 means not found
 ::echo ERRORLEVEL %ERRORLEVEL%
 IF ERRORLEVEL 1 goto:noOTPrepair
@@ -579,8 +658,8 @@ call temp\temp.bat
 ::echo nandkeyspath: "%nandkeyspath%"
 ::echo nandkeyspathback: "%nandkeyspathback%"
 
-if exist "temp\keys.bin" del "temp\keys.bin">nul
-if exist "temp\keys.txt" del "temp\keys.txt">nul
+del /f /q "temp\keys.bin">nul 2>&1
+del /f /q "temp\keys.txt">nul 2>&1
 copy /y "%nandkeys%" "temp\otp.bin">nul
 
 cd temp
@@ -593,7 +672,7 @@ if exist "%nandkeyspathback%\%nandkeysfile:~0,-4%-keys.txt" move /y "%nandkeyspa
 
 move /y "temp\keys.bin" "%nandkeyspathback%\%nandkeysfile:~0,-4%-keys.bin">nul
 if exist "temp\keys.txt" move /y "temp\keys.txt" "%nandkeyspathback%\%nandkeysfile:~0,-4%-keys.txt">nul
-if exist "temp\otp.bin" del "temp\otp.bin">nul
+del /f /q "temp\otp.bin">nul 2>&1
 
 set "nandkeys=%nandkeyspathback%\%nandkeysfile:~0,-4%-keys.bin"
 
@@ -604,7 +683,7 @@ goto:checkkey
 
 
 echo.
-support\sfk.exe echo Appending [%cyantext%]"%nandkeys%" to "%cmdinput%"...
+support\sfk echo Appending [%cyantext%]"%nandkeys%" to "%cmdinput%"...
 copy /b /y "%cmdinput%"+"%nandkeys%" "%cmdinput:~0,-4%-repaired%cmdinput:~-4%"
 echo.
 if not exist "%cmdinput:~0,-4%-repaired%cmdinput:~-4%" goto:notrepaired
@@ -616,37 +695,44 @@ for %%A in ("%cmdinput:~0,-4%-repaired%cmdinput:~-4%") do set binsize=%%~zA
 if /i "%binsize%" NEQ "553649152" goto:notrepaired
 
 set "cmdinput=%cmdinput:~0,-4%-repaired%cmdinput:~-4%"
-support\sfk.exe echo [%greentext%]Nand successfully repaired, continuing...
+support\sfk echo [%greentext%]Nand successfully repaired, continuing...
 @ping 127.0.0.1 -n 3 -w 1000> nul
 goto:binDrop
 
 :notrepaired
 ::cleanup
 if exist "%cmdinput:~0,-4%-repaired%cmdinput:~-4%" del "%cmdinput:~0,-4%-repaired%cmdinput:~-4%">nul
-support\sfk.exe echo [%redtext%]Something went wrong, press any key to try again...) & (pause> nul) & (goto:nandfix)
+support\sfk echo [%redtext%]Something went wrong, press any key to try again...) & (pause> nul) & (goto:nandfix)
 
 
 :binDrop
 set binAction="
 cls
 
+set nandfile=
+set nandfolder=
+set nandfile1=
+set nandfolder1=
+set nandfolder2=
+set nand2=
+set IdentifyMii=
 
-
-support\sfk echo [%redtext%]ModMii v%currentversion% nand tools
+support\sfk echo [%redtext%]ModMii v%currentversion% NAND tools
 echo.
-echo What would you like to do with this nand file?
+echo What would you like to do with this NAND file?
 echo.
 support\sfk echo [%bluetext%]"%cmdinput%"
-support\sfk echo [%yellowtext%]*If this isn't a Wii or vWii nand backup, you should close this window now!
+support\sfk echo [%yellowtext%]*If this isn't a Wii or vWii NAND backup, you should close this window now!
 echo.
-echo    E = Extract it to use as an Emulated nand
+echo    E = Extract it to use as an Emulated NAND
 echo    C = Check it using nandBinCheck
-echo  CAB = Clone A to B; use this Wii's nand.bin ("A") to build a nand for a different "B" Wii; i.e. "A" is donor
-echo  CBA = Clone B to A; build new nand for this Wii ("A") cloned from a different "B" Wii nand.bin; i.e. "A" is recipient
-echo    D = DefragMii; speed up your nand by defragmenting it; can also update old nand backups to avoid new bad blocks
+echo  CAB = Clone A to B; use this Wii's NAND.bin ("A") to build a NAND for a different "B" Wii; i.e. "A" is donor
+echo  CBA = Clone B to A; build new NAND for this Wii ("A") cloned from a different "B" Wii NAND.bin; i.e. "A" is recipient
+echo    D = DefragMii; speed up your NAND by defragmenting it; can also update old NAND backups to avoid new bad blocks
+echo    I = IdentifyMii; compare two NAND backups to see if they're from the same console
 echo.
 set binAction="
-set /p binAction=Enter Selection Here: 
+set /p binAction=Enter Selection Here:
 set "binAction=%binAction:"=%"
 
 if /i "%binAction%" EQU "E" goto:nandextract
@@ -654,6 +740,7 @@ if /i "%binAction%" EQU "C" goto:nandBinCheck
 if /i "%binAction%" EQU "CAB" goto:Punetwiin
 if /i "%binAction%" EQU "CBA" goto:Punetwiin
 if /i "%binAction%" EQU "D" goto:DefragMii
+if /i "%binAction%" EQU "I" (set binAction=D) & (set IdentifyMii=Y) & (goto:IdentifyMii)
 
 echo You Have Entered an Incorrect Key
 @ping 127.0.0.1 -n 2 -w 1000> nul
@@ -662,9 +749,9 @@ goto:binDrop
 
 :nandextract
 cls
-support\sfk echo [%redtext%]ModMii v%currentversion% nand tools
+support\sfk echo [%redtext%]ModMii v%currentversion% NAND tools
 
-call Support\subscripts\dependency.bat nand-tools
+call Support\subscripts\dependency.bat wii-tools
 if /i "%dependency%" EQU "F" (echo Exiting...) & (@ping 127.0.0.1 -n 3 -w 1000> nul) & (exit)
 
 
@@ -698,50 +785,52 @@ if /i "%nand1%" EQU "%nand2%" set "nandfolder1=%nandfolder%"
 if /i "%nand1%" EQU "%nand2%" goto:skipkeys
 :notDefragmii
 
+if /i "%binAction%" NEQ "D" goto:skip
 if exist "%nandfolder%\nand-key.bin" move /y "%nandfolder%\nand-key.bin" "%nandfolder%\nand-key.bin.modmii.bak">nul
 ::the following command replicates how nand-aes-dump.exe gets nand-key.bin, but doesn't require the console ID to start at offset 0x19 of keys.bin (i.e. this way works even with nanddumper@IOS beta3 dumps)
-support\sfk hexdump -nofile -offlen 0x21000158 0x10 "%cmdinput%" +hextobin "%nandfolder%\nand-key.bin">nul
+support\sfk hexdump -nofile -offlen 0x21000158 0x10 "%nandfolder%\%nandfile%" +hextobin "%nandfolder%\nand-key.bin">nul
 if not exist "%nandfolder%\nand-key.bin" (echo unable to retrieve nand-key.bin, exiting...) & (@ping 127.0.0.1 -n 5 -w 1000> nul) & (exit)
+:skip
 
 cd /d "%nandfolder%"
 
 if /i "%binAction%" EQU "D" goto:%afterkeys%
 
-"%ModMiiDir%\temp\nand-tools\NAND-bin2raw.exe" "%nandfile%" "%nandfile:~0,-4%_dec.bin"
+rem  "%ModMiiDir%\temp\wii-tools\NAND-bin2raw.exe" "%nandfile%" "%nandfile:~0,-4%_dec.bin"
 
-"%ModMiiDir%\temp\nand-tools\zestig.exe" nand-key.bin "%nandfile:~0,-4%_dec.bin" "%nandfile:~0,-4%"
-
-if exist "%nandfile:~0,-4%_dec.bin" del /f /q "%nandfile:~0,-4%_dec.bin"
-if exist "nand-key.bin" del /f /q "nand-key.bin"
-if exist "%nandfolder%\nand-key.bin.modmii.bak" move /y "%nandfolder%\nand-key.bin.modmii.bak" "%nandfolder%\nand-key.bin">nul
+"%ModMiiDir%\temp\zestig.exe" --oob --nandotp --out=%nandfile:~0,-4% %nandfile%
+rem  if exist "%nandfile:~0,-4%_dec.bin" del /f /q "%nandfile:~0,-4%_dec.bin"
+rem  if exist "nand-key.bin" del /f /q "nand-key.bin"
+rem  if exist "%nandfolder%\nand-key.bin.modmii.bak" move /y "%nandfolder%\nand-key.bin.modmii.bak" "%nandfolder%\nand-key.bin">nul
 echo.
 
 cd /d "%ModMiiDir%"
 
 if /i "%AudioOption%" NEQ "on" goto:nosound
-if exist "%nandfolder%\%nandfile:~0,-4%" (start support\nircmd.exe mediaplay 3000 "%Success.mp3%") else (start support\nircmd.exe mediaplay 3000 "%Fail.mp3%")
+if exist "%nandfolder%\%nandfile:~0,-4%" (start %Audio% "%Success.mp3%") else (start %Audio% "%Fail.mp3%")
 :nosound
 
 if not exist "%nandfolder%\%nandfile:~0,-4%" (echo Something went wrong, press any key to exit...) & (pause> nul) & (exit)
 
 
-"%ModMiiDir%\support\sfk.exe" echo [%greentext%]FINISHED!
+"%ModMiiDir%\support\sfk" echo [%greentext%]FINISHED!
 echo.
 echo "%nandfolder%\%nandfile%" has been extracted to:
 echo "%nandfolder%\%nandfile:~0,-4%"
 echo.
 
-"%ModMiiDir%\support\sfk.exe" echo [%bluetext%]To Open output folder and exit enter O
+"%ModMiiDir%\support\sfk" echo [%bluetext%]To Open output folder and exit enter O
 echo.
 echo (To exit you can close this window or press enter)
 
 echo.
 set promptO="
-set /p promptO=Enter Selection Here: 
+set /p promptO=Enter Selection Here:
 set "promptO=%promptO:"=%"
 If /i "%promptO%" NEQ "O" exit
 
-if exist "%nandfolder%\%nandfile:~0,-4%" explorer "%nandfolder%\%nandfile:~0,-4%"
+if not defined WINELOADER if exist "%nandfolder%\%nandfile:~0,-4%" start explorer "%nandfolder%\%nandfile:~0,-4%"
+if defined WINELOADER if exist "%nandfolder%\%nandfile:~0,-4%" start "" "%WINDIR%\system32\winebrowser.exe" -nohome "%nandfolder%\%nandfile:~0,-4%"
 exit
 
 
@@ -764,7 +853,7 @@ echo echo ------------------>>temp\nandBinCheck\script.bat
 echo sfk echo [%greentext%]Finished checking "%cmdinput%">>temp\nandBinCheck\script.bat
 echo echo ------------------>>temp\nandBinCheck\script.bat
 echo echo When finished reviewing checks, press any key to exit. >>temp\nandBinCheck\script.bat
-if /i "%AudioOption%" EQU "on" echo start nircmd.exe mediaplay 3000 "%Success.mp3:~8%">>temp\nandBinCheck\script.bat
+if /i "%AudioOption%" EQU "on" echo start nircmd.exe mediaplay 5000 "%Success.mp3:~8%">>temp\nandBinCheck\script.bat
 echo pause^>nul >>temp\nandBinCheck\script.bat
 echo exit >>temp\nandBinCheck\script.bat
 start temp\nandBinCheck\script.bat
@@ -776,43 +865,55 @@ exit
 set nandfolder2=
 cls
 
-support\sfk echo [%redtext%]ModMii v%currentversion% nand tools
+support\sfk echo [%redtext%]ModMii v%currentversion% NAND tools
 echo.
 support\sfk echo [%cyantext%]CloneMii
 echo.
 support\sfk echo [%yellowtext%]WARNING:[def] Using CloneMii\Punetwiin has some risks if the target console does not have bootmii boot2.
-echo          Do NOT try to clone a vWii nand to a Wii or vice versa!
+echo          Do NOT try to clone a vWii NAND to a Wii or vice versa!
 echo          Generally this is not something that should be done frequently.
-echo          Make sure the target console's nand was dumped recently so Punetwiin is aware of all the latest bad blocks.
+echo          Make sure the target console's NAND was dumped recently so Punetwiin is aware of all the latest bad blocks.
 echo.
-if /i "%binAction%" EQU "CAB" echo  This is the selected donor Wii's nand.bin:
-if /i "%binAction%" EQU "CBA" echo  This is the recipient\target Wii's nand.bin:
+if /i "%binAction%" EQU "CAB" echo  This is the selected donor Wii's NAND.bin:
+if /i "%binAction%" EQU "CBA" echo  This is the recipient\target Wii's NAND.bin:
 echo  "%cmdinput%"
 echo.
-if /i "%adminmode%" EQU "N" if /i "%binAction%" EQU "CAB" support\sfk echo [%bluetext%] Drag and drop the recipient\target Wii's nand.bin onto this window then hit Enter
-if /i "%adminmode%" EQU "N" if /i "%binAction%" EQU "CBA" support\sfk echo [%bluetext%] Drag and drop the donor Wii's nand.bin onto this window then hit Enter
 
-if /i "%adminmode%" EQU "Y" if /i "%binAction%" EQU "CAB" support\sfk echo [%bluetext%] Enter the path of the recipient\target Wii's nand.bin then hit Enter
-if /i "%adminmode%" EQU "Y" if /i "%binAction%" EQU "CBA" support\sfk echo [%bluetext%] Enter the path of the donor Wii's nand.bin then hit Enter
+if /i "%binAction%" EQU "CAB" support\sfk echo [%bluetext%] Enter the path of the recipient\target Wii's NAND.bin then hit Enter
+if /i "%binAction%" EQU "CBA" support\sfk echo [%bluetext%] Enter the path of the donor Wii's NAND.bin then hit Enter
+if defined WINELOADER goto:tinyskip
+if /i "%adminmode%" NEQ "N" goto:tinyskip
+support\sfk echo [%bluetext%] or drop it onto this window to save yourself having to manually type it.
+:tinyskip
 
 echo.
 echo  B = Back
 echo.
 set nandfolder2="
-set /p nandfolder2=Enter Selection Here: 
+set /p nandfolder2=Enter Selection Here:
 set "nandfolder2=%nandfolder2:"=%"
+call set "nandfolder2=%nandfolder2%"
 
 if "%nandfolder2%"=="" goto:badkey
+if /i "%nandfolder2%" EQU "?" goto:badkey
+if /i "%nandfolder2%" EQU "<" goto:badkey
+if /i "%nandfolder2%" EQU ">" goto:badkey
+
+if /i "%nandfolder2%" EQU "B" goto:binDrop
+
+::convert relative paths to absolute if applicable
+if /i "%nandfolder2:~1,1%" NEQ ":" set "nandfolder2=%cd%\%nandfolder2%"
 
 if /i "%nandfolder2%" NEQ "%cmdinput%" goto:notduplicate
-echo You cannot use the same nand
+echo You cannot use the same NAND
 @ping 127.0.0.1 -n 2 -w 1000> nul
 goto:Punetwiin
 :notduplicate
 
-if /i "%nandfolder2%" EQU "B" goto:binDrop
 if /i "%nandfolder2:~-4%" NEQ ".bin" goto:badkey
 set "nandfolder2=%nandfolder2:/=\%"
+if defined WINELOADER if /i "%nandfolder2:~0,2%" NEQ "\\" if /i "%nandfolder2:~0,1%" EQU "\" set "nandfolder2=Z:%nandfolder2%"
+if /i "%nandfolder2%" EQU "\" set "nandfolder2=\\"
 if not exist "%nandfolder2%" goto:badkey
 
 
@@ -820,7 +921,7 @@ if not exist "%nandfolder2%" goto:badkey
 for %%A in ("%nandfolder2%") do set binsize=%%~zA
 ::echo file size: %binsize% bytes
 if /i "%binsize%" EQU "553649152" goto:PunetwiinConfirm
-if /i "%binsize%" EQU "553648128" (echo Incomplete nand detected! To repair it, open it first/directly using ModMii.) else (echo This file is not a Wii nand.bin backup! Filesize is %binsize% bytes [553649152 expected])
+if /i "%binsize%" EQU "553648128" (echo Incomplete NAND detected! To repair it, open it first/directly using ModMii.) else (echo This file is not a Wii NAND.bin backup! Filesize is %binsize% bytes [553649152 expected])
 
 :badkey
 echo You Have Entered an Incorrect Key
@@ -839,37 +940,37 @@ if /i "%binAction%" EQU "CBA" set "nand2=%cmdinput%"
 
 dir /T:W "%nand2%">temp\temp.txt
 support\sfk filter -quiet temp\temp.txt -and+".bin" -rep _" *"__ -write -yes
-set /p nanddate= <temp\temp.txt
+set /p nanddate=<temp\temp.txt
 
 
 
-support\sfk echo [%redtext%]ModMii v%currentversion% nand tools
+support\sfk echo [%redtext%]ModMii v%currentversion% NAND tools
 echo.
 support\sfk echo [%cyantext%]CloneMii
 echo.
 support\sfk echo [%yellowtext%]WARNING:[def] Using CloneMii\Punetwiin has some risks if the target console does not have bootmii boot2.
-echo          Do NOT try to clone a vWii nand to a Wii or vice versa!
+echo          Do NOT try to clone a vWii NAND to a Wii or vice versa!
 echo          Generally this is not something that should be done frequently.
-support\sfk -spat echo \x20 \x20 \x20 \x20 \x20[%yellowtext%]Make sure to use a recent dump[def] of the target Wii's nand so Punetwiin is aware of all the latest bad blocks.
+support\sfk -spat echo \x20 \x20 \x20 \x20 \x20[%yellowtext%]Make sure to use a recent dump[def] of the target Wii's NAND so Punetwiin is aware of all the latest bad blocks.
 echo.
 
-echo  This is the selected donor Wii's nand.bin:
+echo  This is the selected donor Wii's NAND.bin:
 if /i "%binAction%" EQU "CAB" support\sfk echo [%bluetext%] "%cmdinput%"
 if /i "%binAction%" EQU "CBA" support\sfk echo [%bluetext%] "%nandfolder2%"
 echo.
-echo  This is the recipient\target Wii's nand.bin:
+echo  This is the recipient\target Wii's NAND.bin:
 if /i "%binAction%" EQU "CAB" support\sfk echo [%bluetext%] "%nandfolder2%"
 if /i "%binAction%" EQU "CBA" support\sfk echo [%bluetext%] "%cmdinput%"
-support\sfk -spat echo \x20Date of recipient\x5ctarget Wii's nand.bin: [%yellowtext%]%nanddate%
+support\sfk -spat echo \x20Date of recipient\x5ctarget Wii's NAND.bin: [%yellowtext%]%nanddate%
 echo.
 echo  Are these settings correct?
 echo.
-echo  Y = Yes, run Punetwiin then check the new nand with nandBinCheck!
+echo  Y = Yes, run Punetwiin then check the new NAND with nandBinCheck!
 echo  N = No, the donor and target are reversed
 echo  B = Back
 echo.
 set PunetwiinConfirm="
-set /p PunetwiinConfirm=Enter Selection Here: 
+set /p PunetwiinConfirm=Enter Selection Here:
 set "PunetwiinConfirm=%PunetwiinConfirm:"=%"
 
 if "%PunetwiinConfirm%"=="" goto:badkey
@@ -890,7 +991,7 @@ goto:PunetwiinConfirm
 
 :RunPunetwiin
 cls
-support\sfk echo [%redtext%]ModMii v%currentversion% nand tools
+support\sfk echo [%redtext%]ModMii v%currentversion% NAND tools
 
 if /i "%binAction%" EQU "CAB" set "nand1=%cmdinput%"
 if /i "%binAction%" EQU "CAB" set "nand2=%nandfolder2%"
@@ -904,7 +1005,7 @@ call Support\subscripts\dependency.bat nandBinCheck
 if /i "%dependency%" EQU "F" (echo Exiting...) & (@ping 127.0.0.1 -n 3 -w 1000> nul) & (exit)
 
 echo.
-echo Making preparations to run Punetwiin and clone the nand...
+echo Making preparations to run Punetwiin and clone the NAND...
 
 
 echo Built: "%nand1:~0,-4%_Punetwiin.bin">"%nand1:~0,-4%_Punetwiin_Info.txt"
@@ -946,11 +1047,11 @@ echo echo For Target: "%nand2%">>temp\Punetwiin\script.bat
 echo echo Build info saved here: "%nand1:~0,-4%_Punetwiin_Info.txt">>temp\Punetwiin\script.bat
 echo echo ------------------>>temp\Punetwiin\script.bat
 echo sfk echo [%yellowtext%]YOU SHOULD REVIEW THE ABOVE OUTPUT FROM PUNETWIIN AND NANDBINCHECK BEFORE RESTORING>>temp\Punetwiin\script.bat
-echo sfk echo [%yellowtext%]And remember that restoring this nand has some risks if the target console does not have bootmii boot2.>>temp\Punetwiin\script.bat
+echo sfk echo [%yellowtext%]And remember that restoring this NAND has some risks if the target console does not have bootmii boot2.>>temp\Punetwiin\script.bat
 echo sfk echo [%yellowtext%]Generally this is not something that should be done frequently.>>temp\Punetwiin\script.bat
 echo echo ------------------>>temp\Punetwiin\script.bat
 echo echo Press any key to exit.>>temp\Punetwiin\script.bat
-if /i "%AudioOption%" EQU "on" echo start nircmd.exe mediaplay 3000 "%Success.mp3:~8%">>temp\Punetwiin\script.bat
+if /i "%AudioOption%" EQU "on" echo start nircmd.exe mediaplay 5000 "%Success.mp3:~8%">>temp\Punetwiin\script.bat
 echo pause^>nul>>temp\Punetwiin\script.bat
 echo exit>>temp\Punetwiin\script.bat
 start temp\Punetwiin\script.bat
@@ -958,45 +1059,108 @@ exit
 
 
 
+:IdentifyMii
+set nandfolder2=
+cls
+
+support\sfk echo [%redtext%]ModMii v%currentversion% NAND tools
+echo.
+support\sfk echo [%cyantext%]IdentifyMii
+echo.
+support\sfk echo [%bluetext%] Supplied NAND: "%cmdinput%"
+echo.
+echo  Choose a different NAND.bin or slccmpt.bin to identify if it's from the same console
+echo.
+support\sfk echo [%bluetext%] Enter the path to another NAND.bin or slccmpt.bin
+if defined WINELOADER goto:tinyskip
+if /i "%adminmode%" NEQ "N" goto:tinyskip
+support\sfk echo [%bluetext%] or drop it onto this window to save yourself having to manually type it.
+:tinyskip
+echo.
+echo           B = Back
+echo.
+set nandfolder2="
+set /p nandfolder2=Enter Selection Here:
+set "nandfolder2=%nandfolder2:"=%"
+call set "nandfolder2=%nandfolder2%"
+
+if "%nandfolder2%"=="" goto:badkey
+
+if /i "%nandfolder2%" EQU "B" goto:binDrop
+if /i "%nandfolder2:~-4%" NEQ ".bin" goto:badkey
+if not exist "%nandfolder2%" goto:badkey
+
+::convert relative paths to absolute if applicable
+if /i "%nandfolder2:~1,1%" NEQ ":" set "nandfolder2=%cd%\%nandfolder2%"
+
+if /i "%cmdinput%" EQU "%nandfolder2%" goto:badkey
+
+::Checking files size...
+for %%A in ("%nandfolder2%") do set binsize=%%~zA
+::echo file size: %binsize% bytes
+if /i "%binsize%" EQU "553649152" goto:DefragMii2
+if /i "%binsize%" EQU "553648128" (echo Incomplete NAND detected! To repair it, open it first/directly using ModMii.) else (echo This file is not a Wii or vWii NAND backup! Filesize is %binsize% bytes [553649152 expected])
+
+:badkey
+echo You Have Entered an Incorrect Key
+@ping 127.0.0.1 -n 3 -w 1000> nul
+goto:IdentifyMii
+
+:IdentifyMii2
+
+support\sfk echo NAND1: [%bluetext%]"%nandfolder1%\%nandfile1%"
+support\sfk echo NAND2: [%bluetext%]"%nandfolder2%\%nandfile2%"
+echo.
+support\sfk md5 -quiet "temp\nand-key1.bin" "temp\nand-key2.bin"
+if not errorlevel 1 (echo Confirmed NAND backups are from the same console!) else (echo Nand backups are NOT from the same console!)
+echo.
+echo Exiting...
+@ping 127.0.0.1 -n 5 -w 1000> nul
+exit
+
+
 
 
 :DefragMii
 
-::get date of nand
+::get date of NAND
 dir /T:W "%cmdinput%">temp\temp.txt
 support\sfk filter -quiet temp\temp.txt -and+".bin" -rep _" *"__ -write -yes
-set /p nand0date= <temp\temp.txt
+set /p nand0date=<temp\temp.txt
 
 
 set nandfolder2=
 cls
 
-support\sfk echo [%redtext%]ModMii v%currentversion% nand tools
+support\sfk echo [%redtext%]ModMii v%currentversion% NAND tools
 echo.
 support\sfk echo [%cyantext%]DefragMii
 echo.
 support\sfk echo [%yellowtext%]WARNING:[def] Using DefragMii\Punetwiin has some risks if the target console does not have bootmii boot2.
 echo          Generally this is not something that should be done frequently.
-echo          Make sure the target console's nand was dumped recently so Punetwiin is aware of all the latest bad blocks.
+echo          Make sure the target console's NAND was dumped recently so Punetwiin is aware of all the latest bad blocks.
 echo.
-support\sfk echo [%bluetext%] Supplied nand.bin: "%cmdinput%"
-support\sfk -spat echo \x20Date of supplied nand.bin: [%yellowtext%]%nand0date%
+support\sfk echo [%bluetext%] Supplied NAND.bin: "%cmdinput%"
+support\sfk -spat echo \x20Date of supplied NAND.bin: [%yellowtext%]%nand0date%
 echo.
 echo  Choose an action:
 echo.
-echo           D = Defragment nand now and check it with nandBinCheck
-echo  [nand.bin] = Supply a more recent nand backup from the same Wii to avoid new bad blocks, then run nandBinCheck
+echo           D = Defragment NAND now and check it with nandBinCheck
+echo  [NAND.bin] = Supply a more recent NAND backup from the same Wii to avoid new bad blocks, then run nandBinCheck
 echo           B = Back
 echo.
-if /i "%adminmode%" EQU "N" support\sfk echo [%bluetext%] Optional: update this nand backup to avoid new bad blocks by dragging a more recent nand backup from the same Wii
-if /i "%adminmode%" EQU "N" support\sfk echo [%bluetext%] onto this window and hitting Enter
+support\sfk echo [%bluetext%] Optional: Enter the path to a newer NAND backup from the same Wii to avoid new bad blocks
 
-if /i "%adminmode%" EQU "Y" support\sfk echo [%bluetext%] Optional: update this nand backup to avoid new bad blocks by entering the path to a more recent nand backup from the same Wii
+if defined WINELOADER goto:tinyskip
+if /i "%adminmode%" NEQ "N" goto:tinyskip
+support\sfk echo [%bluetext%] or drop it onto this window to save yourself having to manually type it.
+:tinyskip
 
 echo.
 set nandfolder2="
-set /p nandfolder2=Enter Selection Here: 
+set /p nandfolder2=Enter Selection Here:
 set "nandfolder2=%nandfolder2:"=%"
+call set "nandfolder2=%nandfolder2%"
 
 if "%nandfolder2%"=="" goto:badkey
 
@@ -1005,11 +1169,16 @@ if /i "%nandfolder2%" EQU "B" goto:binDrop
 if /i "%nandfolder2:~-4%" NEQ ".bin" goto:badkey
 if not exist "%nandfolder2%" goto:badkey
 
+::convert relative paths to absolute if applicable
+if /i "%nandfolder2:~1,1%" NEQ ":" set "nandfolder2=%cd%\%nandfolder2%"
+
+if /i "%cmdinput%" EQU "%nandfolder2%" goto:badkey
+
 ::Checking files size...
 for %%A in ("%nandfolder2%") do set binsize=%%~zA
 ::echo file size: %binsize% bytes
 if /i "%binsize%" EQU "553649152" goto:DefragMii2
-if /i "%binsize%" EQU "553648128" (echo Incomplete nand detected! To repair it, open it first/directly using ModMii.) else (echo This file is not a Wii nand.bin backup! Filesize is %binsize% bytes [553649152 expected])
+if /i "%binsize%" EQU "553648128" (echo Incomplete NAND detected! To repair it, open it first/directly using ModMii.) else (echo This file is not a Wii NAND.bin backup! Filesize is %binsize% bytes [553649152 expected])
 
 :badkey
 echo You Have Entered an Incorrect Key
@@ -1020,12 +1189,12 @@ goto:DefragMii
 
 :DefragMii2
 cls
-support\sfk echo [%redtext%]ModMii v%currentversion% nand tools
+support\sfk echo [%redtext%]ModMii v%currentversion% NAND tools
 
 set "nand1=%cmdinput%"
 set "nand2=%nandfolder2%"
 
-::confirm keys are the same if using 2 different nands
+::confirm keys are the same if using 2 different NANDs
 if /i "%nand1%" NEQ "%nand2%" goto:getkeys
 ::get nandfile and nandfolder names
 set "nandfile=%nand1:*\=%"
@@ -1034,11 +1203,11 @@ goto:stripnandfile
 :getkeys
 
 
-call Support\subscripts\dependency.bat nand-tools
-if /i "%dependency%" EQU "F" (echo Exiting...) & (@ping 127.0.0.1 -n 3 -w 1000> nul) & (exit)
+::call Support\subscripts\dependency.bat wii-tools
+::if /i "%dependency%" EQU "F" (echo Exiting...) & (@ping 127.0.0.1 -n 3 -w 1000> nul) & (exit)
 
 echo.
-echo Confirming nands are for the same console...
+echo Identifying if NAND backups are from the same console...
 echo.
 
 
@@ -1068,10 +1237,12 @@ move /y nand-key.bin "%ModMiiDir%\temp\nand-key2.bin">nul
 if exist "%nandfolder%\nand-key.bin.modmii.bak" move /y "%nandfolder%\nand-key.bin.modmii.bak" "%nandfolder%\nand-key.bin">nul
 cd /d "%ModMiiDir%"
 
+if /i "%IdentifyMii%" EQU "Y" goto:IdentifyMii2
+
 support\sfk md5 -quiet "temp\nand-key1.bin" "temp\nand-key2.bin"
 if not errorlevel 1 (echo Confirmed!) & (goto:skipkeys)
 
-echo Nands are for different Wii's, try cloning the Nand instead. Exiting...
+echo NANDs are for different Wii's, try cloning the Nand instead. Exiting...
 @ping 127.0.0.1 -n 5 -w 1000> nul
 exit
 :skipkeys
@@ -1088,7 +1259,7 @@ call Support\subscripts\dependency.bat nandBinCheck
 if /i "%dependency%" EQU "F" (echo Exiting...) & (@ping 127.0.0.1 -n 3 -w 1000> nul) & (exit)
 
 echo.
-echo Making preparations to run Punetwiin and defragment the nand...
+echo Making preparations to run Punetwiin and defragment the NAND...
 
 
 ::echo Built: "%nand1:~0,-4%_Defragged.bin">"%nand1:~0,-4%_Defragged_Info.txt"
@@ -1129,13 +1300,14 @@ echo echo For Target: "%nand2%">>temp\Punetwiin\script.bat
 ::echo echo Build info saved here: "%nand1:~0,-4%_Defragged_Info.txt">>temp\Punetwiin\script.bat
 echo echo ------------------>>temp\Punetwiin\script.bat
 echo sfk echo [%yellowtext%]YOU SHOULD REVIEW THE ABOVE OUTPUT FROM PUNETWIIN AND NANDBINCHECK BEFORE RESTORING>>temp\Punetwiin\script.bat
-echo sfk echo [%yellowtext%]And remember that restoring this nand has some risks if the target console does not have bootmii boot2.>>temp\Punetwiin\script.bat
+echo sfk echo [%yellowtext%]And remember that restoring this NAND has some risks if the target console does not have bootmii boot2.>>temp\Punetwiin\script.bat
 echo sfk echo [%yellowtext%]Generally this is not something that should be done frequently.>>temp\Punetwiin\script.bat
 echo echo ------------------>>temp\Punetwiin\script.bat
 echo sfk echo You can close this window now, or [%bluetext%]press any key to exit and open the output folder.>>temp\Punetwiin\script.bat
-if /i "%AudioOption%" EQU "on" echo start nircmd.exe mediaplay 3000 "%Success.mp3:~8%">>temp\Punetwiin\script.bat
+if /i "%AudioOption%" EQU "on" echo start nircmd.exe mediaplay 5000 "%Success.mp3:~8%">>temp\Punetwiin\script.bat
 echo pause^>nul>>temp\Punetwiin\script.bat
-echo explorer "%nandfolder1%">>temp\Punetwiin\script.bat
+if not defined WINELOADER echo start explorer "%nandfolder1%">>temp\Punetwiin\script.bat
+if defined WINELOADER echo start "" "%WINDIR%\system32\winebrowser.exe" -nohome "%nandfolder1%">>temp\Punetwiin\script.bat
 echo exit>>temp\Punetwiin\script.bat
 start temp\Punetwiin\script.bat
 exit
@@ -1191,7 +1363,7 @@ setlocal ENABLEDELAYEDEXPANSION
 set GetFileSize=
 support\sfk stat "!cmdinput!">"temp\tmp.txt"
 support\sfk filter "temp\tmp.txt" -rep _" bytes*"__ -rep _"* "__ >temp\hexdump.txt
-set /p GetFileSize= <temp\hexdump.txt
+set /p GetFileSize=<temp\hexdump.txt
 ::set to 1 if nul in case check fails, but new sfk method shouldn't
 if "%GetFileSize%"=="" set GetFileSize=1
 if %GetFileSize% LEQ 26214400 goto:not2big
@@ -1214,7 +1386,7 @@ setlocal DISABLEDELAYEDEXPANSION
 :nometazip
 
 set WiiIP=
-if exist temp\WiiIP.txt set /p WiiIP= <temp\WiiIP.txt
+if exist temp\WiiIP.txt set /p WiiIP=<temp\WiiIP.txt
 
 cls
 support\sfk echo [%redtext%]ModMii v%currentversion% HBC Transfer Tool
@@ -1244,11 +1416,11 @@ echo.
 
 set WiiLoadPrompt="
 if not "%WiiIP%"=="" set WiiLoadPrompt=Y
-set /p WiiLoadPrompt=Enter Selection Here: 
+set /p WiiLoadPrompt=Enter Selection Here:
 set WiiLoadPrompt=%WiiLoadPrompt:"=%
 
 if "%WiiLoadPrompt%"=="" goto:badkey
-if /i "%WiiLoadPrompt%" EQU "help" (start https://www.youtube.com/embed/JSyIDx35TVo) & (goto:nometazip)
+if /i "%WiiLoadPrompt%" EQU "help" (start https://www.youtube.com/watch?v=JSyIDx35TVo) & (goto:nometazip)
 
 
 if "%WiiIP%"=="" goto:skip
@@ -1345,7 +1517,7 @@ support\7za l "%cmdinput%" > "%temp%\zip.txt"
 support\sfk filter -quiet "%temp%\zip.txt" -ls!"Listing archive:" -ls!"Path = " -write -yes
 
 ::check for password, check only works if file names are encrypted
-findStr /I /B "Enter password" "%temp%\zip.txt" >nul
+findStr /I /R "^Enter password" "%temp%\zip.txt" >nul
 IF ERRORLEVEL 1 goto:nopassword1
 
 ::get password from user
@@ -1361,16 +1533,16 @@ support\sfk filter -quiet "%temp%\zip.txt" -ls!"Listing archive:" -ls!"Path = " 
 
 set foundDOL=
 set foundELF=
-findStr /I /E "boot.dol" "%temp%\zip.txt" >nul
+findStr /I /R "boot.dol$" "%temp%\zip.txt" >nul
 IF NOT ERRORLEVEL 1 set foundDOL=Y
 
-findStr /I /E "boot.elf" "%temp%\zip.txt" >nul
+findStr /I /R "boot.elf$" "%temp%\zip.txt" >nul
 IF NOT ERRORLEVEL 1 set foundELF=Y
 
 if /i "%foundDOL%" EQU "Y" goto:foundbin
 if /i "%foundELF%" EQU "Y" goto:foundbin
 
-support\sfk echo [%yellowtext%]"%cmdinput%" does not contain a dol or an elf file
+support\sfk echo [%yellowtext%]"%cmdinput%" does not contain a DOL or an ELF file
 echo.
 echo exiting...
 if exist "temp\HBC_Transfer.zip" del "temp\HBC_Transfer.zip">nul
@@ -1495,7 +1667,7 @@ if /i "%foundDOL%" NEQ "Y" goto:tinyskip
 if /i "%foundELF%" NEQ "Y" goto:tinyskip
 
 echo The selected archive file includes both a boot.elf and a boot.dol and is not transferable in it's current state
-echo ModMii will rename the dol to create a temporary usable copy of the ZIP for transmission...
+echo ModMii will rename the DOL to create a temporary usable copy of the ZIP for transmission...
 
 if exist "temp\zip" rd /s /q "temp\zip"> nul
 if not exist "temp\zip" mkdir "temp\zip"
@@ -1505,7 +1677,7 @@ if exist "temp\HBC_Transfer.zip" del "temp\HBC_Transfer.zip">nul
 
 set dolpath=
 dir /b /s temp\zip\*boot.dol>temp\dolpath.txt
-set /p dolpath= <temp\dolpath.txt
+set /p dolpath=<temp\dolpath.txt
 if exist "temp\dolpath.txt" del "temp\dolpath.txt">nul
 if exist "%dolpath%" move /y "%dolpath%" "%dolpath:~0,-4%Alt.dol">nul
 
@@ -1529,7 +1701,7 @@ if exist index.html del index.html>nul
 call Support\subscripts\dependency.bat wiiload
 if /i "%dependency%" NEQ "F" goto:skip
 
-if /i "%AudioOption%" EQU "on" start support\nircmd.exe mediaplay 3000 "%Fail.mp3%"
+if /i "%AudioOption%" EQU "on" start %Audio% "%Fail.mp3%"
 echo Unable to download wiiload, press any key to exit...
 if exist "temp\HBC_Transfer.zip" del "temp\HBC_Transfer.zip">nul
 if exist "temp\HBC_Transfer_" rd /s /q "temp\HBC_Transfer_">nul
@@ -1589,11 +1761,11 @@ exit
 ::----------Wad drag and drop (single files) unpack and send to wii---------------
 if /i "%cmdinput:~-4%" NEQ ".wad" goto:notwad
 if not exist "%cmdinput%" goto:notwad
-if exist "%cmdinput%\" goto:notwad
 
+for /f %%A in ('powershell -NoProfile -Command "if (Test-Path -LiteralPath '%cmdinput%' -PathType Container) {'folder'} else {'notfolder'}"') do if "%%A"=="folder" goto:notwad
 
 title ModMii WAD tools
-support\nircmd.exe win setsize ititle "ModMii WAD tools" 0 0 895 780
+support\nircmd.exe win setsize ititle "ModMii WAD tools" 0 0 895 720
 
 set "WadInput=%cmdinput%"
 call "Support\subscripts\CollectWadInfo.bat"
@@ -1617,14 +1789,14 @@ if not "%AutoDetectNL%"=="" (set WadNandLoader=D) & (set DetectNLpickup=AutoDete
 ::title ModMii WAD tools
 set SendWAD=
 set WiiIP=
-if exist temp\WiiIP.txt set /p WiiIP= <temp\WiiIP.txt
+if exist temp\WiiIP.txt set /p WiiIP=<temp\WiiIP.txt
 
 cls
 support\sfk echo [%redtext%]ModMii v%currentversion% WAD tools
 echo.
 echo What would you like to do with this WAD?
 echo.
-support\sfk.exe echo [%bluetext%]"%cmdinput%"
+support\sfk echo [%bluetext%]"%cmdinput%"
 echo.
 
 ::set "WADinfo=%cmdinput%"
@@ -1634,7 +1806,7 @@ call "Support\subscripts\DisplayWadInfo.bat"
 
 echo.
 if %GetFileSize% GTR 8388576 goto:disableSEND
-if not "%WiiIP%"=="" support\sfk.exe -spat echo \x20 \x20 S = Send WAD to Homebrew Channel using [%bluetext%]Saved IP address: %WiiIP%
+if not "%WiiIP%"=="" support\sfk -spat echo \x20 \x20 S = Send WAD to Homebrew Channel using [%bluetext%]Saved IP address: %WiiIP%
 echo  [IP] = Send WAD to Homebrew Channel with IP entered; e.g 192.168.1.6
 echo  HELP = Instructional video on checking your Wii\vWii IP Address
 :disableSEND
@@ -1672,14 +1844,14 @@ echo     E = Exit
 
 
 echo.
-support\sfk.exe echo [%bluetext%]Notes on Sending WADs to HBC:
+support\sfk echo [%bluetext%]Notes on Sending WADs to HBC:
 echo.
 if %GetFileSize% GTR 8388576 support\sfk echo [%redtext%]WAD is larger than 8MB and cannot be sent to the Wii\vWii over the internet.
 if %GetFileSize% LEQ 8388576 echo Start the Homebrew Channel before trying to send a WAD to your Wii\vWii.
 if %GetFileSize% LEQ 8388576 echo WADs larger than 8MB cannot be sent to the Wii\vWii over the internet.
 echo.
 support\sfk -spat echo \x20 \x20 [%yellowtext%]Installing the wrong WAD can cause brick, choose wisely and make sure you have Priiloader and
-support\sfk -spat echo \x20 \x20 [%yellowtext%]a nand backup. Use the ModMii Wizard or SysCheck Updater Wizard for brick protection!
+support\sfk -spat echo \x20 \x20 [%yellowtext%]a NAND backup. Use the ModMii Wizard or SysCheck Updater Wizard for brick protection!
 echo.
 if %GetFileSize% LEQ 8388576 echo To check your Wii\vWii IP address press home while in the HBC, but remember to exit the Home Menu before
 if %GetFileSize% LEQ 8388576 echo continuing. If you see 'Network Not Initialized' you must first connect the console to the internet.
@@ -1687,7 +1859,7 @@ if %GetFileSize% LEQ 8388576 echo Enter 'Help' if you need it.
 if %GetFileSize% LEQ 8388576 echo.
 
 set SendWAD="
-set /p SendWAD=Enter Selection Here: 
+set /p SendWAD=Enter Selection Here:
 set "SendWAD=%SendWAD:"=%"
 
 if "%SendWAD%"=="" goto:badkey
@@ -1698,6 +1870,7 @@ if /i "%SendWAD%" EQU "E" exit
 
 if /i "%SendWAD%" NEQ "I" goto:skip
 Set ODBinfo=Y
+Set HashInfo=Y
 Set WiiPyInfo=Y
 Set SendWADs=I
 set wad2count=1
@@ -1720,7 +1893,7 @@ if /i "%SendWAD%" EQU "M" goto:modifywad
 
 if %GetFileSize% GTR 8388576 goto:badkey
 
-if /i "%SendWAD%" EQU "help" (start https://www.youtube.com/embed/JSyIDx35TVo) & (goto:WADdrop)
+if /i "%SendWAD%" EQU "help" (start https://www.youtube.com/watch?v=JSyIDx35TVo) & (goto:WADdrop)
 
 if "%WiiIP%"=="" goto:skip
 If /i "%SendWAD%" EQU "S" set "SendWAD=%WiiIP%"
@@ -1790,22 +1963,26 @@ exit
 :unpackwad
 if not exist "%cmdinput:~0,-4%" mkdir "%cmdinput:~0,-4%"
 set errorlevel=
-%WiiPy% wad unpack --skip-hash "%cmdinput%" "%cmdinput:~0,-4%">nul
+::%WiiPy% wad unpack --skip-hash "%cmdinput%" "%cmdinput:~0,-4%">nul
+support\rustwii.exe wad unpack --skip-hash "%cmdinput%" "%cmdinput:~0,-4%">nul
+
 
 if /i "%errorlevel%" NEQ "0" goto:UnpackFail
 if not exist "%cmdinput:~0,-4%\*.tmd" goto:UnpackFail
 
-if /i "%AudioOption%" EQU "on" start support\nircmd.exe mediaplay 3000 "%Success.mp3%"
+if /i "%AudioOption%" EQU "on" start %Audio% "%Success.mp3%"
 echo.
 echo WAD unpacked to folder: "%cmdinput:~0,-4%"
 echo.
 echo exiting...
-if /i "%SendWAD%" EQU "O" explorer "%cmdinput:~0,-4%"
+if not defined WINELOADER if /i "%SendWAD%" EQU "O" explorer "%cmdinput:~0,-4%"
+if defined WINELOADER if /i "%SendWAD%" EQU "O" start "" "%WINDIR%\system32\winebrowser.exe" -nohome "%cmdinput:~0,-4%"
+
 @ping 127.0.0.1 -n 5 -w 1000> nul
 exit
 
 :UnpackFail
-if /i "%AudioOption%" EQU "on" start support\nircmd.exe mediaplay 3000 "%Fail.mp3%"
+if /i "%AudioOption%" EQU "on" start %Audio% "%Fail.mp3%"
 ::empty folder check, if not empty goto something, if empty delete it
 dir /A /B "%cmdinput:~0,-4%" | findstr /R ".">NUL && goto:notempty
 rd /s /q "%cmdinput:~0,-4%"> nul
@@ -1833,9 +2010,9 @@ echo.
 support\sfk echo Modify Channel WAD: [%cyantext%]Title[def], Title ID, IOS, DOL, AHB^|DVD, %NLtext%Fakesign, %DFtext%Visibility
 
 echo.
-support\sfk.exe echo Input : [%bluetext%]"%cmdinput%"
+support\sfk echo Input : [%bluetext%]"%cmdinput%"
 
-support\sfk.exe echo Output: [%bluetext%]"%cmdinput:~0,-4%[%redtext%]-Mod%RandomNum%[%bluetext%].wad"
+support\sfk echo Output: [%bluetext%]"%cmdinput:~0,-4%[%redtext%]-Mod%RandomNum%[%bluetext%].wad"
 
 echo.
 ::set "WADinfo=%cmdinput%"
@@ -1853,7 +2030,7 @@ echo           B = Back
 echo           E = Exit
 echo.
 set WADtitle="
-set /p WADtitle=Enter Selection Here: 
+set /p WADtitle=Enter Selection Here:
 set "WADtitle=%WADtitle:"=%"
 
 if "%WADtitle%"=="" goto:modifyID
@@ -1867,8 +2044,9 @@ if /i "%WADtitle:~40,1%" NEQ "" goto:badkey
 ::save copy and apply change
 if not exist "%WADcopy%" copy /y "%cmdinput%" "%WADcopy%">nul
 
+support\rustwii.exe wad edit --channel-name "%WADtitle%" "%WADcopy%"
+::%WiiPy% wad edit --channel-name "%WADtitle%" "%WADcopy%"
 
-%WiiPy% wad edit --channel-name "%WADtitle%" "%WADcopy%"
 if not errorlevel 0 goto:WADfail
 set "WADtit=%WADtitle%"
 set SigningStatus=Fakesigned
@@ -1894,8 +2072,8 @@ support\sfk echo Modify Channel WAD: %TITtext%[%cyantext%]Title ID[def], IOS, DO
 
 
 echo.
-support\sfk.exe echo Input : [%bluetext%]"%cmdinput%"
-support\sfk.exe echo Output: [%bluetext%]"%cmdinput:~0,-4%[%redtext%]-Mod%RandomNum%[%bluetext%].wad"
+support\sfk echo Input : [%bluetext%]"%cmdinput%"
+support\sfk echo Output: [%bluetext%]"%cmdinput:~0,-4%[%redtext%]-Mod%RandomNum%[%bluetext%].wad"
 echo.
 
 ::set "WADinfo=%cmdinput%"
@@ -1952,7 +2130,7 @@ echo           E = Exit
 echo.
 
 set WADtitleID="
-set /p WADtitleID=Enter Selection Here: 
+set /p WADtitleID=Enter Selection Here:
 set "WADtitleID=%WADtitleID:"=%"
 
 if "%WADtitleID%"=="" goto:modifyIOS
@@ -2013,7 +2191,7 @@ echo.
 
 :titleIDwarning2
 set titleIDwarning="
-set /p titleIDwarning=     Do you still want to change the Title ID to "%WADtitleID%"? (Y/N):
+set /p titleIDwarning=Do you still want to change the Title ID to "%WADtitleID%"? (Y/N):
 set "titleIDwarning=%titleIDwarning:"=%"
 
 if /i "%titleIDwarning%" EQU "N" goto:modifyID
@@ -2026,7 +2204,7 @@ goto:titleIDwarning2
 ::save copy and apply change
 
 if not exist "%WADcopy%" copy /y "%cmdinput%" "%WADcopy%">nul
-%WiiPy% wad edit --tid "%WADtitleID%" "%WADcopy%"
+support\rustwii.exe wad edit --tid "%WADtitleID%" "%WADcopy%"
 if not errorlevel 0 goto:WADfail
 set SigningStatus=Fakesigned
 set "TitID=%WADtitleID%"
@@ -2052,8 +2230,8 @@ support\sfk echo Modify Channel WAD: %TITtext%Title ID, [%cyantext%]IOS[def], DO
 
 
 echo.
-support\sfk.exe echo Input : [%bluetext%]"%cmdinput%"
-support\sfk.exe echo Output: [%bluetext%]"%cmdinput:~0,-4%[%redtext%]-Mod%RandomNum%[%bluetext%].wad"
+support\sfk echo Input : [%bluetext%]"%cmdinput%"
+support\sfk echo Output: [%bluetext%]"%cmdinput:~0,-4%[%redtext%]-Mod%RandomNum%[%bluetext%].wad"
 echo.
 ::set "WADinfo=%cmdinput%"
 ::if exist "%WADcopy%" set "WADinfo=%WADcopy%"
@@ -2080,7 +2258,7 @@ echo           E = Exit
 echo.
 set WADios="
 
-set /p WADios=Enter Selection Here: 
+set /p WADios=Enter Selection Here:
 
 set "WADios=%WADios:"=%"
 
@@ -2119,7 +2297,7 @@ echo.
 
 :IOS61warning
 set IOS61warning="
-set /p IOS61warning=     Do you still want to change the IOS to 61? (Y/N):
+set /p IOS61warning=Do you still want to change the IOS to 61? (Y/N):
 set "IOS61warning=%IOS61warning:"=%"
 if /i "%IOS61warning%" EQU "N" goto:modifyIOS
 if /i "%IOS61warning%" EQU "Y" goto:skipwarning
@@ -2137,7 +2315,8 @@ goto:IOS61warning
 ::save copy and apply change
 if not exist "%WADcopy%" copy /y "%cmdinput%" "%WADcopy%">nul
 set ERRORLEVEL=
-%WiiPy% wad edit --ios "%WADios%" "%WADcopy%"
+support\rustwii.exe wad edit --ios "%WADios%" "%WADcopy%"
+
 if not errorlevel 0 goto:WADfail
 
 set SigningStatus=Fakesigned
@@ -2161,8 +2340,8 @@ support\sfk echo Modify Channel WAD: %TITtext%Title ID, IOS, [%cyantext%]DOL[def
 
 
 echo.
-support\sfk.exe echo Input : [%bluetext%]"%cmdinput%"
-support\sfk.exe echo Output: [%bluetext%]"%cmdinput:~0,-4%[%redtext%]-Mod%RandomNum%[%bluetext%].wad"
+support\sfk echo Input : [%bluetext%]"%cmdinput%"
+support\sfk echo Output: [%bluetext%]"%cmdinput:~0,-4%[%redtext%]-Mod%RandomNum%[%bluetext%].wad"
 echo.
 ::set "WADinfo=%cmdinput%"
 ::if exist "%WADcopy%" set "WADinfo=%WADcopy%"
@@ -2170,27 +2349,53 @@ call "Support\subscripts\DisplayWadInfo.bat"
 echo.
 support\sfk -spat echo \x20 \x20  \x20 \x20 \x20 [%cyantext%]Modify Channel DOL
 echo.
-echo           To change the DOL used by this channel enter the path of the new DOL or WAD to use instead.
-if /i "%adminmode%" EQU "N" echo           Note: You can drag and drop the new DOL or WAD onto this window instead of manually typing it.
+echo           To change this channel's DOL enter "F" or the path of the new DOL or WAD to use instead.
+if defined WINELOADER goto:tinyskip
+if /i "%adminmode%" NEQ "N" goto:tinyskip
+echo           Note: You can drag and drop the new DOL or WAD onto this window instead of manually typing it.
+:tinyskip
 echo.
 echo           To leave the DOL unchanged, leave the selection blank and press Enter.
 echo.
+echo           F = Forwarder Builder; customize and inject your own DOL
 echo           B = Back
 echo           E = Exit
 echo.
 set WADdol="
 
-set /p WADdol=Enter Selection Here: 
+set /p WADdol=Enter Selection Here:
 set "WADdol=%WADdol:"=%"
+call set "WADdol=%WADdol%"
 
 if "%WADdol%"=="" goto:modifyAHB
+if /i "%WADdol%" EQU "?" goto:badkey
+if /i "%WADdol%" EQU "<" goto:badkey
+if /i "%WADdol%" EQU ">" goto:badkey
+
 if /i "%WADdol%" EQU "B" goto:modifyIOS
 if /i "%WADdol%" EQU "E" exit
 
+if /i "%WADdol%" NEQ "F" goto:NoDolBuild
+set Drive=temp
+set FORWARDERDOLorISO=1
+SET "FORWARDERNAME=new"
+set CURRENTDL=0
+set AdvNumber=0
+set DLTOTAL=1
+if exist temp\DLnamesADV.txt del temp\DLnamesADV.txt>nul
+if exist temp\DLgotosADV.txt del temp\DLgotosADV.txt>nul
+set "WADdol=%cd%\temp\DOLS\new.dol"
+if exist "%WADdol%" del "%WADdol%">nul
+echo temp\AdvDL1.bat>temp\DLgotos.txt
+goto:FORWARDERDOLBUILDER
+:NoDolBuild
+
 set "WADdol=%WADdol:/=\%"
+if defined WINELOADER if /i "%WADdol:~0,2%" NEQ "\\" if /i "%WADdol:~0,1%" EQU "\" set "WADdol=Z:%WADdol%"
+if /i "%WADdol%" EQU "\" set "WADdol=\\"
 if not exist "%WADdol%" goto:badkey
 
-::if newDolNL=Y it means new dol (or dol embedded in wad) has an integrated nand loader, same goes for oldDolNL (i.e. wad that was dragged)
+::if newDolNL=Y it means new DOL (or DOL embedded in wad) has an integrated NAND loader, same goes for oldDolNL (i.e. wad that was dragged)
 if %WadContents% GTR 2 (set oldDolNL=N) else (set oldDolNL=Y)
 
 set newDolNL=N
@@ -2200,7 +2405,7 @@ if /i "%WADdol:~-4%" NEQ ".wad" goto:skipWADcheck
 set channelpathTEMP=
 if exist temp\hexdump.txt del temp\hexdump.txt>nul
 support\sfk hexdump -pure -nofile -offlen 0xE8C 0x04 "%WADdol%">temp\hexdump.txt
-set /p channelpathTEMP= <temp\hexdump.txt
+set /p channelpathTEMP=<temp\hexdump.txt
 If /i "%channelpathTEMP%" EQU "00010001" goto:skip
 If /i "%channelpathTEMP%" EQU "00010008" goto:skip
 echo This WAD and cannot be used for this purpose...
@@ -2212,9 +2417,9 @@ goto:modifyDOL
 ::new module count (in hex) in tmd at offset 0x1DE (len 2), or offset 0xEDE of wad (offset is 0xD00 or 3328 greater in WAD than tmd)
 if exist temp\hexdump.txt del temp\hexdump.txt>nul
 support\sfk hexdump -pure -nofile -offlen 0xEDE 0x02 "%WADdol%">temp\hexdump.txt
-set /p NewWadContents= <temp\hexdump.txt
+set /p NewWadContents=<temp\hexdump.txt
 support\sfk dec %NewWadContents%>temp\hexdump.txt
-set /p NewWadContents= <temp\hexdump.txt
+set /p NewWadContents=<temp\hexdump.txt
 set NewWadContents=%NewWadContents:~0,-1%
 ::if not "%NewWadContents%"=="" echo New WAD Content Files: %NewWadContents%
 if %NewWadContents% GTR 2 (set newDolNL=N) else (set newDolNL=Y)
@@ -2222,7 +2427,7 @@ if %NewWadContents% GTR 2 (set newDolNL=N) else (set newDolNL=Y)
 ::get boot index (at offset 0x1E0 of TMD or 0xEE0 of WAD)
 if exist temp\hexdump.txt del temp\hexdump.txt>nul
 support\sfk hexdump -pure -nofile -offlen 0xEE0 0x02 "%WADdol%">temp\hexdump.txt
-set /p NewBootIndex= <temp\hexdump.txt
+set /p NewBootIndex=<temp\hexdump.txt
 
 If /i "%NewBootIndex%" EQU "0001" goto:continue
 If /i "%NewBootIndex%" EQU "0002" goto:continue
@@ -2231,10 +2436,10 @@ echo "%WADdol%" contains an unexpected Boot Index (%NewBootIndex%), aborting...
 goto:modifyDOL
 :continue
 
-::if wad, unpack to get new dol
+::if wad, unpack to get new DOL
 if exist "temp\__channel" rd /s /q "temp\__channel"> nul
 mkdir "temp\__channel"
-%WiiPy% wad unpack --skip-hash "%WADdol%" "temp\__channel">nul
+support\rustwii.exe wad unpack --skip-hash "%WADdol%" "temp\__channel">nul
 
 ::00000003.app should not exist
 if exist "temp\__channel\00000003.app" (echo 00000003.app unexpected in donor WAD...) & (goto:WADfail)
@@ -2251,7 +2456,7 @@ goto:skip
 
 
 if /i "%WADdol:~-4%" NEQ ".dol" goto:badkey
-::.dol: check if new dol has integrated nandloader
+::.dol: check if new DOL has integrated nandloader
 
 
 call Support\subscripts\dependency.bat ODB
@@ -2270,7 +2475,7 @@ if not exist "%WADcopy%" (set "WADtemp=%cmdinput%") else (set "WADtemp=%WADcopy%
 ::get boot index (at offset 0x1E0 of TMD or 0xEE0 of WAD)
 if exist temp\hexdump.txt del temp\hexdump.txt>nul
 support\sfk hexdump -pure -nofile -offlen 0xEE0 0x02 "%WADtemp%">temp\hexdump.txt
-set /p OldBootIndex= <temp\hexdump.txt
+set /p OldBootIndex=<temp\hexdump.txt
 
 If /i "%OldBootIndex%" EQU "0001" goto:continue
 If /i "%OldBootIndex%" EQU "0002" goto:continue
@@ -2281,15 +2486,15 @@ goto:modifyDOL
 
 
 
-::At this point if "%WADdol%" was a wad, now it's a dol
+::At this point if "%WADdol%" was a wad, now it's a DOL
 
-::if oldDolNL=Y and newDolNL=N, need to inject nandloader into dol
+::if oldDolNL=Y and newDolNL=N, need to inject nandloader into DOL
 If /i "%oldDolNL%" NEQ "Y" goto:skip
 If /i "%newDolNL%" NEQ "N" goto:skip
 
 echo.
-echo Old dol has integrated NandLoader but new dol does not...
-echo Integrating OpenDolBoot's NandLoader to new dol before adding to WAD...
+echo Old DOL has integrated NandLoader but new DOL does not...
+echo Integrating OpenDolBoot's NandLoader to new DOL before adding to WAD...
 
 call Support\subscripts\dependency.bat ODB
 if /i "%dependency%" EQU "F" (@ping 127.0.0.1 -n 3 -w 1000> nul) & (goto:modifyDOL)
@@ -2308,12 +2513,13 @@ if not exist "%WADcopy%" copy /y "%cmdinput%" "%WADcopy%">nul
 
 ::if oldDolNL=Y and newDolNL=N impossible scenario now, as it would have already been changed to both be =Y
 
-::if oldDolNL=N and newDolNL=Y, replace content #1 and remove content #2 
+::if oldDolNL=N and newDolNL=Y, replace content #1 and remove content #2
 ::if oldDolNL=Y and newDolNL=Y, just replace content #1
 If /i "%newDolNL%" NEQ "Y" goto:skip
-%WiiPy% wad set -i 1 "%WADcopy%" "%WADdol%"
+support\rustwii.exe wad set -i 1 "%WADcopy%" "%WADdol%"
 if /i "%errorlevel%" NEQ "0" goto:WADfail
-If /i "%oldDolNL%" EQU "N" %WiiPy% wad remove -i 2 "%WADcopy%"
+If /i "%oldDolNL%" EQU "N" support\rustwii.exe wad remove -i 2 "%WADcopy%"
+
 if /i "%errorlevel%" NEQ "0" goto:WADfail
 If /i "%oldDolNL%" EQU "N" set /a WadContents=%WadContents%-1
 echo Operation completed succesfully!
@@ -2321,8 +2527,9 @@ if exist "temp\__channel" rd /s /q "temp\__channel"> nul
 set SigningStatus=Fakesigned
 
 ::get WAD updated size (1 of 3)
-%WiiPy% info "%WADcopy%">temp\WADinfo.txt
-::check if file is empty, if empty it means WiiPy errored; likely with "This is not a valid WAD file!"
+support\rustwii.exe info "%WADcopy%">temp\WADinfo.txt
+if /i "%errorlevel%" NEQ "0" set wadtype=Invalid
+::check if file is empty, if empty it means rustwii errored; likely with "Error: Information cannot be displayed for this file type."
 >nul findstr "^" "temp\WADinfo.txt" || set wadtype=Invalid
 If /i "%wadtype%" NEQ "Invalid" goto:notInvalid
 support\sfk echo [%yellowtext%]This is not a valid WAD file
@@ -2332,14 +2539,14 @@ goto:WADfail
 
 ::get WAD size in bytes, megabytes and blocks
 support\sfk filter -quiet temp\WADinfo.txt -ls+"  Installed Size: " -rep _*": "__>temp\WADinfo2.txt
-set /p WadBlocks= <temp\WADinfo2.txt
+set /p WadBlocks=<temp\WADinfo2.txt
 
 support\sfk filter -quiet temp\WADinfo.txt -ls+"  Installed Size (MB): " -rep _*": "__>temp\WADinfo2.txt
-set /p GetFileSizeMB= <temp\WADinfo2.txt
+set /p GetFileSizeMB=<temp\WADinfo2.txt
 
 support\sfk stat "%WadInput%">"temp\WADinfo.txt"
 support\sfk filter "temp\WADinfo.txt" -rep _" bytes*"__ -rep _"* "__ >temp\WADinfo2.txt
-set /p GetFileSize= <temp\WADinfo2.txt
+set /p GetFileSize=<temp\WADinfo2.txt
 
 if exist temp\WADinfo.txt del temp\WADinfo.txt>nul
 if exist temp\WADinfo2.txt del temp\WADinfo2.txt>nul
@@ -2365,22 +2572,23 @@ set "cmdinput=%WADcopy%"
 goto:NLcount
 :AutoDetectNLpickup3
 set "cmdinput=%cmdinputcopy%"
-@ping 127.0.0.1 -n 1 -w 1000> nul
+@ping 127.0.0.1 -n 2 -w 1000> nul
 goto:modifyAHB
 :skip
 
 
 ::if oldDolNL=N and newDolNL=N, replace correct content
-If /i "%OldBootIndex%" EQU "0001" %WiiPy% wad set -i 2 "%WADcopy%" "%WADdol%"
-If /i "%OldBootIndex%" EQU "0002" %WiiPy% wad set -i 1 "%WADcopy%" "%WADdol%"
+If /i "%OldBootIndex%" EQU "0001" support\rustwii.exe wad set -i 2 "%WADcopy%" "%WADdol%"
+If /i "%OldBootIndex%" EQU "0002" support\rustwii.exe wad set -i 1 "%WADcopy%" "%WADdol%"
 if /i "%errorlevel%" NEQ "0" goto:WADfail
 echo Operation completed succesfully!
 if exist "temp\__channel" rd /s /q "temp\__channel"> nul
 set SigningStatus=Fakesigned
 
 ::get WAD updated size (2 of 3)
-%WiiPy% info "%WADcopy%">temp\WADinfo.txt
-::check if file is empty, if empty it means WiiPy errored; likely with "This is not a valid WAD file!"
+support\rustwii.exe info "%WADcopy%">temp\WADinfo.txt
+if /i "%errorlevel%" NEQ "0" set wadtype=Invalid
+::check if file is empty, if empty it means rustwii errored; likely with "Error: Information cannot be displayed for this file type."
 >nul findstr "^" "temp\WADinfo.txt" || set wadtype=Invalid
 If /i "%wadtype%" NEQ "Invalid" goto:notInvalid
 support\sfk echo [%yellowtext%]This is not a valid WAD file
@@ -2390,14 +2598,14 @@ goto:WADfail
 
 ::get WAD size in bytes, megabytes and blocks
 support\sfk filter -quiet temp\WADinfo.txt -ls+"  Installed Size: " -rep _*": "__>temp\WADinfo2.txt
-set /p WadBlocks= <temp\WADinfo2.txt
+set /p WadBlocks=<temp\WADinfo2.txt
 
 support\sfk filter -quiet temp\WADinfo.txt -ls+"  Installed Size (MB): " -rep _*": "__>temp\WADinfo2.txt
-set /p GetFileSizeMB= <temp\WADinfo2.txt
+set /p GetFileSizeMB=<temp\WADinfo2.txt
 
 support\sfk stat "%WadInput%">"temp\WADinfo.txt"
 support\sfk filter "temp\WADinfo.txt" -rep _" bytes*"__ -rep _"* "__ >temp\WADinfo2.txt
-set /p GetFileSize= <temp\WADinfo2.txt
+set /p GetFileSize=<temp\WADinfo2.txt
 
 if exist temp\WADinfo.txt del temp\WADinfo.txt>nul
 if exist temp\WADinfo2.txt del temp\WADinfo2.txt>nul
@@ -2424,8 +2632,8 @@ support\sfk echo Modify Channel WAD: %TITtext%Title ID, IOS, DOL, [%cyantext%]AH
 
 
 echo.
-support\sfk.exe echo Input : [%bluetext%]"%cmdinput%"
-support\sfk.exe echo Output: [%bluetext%]"%cmdinput:~0,-4%[%redtext%]-Mod%RandomNum%[%bluetext%].wad"
+support\sfk echo Input : [%bluetext%]"%cmdinput%"
+support\sfk echo Output: [%bluetext%]"%cmdinput:~0,-4%[%redtext%]-Mod%RandomNum%[%bluetext%].wad"
 echo.
 ::set "WADinfo=%cmdinput%"
 ::if exist "%WADcopy%" set "WADinfo=%WADcopy%"
@@ -2444,7 +2652,7 @@ echo           B = Back
 echo           E = Exit
 echo.
 set WadAHB="
-set /p WadAHB=Enter Selection Here: 
+set /p WadAHB=Enter Selection Here:
 set "WadAHB=%WadAHB:"=%"
 
 if not "%WadAHB%"=="" goto:notempty
@@ -2479,7 +2687,7 @@ if /i "%AccessRightsBinNew%" EQU "%AccessRightsBin%" (echo No changes selected..
 
 ::convert AccessRightsBinNew to hex and apply patch
 support\sfk num -show hex 0b%AccessRightsBinNew%>temp\hexdump.txt
-set /p AccessRightsHexNew= <temp\hexdump.txt
+set /p AccessRightsHexNew=<temp\hexdump.txt
 set AccessRightsHexNew=%AccessRightsHexNew:~-2%
 
 ::echo AccessRightsHexNew:"%AccessRightsHexNew%"
@@ -2517,7 +2725,7 @@ goto:modifyAHB
 if "%SendWAD%"=="" (set "WadNL=Unable to detect") & (goto:%DetectNLpickup%)
 
 If /i "%droptype%" EQU "folder" (support\sfk echo [%redtext%]Something went wrong, skipping...) & (set /a wads2error=%wads2error%+1) & (goto:%EOF%)
-if /i "%AudioOption%" EQU "on" start support\nircmd.exe mediaplay 3000 "%Fail.mp3%"
+if /i "%AudioOption%" EQU "on" start %Audio% "%Fail.mp3%"
 echo Something went wrong, exiting...
 if exist "temp\__channel" rd /s /q "temp\__channel"> nul
 @ping 127.0.0.1 -n 5 -w 1000> nul
@@ -2539,8 +2747,8 @@ support\sfk echo Modify Channel WAD: %TITtext%Title ID, IOS, DOL, AHB^|DVD, [%cy
 
 
 echo.
-support\sfk.exe echo Input : [%bluetext%]"%cmdinput%"
-support\sfk.exe echo Output: [%bluetext%]"%cmdinput:~0,-4%[%redtext%]-Mod%RandomNum%[%bluetext%].wad"
+support\sfk echo Input : [%bluetext%]"%cmdinput%"
+support\sfk echo Output: [%bluetext%]"%cmdinput:~0,-4%[%redtext%]-Mod%RandomNum%[%bluetext%].wad"
 echo.
 ::set "WADinfo=%cmdinput%"
 ::if exist "%WADcopy%" set "WADinfo=%WADcopy%"
@@ -2562,7 +2770,7 @@ support\sfk echo [%redtext%]ModMii v%currentversion% Bulk WAD NandLoader Updater
 echo.
 echo What NandLoader you would like to inject into this folder of WADs?
 echo.
-support\sfk.exe echo [%bluetext%]"%wadpath%"
+support\sfk echo [%bluetext%]"%wadpath%"
 echo.
 echo     Note: Inapplicable channels will be skipped.
 echo           Changes will be applied to copies of the original WADs.
@@ -2586,7 +2794,7 @@ echo           B = Back
 echo           E = Exit
 echo.
 set WadNandLoader="
-set /p WadNandLoader=Enter Selection Here: 
+set /p WadNandLoader=Enter Selection Here:
 set "WadNandLoader=%WadNandLoader:"=%"
 
 if "%WadNandLoader%"=="" goto:modifyFakesign
@@ -2639,11 +2847,11 @@ support\sfk filter "temp\NandLoader.nfo" -cut "*" to "Sections" -+"0x00003400" -
 ::0x09 is tab
 support\sfk filter -spat "temp\tmp.txt" -rep _"*offset*0x"__ -rep _"\x09*"__ -rep _" *"__ >"temp\offset.txt"
 set offset=
-set /p offset= <"temp\offset.txt"
+set /p offset=<"temp\offset.txt"
 
 support\sfk filter -spat "temp\tmp.txt" -rep _"*size*0x"__ -rep _"\x09*"__ -rep _" *"__ >"temp\size.txt"
 set size=
-set /p size= <"temp\size.txt"
+set /p size=<"temp\size.txt"
 
 ::If SendWAD is nul and we're here, then it means AutoDetectNL is enabled
 if "%SendWAD%"=="" goto:tinyskip
@@ -2660,7 +2868,7 @@ if "%size%"=="" (set "WadNL=Unable to detect") & (goto:%DetectNLpickup%)
 set magicword=
 if exist temp\hexdump.txt del temp\hexdump.txt>nul
 support\sfk hexdump -pure -nofile -offlen 0x%offset% 0x08 "temp\__channel\%NANDloadLoc%">temp\hexdump.txt
-set /p magicword= <temp\hexdump.txt
+set /p magicword=<temp\hexdump.txt
 set "magicword=%magicword:~8%"
 if /i "%magicword%" EQU "C4951034" (set WadNL=OpenDolBoot) & (goto:intVSext)
 
@@ -2675,7 +2883,7 @@ support\sfk filter -quiet "temp\NandLoader.nfo" -cut "*" to "Sections" -!"0x0000
 ::0x09 is tab
 support\sfk filter -quiet -spat "temp\NandLoader.nfo" -rep _"*address*0x"__ -rep _"\x09*"__ -rep _" *"__ -write -yes
 set address=
-set /p address= <"temp\NandLoader.nfo"
+set /p address=<"temp\NandLoader.nfo"
 del "temp\NandLoader.nfo">nul
 ::echo address %address%
 
@@ -2689,7 +2897,7 @@ support\sfk xhexfind "temp\NandLoader.bin" -text "/\x%address:~0,2%\x%address:~2
 ::count number of matches \ hits to confirm just 1
 set hits=
 find /C "hit at offset" < "temp\NandLoader.nfo">"temp\hits.txt"
-set /p hits= <"temp\hits.txt"
+set /p hits=<"temp\hits.txt"
 del "temp\hits.txt">nul
 ::echo %hits% hits
 
@@ -2700,7 +2908,7 @@ if /i "%hits%" NEQ "1" goto:skipnul2
 
 ::get offset
 support\sfk filter -quiet "temp\NandLoader.nfo" -+"hit at offset 0x" -rep _"*hit at offset 0x"__ -rep _" *"__ -write -yes
-set /p BinOffset= <"temp\NandLoader.nfo"
+set /p BinOffset=<"temp\NandLoader.nfo"
 ::echo support\hexalter.exe "temp\NandLoader.bin" 0x%BinOffset%=0x%entrypoint:~0,2%,0x%entrypoint:~2,2%
 support\hexalter.exe "temp\NandLoader.bin" 0x%BinOffset%=0x%entrypoint:~0,2%,0x%entrypoint:~2,2%>nul
 if not errorlevel 0 goto:skipnul2
@@ -2708,7 +2916,7 @@ if not errorlevel 0 goto:skipnul2
 
 
 support\sfk calc -hex 0x%BinOffset%+0x4>"temp\NandLoader.nfo"
-set /p BinOffset= <"temp\NandLoader.nfo"
+set /p BinOffset=<"temp\NandLoader.nfo"
 set BinOffset=%BinOffset:~2%
 del "temp\NandLoader.nfo">nul
 ::echo support\hexalter.exe "temp\NandLoader.bin" 0x%BinOffset%=0x%entrypoint:~4,2%,0x%entrypoint:~6,2%
@@ -2723,13 +2931,13 @@ if not errorlevel 0 goto:skipnul2
 ::hashcheck "temp\NandLoader.bin" against "Support\NandLoaders\*.nul" to detect, also check if integrated or not
 support\sfk md5 "temp\NandLoader.bin">"temp\NandLoader.md5"
 if exist "temp\NandLoader.bin" del "temp\NandLoader.bin">nul
-set /p md5= <"temp\NandLoader.md5"
+set /p md5=<"temp\NandLoader.md5"
 support\sfk select "Support\NandLoaders" .nul +md5>"temp\NandLoaders.md5"
 support\sfk filter -quiet "temp\NandLoaders.md5" -+"%md5%" -rep _*Support\NandLoaders\__ -rep _.nul__ -write -yes>nul
 ::delete if file is empty
 >nul findstr "^" "temp\NandLoaders.md5" || del "temp\NandLoaders.md5"
 
-if exist "temp\NandLoaders.md5" set /p WadNL= <"temp\NandLoaders.md5"
+if exist "temp\NandLoaders.md5" set /p WadNL=<"temp\NandLoaders.md5"
 if not exist "temp\NandLoaders.md5" set WadNL=Unknown
 
 :intVSext
@@ -2792,11 +3000,11 @@ support\sfk filter "temp\NandLoader.nfo" -cut "*" to "Sections" -+"0x00003400" -
 ::0x09 is tab
 support\sfk filter -spat "temp\tmp.txt" -rep _"*offset*0x"__ -rep _"\x09*"__ -rep _" *"__ >"temp\offset.txt"
 set offset=
-set /p offset= <"temp\offset.txt"
+set /p offset=<"temp\offset.txt"
 
 support\sfk filter -spat "temp\tmp.txt" -rep _"*size*0x"__ -rep _"\x09*"__ -rep _" *"__ >"temp\size.txt"
 set size=
-set /p size= <"temp\size.txt"
+set /p size=<"temp\size.txt"
 
 if "%offset%"=="" (echo                Warning! %NL%.app does not appear to be a NandLoader...) & (goto:skiptrim)
 if "%size%"=="" (echo                Warning! %NL%.app does not appear to be a NandLoader...) & (goto:skiptrim)
@@ -2805,7 +3013,7 @@ support\sfk hexdump -nofile -offlen 0x%offset% 0x%size% "Support\NandLoaders\%NL
 :skiptrim
 
 ::create *.nul files for detection purposes
-::For improved nand detection, need to null out entrypoint of mem address in current wad bin and copies of base nandloader bins before comparing hashes, double check that only 1 replacement is made
+::For improved NAND detection, need to null out entrypoint of mem address in current wad bin and copies of base nandloader bins before comparing hashes, double check that only 1 replacement is made
 if exist "Support\NandLoaders\%NL%.nul" goto:skipnul
 if not exist "Support\NandLoaders\%NL%.bin" goto:skipnul
 
@@ -2821,7 +3029,7 @@ support\sfk filter -quiet "temp\NandLoader.nfo" -cut "*" to "Sections" -!"0x0000
 ::0x09 is tab
 support\sfk filter -quiet -spat "temp\NandLoader.nfo" -rep _"*address*0x"__ -rep _"\x09*"__ -rep _" *"__ -write -yes
 set address=
-set /p address= <"temp\NandLoader.nfo"
+set /p address=<"temp\NandLoader.nfo"
 del "temp\NandLoader.nfo">nul
 ::echo address %address%
 
@@ -2841,7 +3049,7 @@ support\sfk xhexfind "temp\NandLoader.bin" -text "/\x%address:~0,2%\x%address:~2
 ::count number of matches \ hits to confirm just 1
 set hits=
 find /C "hit at offset" < "temp\NandLoader.nfo">"temp\hits.txt"
-set /p hits= <"temp\hits.txt"
+set /p hits=<"temp\hits.txt"
 del "temp\hits.txt">nul
 ::echo %hits% hits
 
@@ -2856,7 +3064,7 @@ goto:skipnul
 
 ::get offset
 support\sfk filter -quiet "temp\NandLoader.nfo" -+"hit at offset 0x" -rep _"*hit at offset 0x"__ -rep _" *"__ -write -yes
-set /p BinOffset= <"temp\NandLoader.nfo"
+set /p BinOffset=<"temp\NandLoader.nfo"
 ::echo support\hexalter.exe "temp\NandLoader.bin" 0x%BinOffset%=0x%entrypoint:~0,2%,0x%entrypoint:~2,2%
 support\hexalter.exe "temp\NandLoader.bin" 0x%BinOffset%=0x%entrypoint:~0,2%,0x%entrypoint:~2,2%>nul
 if not errorlevel 0 goto:skipnul
@@ -2864,7 +3072,7 @@ if not errorlevel 0 goto:skipnul
 
 
 support\sfk calc -hex 0x%BinOffset%+0x4>"temp\NandLoader.nfo"
-set /p BinOffset= <"temp\NandLoader.nfo"
+set /p BinOffset=<"temp\NandLoader.nfo"
 set BinOffset=%BinOffset:~2%
 del "temp\NandLoader.nfo">nul
 ::echo support\hexalter.exe "temp\NandLoader.bin" 0x%BinOffset%=0x%entrypoint:~4,2%,0x%entrypoint:~6,2%
@@ -2880,7 +3088,7 @@ goto:EOF
 if /i "%WadNandLoader%" NEQ "D" goto:NotDetect
 if exist "temp\__channel" rd /s /q "temp\__channel"> nul
 mkdir "temp\__channel"
-%WiiPy% wad unpack --skip-hash "%cmdinput%" "temp\__channel">nul
+support\rustwii.exe wad unpack --skip-hash "%cmdinput%" "temp\__channel">nul
 
 
 goto:unpack2temp
@@ -2894,7 +3102,7 @@ echo           "%cd%\Support\NandLoaders"
 echo.
 
 set ClassicNLChoice="
-set /p ClassicNLChoice=Enter Selection Here: 
+set /p ClassicNLChoice=Enter Selection Here:
 set "ClassicNLChoice=%ClassicNLChoice:"=%"
 
 if "%ClassicNLChoice%"=="" goto:badkey
@@ -2944,13 +3152,13 @@ If /i "%droptype%" NEQ "folder" goto:skipQ
 if /i "%WadNandLoader%" EQU "O" (set IntegrateNL=Y) & (goto:skipQ)
 if not exist "Support\NandLoaders\%NL%.bin" (set IntegrateNL=N) & (goto:skipQ)
 echo.
-echo           Would you like to integrate\merge the NandLoader with the main dol of each WAD? (Y/N):
+echo           Would you like to integrate\merge the NandLoader with the main DOL of each WAD? (Y/N):
 echo.
 echo           If you say no, ModMii will keep the NandLoader position the same as the source WAD.
 echo           i.e. If source WAD NandLoader is integrated it will stay integrated, if separate it will stay separate.
 echo.
 set IntegrateNL="
-set /p IntegrateNL=Enter Selection Here: 
+set /p IntegrateNL=Enter Selection Here:
 set "IntegrateNL=%IntegrateNL:"=%"
 if /i "%IntegrateNL%" EQU "Y" goto:skipQ
 if /i "%IntegrateNL%" EQU "N" goto:skipQ
@@ -2969,7 +3177,7 @@ if not exist "%WADcopy%" copy /y "%cmdinput%" "%WADcopy%">nul
 ::unpack WAD to temp dir
 if exist "temp\__channel" rd /s /q "temp\__channel"> nul
 mkdir "temp\__channel"
-%WiiPy% wad unpack --skip-hash "%WADcopy%" "temp\__channel">nul
+support\rustwii.exe wad unpack --skip-hash "%WADcopy%" "temp\__channel">nul
 
 :unpack2temp
 
@@ -3004,7 +3212,7 @@ if "%SendWAD%"=="" (set "WadNL=Missing?!") & (goto:%DetectNLpickup%)
 if not exist "temp\__channel\00000001.app" (echo Unable to locate current NandLoader...) & (goto:WADfail)
 if exist "temp\__channel\00000002.app"  (echo Unable to locate current NandLoader...) & (goto:WADfail)
 
-support\sfk echo [%yellowtext%]The WAD appears to be missing a NandLoader and broken. 
+support\sfk echo [%yellowtext%]The WAD appears to be missing a NandLoader and broken.
 support\sfk echo [%yellowtext%]ModMii will try to repair it by integrating one into 00000001.app
 @ping 127.0.0.1 -n 2 -w 1000> nul
 set MainBinLoc=00000001.app
@@ -3019,15 +3227,15 @@ if /i "%WadNandLoader%" EQU "O" (set IntegrateNL=Y) & (goto:skipQ)
 ::if not .app then no external support
 if not exist "Support\NandLoaders\%NL%.app" (set IntegrateNL=Y) & (goto:skipQ)
 
-::if 00000002.app exists prompt if users if they want to integrate NandLoader with main dol or leave separate
+::if 00000002.app exists prompt if users if they want to integrate NandLoader with main DOL or leave separate
 if not exist "temp\__channel\00000002.app" (set IntegrateNL=Y) & (goto:skipQ)
 if not exist "Support\NandLoaders\%NL%.bin" (set IntegrateNL=N) & (goto:skipQ)
 echo.
-echo           Would you like to integrate\merge the NandLoader with the main dol? (Y/N):
+echo           Would you like to integrate\merge the NandLoader with the main DOL? (Y/N):
 echo           If you say no, the NandLoader will be kept as a separate\external file.
 echo.
 set IntegrateNL="
-set /p IntegrateNL=Enter Selection Here: 
+set /p IntegrateNL=Enter Selection Here:
 set "IntegrateNL=%IntegrateNL:"=%"
 if /i "%IntegrateNL%" EQU "Y" goto:skipQ
 if /i "%IntegrateNL%" EQU "N" goto:skipQ
@@ -3036,15 +3244,15 @@ goto:badkey
 
 
 
-::Update nandloader.bin address\entrypoint to align with main.dol (only for integrated NLs excluding ODB) before injecting\merging with dol, but the offsets to change differ from bin to bin
+::Update nandloader.bin address\entrypoint to align with main.dol (only for integrated NLs excluding ODB) before injecting\merging with DOL, but the offsets to change differ from bin to bin
 
 if /i "%IntegrateNL%" EQU "N" goto:donestep3
 if /i "%WadNandLoader%" EQU "O" goto:donestep3
 
-::1) analyze main.dol\app for new entrypoint with ODB.exe, or get it from dol directly at 0xE0 len 0x04
+::1) analyze main.dol\app for new entrypoint with ODB.exe, or get it from DOL directly at 0xE0 len 0x04
 if exist temp\hexdump.txt del temp\hexdump.txt>nul
 support\sfk hexdump -pure -nofile -offlen 0xE0 0x04 "temp\__channel\%MainBinLoc%">temp\hexdump.txt
-set /p entrypoint= <temp\hexdump.txt
+set /p entrypoint=<temp\hexdump.txt
 ::echo entrypoint %entrypoint%
 
 ::2) analyze nandloader.app for the non-NandLoader text section (i.e. ODB -i %NANDloadLoc%: the one without 0x00003400 or 0x80003400) to get its mem address (old entrypoint)
@@ -3059,7 +3267,7 @@ support\sfk filter -quiet "temp\NandLoader.nfo" -cut "*" to "Sections" -!"0x0000
 ::0x09 is tab
 support\sfk filter -quiet -spat "temp\NandLoader.nfo" -rep _"*address*0x"__ -rep _"\x09*"__ -rep _" *"__ -write -yes
 set address=
-set /p address= <"temp\NandLoader.nfo"
+set /p address=<"temp\NandLoader.nfo"
 del "temp\NandLoader.nfo">nul
 ::echo address %address%
 
@@ -3080,7 +3288,7 @@ support\sfk xhexfind "temp\NandLoader.bin" -text "/\x%address:~0,2%\x%address:~2
 ::count number of matches \ hits to confirm just 1
 set hits=
 find /C "hit at offset" < "temp\NandLoader.nfo">"temp\hits.txt"
-set /p hits= <"temp\hits.txt"
+set /p hits=<"temp\hits.txt"
 del "temp\hits.txt">nul
 ::echo %hits% hits
 
@@ -3093,7 +3301,7 @@ goto:wadfail
 
 ::get offset
 support\sfk filter -quiet "temp\NandLoader.nfo" -+"hit at offset 0x" -rep _"*hit at offset 0x"__ -rep _" *"__ -write -yes
-set /p BinOffset= <"temp\NandLoader.nfo"
+set /p BinOffset=<"temp\NandLoader.nfo"
 ::echo support\hexalter.exe "temp\NandLoader.bin" 0x%BinOffset%=0x%entrypoint:~0,2%,0x%entrypoint:~2,2%
 support\hexalter.exe "temp\NandLoader.bin" 0x%BinOffset%=0x%entrypoint:~0,2%,0x%entrypoint:~2,2%>nul
 if not errorlevel 0 goto:WADfail
@@ -3101,7 +3309,7 @@ if not errorlevel 0 goto:WADfail
 
 
 support\sfk calc -hex 0x%BinOffset%+0x4>"temp\NandLoader.nfo"
-set /p BinOffset= <"temp\NandLoader.nfo"
+set /p BinOffset=<"temp\NandLoader.nfo"
 set BinOffset=%BinOffset:~2%
 del "temp\NandLoader.nfo">nul
 ::echo support\hexalter.exe "temp\NandLoader.bin" 0x%BinOffset%=0x%entrypoint:~4,2%,0x%entrypoint:~6,2%
@@ -3127,7 +3335,7 @@ if not errorlevel 0 goto:WADfail
 
 ::get tmd name
 dir /b /a-d "temp\__channel\*.tmd">"temp\__tmd.txt"
-set /p tmd= <"temp\__tmd.txt"
+set /p tmd=<"temp\__tmd.txt"
 del "temp\__tmd.txt">nul
 
 
@@ -3136,15 +3344,14 @@ if /i "%IntegrateNL%" EQU "N" copy /y "Support\NandLoaders\%NL%.app" "temp\__cha
 if /i "%IntegrateNL%" NEQ "Y" goto:skip
 
 set errorlevel=
-if /i "%WadNandLoader%" EQU "O" temp\OpenDolBoot.exe "temp\__channel\%MainBinLoc%" -f "temp\__channel\main.app">nul
-if /i "%WadNandLoader%" NEQ "O" temp\OpenDolBoot.exe "temp\__channel\%MainBinLoc%" -f -n "temp\NandLoader.bin" "temp\__channel\main.app">nul
+if /i "%WadNandLoader%" EQU "O" temp\OpenDolBoot.exe "temp\__channel\%MainBinLoc%" -f "temp\__channel\main.app"
+if /i "%WadNandLoader%" NEQ "O" temp\OpenDolBoot.exe "temp\__channel\%MainBinLoc%" -f -n "temp\NandLoader.bin" "temp\__channel\main.app"
 if not errorlevel 0 goto:WADfail
 
 move /y temp\__channel\main.app temp\__channel\00000001.app>nul
 ::echo Remove ID 2 from tmd only if exists and we are integrating, then delete
 ::if exist "temp\__channel\00000002.app" support\TMdedit.exe -e "temp\__channel\%tmd%" -delID 2 -q
-if exist "temp\__channel\00000002.app" %WiiPy% tmd remove -i 2 "temp\__channel\%tmd%"
-
+if exist "temp\__channel\00000002.app" support\rustwii.exe tmd remove -i 2 "temp\__channel\%tmd%"
 
 ::Set boot index to 1 in tmd when integrating (in case position changed)
 if exist "temp\__channel\00000002.app" support\sfk setbytes "temp\__channel\%tmd%" 0x1E0 0x0001 -yes>nul
@@ -3164,19 +3371,20 @@ if exist "temp\__channel\00000002.app" (del "temp\__channel\00000002.app">nul) &
 ::Repack!
 if exist "temp\__channel.wad" del "temp\__channel.wad">nul
 set errorlevel=
-%WiiPy% wad pack --fakesign "temp\__channel" "temp\__channel.wad">nul
+support\rustwii.exe wad pack --fakesign "temp\__channel" "temp\__channel.wad">nul
 set SigningStatus=Fakesigned
 
 ::support\sharpii.exe wad -p "temp\__channel" "temp\__channel.wad"
 if /i "%errorlevel%" NEQ "0" goto:WADfail
 if not exist "temp\__channel.wad" goto:WADfail
 move /y "temp\__channel.wad" "%WADcopy%">nul
-If /i "%droptype%" EQU "folder" (support\sfk.exe echo [%greentext%]Operation completed succesfully!) & (set /a wadsSuccess=%wadsSuccess%+1) & (goto:%EOF%)
+If /i "%droptype%" EQU "folder" (support\sfk echo [%greentext%]Operation completed succesfully!) & (set /a wadsSuccess=%wadsSuccess%+1) & (goto:%EOF%)
 echo Operation completed succesfully!
 
 ::get WAD updated size (3 of 3)
-%WiiPy% info "%WADcopy%">temp\WADinfo.txt
-::check if file is empty, if empty it means WiiPy errored; likely with "This is not a valid WAD file!"
+support\rustwii.exe info "%WADcopy%">temp\WADinfo.txt
+if /i "%errorlevel%" NEQ "0" set wadtype=Invalid
+::check if file is empty, if empty it means rustwii errored; likely with "Error: Information cannot be displayed for this file type."
 >nul findstr "^" "temp\WADinfo.txt" || set wadtype=Invalid
 If /i "%wadtype%" NEQ "Invalid" goto:notInvalid
 support\sfk echo [%yellowtext%]This is not a valid WAD file
@@ -3186,14 +3394,14 @@ goto:WADfail
 
 ::get WAD size in bytes, megabytes and blocks
 support\sfk filter -quiet temp\WADinfo.txt -ls+"  Installed Size: " -rep _*": "__>temp\WADinfo2.txt
-set /p WadBlocks= <temp\WADinfo2.txt
+set /p WadBlocks=<temp\WADinfo2.txt
 
 support\sfk filter -quiet temp\WADinfo.txt -ls+"  Installed Size (MB): " -rep _*": "__>temp\WADinfo2.txt
-set /p GetFileSizeMB= <temp\WADinfo2.txt
+set /p GetFileSizeMB=<temp\WADinfo2.txt
 
 support\sfk stat "%WadInput%">"temp\WADinfo.txt"
 support\sfk filter "temp\WADinfo.txt" -rep _" bytes*"__ -rep _"* "__ >temp\WADinfo2.txt
-set /p GetFileSize= <temp\WADinfo2.txt
+set /p GetFileSize=<temp\WADinfo2.txt
 
 if exist temp\WADinfo.txt del temp\WADinfo.txt>nul
 if exist temp\WADinfo2.txt del temp\WADinfo2.txt>nul
@@ -3250,12 +3458,10 @@ set CurrentWAD=
 ::check if file is empty, if empty it means list completed and goto:continue
 >nul findstr "^" "temp\temp.txt" || goto:skipwadnum
 ::set variable equal to top line
-set /p CurrentWAD= <temp\temp.txt
+set /p CurrentWAD=<temp\temp.txt
 
 ::Remove top line from list
-more +1 "temp\temp.txt" > "temp\temp2.txt"
-::"more" limits lines to about 65535 bytes/characters and the file to about 65535 lines. Also TABs become expanded to spaces
-move /y temp\temp2.txt temp\temp.txt>nul
+support\sfk filter -quiet "temp\temp.txt" -skipfirst=1 -write -yes
 
 set /a wadnum=%wadnum%+1
 echo.
@@ -3272,7 +3478,7 @@ if /i "%WadNandLoader%" NEQ "O" set "WADcopy=%CurrentWAD:~0,-4%_%NL%.wad"
 ::hidden channels will have 00010008 in tmd at offset 0x18C (len 4), or offset at 0xE8C of wad (offset is 0xD00 or 3328 greater in WAD than tmd), if converting type it may not be enough to edit tmd as Sharpii makes other changes (including 0xC1C of wad)
 if exist temp\hexdump.txt del temp\hexdump.txt>nul
 support\sfk hexdump -pure -nofile -offlen 0xE8C 0x04 "%cmdinput%">temp\hexdump.txt
-set /p channelpath= <temp\hexdump.txt
+set /p channelpath=<temp\hexdump.txt
 set wadtype=Invalid
 ::"Essential System Titles"
 If /i "%channelpath%" EQU "00000001" set wadtype=system
@@ -3294,9 +3500,9 @@ If /i "%channelpath%" EQU "00010007" set wadtype=channelsystem
 ::module count (in hex) in tmd at offset 0x1DE (len 2), or offset 0xEDE of wad (offset is 0xD00 or 3328 greater in WAD than tmd)
 if exist temp\hexdump.txt del temp\hexdump.txt>nul
 support\sfk hexdump -pure -nofile -offlen 0xEDE 0x02 "%cmdinput%">temp\hexdump.txt
-set /p WadContents= <temp\hexdump.txt
+set /p WadContents=<temp\hexdump.txt
 support\sfk dec %WadContents%>temp\hexdump.txt
-set /p WadContents= <temp\hexdump.txt
+set /p WadContents=<temp\hexdump.txt
 set WadContents=%WadContents:~0,-1%
 ::if not "%WadContents%"=="" echo Content Files: %WadContents%
 
@@ -3318,30 +3524,31 @@ goto:wadnum
 
 
 if /i "%AudioOption%" NEQ "on" goto:nosound
-if /i "%wads2error%" EQU "0" (start support\nircmd.exe mediaplay 3000 "%Success.mp3%") else (start support\nircmd.exe mediaplay 3000 "%Fail.mp3%")
+if /i "%wads2error%" EQU "0" (start %Audio% "%Success.mp3%") else (start %Audio% "%Fail.mp3%")
 :nosound
 
 echo.
 echo.
-if /i "%WadNandLoader%" EQU "O" support\sfk.exe echo [%cyantext%]Finished injecting OpenDolBoot%NLtype% NandLoader into Channel WADs saved here:
-if /i "%WadNandLoader%" NEQ "O" support\sfk.exe echo [%cyantext%]Finished injecting %NL%%NLtype% NandLoader into Channel WADs saved here:
-support\sfk.exe echo [%bluetext%]"%wadpath%"
+if /i "%WadNandLoader%" EQU "O" support\sfk echo [%cyantext%]Finished injecting OpenDolBoot%NLtype% NandLoader into Channel WADs saved here:
+if /i "%WadNandLoader%" NEQ "O" support\sfk echo [%cyantext%]Finished injecting %NL%%NLtype% NandLoader into Channel WADs saved here:
+support\sfk echo [%bluetext%]"%wadpath%"
 echo.
-if /i "%wadsSuccess%" NEQ "0" support\sfk.exe echo [%greentext%]%wadsSuccess% Channel WADs updated successfully!
-if /i "%wadsSkipped%" NEQ "0" support\sfk.exe echo [%yellowtext%]%wadsSkipped% WADs skipped
-if /i "%wads2error%" NEQ "0" support\sfk.exe echo [%redtext%]%wads2error% WADs failed
+if /i "%wadsSuccess%" NEQ "0" support\sfk echo [%greentext%]%wadsSuccess% Channel WADs updated successfully!
+if /i "%wadsSkipped%" NEQ "0" support\sfk echo [%yellowtext%]%wadsSkipped% WADs skipped
+if /i "%wads2error%" NEQ "0" support\sfk echo [%redtext%]%wads2error% WADs failed
 echo Scroll up for details
 echo.
-support\sfk.exe echo [%bluetext%]To Open output folder and exit enter O
+support\sfk echo [%bluetext%]To Open output folder and exit enter O
 echo.
-support\sfk.exe echo [%cyantext%]To copy this information press Ctrl+A then Ctrl+C
+support\sfk echo [%cyantext%]To copy this information press Ctrl+A then Ctrl+C
 echo (To exit you can close this window or press enter)
 echo.
 set promptO="
-set /p promptO=Enter Selection Here: 
+set /p promptO=Enter Selection Here:
 set "promptO=%promptO:"=%"
 If /i "%promptO%" NEQ "O" exit
-if exist "%wadpath%" explorer "%wadpath%"
+if not defined WINELOADER if exist "%wadpath%" start explorer "%wadpath%"
+if defined WINELOADER if exist "%wadpath%" start "" "%WINDIR%\system32\winebrowser.exe" -nohome "%wadpath%"
 exit
 ::---------------------------------------
 
@@ -3361,7 +3568,7 @@ echo.
 if /i "%WADvisibility%" EQU "Y" echo Hiding Channel WADs saved to this folder:
 if /i "%WADvisibility%" EQU "M" echo Hiding Channels and injecting Minimalist banner to WADs saved to this folder:
 echo.
-support\sfk.exe echo [%bluetext%]"%wadpath%"
+support\sfk echo [%bluetext%]"%wadpath%"
 echo.
 echo     Note: Inapplicable channels will be skipped.
 echo           Changes will be applied to copies of the original WADs.
@@ -3384,18 +3591,16 @@ set CurrentWAD=
 ::check if file is empty, if empty it means list completed and goto:continue
 >nul findstr "^" "temp\temp.txt" || goto:skipwadnum2
 ::set variable equal to top line
-set /p CurrentWAD= <temp\temp.txt
+set /p CurrentWAD=<temp\temp.txt
 
 ::Remove top line from list
-more +1 "temp\temp.txt" > "temp\temp2.txt"
-::"more" limits lines to about 65535 bytes/characters and the file to about 65535 lines. Also TABs become expanded to spaces
-move /y temp\temp2.txt temp\temp.txt>nul
+support\sfk filter -quiet "temp\temp.txt" -skipfirst=1 -write -yes
 
 ::Remove previous entry from list - sfk method
 ::if not "%CurrentWAD%"=="" support\sfk filter -quiet temp\temp.txt -!"%CurrentWAD%" -write -yes
 
 ::Remove previous entry from list - findstr method (without numbered list)
-::::alt method to remove previous entry from list that doesn't require sfk.exe
+::::alt method to remove previous entry from list that doesn't require sfk
 ::if not "%CurrentWAD%"=="" findstr /V /I /C:"%CurrentWAD%" temp\temp.txt >temp\temp2.txt
 ::if not "%CurrentWAD%"=="" move /y temp\temp2.txt temp\temp.txt>nul
 
@@ -3415,7 +3620,7 @@ set "WADcopy=%CurrentWAD:~0,-4%_hidden.wad"
 ::hidden channels will have 00010008 in tmd at offset 0x18C (len 4), or offset at 0xE8C of wad (offset is 0xD00 or 3328 greater in WAD than tmd), if converting type it may not be enough to edit tmd as Sharpii makes other changes (including 0xC1C of wad)
 if exist temp\hexdump.txt del temp\hexdump.txt>nul
 support\sfk hexdump -pure -nofile -offlen 0xE8C 0x04 "%cmdinput%">temp\hexdump.txt
-set /p channelpath= <temp\hexdump.txt
+set /p channelpath=<temp\hexdump.txt
 set wadtype=Invalid
 ::"Essential System Titles"
 If /i "%channelpath%" EQU "00000001" set wadtype=system
@@ -3453,7 +3658,7 @@ goto:%EOF%
 ::If /i "%wadtype%" NEQ "hidden" goto:skip
 :::doit
 ::get banner bytes
-%WiiPy% info "%cmdinput%">temp\WADinfo.txt
+support\rustwii.exe info "%cmdinput%">temp\WADinfo.txt
 ::check if file is empty, if empty it means WiiPy errored; likely with "This is not a valid WAD file!"
 >nul findstr "^" "temp\WADinfo.txt" || set wadtype=Invalid
 If /i "%wadtype%" NEQ "Invalid" goto:notInvalid
@@ -3465,7 +3670,7 @@ goto:%EOF%
 
 set WadBannerless=
 support\sfk filter -quiet temp\WADinfo.txt -nocheck -inc "Content Index: 0" to "Content Hash" -and+"Content Size: " -rep _*": "__ -rep _" "*__ -write -yes
-set /p WadBannerless= <temp\WADinfo.txt
+set /p WadBannerless=<temp\WADinfo.txt
 if exist temp\WADinfo.txt del temp\WADinfo.txt>nul
 if %WadBannerless% GTR 64 goto:tinyskip
 support\sfk echo [%yellowtext%]This Channel is already hidden with a Minimalist banner, skipping...
@@ -3481,36 +3686,37 @@ goto:MakeInvisible2
 
 
 if /i "%AudioOption%" NEQ "on" goto:nosound
-if /i "%wads2error%" EQU "0" (start support\nircmd.exe mediaplay 3000 "%Success.mp3%") else (start support\nircmd.exe mediaplay 3000 "%Fail.mp3%")
+if /i "%wads2error%" EQU "0" (start %Audio% "%Success.mp3%") else (start %Audio% "%Fail.mp3%")
 :nosound
 
 echo.
 echo.
 
-if /i "%WADvisibility%" EQU "Y" support\sfk.exe echo [%cyantext%]Finished hiding Channel WADs saved here:
-if /i "%WADvisibility%" EQU "M" support\sfk.exe echo [%cyantext%]Finished hiding Channels and injecting Minimalist banner to WADs saved here:
-support\sfk.exe echo [%bluetext%]"%wadpath%"
+if /i "%WADvisibility%" EQU "Y" support\sfk echo [%cyantext%]Finished hiding Channel WADs saved here:
+if /i "%WADvisibility%" EQU "M" support\sfk echo [%cyantext%]Finished hiding Channels and injecting Minimalist banner to WADs saved here:
+support\sfk echo [%bluetext%]"%wadpath%"
 echo.
-if /i "%wadsSuccess%" NEQ "0" support\sfk.exe echo [%greentext%]%wadsSuccess% Channel WADs converted successfully!
+if /i "%wadsSuccess%" NEQ "0" support\sfk echo [%greentext%]%wadsSuccess% Channel WADs converted successfully!
 
 if /i "%wadsAlrHidden%" EQU "0" goto:skip
-if /i "%WADvisibility%" EQU "Y" support\sfk.exe echo [%yellowtext%]%wadsAlrHidden% WADs were already hidden and skipped
-if /i "%WADvisibility%" EQU "M" support\sfk.exe echo [%yellowtext%]%wadsAlrHidden% WADs were already hidden with Minimalist banners and skipped
+if /i "%WADvisibility%" EQU "Y" support\sfk echo [%yellowtext%]%wadsAlrHidden% WADs were already hidden and skipped
+if /i "%WADvisibility%" EQU "M" support\sfk echo [%yellowtext%]%wadsAlrHidden% WADs were already hidden with Minimalist banners and skipped
 :skip
 
-if /i "%wadsSkipped%" NEQ "0" support\sfk.exe echo [%yellowtext%]%wadsSkipped% WADs skipped
-if /i "%wads2error%" NEQ "0" support\sfk.exe echo [%redtext%]%wads2error% WADs failed
+if /i "%wadsSkipped%" NEQ "0" support\sfk echo [%yellowtext%]%wadsSkipped% WADs skipped
+if /i "%wads2error%" NEQ "0" support\sfk echo [%redtext%]%wads2error% WADs failed
 echo Scroll up for details
 echo.
-support\sfk.exe echo [%bluetext%]To Open output folder and exit enter O
+support\sfk echo [%bluetext%]To Open output folder and exit enter O
 echo.
 echo (To exit you can close this window or press enter)
 echo.
 set promptO="
-set /p promptO=Enter Selection Here: 
+set /p promptO=Enter Selection Here:
 set "promptO=%promptO:"=%"
 If /i "%promptO%" NEQ "O" exit
-if exist "%wadpath%" explorer "%wadpath%"
+if not defined WINELOADER if exist "%wadpath%" start explorer "%wadpath%"
+if defined WINELOADER if exist "%wadpath%" start "" "%WINDIR%\system32\winebrowser.exe" -nohome "%wadpath%"
 exit
 ::---------------------------------------
 
@@ -3528,7 +3734,7 @@ echo.
 if /i "%WADdeflickerQ%" EQU "D" support\sfk echo [%cyantext%]Disabling Deflicker Filter for WADs saved to this folder:
 if /i "%WADdeflickerQ%" EQU "R" support\sfk echo [%cyantext%]Re-enabling Deflicker Filter for WADs saved to this folder:
 echo.
-support\sfk.exe echo [%bluetext%]"%wadpath%"
+support\sfk echo [%bluetext%]"%wadpath%"
 echo.
 if /i "%ExpPakQ%" EQU "Y" (echo N64 Expansion Pak patch will be applied where possible) & (echo.)
 if /i "%ExpPakQ%" EQU "R" (echo N64 Expansion Pak patch will be removed where possible) & (echo.)
@@ -3555,18 +3761,16 @@ set CurrentWAD=
 ::check if file is empty, if empty it means list completed and goto:continue
 >nul findstr "^" "temp\temp.txt" || goto:skipwadnum3
 ::set variable equal to top line
-set /p CurrentWAD= <temp\temp.txt
+set /p CurrentWAD=<temp\temp.txt
 
 ::Remove top line from list
-more +1 "temp\temp.txt" > "temp\temp2.txt"
-::"more" limits lines to about 65535 bytes/characters and the file to about 65535 lines. Also TABs become expanded to spaces
-move /y temp\temp2.txt temp\temp.txt>nul
+support\sfk filter -quiet "temp\temp.txt" -skipfirst=1 -write -yes
 
 
 set /a wadnum=%wadnum%+1
 echo.
 
-support\sfk.exe echo [%cyantext%]%wadnum% of %wad2count%: "%CurrentWAD%"
+support\sfk echo [%cyantext%]%wadnum% of %wad2count%: "%CurrentWAD%"
 
 set "cmdinput=%CurrentWAD%"
 if /i "%WADdeflickerQ%" EQU "D" set "WADcopy=%CurrentWAD:~0,-4%_DeflickerOff.wad"
@@ -3585,7 +3789,7 @@ set channelpath=
 set wadtype=Invalid
 if exist temp\hexdump.txt del temp\hexdump.txt>nul
 support\sfk hexdump -pure -nofile -offlen 0xE8C 0x04 "%CurrentWAD%">temp\hexdump.txt
-set /p channelpath= <temp\hexdump.txt
+set /p channelpath=<temp\hexdump.txt
 If /i "%channelpath%" EQU "00010001" set wadtype=channel
 ::00010004 is actually "Game channels and games that use them" but labelled channel so it gets treated the same as 00010001 titles (may not be needed in this case but just in case)
 If /i "%channelpath%" EQU "00010004" set wadtype=channel
@@ -3599,9 +3803,9 @@ if /i "%wadtype%" NEQ "channel" (support\sfk echo [%yellowtext%]This WAD does no
 set WadContents=0
 if exist temp\hexdump.txt del temp\hexdump.txt>nul
 support\sfk hexdump -pure -nofile -offlen 0xEDE 0x02 "%CurrentWAD%">temp\hexdump.txt
-set /p WadContents= <temp\hexdump.txt
+set /p WadContents=<temp\hexdump.txt
 support\sfk dec %WadContents%>temp\hexdump.txt
-set /p WadContents= <temp\hexdump.txt
+set /p WadContents=<temp\hexdump.txt
 set WadContents=%WadContents:~0,-1%
 ::if not "%WadContents%"=="" echo Content Files: %WadContents%
 
@@ -3613,13 +3817,13 @@ set TitIDhex=
 set TitID=
 if exist temp\hexdump.txt del temp\hexdump.txt>nul
 support\sfk hexdump -pure -nofile -offlen 0xE90 0x04 "%CurrentWAD%">temp\hexdump.txt
-set /p TitIDhex= <temp\hexdump.txt
+set /p TitIDhex=<temp\hexdump.txt
 ::convert hex to ascii
 support\sfk num -hex %TitIDhex%>temp\hexdump.txt
 support\sfk filter -quiet temp\hexdump.txt -rep _"*>"__ -rep _"<*"__ -write -yes
-set /p TitID= <temp\hexdump.txt
+set /p TitID=<temp\hexdump.txt
 ::if "%TitID%"=="" set "TitID=...."
-::IOS60 includes a "<" sign and is being stripped to become ... instead of .... ; correct it below 
+::IOS60 includes a "<" sign and is being stripped to become ... instead of .... ; correct it below
 If /i "%TitID:~3,1%" EQU "" (support\sfk echo [%yellowtext%]This WAD does not appear to be a supported channel, skipping...) & (set /a wadsSkipped=%wadsSkipped%+1) & (goto:%EOF%)
 If /i "%TitID%" EQU "...." (support\sfk echo [%yellowtext%]This WAD does not appear to be a supported channel, skipping...) & (set /a wadsSkipped=%wadsSkipped%+1) & (goto:%EOF%)
 
@@ -3627,7 +3831,7 @@ If /i "%TitID%" EQU "...." (support\sfk echo [%yellowtext%]This WAD does not app
 ::unpack WAD to temp dir
 if exist "temp\__channel" rd /s /q "temp\__channel"> nul
 mkdir "temp\__channel"
-%WiiPy% wad unpack --skip-hash "%cmdinput%" "temp\__channel">nul
+support\rustwii.exe wad unpack --skip-hash "%cmdinput%" "temp\__channel">nul
 
 if not exist "temp\__channel\00000001.app" (support\sfk echo [%redtext%]Error, 00000001.app missing...) & (set /a wads2error=%wads2error%+1) & (goto:%EOF%)
 
@@ -3653,37 +3857,38 @@ goto:WadDeflicker
 
 
 if /i "%AudioOption%" NEQ "on" goto:nosound
-if /i "%wads2error%" EQU "0" (start support\nircmd.exe mediaplay 3000 "%Success.mp3%") else (start support\nircmd.exe mediaplay 3000 "%Fail.mp3%")
+if /i "%wads2error%" EQU "0" (start %Audio% "%Success.mp3%") else (start %Audio% "%Fail.mp3%")
 :nosound
 
 echo.
 echo.
 
-if /i "%WADdeflickerQ%" EQU "D" support\sfk.exe echo [%cyantext%]Finished Disabling Deflicker Filter for Channel WADs saved here:
-if /i "%WADdeflickerQ%" EQU "R" support\sfk.exe echo [%cyantext%]Finished Re-enabling Deflicker Filter for Channel WADs saved here:
-support\sfk.exe echo [%bluetext%]"%wadpath%"
+if /i "%WADdeflickerQ%" EQU "D" support\sfk echo [%cyantext%]Finished Disabling Deflicker Filter for Channel WADs saved here:
+if /i "%WADdeflickerQ%" EQU "R" support\sfk echo [%cyantext%]Finished Re-enabling Deflicker Filter for Channel WADs saved here:
+support\sfk echo [%bluetext%]"%wadpath%"
 echo.
-if /i "%wadsSuccess%" NEQ "0" support\sfk.exe echo [%greentext%]%wadsSuccess% Channel WADs patched successfully!
+if /i "%wadsSuccess%" NEQ "0" support\sfk echo [%greentext%]%wadsSuccess% Channel WADs patched successfully!
 
 if /i "%wadsAlrDone%" EQU "0" goto:skip
-if /i "%WADdeflickerQ%" EQU "D" support\sfk.exe echo [%greentext%]%wadsAlrDone% WADs already had the Deflicker Filter Disabled
-if /i "%WADdeflickerQ%" EQU "R" support\sfk.exe echo [%greentext%]%wadsAlrDone% WADs already had the Deflicker Filter Enabled
+if /i "%WADdeflickerQ%" EQU "D" support\sfk echo [%greentext%]%wadsAlrDone% WADs already had the Deflicker Filter Disabled
+if /i "%WADdeflickerQ%" EQU "R" support\sfk echo [%greentext%]%wadsAlrDone% WADs already had the Deflicker Filter Enabled
 :skip
 
-if /i "%wadsSkipped%" NEQ "0" support\sfk.exe echo [%yellowtext%]%wadsSkipped% WADs skipped
-if /i "%wads2error%" NEQ "0" support\sfk.exe echo [%redtext%]%wads2error% WADs failed
+if /i "%wadsSkipped%" NEQ "0" support\sfk echo [%yellowtext%]%wadsSkipped% WADs skipped
+if /i "%wads2error%" NEQ "0" support\sfk echo [%redtext%]%wads2error% WADs failed
 echo Scroll up for details
 echo.
-support\sfk.exe echo [%bluetext%]To Open output folder and exit enter O
+support\sfk echo [%bluetext%]To Open output folder and exit enter O
 echo.
-support\sfk.exe echo [%cyantext%]To copy this information press Ctrl+A then Ctrl+C
+support\sfk echo [%cyantext%]To copy this information press Ctrl+A then Ctrl+C
 echo (To exit you can close this window or press enter)
 echo.
 set promptO="
-set /p promptO=Enter Selection Here: 
+set /p promptO=Enter Selection Here:
 set "promptO=%promptO:"=%"
 If /i "%promptO%" NEQ "O" exit
-if exist "%wadpath%" explorer "%wadpath%"
+if not defined WINELOADER if exist "%wadpath%" start explorer "%wadpath%"
+if defined WINELOADER if exist "%wadpath%" start "" "%WINDIR%\system32\winebrowser.exe" -nohome "%wadpath%"
 exit
 ::---------------------------------------
 
@@ -3699,8 +3904,8 @@ support\sfk echo Modify Channel WAD: %TITtext%Title ID, IOS, DOL, AHB^|DVD, %NLt
 
 
 echo.
-support\sfk.exe echo Input : [%bluetext%]"%cmdinput%"
-support\sfk.exe echo Output: [%bluetext%]"%cmdinput:~0,-4%[%redtext%]-Mod%RandomNum%[%bluetext%].wad"
+support\sfk echo Input : [%bluetext%]"%cmdinput%"
+support\sfk echo Output: [%bluetext%]"%cmdinput:~0,-4%[%redtext%]-Mod%RandomNum%[%bluetext%].wad"
 echo.
 
 ::set "WADinfo=%cmdinput%"
@@ -3734,7 +3939,7 @@ echo           B = Back
 echo           E = Exit
 echo.
 set WADfake="
-set /p WADfake=Enter Selection Here: 
+set /p WADfake=Enter Selection Here:
 set "WADfake=%WADfake:"=%"
 
 if not "%WADfake%"=="" goto:notempty
@@ -3764,7 +3969,7 @@ if not exist "%WADcopy%" copy /y "%cmdinput%" "%WADcopy%">nul
 set ERRORLEVEL=
 ::support\sharpii.exe Wad -e "%WADcopy%" "%WADcopy%" -f
 ::fakesign!
-%WiiPy% fakesign "%WADcopy%"
+support\rustwii.exe fakesign "%WADcopy%"
 
 if not errorlevel 0 goto:WADfail
 set SigningStatus=Fakesigned
@@ -3799,8 +4004,8 @@ support\sfk echo Modify Channel WAD: %TITtext%Title ID, IOS, DOL, AHB^|DVD, %NLt
 
 
 echo.
-support\sfk.exe echo Input : [%bluetext%]"%cmdinput%"
-support\sfk.exe echo Output: [%bluetext%]"%cmdinput:~0,-4%[%redtext%]-Mod%RandomNum%[%bluetext%].wad"
+support\sfk echo Input : [%bluetext%]"%cmdinput%"
+support\sfk echo Output: [%bluetext%]"%cmdinput:~0,-4%[%redtext%]-Mod%RandomNum%[%bluetext%].wad"
 echo.
 ::set "WADinfo=%cmdinput%"
 ::if exist "%WADcopy%" set "WADinfo=%WADcopy%"
@@ -3876,7 +4081,7 @@ echo           B = Back
 echo           E = Exit
 echo.
 set WADdeflickerQ="
-set /p WADdeflickerQ=Enter Selection Here: 
+set /p WADdeflickerQ=Enter Selection Here:
 set "WADdeflickerQ=%WADdeflickerQ:"=%"
 
 if "%WADdeflickerQ%"=="" goto:modifyVisibility
@@ -3919,8 +4124,8 @@ goto:badkey
 if exist "temp\__channel" rd /s /q "temp\__channel"> nul
 mkdir "temp\__channel"
 
-if not exist "%WADcopy%" %WiiPy% wad unpack --skip-hash "%cmdinput%" "temp\__channel">nul
-if exist "%WADcopy%" %WiiPy% wad unpack --skip-hash "%WADcopy%" "temp\__channel">nul
+if not exist "%WADcopy%" support\rustwii.exe wad unpack --skip-hash "%cmdinput%" "temp\__channel">nul
+if exist "%WADcopy%" support\rustwii.exe wad unpack --skip-hash "%WADcopy%" "temp\__channel">nul
 
 if not exist "temp\__channel\00000001.app" (echo 00000001.app missing...) & (goto:WADfail)
 
@@ -4125,7 +4330,7 @@ echo   N = No, do not apply any N64 Expansion Pak patches
 echo.
 :ExpPakQ
 set ExpPakQ="
-set /p ExpPakQ=Enter Selection Here: 
+set /p ExpPakQ=Enter Selection Here:
 set "ExpPakQ=%ExpPakQ:"=%"
 if /i "%ExpPakQ%" EQU "N" goto:NoExpPak
 If /i "%N64ExpPatch%" NEQ "Enabled" if /i "%ExpPakQ%" EQU "Y" goto:ContinueExpPak
@@ -4177,7 +4382,7 @@ if exist "%ImageDol%.bak" del "%ImageDol%.bak">nul
 ::Repack!
 if exist "temp\__channel.wad" del "temp\__channel.wad">nul
 set errorlevel=
-%WiiPy% wad pack --fakesign "temp\__channel" "temp\__channel.wad">nul
+support\rustwii.exe wad pack --fakesign "temp\__channel" "temp\__channel.wad">nul
 set SigningStatus=Fakesigned
 
 ::support\sharpii.exe wad -p "temp\__channel" "temp\__channel.wad"
@@ -4221,8 +4426,8 @@ support\sfk echo Modify Channel WAD: %TITtext%Title ID, IOS, DOL, AHB^|DVD, %NLt
 
 
 echo.
-support\sfk.exe echo Input : [%bluetext%]"%cmdinput%"
-support\sfk.exe echo Output: [%bluetext%]"%cmdinput:~0,-4%[%redtext%]-Mod%RandomNum%[%bluetext%].wad"
+support\sfk echo Input : [%bluetext%]"%cmdinput%"
+support\sfk echo Output: [%bluetext%]"%cmdinput:~0,-4%[%redtext%]-Mod%RandomNum%[%bluetext%].wad"
 echo.
 
 ::set "WADinfo=%cmdinput%"
@@ -4257,7 +4462,7 @@ echo           B = Back
 echo           E = Exit
 echo.
 set WADvisibility="
-set /p WADvisibility=Enter Selection Here: 
+set /p WADvisibility=Enter Selection Here:
 set "WADvisibility=%WADvisibility:"=%"
 
 ::last screen, don't exit if nothing entered
@@ -4287,11 +4492,12 @@ if not exist "%WADcopy%" copy /y "%cmdinput%" "%WADcopy%">nul
 ::If /i "%ERRORLEVEL%" NEQ "0" goto:WADfail
 
 set ERRORLEVEL=
-%WiiPy% wad edit --type HiddenChannel "%WADcopy%"
+support\rustwii.exe wad edit --type HiddenChannel "%WADcopy%"
+
 ::support\sharpii.exe Wad -e "%WADcopy%" "%WADcopy%" -type HiddenChannels>nul
 if not errorlevel 0 goto:WADfail
 
-::%WiiPy% fakesign "%WADcopy%">nul
+::support\rustwii.exe fakesign "%WADcopy%">nul
 ::if not errorlevel 0 goto:WADfail
 set SigningStatus=Fakesigned
 
@@ -4308,7 +4514,7 @@ mkdir "temp\__channel"
 support\sfk echo 4D6F644D69692E31373038333731333537000000000000000000000000000000000000000000000000000000010100014D6F642E4D6969404D4F442E4D494900 +hextobin "temp\__channel\00000000.app">nul
 if not exist "temp\__channel\00000000.app" goto:WADfail
 
-%WiiPy% wad set -i 0 "%WADcopy%" "temp\__channel\00000000.app"
+support\rustwii.exe wad set -i 0 "%WADcopy%" "temp\__channel\00000000.app"
 if /i "%errorlevel%" NEQ "0" goto:WADfail
 
 set SigningStatus=Fakesigned
@@ -4332,14 +4538,15 @@ if not exist "%WADcopy%" copy /y "%cmdinput%" "%WADcopy%">nul
 
 set ERRORLEVEL=
 
-%WiiPy% wad edit --type Channel "%WADcopy%"
+support\rustwii.exe wad edit --type Channel "%WADcopy%"
+
 ::support\sharpii.exe Wad -e "%WADcopy%" "%WADcopy%" -type Channel>nul
 if not errorlevel 0 goto:WADfail
 
 set channelpath=00010001
 set wadtype=channel
 
-::%WiiPy% fakesign "%WADcopy%">nul
+::support\rustwii.exe fakesign "%WADcopy%">nul
 ::if not errorlevel 0 goto:WADfail
 set SigningStatus=Fakesigned
 
@@ -4371,7 +4578,7 @@ support\sfk echo [%redtext%]ModMii v%currentversion% WAD tools
 echo.
 support\sfk echo Modify IOS WAD: [%cyantext%]Patches[def], Slot, Version, Confirmation
 echo.
-support\sfk.exe echo Input: [%bluetext%]"%cmdinput%"
+support\sfk echo Input: [%bluetext%]"%cmdinput%"
 echo Note : Changes will be applied to a copy of the original WAD
 echo.
 
@@ -4393,7 +4600,7 @@ echo          E = Exit
 echo.
 
 set ADVPATCH="
-set /p ADVPATCH=Enter Selection Here: 
+set /p ADVPATCH=Enter Selection Here:
 set "ADVPATCH=%ADVPATCH:"=%"
 
 
@@ -4484,7 +4691,7 @@ support\sfk echo [%redtext%]ModMii v%currentversion% WAD tools
 echo.
 support\sfk echo Modify IOS WAD: Patches, [%cyantext%]Slot[def], Version, Confirmation
 echo.
-support\sfk.exe echo Input: [%bluetext%]"%cmdinput%"
+support\sfk echo Input: [%bluetext%]"%cmdinput%"
 echo Note : Changes will be applied to a copy of the original WAD
 echo.
 
@@ -4504,7 +4711,7 @@ echo           B = Back
 echo           E = Exit
 echo.
 set WADios="
-set /p WADios=Enter Selection Here: 
+set /p WADios=Enter Selection Here:
 
 set "WADios=%WADios:"=%"
 
@@ -4542,7 +4749,7 @@ if /i "%debug%" NEQ "on" goto:badkeystub
 echo.
 echo Warning! Are you sure you want to change the slot of a stubbed IOS to %WADios%? (Y/N):
 set StubConfirm="
-set /p StubConfirm=Enter Selection Here: 
+set /p StubConfirm=Enter Selection Here:
 set "StubConfirm=%StubConfirm:"=%"
 if /i "%StubConfirm%" EQU "Y" goto:modifyVersion
 if /i "%StubConfirm%" EQU "N" goto:modifySlot
@@ -4573,7 +4780,7 @@ support\sfk echo [%redtext%]ModMii v%currentversion% WAD tools
 echo.
 support\sfk echo Modify IOS WAD: Patches, Slot, [%cyantext%]Version[def], Confirmation
 echo.
-support\sfk.exe echo Input: [%bluetext%]"%cmdinput%"
+support\sfk echo Input: [%bluetext%]"%cmdinput%"
 echo Note : Changes will be applied to a copy of the original WAD
 echo.
 
@@ -4592,7 +4799,7 @@ echo           E = Exit
 echo.
 
 set ADVVERSION="
-set /p ADVVERSION=Enter Selection Here: 
+set /p ADVVERSION=Enter Selection Here:
 set "ADVVERSION=%ADVVERSION:"=%"
 
 if "%ADVVERSION%"=="" (set ADVVERSION=?) & (goto:IOSwadConfirm)
@@ -4630,7 +4837,7 @@ support\sfk echo [%redtext%]ModMii v%currentversion% WAD tools
 echo.
 support\sfk echo Modify IOS WAD: Patches, Slot, Version, [%cyantext%]Confirmation
 echo.
-support\sfk.exe echo Input : [%bluetext%]"%cmdinput%"
+support\sfk echo Input : [%bluetext%]"%cmdinput%"
 
 ::check for changes...
 if not "%ADVPATCH%"=="" goto:skip
@@ -4650,7 +4857,7 @@ echo           B = Back
 echo           E = Exit
 echo.
 set ADVCONFIRM="
-set /p ADVCONFIRM=Enter Selection Here: 
+set /p ADVCONFIRM=Enter Selection Here:
 set "ADVCONFIRM=%ADVCONFIRM:"=%"
 if /i "%ADVCONFIRM%" EQU "B" goto:modifyVersion
 if /i "%ADVCONFIRM%" EQU "E" exit
@@ -4674,7 +4881,7 @@ set patchcode= %ADVPATCH%
 ::remove leading dash and space for patchname
 echo [%ADVPATCH:~1%]>temp\temp.txt
 support\sfk filter -quiet temp\temp.txt -rep _" "__ -write -yes
-set /p patchname= <temp\temp.txt
+set /p patchname=<temp\temp.txt
 del temp\temp.txt>nul
 :skip
 
@@ -4690,7 +4897,7 @@ set versionname=-[v%ADVVERSION%]
 
 set "WADcopy=%cmdinput:~0,-4%%patchname%%SLOTNAME%%versionname%.wad"
 
-support\sfk.exe echo Output: [%bluetext%]"%cmdinput:~0,-4%[%redtext%]%patchname%%SLOTNAME%%versionname%[%bluetext%].wad"
+support\sfk echo Output: [%bluetext%]"%cmdinput:~0,-4%[%redtext%]%patchname%%SLOTNAME%%versionname%[%bluetext%].wad"
 echo.
 
 ::set "WADinfo=%cmdinput%"
@@ -4708,7 +4915,7 @@ echo.
 set ADVCONFIRM="
 
 setlocal ENABLEDELAYEDEXPANSION
-set /p ADVCONFIRM=Enter Selection Here: 
+set /p ADVCONFIRM=Enter Selection Here:
 set "ADVCONFIRM=%ADVCONFIRM:"=%"
 
 if /i "%ADVCONFIRM%" EQU "B" goto:modifyVersion
@@ -4723,7 +4930,7 @@ if /i "%ADVCONFIRM%" NEQ "Y" goto:badkey
 ::cd..
 
 ::::fakesign!
-::%WiiPy% fakesign "%WADcopy%">nul
+::support\rustwii.exe fakesign "%WADcopy%">nul
 
 
 
@@ -4734,10 +4941,13 @@ if not "%SLOTCODE%"=="" set "SLOTCODE= -s %SLOTCODE:~7%"
 if "%PATCHCODE%"=="" goto:tinyskip
 echo %PATCHCODE%>temp\patchcode.txt
 support\sfk filter -quiet "temp\patchcode.txt" -rep _-FS_-fs_ -rep _-ES_-ei_ -rep _-NP_-na_ -rep _-VP_-vd_ -write -yes
-set /p PATCHCODE= <temp\patchcode.txt
+::support\sfk filter -quiet "temp\patchcode.txt" -rep _-FS_--sig-checks_ -rep _-ES_--es-identify_ -rep _-NP_--dev-flash_ -rep _-VP_--allow-downgrade_ -write -yes
+set /p PATCHCODE=<temp\patchcode.txt
 :tinyskip
 
-%WiiPy% iospatch%PATCHCODE%%slotcode%%versioncode% -o "%WADcopy%" "%cmdinput%"
+support\rustwii.exe ios patch%PATCHCODE%%slotcode%%versioncode% -o "%WADcopy%" "%cmdinput%"
+::support\rustwii.exe ios patch%PATCHCODE%%slotcode%%versioncode% -o "%WADcopy%" "%cmdinput%"
+
 if /i "%errorlevel%" EQU "0" goto:skip
 echo.
 ::echo Something went wrong, were all the patches already applied?
@@ -4766,7 +4976,7 @@ if /i "%patchname%" EQU "[]" set patchname=
 if /i "%WADcopy%" EQU "%cmdinput:~0,-4%%patchname%%SLOTNAME%%versionname%.wad" echo Everything looks good!
 if /i "%WADcopy%" EQU "%cmdinput:~0,-4%%patchname%%SLOTNAME%%versionname%.wad" goto:tinyskip
 echo Renaming file to align with applied patches as follows:
-support\sfk.exe echo [%bluetext%]"%cmdinput:~0,-4%[%redtext%]%patchname%[%bluetext%]%SLOTNAME%%versionname%.wad"
+support\sfk echo [%bluetext%]"%cmdinput:~0,-4%[%redtext%]%patchname%[%bluetext%]%SLOTNAME%%versionname%.wad"
 echo.
 move /y "%WADcopy%" "%cmdinput:~0,-4%%patchname%%SLOTNAME%%versionname%.wad">nul
 
@@ -4788,20 +4998,20 @@ goto:IOSwadConfirm
 ::----------mym2csm converter---------------
 if /i "%cmdinput:~-4%" NEQ ".mym" goto:notmym2csm
 if not exist "%cmdinput%" goto:notmym2csm
-if exist "%cmdinput%\" goto:notmym2csm
+for /f %%A in ('powershell -NoProfile -Command "if (Test-Path -LiteralPath '%cmdinput%' -PathType Container) {'folder'} else {'notfolder'}"') do if "%%A"=="folder" goto:notmym2csm
 :mym2csm
 cls
 support\sfk echo [%redtext%]ModMii v%currentversion% Theme Builder
 echo.
-if /i "%droptype%" EQU "folder" echo Folder of mym themes loaded: "%cmdinput%"
+if /i "%droptype%" EQU "folder" echo Folder of MYM themes loaded: "%cmdinput%"
 if /i "%droptype%" NEQ "folder" echo Loaded theme: "%cmdinput%"
 echo.
-echo Enter the System Menu version you would like to create a csm theme for
+echo Enter the System Menu version you would like to create a CSM theme for
 echo For vWii (WiiU) enter "v" followed by your region letter (UEJ)
 echo For Wii Mini enter "m" followed by your region letter (UE)
 echo.
 
-support\sfk -spat echo \x20 \x20 [%yellowtext%]Installing themes for the wrong System Menu version can cause brick, make sure you have Priiloader ^& a nand backup.
+support\sfk -spat echo \x20 \x20 [%yellowtext%]Installing themes for the wrong System Menu version can cause brick, make sure you have Priiloader ^& a NAND backup.
 support\sfk -spat echo \x20 \x20 [%yellowtext%]Use the ModMii Wizard or SysCheck Updater Wizard for brick protection before applying themes!
 support\sfk -spat echo \x20 \x20 [%yellowtext%]If using vWii (WiiU) DO NOT use MyMenuifyMod 2.0 or older, instead USE csm-installer!
 support\sfk -spat echo \x20 \x20 [%yellowtext%]vWii and Mini themes are experimental and not every MYM will work properly with vWii and Mini
@@ -4826,32 +5036,32 @@ echo.
 echo Or enter "Help" for an instructional video on checking your Wii's System Menu Version.
 echo.
 set mym2csm="
-set /p mym2csm=Enter Selection Here: 
+set /p mym2csm=Enter Selection Here:
 set "mym2csm=%mym2csm:"=%"
 
-If /i "%mym2csm%" EQU "4.1J" (set appfile=78) & (set A78=*) & (goto:mym2csm2)
-If /i "%mym2csm%" EQU "4.1K" (set appfile=81) & (set A81=*) & (goto:mym2csm2)
-If /i "%mym2csm%" EQU "4.1U" (set appfile=7b) & (set A7b=*) & (goto:mym2csm2)
-If /i "%mym2csm%" EQU "4.1E" (set appfile=7e) & (set A7e=*) & (goto:mym2csm2)
+If /i "%mym2csm%" EQU "4.1J" (set appfile=78) & (set O_4.1J=*) & (goto:mym2csm2)
+If /i "%mym2csm%" EQU "4.1K" (set appfile=81) & (set O_4.1K=*) & (goto:mym2csm2)
+If /i "%mym2csm%" EQU "4.1U" (set appfile=7b) & (set O_4.1U=*) & (goto:mym2csm2)
+If /i "%mym2csm%" EQU "4.1E" (set appfile=7e) & (set O_4.1E=*) & (goto:mym2csm2)
 
-If /i "%mym2csm%" EQU "4.2J" (set appfile=84) & (set A84=*) & (goto:mym2csm2)
-If /i "%mym2csm%" EQU "4.2U" (set appfile=87) & (set A87=*) & (goto:mym2csm2)
-If /i "%mym2csm%" EQU "4.2E" (set appfile=8a) & (set A8a=*) & (goto:mym2csm2)
-If /i "%mym2csm%" EQU "4.2K" (set appfile=8d) & (set A8d=*) & (goto:mym2csm2)
+If /i "%mym2csm%" EQU "4.2J" (set appfile=84) & (set O_4.2J=*) & (goto:mym2csm2)
+If /i "%mym2csm%" EQU "4.2U" (set appfile=87) & (set O_4.2U=*) & (goto:mym2csm2)
+If /i "%mym2csm%" EQU "4.2E" (set appfile=8a) & (set O_4.2E=*) & (goto:mym2csm2)
+If /i "%mym2csm%" EQU "4.2K" (set appfile=8d) & (set O_4.2K=*) & (goto:mym2csm2)
 
-If /i "%mym2csm%" EQU "4.3J" (set appfile=94) & (set A94=*) & (goto:mym2csm2)
-If /i "%mym2csm%" EQU "4.3U" (set appfile=97) & (set A97=*) & (goto:mym2csm2)
-If /i "%mym2csm%" EQU "4.3E" (set appfile=9a) & (set A9a=*) & (goto:mym2csm2)
-If /i "%mym2csm%" EQU "4.3K" (set appfile=9d) & (set A9d=*) & (goto:mym2csm2)
+If /i "%mym2csm%" EQU "4.3J" (set appfile=94) & (set O_4.3J=*) & (goto:mym2csm2)
+If /i "%mym2csm%" EQU "4.3U" (set appfile=97) & (set O_4.3U=*) & (goto:mym2csm2)
+If /i "%mym2csm%" EQU "4.3E" (set appfile=9a) & (set O_4.3E=*) & (goto:mym2csm2)
+If /i "%mym2csm%" EQU "4.3K" (set appfile=9d) & (set O_4.3K=*) & (goto:mym2csm2)
 
-If /i "%mym2csm%" EQU "vJ" (set appfile=1c) & (set A1c=*) & (goto:mym2csm2)
-If /i "%mym2csm%" EQU "vU" (set appfile=1f) & (set A1f=*) & (goto:mym2csm2)
-If /i "%mym2csm%" EQU "vE" (set appfile=22) & (set A22=*) & (goto:mym2csm2)
+If /i "%mym2csm%" EQU "vJ" (set appfile=1c) & (set O_vWiiJ=*) & (goto:mym2csm2)
+If /i "%mym2csm%" EQU "vU" (set appfile=1f) & (set O_vWiiU=*) & (goto:mym2csm2)
+If /i "%mym2csm%" EQU "vE" (set appfile=22) & (set O_vWiiE=*) & (goto:mym2csm2)
 
 If /i "%mym2csm%" EQU "mU" (set wadname=00000001_4.3U_Wii_Mini.app) & (set md5=80d6b23797c8959aea2872f01befc744) & (goto:checkapp)
 If /i "%mym2csm%" EQU "mE" (set wadname=00000001_4.3E_Wii_Mini.app) & (set md5=6288582ee122e9b2443fe178e72cd0ef) & (goto:checkapp)
 
-if /i "%mym2csm%" EQU "help" (start https://www.youtube.com/embed/1Z2MtFcllTY) & (goto:mym2csm)
+if /i "%mym2csm%" EQU "help" (start https://www.youtube.com/watch?v=1Z2MtFcllTY) & (goto:mym2csm)
 
 
 echo You Have Entered an Incorrect Key
@@ -4863,12 +5073,11 @@ goto:mym2csm
 
 ::check md5 if exists already
 if not exist "temp\%wadname%" goto:skip
-support\sfk md5 -quiet -verify %md5% "temp\%wadname%"
-if not errorlevel 1 goto:mym2csm2
-::if not errorlevel 1 (echo %wadname% for constructing %mym2csm% themes found and verified, continuing...) & (echo.) & (goto:mym2csm2)
+echo ,%md5%,%md5alt%,>temp\md5.txt
+for /f "tokens=1" %%A in ('support\sfk md5 "temp\%wadname%"') do findstr /i ",%%A,"  "temp\md5.txt" >nul && goto:mym2csm2
 
 del "temp\%wadname%">nul
-::support\sfk.exe echo [%redtext%]%wadname% already exists but failed MD5 verification...
+::support\sfk echo [%redtext%]%wadname% already exists but failed MD5 verification...
 ::@ping 127.0.0.1 -n 2 -w 1000> nul
 :skip
 
@@ -4876,35 +5085,48 @@ del "temp\%wadname%">nul
 cls
 support\sfk echo [%redtext%]ModMii v%currentversion% Theme Builder
 echo.
-if /i "%droptype%" EQU "folder" echo Folder of mym themes loaded: "%cmdinput%"
+if /i "%droptype%" EQU "folder" echo Folder of MYM themes loaded: "%cmdinput%"
 if /i "%droptype%" NEQ "folder" echo Loaded theme: "%cmdinput%"
 echo.
 echo The file required to build this Wii Mini theme is not available online so you must provide it yourself.
 echo.
-if /i "%adminmode%" EQU "N" If /i "%mym2csm%" EQU "mU" support\sfk.exe echo [%bluetext%]To build your theme drag the 00000001.app file from the 4.3U Wii Mini System Menu (v4609), or a WAD of the System Menu itself, onto this window and press enter
-if /i "%adminmode%" EQU "N" If /i "%mym2csm%" EQU "mE" support\sfk.exe echo [%bluetext%]To build your theme drag the 00000001.app file from the 4.3E Wii Mini System Menu (v4610), or a WAD of the System Menu itself, onto this window and press enter
 
-if /i "%adminmode%" EQU "Y" If /i "%mym2csm%" EQU "mU" support\sfk.exe echo [%bluetext%]To build your theme enter the path to the 00000001.app file from the 4.3U Wii Mini System Menu (v4609), or a WAD of the System Menu itself
-if /i "%adminmode%" EQU "Y" If /i "%mym2csm%" EQU "mE" support\sfk.exe echo [%bluetext%]To build your theme enter the path to the 00000001.app file from the 4.3E Wii Mini System Menu (v4610), or a WAD of the System Menu itself
+if defined WINELOADER goto:tinyskip
+if /i "%adminmode%" NEQ "N" goto:tinyskip
+If /i "%mym2csm%" EQU "mU" support\sfk echo [%bluetext%]To build your theme drag the 00000001.app file from the 4.3U Wii Mini System Menu (v4609), or a WAD of the System Menu itself, onto this window and press enter
+If /i "%mym2csm%" EQU "mE" support\sfk echo [%bluetext%]To build your theme drag the 00000001.app file from the 4.3E Wii Mini System Menu (v4610), or a WAD of the System Menu itself, onto this window and press enter
+:tinyskip
 
+if not defined WINELOADER goto:tinyskip
+if /i "%adminmode%" EQU "N" goto:tinyskip
+If /i "%mym2csm%" EQU "mU" support\sfk echo [%bluetext%]To build your theme enter the path to the 00000001.app file from the 4.3U Wii Mini System Menu (v4609), or a WAD of the System Menu itself
+If /i "%mym2csm%" EQU "mE" support\sfk echo [%bluetext%]To build your theme enter the path to the 00000001.app file from the 4.3E Wii Mini System Menu (v4610), or a WAD of the System Menu itself
+:tinyskip
 
 echo.
 
 set MiniApp="
-set /p MiniApp=Enter Selection Here: 
+set /p MiniApp=Enter Selection Here:
 set "MiniApp=%MiniApp:"=%"
+call set "MiniApp=%MiniApp%"
 
 ::echo MiniApp "%MiniApp%"
 
 if "%MiniApp%"=="" (echo You Have Entered an Incorrect Key) & (@ping 127.0.0.1 -n 2 -w 1000> nul) & (goto:checkapp)
+if /i "%MiniApp%" EQU "?" (echo You Have Entered an Incorrect Key) & (@ping 127.0.0.1 -n 2 -w 1000> nul) & (goto:checkapp)
+if /i "%MiniApp%" EQU "<" (echo You Have Entered an Incorrect Key) & (@ping 127.0.0.1 -n 2 -w 1000> nul) & (goto:checkapp)
+if /i "%MiniApp%" EQU ">" (echo You Have Entered an Incorrect Key) & (@ping 127.0.0.1 -n 2 -w 1000> nul) & (goto:checkapp)
+
 set "MiniApp=%MiniApp:/=\%"
+if defined WINELOADER if /i "%MiniApp:~0,2%" NEQ "\\" if /i "%MiniApp:~0,1%" EQU "\" set "MiniApp=Z:%MiniApp%"
+if /i "%MiniApp%" EQU "\" set "MiniApp=\\"
 if not exist "%MiniApp%" (echo You Have Entered an Incorrect Key) & (@ping 127.0.0.1 -n 2 -w 1000> nul) & (goto:checkapp)
 
 If /i "%MiniApp:~-4%" NEQ ".wad" goto:skip
 ::unpack wad and check
 if exist "temp\MiniTemp\" rd /s /q "temp\MiniTemp\"> nul
 mkdir "temp\MiniTemp"
-%WiiPy% wad unpack --skip-hash "%MiniApp%" "temp\MiniTemp">nul
+support\rustwii.exe wad unpack --skip-hash "%MiniApp%" "temp\MiniTemp">nul
 if not exist "temp\MiniTemp\00000001.app" (echo Something went wrong, try again with a different file...) & (@ping 127.0.0.1 -n 2 -w 1000> nul)
 if exist "temp\MiniTemp\00000001.app" move /y "temp\MiniTemp\00000001.app" "temp\%wadname%">nul
 if exist "temp\MiniTemp\" rd /s /q "temp\MiniTemp\"> nul
@@ -4926,7 +5148,7 @@ goto:checkapp
 cls
 support\sfk echo [%redtext%]ModMii v%currentversion% Theme Builder
 echo.
-support\sfk -spat echo \x20 \x20 [%yellowtext%]Installing themes for the wrong System Menu version can cause brick, make sure you have Priiloader ^& a nand backup.
+support\sfk -spat echo \x20 \x20 [%yellowtext%]Installing themes for the wrong System Menu version can cause brick, make sure you have Priiloader ^& a NAND backup.
 support\sfk -spat echo \x20 \x20 [%yellowtext%]Use the ModMii Wizard or SysCheck Updater Wizard for brick protection before applying themes!
 support\sfk -spat echo \x20 \x20 [%yellowtext%]If using vWii (WiiU) DO NOT use MyMenuifyMod 2.0 or older, instead USE csm-installer!
 support\sfk -spat echo \x20 \x20 [%yellowtext%]vWii and Mini themes are experimental and not every MYM will work properly with vWii and Mini
@@ -4935,9 +5157,8 @@ echo     Install themes for YOUR System Menu version using csm-installer from Mo
 echo     More themes available at wiithemer.org and wii.hacks.guide/themes
 echo.
 
-
-call Support\subscripts\dependency.bat themewii
-if /i "%dependency%" EQU "F" (echo Exiting...) & (@ping 127.0.0.1 -n 3 -w 1000> nul) & (exit)
+::call Support\subscripts\dependency.bat themewii
+::if /i "%dependency%" EQU "F" (echo Exiting...) & (@ping 127.0.0.1 -n 3 -w 1000> nul) & (exit)
 
 
 ::skip this part for Wii Mini
@@ -4965,9 +5186,10 @@ set "dlname=%wadname:~0,8%.app"
 
 ::check md5 if exists already
 if not exist "temp\%wadname%" goto:skip
-support\sfk md5 -quiet -verify %md5% "temp\%wadname%"
-if not errorlevel 1 (echo %wadname% for constructing %mym2csm% themes already downloaded and verified, continuing...) & (echo.) & (goto:gotbase)
-support\sfk.exe echo [%redtext%]%wadname% already exists but failed MD5 verification, redownloading...
+echo ,%md5%,%md5alt%,>temp\md5.txt
+for /f "tokens=1" %%A in ('support\sfk md5 "temp\%wadname%"') do findstr /i ",%%A,"  "temp\md5.txt" >nul && (echo %wadname% for constructing %mym2csm% themes already downloaded and verified, continuing... & echo. & goto:gotbase)
+
+support\sfk echo [%redtext%]%wadname% already exists but failed MD5 verification, redownloading...
 del "temp\%wadname%">nul
 :skip
 
@@ -4978,20 +5200,20 @@ echo Downloading %wadname% for constructing %mym2csm% themes ...
 echo.
 
 
-%WiiPy% nus content -v %version% -o "temp\%dlname%" -d %code1%%code2% %dlname:~0,8%
+support\rustwii.exe nus content -v %version% -o "temp\%dlname%" -d %code1%%code2% %dlname:~0,8%
 
 if /i "%code1%%code2%" NEQ "0000000700000002" goto:skip
 
 echo.
 echo Fixing vWii aspect ratio for Everybody Votes and Check Mii Out channels...
-%WiiPy% u8 unpack "temp\%dlname%" "temp\%dlname:~0,-4%"
+support\rustwii.exe u8 unpack "temp\%dlname%" "temp\%dlname:~0,-4%"
 
 ::fixes aspect ratio on vWii for Everybody Votes and Check Mii Out channels
 ::use partcopy and partcopy +append to remove 8 bytes from 0x10-0x17 [48 41 4A 00 48 41 50 00], and also change 0x82 to 0x80 at offset 0xB
 support\sfk partcopy "temp\%dlname:~0,-4%\titlelist\wwdb.bin" -fromto 0x0 0x10 "temp\wwdb.bin" -yes +sfk partcopy "temp\%dlname:~0,-4%\titlelist\wwdb.bin" -allfrom 0x18 "temp\wwdb.bin" -yes -append>nul
 support\sfk setbytes "temp\wwdb.bin" 0xB 0x80 -yes>nul
 if exist "temp\wwdb.bin" move /y "temp\wwdb.bin" "temp\%dlname:~0,-4%\titlelist\wwdb.bin">nul
-%WiiPy% u8 pack "temp\%dlname:~0,-4%" "temp\%dlname%"
+support\rustwii.exe u8 pack "temp\%dlname:~0,-4%" "temp\%dlname%"
 if exist "temp\%dlname:~0,-4%" rd /s /q "temp\%dlname:~0,-4%"
 
 
@@ -5001,16 +5223,14 @@ if exist "temp\%dlname:~0,-4%" rd /s /q "temp\%dlname:~0,-4%"
 
 echo.
 
-if not exist "temp\%dlname%" (support\sfk.exe echo [%redtext%]Failed to download %wadname%, exiting...) & (@ping 127.0.0.1 -n 5 -w 1000> nul) & (exit)
+if not exist "temp\%dlname%" (support\sfk echo [%redtext%]Failed to download %wadname%, exiting...) & (@ping 127.0.0.1 -n 5 -w 1000> nul) & (exit)
 move /Y "temp\%dlname%" "temp\%wadname%">nul
 
 
 
 ::check md5
-support\sfk md5 -quiet -verify %md5% "temp\%wadname%"
-if errorlevel 1 (support\sfk.exe echo [%redtext%]%wadname% failed MD5 verification, exiting...) & (del "temp\%wadname%">nul) & (@ping 127.0.0.1 -n 5 -w 1000> nul) & (exit)
-
-
+echo ,%md5%,%md5alt%,>temp\md5.txt
+for /f "tokens=1" %%A in ('support\sfk md5 "temp\%wadname%"') do findstr /i ",%%A,"  "temp\md5.txt" >nul || (support\sfk echo [%redtext%]%wadname% failed MD5 verification, exiting... & del "temp\%wadname%">nul & @ping 127.0.0.1 -n 5 -w 1000> nul & exit)
 
 
 :gotbase
@@ -5046,32 +5266,33 @@ call temp\temp.bat
 ::echo mympath: "%mympath%"
 ::echo mympathback: "%mympathback%"
 
-support\sfk.exe echo Building [%cyantext%]"%outputcsm%"...
+support\sfk echo Building [%cyantext%]"%outputcsm%"...
 echo.
 
-cd /d temp\themewii
-themewii.exe "%inputmym%" "..\%wadname%" "%outputcsm%"
-cd ..\..
+support\rustwii.exe theme apply-mym "%inputmym%" "temp\%wadname%" "%outputcsm%"
+if /i "%errorlevel%" NEQ "0" if exist "%outputcsm%" del "%outputcsm%">nul
 echo.
-::%WiiPy% theme mym "%inputmym%" "temp\%wadname%" "%outputcsm%"
-::if /i "%errorlevel%" NEQ "0" if exist "%outputcsm%" del "%outputcsm%">nul
-
 
 
 if /i "%AudioOption%" NEQ "on" goto:nosound
-if exist "%outputcsm%" (start support\nircmd.exe mediaplay 3000 "%Success.mp3%") else (start support\nircmd.exe mediaplay 3000 "%Fail.mp3%")
+if exist "%outputcsm%" (start %Audio% "%Success.mp3%") else (start %Audio% "%Fail.mp3%")
 :nosound
 
 if not exist "%outputcsm%" (echo Something went wrong, press any key to exit...) & (pause>nul) & (exit)
 
 :mymfinish
 
-support\sfk.exe echo [%greentext%]CSM created successfully!
+support\sfk echo [%greentext%]CSM created successfully!
 echo.
 
-if /i "%adminmode%" EQU "N" support\sfk.exe echo [%bluetext%]If this theme needs more MYMs to complete, drag the next MYM here and press enter
-if /i "%adminmode%" EQU "Y" support\sfk.exe echo [%bluetext%]If this theme needs more MYMs to complete, enter the path of the next MYM and press enter
-support\sfk.exe echo [%bluetext%]To Open output folder and exit enter O
+support\sfk echo [%bluetext%]If this theme needs more MYMs to complete, enter the path of the next MYM and press enter
+if defined WINELOADER goto:tinyskip
+if /i "%adminmode%" NEQ "N" goto:tinyskip
+support\sfk echo [%bluetext%]or drop it onto this window to save yourself having to manually type it.
+:tinyskip
+
+echo.
+support\sfk echo [%bluetext%]To Open output folder and exit enter O
 echo.
 echo (To exit you can close this window or leave selection blank and press enter)
 echo.
@@ -5079,36 +5300,45 @@ echo.
 
 
 set multimym="
-set /p multimym=Enter Selection Here: 
+set /p multimym=Enter Selection Here:
 set "multimym=%multimym:"=%"
+call set "multimym=%multimym%"
 
 ::echo multimym "%multimym%"
 ::echo mympath "%mympath%"
 
 if "%multimym%"=="" exit
+if /i "%multimym%" EQU "?" exit
+if /i "%multimym%" EQU "<" exit
+if /i "%multimym%" EQU ">" exit
 
-If /i "%multimym%" EQU "O" (explorer "%mympath%") & (exit)
+if not defined WINELOADER If /i "%multimym%" EQU "O" (start explorer "%mympathback%") & (exit)
+if defined WINELOADER If /i "%multimym%" EQU "O" (start "" "%WINDIR%\system32\winebrowser.exe" -nohome "%mympathback%") & (exit)
 
-if not exist "%multimym%" (echo Something went wrong, press any key to exit...) & (pause>nul) & (exit)
+set "multimym=%multimym:/=\%"
+if defined WINELOADER if /i "%multimym:~0,2%" NEQ "\\" if /i "%multimym:~0,1%" EQU "\" set "multimym=Z:%multimym%"
+if /i "%multimym%" EQU "\" set "multimym=\\"
 
-If /i "%multimym:~-4%" NEQ ".mym" (echo That isn't a mym file, exiting...) & (@ping 127.0.0.1 -n 3 -w 1000> nul) & (exit)
 
+if not exist "%multimym%" exit
 
-::apply second mym
+If /i "%multimym:~-4%" NEQ ".mym" (echo That isn't a MYM file, exiting...) & (@ping 127.0.0.1 -n 3 -w 1000> nul) & (exit)
+
+::convert relative paths to absolute if applicable
+if /i "%multimym:~1,1%" NEQ ":" set "multimym=%cd%\%multimym%"
+
+::apply second MYM
 echo.
-support\sfk.exe echo Applying [%cyantext%]"%multimym%"...
+support\sfk echo Applying [%cyantext%]"%multimym%"...
 echo.
 
-cd /d temp\themewii
-themewii.exe "%multimym%" "%outputcsm%" "%outputcsm%"
-cd ..\..
+support\rustwii.exe theme apply-mym "%multimym%" "%outputcsm%" "%outputcsm%"
+if /i "%errorlevel%" NEQ "0" if exist "%outputcsm%" del "%outputcsm%">nul
 echo.
-::%WiiPy% theme mym "%multimym%" "%outputcsm%" "%outputcsm%"
-::if /i "%errorlevel%" NEQ "0" if exist "%outputcsm%" del "%outputcsm%">nul
 
 
 if /i "%AudioOption%" NEQ "on" goto:nosound
-if exist "%outputcsm%" (start support\nircmd.exe mediaplay 3000 "%Success.mp3%") else (start support\nircmd.exe mediaplay 3000 "%Fail.mp3%")
+if exist "%outputcsm%" (start %Audio% "%Success.mp3%") else (start %Audio% "%Fail.mp3%")
 :nosound
 
 if not exist "%outputcsm%" (echo Something went wrong, press any key to exit...) & (pause>nul) & (exit)
@@ -5123,22 +5353,42 @@ goto:mymfinish
 ::----------csm2csm converter---------------
 if /i "%cmdinput:~-4%" NEQ ".csm" goto:notcsm2csm
 if not exist "%cmdinput%" goto:notcsm2csm
-if exist "%cmdinput%\" goto:notcsm2csm
+for /f %%A in ('powershell -NoProfile -Command "if (Test-Path -LiteralPath '%cmdinput%' -PathType Container) {'folder'} else {'notfolder'}"') do if "%%A"=="folder" goto:notcsm2csm
 :csm2csm
+if /i "%droptype%" NEQ "folder" call Support\subscripts\CollectCSMinfo.bat "%cmdinput%"
 cls
+
+
 support\sfk echo [%redtext%]ModMii v%currentversion% Theme Builder
 echo.
-if /i "%droptype%" EQU "folder" echo Folder of csm themes loaded: "%cmdinput%"
-if /i "%droptype%" NEQ "folder" echo Loaded theme: "%cmdinput%"
+if /i "%droptype%" EQU "folder" echo Folder of CSM themes loaded: "%cmdinput%"
+if /i "%droptype%" EQU "folder" goto:skipcsminfo
+echo Loaded theme: "%cmdinput%"
+echo     CSM Info: %csmplatform% %csmmenu% %csmregion%
+::echo  CSM SM Code: %csmcode%
+if /i "%csmthemeid%" NEQ "Unknown" echo   Theme name: %csmthemename%
+echo    File size: %csmfilesize% MB
+::echo     Theme ID: %csmthemeid%
+echo  Spin effect: %csmspin%
+::echo Base content: %csmbasecontent%
+echo    Signature: %csmsignature%
+:skipcsminfo
+
 echo.
-support\sfk echo [%bluetext%]If the csm doesn't match your System Menu version, convert it to mym with ThemeMii Mod from ModMii's Download Page 5.
+support\sfk echo [%bluetext%]If the CSM doesn't match your System Menu version, convert it to MYM with ThemeMii Mod from ModMii's Download Page 5.
 echo.
 echo Some themes may come with additional\optional myms to apply different effects (e.g. spinning channel effect)
 echo.
-if /i "%adminmode%" EQU "N" support\sfk echo [%bluetext%]To apply an additional mym to the loaded theme(s), drag it here and press enter
-if /i "%adminmode%" EQU "Y" support\sfk echo [%bluetext%]To apply an additional mym to the loaded theme(s), enter its path now
+
+support\sfk echo [%bluetext%]To apply an additional MYM to the loaded theme(s), enter its path now
+
+if defined WINELOADER goto:tinyskip
+if /i "%adminmode%" NEQ "N" goto:tinyskip
+support\sfk echo [%bluetext%]or drop it onto this window to save yourself having to manually type it.
+:tinyskip
+
 echo.
-support\sfk -spat echo \x20 \x20 [%yellowtext%]Installing themes for the wrong System Menu version can cause brick, make sure you have Priiloader ^& a nand backup.
+support\sfk -spat echo \x20 \x20 [%yellowtext%]Installing themes for the wrong System Menu version can cause brick, make sure you have Priiloader ^& a NAND backup.
 support\sfk -spat echo \x20 \x20 [%yellowtext%]If using vWii (WiiU) DO NOT use MyMenuifyMod 2.0 or older, instead USE csm-installer!
 support\sfk -spat echo \x20 \x20 [%yellowtext%]Use the ModMii Wizard or SysCheck Updater Wizard for brick protection before applying themes!
 echo.
@@ -5148,43 +5398,48 @@ echo.
 
 
 set multimym="
-set /p multimym=     Enter mym here: 
+set /p multimym=Enter MYM here:
 set "multimym=%multimym:"=%"
+call set "multimym=%multimym%"
 
 if "%multimym%"=="" goto:badkey
+if /i "%multimym%" EQU "?" goto:badkey
+if /i "%multimym%" EQU "<" goto:badkey
+if /i "%multimym%" EQU ">" goto:badkey
 
 ::echo multimym "%multimym%"
 ::echo mympath "%mympath%"
 
-if "%multimym%"=="" goto:badkey
+set "multimym=%multimym:/=\%"
+if defined WINELOADER if /i "%multimym:~0,2%" NEQ "\\" if /i "%multimym:~0,1%" EQU "\" set "multimym=Z:%multimym%"
+if /i "%multimym%" EQU "\" set "multimym=\\"
+
 if not exist "%multimym%" goto:badkey
 If /i "%multimym:~-4%" NEQ ".mym" goto:badkey
 
-call Support\subscripts\dependency.bat themewii
-if /i "%dependency%" EQU "F" (echo Exiting...) & (@ping 127.0.0.1 -n 3 -w 1000> nul) & (exit)
+::call Support\subscripts\dependency.bat themewii
+::if /i "%dependency%" EQU "F" (echo Exiting...) & (@ping 127.0.0.1 -n 3 -w 1000> nul) & (exit)
 
-::apply second mym
+::apply second MYM
 
 if /i "%droptype%" EQU "folder" goto:csmfolder
 
 echo.
-support\sfk.exe echo Applying [%cyantext%]"%multimym%"...
+support\sfk echo Applying [%cyantext%]"%multimym%"...
 echo.
 
 
 
 move /y "%cmdinput%" "%cmdinput:~0,-4%_original.csm">nul
 
-cd /d temp\themewii
-themewii.exe "%multimym%" "%cmdinput:~0,-4%_original.csm" "%cmdinput%"
-cd ..\..
+
+support\rustwii.exe theme apply-mym "%multimym%" "%cmdinput:~0,-4%_original.csm" "%cmdinput%"
+if /i "%errorlevel%" NEQ "0" if exist "%cmdinput%" del "%cmdinput%">nul
 echo.
-::%WiiPy% theme mym "%multimym%" "%cmdinput:~0,-4%_original.csm" "%cmdinput%"
-::if /i "%errorlevel%" NEQ "0" if exist "%cmdinput%" del "%cmdinput%">nul
 
 
 if /i "%AudioOption%" NEQ "on" goto:nosound
-if exist "%cmdinput%" (start support\nircmd.exe mediaplay 3000 "%Success.mp3%") else (start support\nircmd.exe mediaplay 3000 "%Fail.mp3%")
+if exist "%cmdinput%" (start %Audio% "%Success.mp3%") else (start %Audio% "%Fail.mp3%")
 :nosound
 
 if not exist "%cmdinput%" (echo Something went wrong, press any key to exit...) & (pause>nul) & (exit)
@@ -5317,7 +5572,7 @@ support\sfk filter temp\temp.xml -cut "<!--" to "-->" -cut "<disabled_arguments>
 ::get metaname
 support\sfk filter temp\temp.xml -nocheck -inc "<name>" to "</name>" -and+"<name>" -rep _*"<name>"_" "_ -rep _"</name>"*__ -join>"temp\temp.txt"
 set MetaName=
-set /p MetaName= <"temp\temp.txt"
+set /p MetaName=<"temp\temp.txt"
 
 ::echo "%AppName%"
 
@@ -5335,13 +5590,13 @@ IF NOT ERRORLEVEL 1 set "wiiloadArg=%wiiloadArg% no_ios_reload"
 support\sfk filter temp\temp.xml -nocheck -inc "<arg>" to "</arg>" -and+"<arg>" -rep _*"<arg>"_" "_ -rep _"</arg>"*__ -join>"temp\temp.txt"
 
 set MoreWiiloadArgs=
-set /p MoreWiiloadArgs= <"temp\temp.txt"
+set /p MoreWiiloadArgs=<"temp\temp.txt"
 if "%MoreWiiloadArgs%"=="" goto:nometa
 set "wiiloadArg=%wiiloadArg%%MoreWiiloadArgs%"
 :nometa
 
 set WiiIP=
-if exist temp\WiiIP.txt set /p WiiIP= <temp\WiiIP.txt
+if exist temp\WiiIP.txt set /p WiiIP=<temp\WiiIP.txt
 
 cls
 support\sfk echo [%redtext%]ModMii v%currentversion% App Launcher
@@ -5371,8 +5626,8 @@ if not "%wiiloadArg%"=="" echo Enter "-" to remove last argument
 echo.
 ::disabled filesize check, validated on receiver
 ::if %GetFileSize% GTR 26214400 goto:skip
-if /i "%cmdinput%" EQU "%homedrive%\boot.elf" goto:skip
-if /i "%cmdinput%" EQU "%homedrive%\boot.dol" goto:skip
+if /i "%cmdinput%" EQU "%systemdrive%\boot.elf" goto:skip
+if /i "%cmdinput%" EQU "%systemdrive%\boot.dol" goto:skip
 If /i "%binary%" EQU "boot.elf" (echo Enter "S" to wirelessly Save this app to devices connected to your Wii\vWii using ModMii's HBC Transfer Tool.) & (echo.)
 If /i "%binary%" EQU "boot.dol" (echo Enter "S" to wirelessly Save this app to devices connected to your Wii\vWii using ModMii's HBC Transfer Tool.) & (echo.)
 goto:skipWiiU
@@ -5400,17 +5655,17 @@ echo.
 
 set WiiLoadPrompt="
 if not "%WiiIP%"=="" set WiiLoadPrompt=Y
-set /p WiiLoadPrompt=Enter Selection Here: 
+set /p WiiLoadPrompt=Enter Selection Here:
 set WiiLoadPrompt=%WiiLoadPrompt:"=%
 
 if "%WiiLoadPrompt%"=="" goto:badkey
-if /i "%WiiLoadPrompt%" EQU "help" (start https://www.youtube.com/embed/JSyIDx35TVo) & (goto:nometa)
+if /i "%WiiLoadPrompt%" EQU "help" (start https://www.youtube.com/watch?v=JSyIDx35TVo) & (goto:nometa)
 
 ::disabled filesize check, validated on receiver
 ::if %GetFileSize% GTR 26214400 goto:nocheckSend
 if /i "%WiiLoadU%" EQU "Y" goto:nocheckSend
-if /i "%cmdinput%" EQU "%homedrive%\boot.elf" goto:nocheckSend
-if /i "%cmdinput%" EQU "%homedrive%\boot.dol" goto:nocheckSend
+if /i "%cmdinput%" EQU "%systemdrive%\boot.elf" goto:nocheckSend
+if /i "%cmdinput%" EQU "%systemdrive%\boot.dol" goto:nocheckSend
 If /i "%binary%" EQU "boot.elf" goto:checkSend
 If /i "%binary%" NEQ "boot.dol" goto:nocheckSend
 :checkSend
@@ -5421,7 +5676,7 @@ if not exist temp\HBC_Transfer_ mkdir temp\HBC_Transfer_
 set binaryfolder=
 echo "%binarypath%">temp\temp.txt
 support\sfk filter -spat temp\temp.txt -lerep _\*__ -rep _*\__ -rep _\x22__ -write -yes>nul
-set /p binaryfolder= <temp\temp.txt
+set /p binaryfolder=<temp\temp.txt
 ::echo binaryfolder:"%binaryfolder%"
 
 ::disabled filesize check, validated on receiver
@@ -5430,7 +5685,7 @@ goto:not2big2
 set GetFileSize=
 support\sfk stat -sum "%binarypath%">"temp\tmp.txt"
 support\sfk filter "temp\tmp.txt" -rep _" bytes*"__ -rep _"* "__ >temp\hexdump.txt
-set /p GetFileSize= <temp\hexdump.txt
+set /p GetFileSize=<temp\hexdump.txt
 ::set to 1 if nul in case check fails, but new sfk method shouldn't
 if "%GetFileSize%"=="" set GetFileSize=1
 ::echo GetFileSize: %GetFileSize% bytes
@@ -5476,10 +5731,10 @@ echo "%wiiloadArg%">temp\temp.txt
 set "lastarg=%lastarg:_=\x5f%"
 ::echo %lastarg%
 support\sfk filter -spat temp\temp.txt -lsrep _"\x22"__ -lerep _" %lastarg%\x22"__ -write -yes>nul
-set /p wiiloadArg= <temp\temp.txt
+set /p wiiloadArg=<temp\temp.txt
 
 set testarg=
-set /p testarg= <temp\temp.txt
+set /p testarg=<temp\temp.txt
 if "%testarg%"=="" set wiiloadArg=
 goto:nometa
 :noargs
@@ -5518,7 +5773,7 @@ echo.
 
 
 set AddArgument="
-set /p AddArgument=     Add argument(s): 
+set /p AddArgument=Add argument(s):
 set "AddArgument=%AddArgument:"=%"
 
 ::echo %AddArgument%
@@ -5570,7 +5825,7 @@ if exist index.html del index.html>nul
 call Support\subscripts\dependency.bat wiiload
 if /i "%dependency%" NEQ "F" goto:skip
 
-if /i "%AudioOption%" EQU "on" start support\nircmd.exe mediaplay 3000 "%Fail.mp3%"
+if /i "%AudioOption%" EQU "on" start %Audio% "%Fail.mp3%"
 echo Unable to download wiiload, press any key to exit...
 pause>nul
 exit
@@ -5603,7 +5858,7 @@ if exist "%cmdinput%\title\00000001\00000002\content\title.tmd" set "DRIVETEMP=%
 if exist "%cmdinput%\title\00000001\00000002\content\title.tmd" (SET MENU1=S) & (set SNEEKSELECT=5) &(set one=EMUMOD) & (set cmdlinemodeswitchoff=Y) & (goto:go)
 
 
-::----------Folder drag and drop (Wad Packer, wad unpacker entry, mym folder, etc)---------------
+::----------Folder drag and drop (Wad Packer, wad unpacker entry, MYM folder, etc)---------------
 ::keep near the bottom of cmd line stuff for reasons, just in case
 
 ::check if file or folder
@@ -5703,35 +5958,36 @@ echo Repacking: "%wadpathback%"
 echo To WAD: "%wadpathback%.wad"
 echo.
 
-if exist "%wadpathback%.wad" (support\sfk.exe echo [%yellowtext%]This WAD already exists, press any key to send it to the recycling bin and continue, or close this window to abort) & (pause> nul)
+if exist "%wadpathback%.wad" (support\sfk echo [%yellowtext%]This WAD already exists, press any key to send it to the recycling bin and continue, or close this window to abort) & (pause> nul)
 if exist "%wadpathback%.wad" echo.
 ::RECYCLING POWERSHELL CODE, works for directories too
 if exist "%wadpathback%.wad" powershell -nologo -noprofile -Command "& {Add-Type -AssemblyName 'Microsoft.VisualBasic'; Get-ChildItem -Path '"%wadpathback%.wad"' | ForEach-Object { if ($_ -is [System.IO.DirectoryInfo]) { [Microsoft.VisualBasic.FileIO.FileSystem]::DeleteDirectory($_.FullName,'OnlyErrorDialogs','SendToRecycleBin') } else { [Microsoft.VisualBasic.FileIO.FileSystem]::DeleteFile($_.FullName,'OnlyErrorDialogs','SendToRecycleBin') } } }"
 set errorlevel=
-%WiiPy% wad pack --fakesign "%wadpathback%" "%wadpathback%.wad">nul
-
+support\rustwii.exe wad pack --fakesign "%wadpathback%" "%wadpathback%.wad">nul
 if /i "%errorlevel%" NEQ "0" goto:RepackFail
 if not exist "%wadpathback%.wad" goto:RepackFail
 
 
-if /i "%AudioOption%" EQU "on" start support\nircmd.exe mediaplay 3000 "%Success.mp3%"
-support\sfk.exe echo [%greentext%]Wad repacked successfully!
+if /i "%AudioOption%" EQU "on" start %Audio% "%Success.mp3%"
+support\sfk echo [%greentext%]Wad repacked successfully!
 echo.
-support\sfk.exe echo [%bluetext%]To Open output folder and exit enter O
+support\sfk echo [%bluetext%]To Open output folder and exit enter O
 echo.
 echo (To exit you can close this window or press enter)
 
 echo.
 set promptO="
-set /p promptO=Enter Selection Here: 
+set /p promptO=Enter Selection Here:
 set "promptO=%promptO:"=%"
 If /i "%promptO%" NEQ "O" exit
-if exist "%wadpathback%" explorer "%wadpathback%"
+if not defined WINELOADER if exist "%wadpathback%" start explorer "%wadpathback%"
+if defined WINELOADER if exist "%wadpathback%" start "" "%WINDIR%\system32\winebrowser.exe" -nohome "%wadpathback%"
+
 exit
 :noRepack
 
 :RepackFail
-if /i "%AudioOption%" EQU "on" start support\nircmd.exe mediaplay 3000 "%Fail.mp3%"
+if /i "%AudioOption%" EQU "on" start %Audio% "%Fail.mp3%"
 echo Something went wrong, press any key to exit...
 pause> nul
 exit
@@ -5740,14 +5996,21 @@ exit
 
 goto:notwadfolder
 :wadfolder
-FINDSTR /N . temp\temp.txt>temp\temp2.txt
+::FINDSTR /N . temp\temp.txt>temp\temp2.txt
+
+::FINDSTR /N doesn't work in wine
+set /a n=0
+(for /f "usebackq delims=" %%A in ("temp\temp.txt") do (
+    set /a n+=1
+    call echo %%n%%:%%A
+)) > temp\temp2.txt
 
 title ModMii WAD tools
-support\nircmd.exe win setsize ititle "ModMii WAD tools" 0 0 895 780
+support\nircmd.exe win setsize ititle "ModMii WAD tools" 0 0 895 720
 :wadfolder2
 
 set WiiIP=
-if exist temp\WiiIP.txt set /p WiiIP= <temp\WiiIP.txt
+if exist temp\WiiIP.txt set /p WiiIP=<temp\WiiIP.txt
 cls
 ::set "wad2folder=%wadfile%"
 ::echo wad2folder: "%wad2folder%"
@@ -5765,7 +6028,7 @@ support\sfk echo [%redtext%]ModMii v%currentversion% WAD tools
 echo.
 echo What would you like to do with this folder of WADs?
 echo.
-support\sfk.exe echo [%bluetext%]"%wadpath%"
+support\sfk echo [%bluetext%]"%wadpath%"
 
 ::list wads (numbered)
 ::FINDSTR /N . temp\temp.txt>temp\temp2.txt
@@ -5773,13 +6036,13 @@ type temp\temp2.txt
 
 
 echo.
-support\sfk -spat echo [%bluetext%]Start the Homebrew Channel before trying to send WADs to your Wii!
+support\sfk -spat echo [%bluetext%]Start the Homebrew Channel before trying to send WADs to your Wii\vWii.
 echo.
 support\sfk -spat echo \x20 \x20 [%yellowtext%]Installing the wrong WAD can cause brick, choose wisely and make sure you have Priiloader and
-support\sfk -spat echo \x20 \x20 [%yellowtext%]a nand backup. Use the ModMii Wizard or SysCheck Updater Wizard for brick protection!
+support\sfk -spat echo \x20 \x20 [%yellowtext%]a NAND backup. Use the ModMii Wizard or SysCheck Updater Wizard for brick protection!
 echo.
 echo           U = Unpack WADs; each will be unpacked into a folder of the same name in the same directory.
-if not "%WiiIP%"=="" support\sfk.exe -spat echo \x20 \x20 \x20 \x20 \x20 S = Send WADs to Homebrew Channel using [%bluetext%]Saved IP address: %WiiIP%
+if not "%WiiIP%"=="" support\sfk -spat echo \x20 \x20 \x20 \x20 \x20 S = Send WADs to Homebrew Channel using [%bluetext%]Saved IP address: %WiiIP%
 echo        [IP] = Send WADs to Homebrew Channel with IP entered; e.g 192.168.1.6
 echo           D = Deflicker Filter Changer; improves video quality (inapplicable channels will be skipped)
 echo               - Can also apply\remove N64 Expansion Pak and N64 Dark Filter patches for applicable N64 WADs
@@ -5788,13 +6051,18 @@ echo           H = Hidden Channel Converter (inapplicable channels will be skipp
 ::echo           V = make Visible (Channel WADs only, others will be skipped)
 
 
-Set WiiPyColour=%redtext%
+Set rustwiiColour=%redtext%
 Set ODBColour=%redtext%
-if /i "%WiiPyInfo%" EQU "Y" Set WiiPyColour=%greentext%
+Set HashColour=%redtext%
+Set LogColour=%redtext%
+::"WiiPyInfo" name retained easier backwards compatibility, setting pertains to rustwiiInfo
+if /i "%WiiPyInfo%" EQU "Y" Set rustwiiColour=%greentext%
 if /i "%ODBInfo%" EQU "Y" Set ODBColour=%greentext%
+if /i "%HashInfo%" EQU "Y" Set HashColour=%greentext%
+if /i "%LogInfo%" EQU "Y" Set LogColour=%greentext%
 
-support\sfk.exe -spat echo \x20 \x20 \x20 \x20 \x20 I = Inspector Wadget; Inspect and display WAD Information ( Extra Info[%cyantext%]*[def] : [%WiiPyColour%]WiiPy [def]\x7c[%ODBColour%] ODB [def])
-support\sfk.exe -spat echo \x20 \x20 \x20 \x20 \x20 \x20 \x20 [%cyantext%]*[def] Enter \x22WiiPy\x22 or \x22ODB\x22 to toggle extra WiiPy\x5cOpenDolBoot info [%greentext%]on[def] \x26 [%redtext%]off[def] for applicable WADs
+support\sfk -spat echo \x20 \x20 \x20 \x20 \x20 I = Inspector Wadget; Inspect ^& display WAD Info ( Extra Info[%cyantext%]*[def] : [%HashColour%]Hash [def]\x7c[%rustwiiColour%] rustwii [def]\x7c[%ODBColour%] ODB [def]\x7c[%LogColour%] Log [def])
+support\sfk -spat echo \x20 \x20 \x20 \x20 \x20 \x20 \x20 [%cyantext%]*[def] Enter \x22Hash\x22, \x22rustwii\x22, \x22ODB\x22 or \x22Log\x22 to toggle extra info [%greentext%]on[def] \x26 [%redtext%]off[def] or to save nfo logs
 
 echo        HELP = Instructional video on checking your Wii\vWii IP Address
 echo           E = Exit
@@ -5802,21 +6070,21 @@ echo.
 echo To check your Wii\vWii IP address press Home while in the HBC, but exit the Home Menu before continuing.
 echo If you see 'Network Not Initialized' you must first connect the console to the internet.
 echo.
-echo Notes: - WADs larger than 8MB cannot be sent to the Wii over the internet
+echo Notes: - WADs larger than 8MB cannot be sent to the Wii\vWii over the internet
 echo        - When sending WADs you will have the option to skip or approve sending each individual WAD
 echo.
 
 set SendWADs="
-set /p SendWADs=Enter Selection Here: 
+set /p SendWADs=Enter Selection Here:
 set "SendWADs=%SendWADs:"=%"
 if "%SendWADs%"=="" goto:badkey
 
-if /i "%SendWADs%" EQU "help" (start https://www.youtube.com/embed/JSyIDx35TVo) & (goto:wadfolder2)
+if /i "%SendWADs%" EQU "help" (start https://www.youtube.com/watch?v=JSyIDx35TVo) & (goto:wadfolder2)
 if /i "%SendWADs%" EQU "E" exit
 if /i "%SendWADs%" EQU "U" goto:BulkWADUnpacker
 if /i "%SendWADs%" EQU "N" (set SendWAD=M) & (goto:modifyNandLoader2)
 
-if /i "%SendWADs%" NEQ "WiiPy" goto:skip
+if /i "%SendWADs%" NEQ "rustwii" goto:skip
 if /i "%WiiPyInfo%" NEQ "Y" (Set WiiPyInfo=Y) & (echo Set WiiPyInfo=Y>>Support\settings.bat) & (goto:wadfolder2)
 if /i "%WiiPyInfo%" EQU "Y" (Set WiiPyInfo=) & (support\sfk filter Support\settings.bat -ls!"Set WiiPyInfo=" -write -yes>nul) & (goto:wadfolder2)
 :skip
@@ -5826,13 +6094,23 @@ if /i "%ODBInfo%" NEQ "Y" (Set ODBInfo=Y) & (echo Set ODBInfo=Y>>Support\setting
 if /i "%ODBInfo%" EQU "Y" (Set ODBInfo=) & (support\sfk filter Support\settings.bat -ls!"Set ODBInfo=" -write -yes>nul) & (goto:wadfolder2)
 :skip
 
+if /i "%SendWADs%" NEQ "Hash" goto:skip
+if /i "%HashInfo%" NEQ "Y" (Set HashInfo=Y) & (echo Set HashInfo=Y>>Support\settings.bat) & (goto:wadfolder2)
+if /i "%HashInfo%" EQU "Y" (Set HashInfo=) & (support\sfk filter Support\settings.bat -ls!"Set HashInfo=" -write -yes>nul) & (goto:wadfolder2)
+:skip
+
+if /i "%SendWADs%" NEQ "Log" goto:skip
+if /i "%LogInfo%" NEQ "Y" (Set LogInfo=Y) & (echo Set LogInfo=Y>>Support\settings.bat) & (goto:wadfolder2)
+if /i "%LogInfo%" EQU "Y" (Set LogInfo=) & (support\sfk filter Support\settings.bat -ls!"Set LogInfo=" -write -yes>nul) & (goto:wadfolder2)
+:skip
+
 
 if /i "%SendWADs%" NEQ "H" goto:notinvisible
 echo.
 echo           Would you like to also inject a Minimalist banner to reduce size? (Y/N):
 echo.
 set WADvisibility="
-set /p WADvisibility=Enter Selection Here: 
+set /p WADvisibility=Enter Selection Here:
 set "WADvisibility=%WADvisibility:"=%"
 ::echo           Y = Yes, make it invisible
 ::echo           M = make invisible and inject Minimalist banner to reduce size
@@ -5853,7 +6131,7 @@ echo           R = Re-enable Deflicker Filter (and N64 Dark Filter for applicabl
 echo               * Re-enables blur filter; recommended when using 480i display mode on a CRT TV
 echo.
 set WADdeflickerQ="
-set /p WADdeflickerQ=Enter Selection Here: 
+set /p WADdeflickerQ=Enter Selection Here:
 set "WADdeflickerQ=%WADdeflickerQ:"=%"
 if /i "%WADdeflickerQ%" EQU "D" goto:continue
 if /i "%WADdeflickerQ%" EQU "R" goto:continue
@@ -5877,7 +6155,7 @@ echo           N = No, do not apply any N64 Expansion Pak patches
 echo.
 :ExpPakQ2
 set ExpPakQ="
-set /p ExpPakQ=Enter Selection Here: 
+set /p ExpPakQ=Enter Selection Here:
 set "ExpPakQ=%ExpPakQ:"=%"
 if /i "%ExpPakQ%" EQU "N" goto:continue
 if /i "%ExpPakQ%" EQU "Y" goto:continue
@@ -5890,7 +6168,7 @@ support\sfk -spat echo \x20 \x20 \x20 \x20 \x20 [%cyantext%]Would you like chang
 echo           * To edit the original file enter "N"
 echo.
 set CopyQ="
-set /p CopyQ=Enter Selection Here: 
+set /p CopyQ=Enter Selection Here:
 set "CopyQ=%CopyQ:"=%"
 if /i "%CopyQ%" EQU "Y" goto:BulkWADdeflicker
 if /i "%CopyQ%" EQU "N" goto:BulkWADdeflicker
@@ -5906,31 +6184,52 @@ title ModMii Inspector Wadget
 support\sfk echo [%redtext%]ModMii v%currentversion% Inspector Wadget
 echo.
 echo Analyzing WADs from this folder:
-support\sfk.exe echo [%bluetext%]"%wadpath%"
+support\sfk echo [%bluetext%]"%wadpath%"
 echo.
 
 
+If /i "%HashInfo%" NEQ "Y" support\sfk echo Hash (MD5 ^& SHA1) Info: [%redtext%]Disabled
+If /i "%HashInfo%" EQU "Y" support\sfk echo Hash (MD5 ^& SHA1) Info: [%greentext%]Enabled
 
-If /i "%WiiPyInfo%" NEQ "Y" support\sfk.exe echo Extra WiiPy WAD Info: [%redtext%]Disabled
-If /i "%WiiPyInfo%" EQU "Y" support\sfk.exe echo Extra WiiPy WAD Info: [%greentext%]Enabled
+If /i "%WiiPyInfo%" NEQ "Y" support\sfk echo Extra rustwii WAD Info: [%redtext%]Disabled
+If /i "%WiiPyInfo%" EQU "Y" support\sfk echo Extra rustwii WAD Info: [%greentext%]Enabled
 
-If /i "%ODBinfo%" NEQ "Y" support\sfk.exe echo Extra OpenDolBoot Info: [%redtext%]Disabled[def] (only applies to NandLoader ^& Main Dol for supported WADs)
-If /i "%ODBinfo%" EQU "Y" support\sfk.exe echo Extra OpenDolBoot Info: [%greentext%]Enabled[def] (only applies to NandLoader ^& Main Dol for supported WADs)
+If /i "%ODBinfo%" NEQ "Y" support\sfk echo Extra OpenDolBoot Info: [%redtext%]Disabled[def] (only applies to NandLoader ^& Main DOL for supported WADs)
+If /i "%ODBinfo%" EQU "Y" support\sfk echo Extra OpenDolBoot Info: [%greentext%]Enabled[def] (only applies to NandLoader ^& Main DOL for supported WADs)
+
+If /i "%LogInfo%" NEQ "Y" support\sfk echo Save WAD.nfo log files: [%redtext%]Disabled
+If /i "%LogInfo%" EQU "Y" support\sfk echo Save WAD.nfo log files: [%greentext%]Enabled
 
 goto:WadBulkInfo
 
 :WadBulkInfoPickUp
 if exist "temp\__channel" rd /s /q "temp\__channel"> nul
-if /i "%AudioOption%" EQU "on" start support\nircmd.exe mediaplay 3000 "%Success.mp3%"
+if /i "%AudioOption%" EQU "on" start %Audio% "%Success.mp3%"
+
+if /i "%wad2count%" EQU "1" goto:SingleInfoFin
 echo.
-support\sfk.exe echo [%greentext%]Finished Analyzing WADs from folder:
-support\sfk.exe echo [%bluetext%]"%wadpath%"
+support\sfk echo [%greentext%]Finished Analyzing WADs from folder:
+support\sfk echo [%bluetext%]"%wadpath%"
 echo.
 
-support\sfk.exe echo [%cyantext%]To copy this information press Ctrl+A then Ctrl+C
+support\sfk echo [%cyantext%]To copy this information press Ctrl+A then Ctrl+C
+If /i "%LogInfo%" EQU "Y" echo WAD.nfo logs have already been saved alongside WADs
+If /i "%LogInfo%" NEQ "Y" echo Or enable Inspector Wadget logs and repeat this analysis to save WAD.nfo logs
 echo (To exit you can close this window or press enter)
 set /p promptO=
 exit
+
+:SingleInfoFin
+set /p CurrentWAD=<temp\WADfullInfo.txt
+echo.
+support\sfk echo [%greentext%]Finished
+echo.
+support\sfk echo -spat [%cyantext%]Enter \x22S\x22 to save this info to "%CurrentWAD%.nfo" 
+echo (To exit you can close this window or press enter)
+set /p promptO=
+if /i "%promptO%" EQU "S" copy /y "temp\WADfullInfo.txt" "%CurrentWAD%.nfo">nul
+exit
+
 :skip
 
 
@@ -5991,15 +6290,15 @@ echo.
 ::echo wadpath: "%wadpath%"
 ::echo wadpathback: "%wadpathback%"
 
-support\sfk -spat echo [%bluetext%]Start the Homebrew Channel before trying to send WADs to your Wii.
+support\sfk -spat echo [%bluetext%]Start the Homebrew Channel before trying to send WADs to your Wii\vWii.
 echo.
 echo If you have issues make sure you have the HBC open but that you are not inside its Home Menu,
 echo Double check the Wii IP address and make sure both this device and the Wii are on the same network.
 echo.
 support\sfk -spat echo \x20 \x20 [%yellowtext%]Installing the wrong WAD can cause brick, choose wisely and make sure you have Priiloader and
-support\sfk -spat echo \x20 \x20 [%yellowtext%]a nand backup. Use the ModMii Wizard or SysCheck Updater Wizard for brick protection!
+support\sfk -spat echo \x20 \x20 [%yellowtext%]a NAND backup. Use the ModMii Wizard or SysCheck Updater Wizard for brick protection!
 echo.
-support\sfk.exe -spat echo [%bluetext%]Sending WADs to Homebrew Channel using IP address: %WiiIP%
+support\sfk -spat echo [%bluetext%]Sending WADs to Homebrew Channel using IP address: %WiiIP%
 
 :WadBulkInfo
 set wads2count=0
@@ -6016,13 +6315,10 @@ If /i "%SendWADs%" EQU "I" (set NextStep=WadBulkInfoPickUp) else (set NextStep=s
 >nul findstr "^" "temp\temp.txt" || goto:%NextStep%
 
 ::set variable equal to top line
-set /p CurrentWAD= <temp\temp.txt
+set /p CurrentWAD=<temp\temp.txt
 
 ::Remove top line from list
-more +1 "temp\temp.txt" > "temp\temp2.txt"
-::"more" limits lines to about 65535 bytes/characters and the file to about 65535 lines. Also TABs become expanded to spaces
-move /y temp\temp2.txt temp\temp.txt>nul
-
+support\sfk filter -quiet "temp\temp.txt" -skipfirst=1 -write -yes
 
 set /a wads2count=%wads2count%+1
 echo.
@@ -6045,7 +6341,7 @@ set "WadInput=%CurrentWAD%"
 If /i "%SendWADs%" EQU "I" (set AutoDetectDF=Y) & (set AutoDetectNL=Y)
 call "Support\subscripts\CollectWadInfo.bat"
 
-If /i "%wadtype%" EQU "Invalid" goto:%EOF%
+If /i "%wadtype%" EQU "Invalid" goto:AutoDetectNLpickup2
 
 ::Detect NandLoader if %AutoDetectNL% setting is enabled, WADcontents is not GTR than 3 (so channels like Region Select & bomberman aren't attempted), and wadtype is channel or hidden
 if "%AutoDetectNL%"=="" goto:AutoDetectNLpickup2
@@ -6063,17 +6359,33 @@ goto:NLcount
 
 ::set "WADinfo=%CurrentWAD%"
 ::if exist "%WADcopy%" set "WADinfo=%WADcopy%"
-call "Support\subscripts\DisplayWadInfo.bat"
+echo "%CurrentWAD%">temp\WADfullInfo.txt
+echo ModMii v%currentversion% Inspector Wadget Info>>temp\WADfullInfo.txt
+support\sfk filter -spat temp\WADfullInfo.txt -rep _\x22__ -write -yes>nul
+echo.>>temp\WADfullInfo.txt
 
+If /i "%HashInfo%" NEQ "Y" goto:skip
+support\sfk md5 "%CurrentWAD%">"temp\WAD.hash"
+set /p WADmd5=<"temp\WAD.hash"
+certutil -hashfile "%CurrentWAD%" SHA1>"temp\WAD.hash"
+support\sfk filter -quiet "temp\WAD.hash" -!":" -write -yes
+set /p WADsha1=<"temp\WAD.hash"
+:skip
+
+call "Support\subscripts\DisplayWadInfo.bat">>temp\WADfullInfo.txt
+call "Support\subscripts\DisplayWadInfo.bat"
 
 If /i "%SendWADs%" NEQ "I" goto:skip2
 
-::Extra WiiPy Info
+::Extra rustwii Info
 If /i "%WiiPyinfo%" NEQ "Y" goto:skip
 echo.
-support\sfk echo [%cyantext%]WiiPy Info:
+echo.>>temp\WADfullInfo.txt
+echo rustwii Info:>>temp\WADfullInfo.txt
+support\sfk echo [%cyantext%]rustwii Info:
 type temp\WADinfo.txt
-::%WiiPy% info "%CurrentWAD%"
+copy /y "temp\WADfullInfo.txt"+"temp\WADinfo.txt" "temp\WADfullInfo.txt">nul
+::support\rustwii.exe info "%CurrentWAD%"
 :skip
 
 
@@ -6083,16 +6395,30 @@ if "%WadNL%"=="" goto:skip2
 If /i "%WadNL%" EQU "Unable to detect" goto:skip2
 
 echo.
-If /i "%NANDloadLoc%" EQU "%MainBinLoc%" support\sfk echo [%cyantext%]NandLoader and Main Dol ODB Info:
-If /i "%NANDloadLoc%" NEQ "%MainBinLoc%" support\sfk echo [%cyantext%]NandLoader ODB Info:
-temp\OpenDolBoot.exe -i "temp\__channel\%NANDloadLoc%"
+echo.>>temp\WADfullInfo.txt
+
+If /i "%NANDloadLoc%" EQU "%MainBinLoc%" (support\sfk echo [%cyantext%]NandLoader and Main DOL ODB Info:) & (echo NandLoader and Main DOL ODB Info:>>temp\WADfullInfo.txt)
+If /i "%NANDloadLoc%" NEQ "%MainBinLoc%" (support\sfk echo [%cyantext%]NandLoader ODB Info:) & (echo NandLoader ODB Info:>>temp\WADfullInfo.txt)
+
+temp\OpenDolBoot.exe -i "temp\__channel\%NANDloadLoc%">temp\ODBInfo.txt
+
+type temp\ODBInfo.txt
+copy /y "temp\WADfullInfo.txt"+"temp\ODBInfo.txt" "temp\WADfullInfo.txt">nul
+
 If /i "%NANDloadLoc%" EQU "%MainBinLoc%" goto:skip2
 
 echo.
-support\sfk echo [%cyantext%]Main Dol ODB Info:
-temp\OpenDolBoot.exe -i "temp\__channel\%MainBinLoc%"
+echo.>>temp\WADfullInfo.txt
+support\sfk echo [%cyantext%]Main DOL ODB Info:
+echo Main DOL ODB Info:>>temp\WADfullInfo.txt
+temp\OpenDolBoot.exe -i "temp\__channel\%MainBinLoc%">temp\ODBInfo.txt
+
+type temp\ODBInfo.txt
+copy /y "temp\WADfullInfo.txt"+"temp\ODBInfo.txt" "temp\WADfullInfo.txt">nul
 
 :skip2
+
+If /i "%SendWADs%" EQU "I" if /i "%wad2count%" NEQ "1" if /i "%LogInfo%" EQU "Y" copy /y "temp\WADfullInfo.txt" "%CurrentWAD%.nfo">nul
 
 If /i "%SendWADs%" EQU "I" goto:%EOF%
 
@@ -6103,7 +6429,7 @@ echo.
 if %wads2count% GEQ 2 (echo Wait until you are back in the homebrew channel before sending the next WAD) & (echo.)
 :confirmsend2
 set confirmsend="
-set /p confirmsend=     Send WAD to Wii now? (Y/N): 
+set /p confirmsend=Send WAD to Wii now? (Y/N):
 set "confirmsend=%confirmsend:"=%"
 if /i "%confirmsend%" EQU "N" goto:%EOF%
 if /i "%confirmsend%" EQU "Y" goto:skip
@@ -6128,11 +6454,11 @@ goto:%EOF%
 :skipwads2count
 ::setlocal DISABLEDELAYEDEXPANSION
 
-if /i "%AudioOption%" EQU "on" start support\nircmd.exe mediaplay 3000 "%Success.mp3%"
+if /i "%AudioOption%" EQU "on" start %Audio% "%Success.mp3%"
 
 echo.
-support\sfk.exe echo [%greentext%]Finished Sending WADs from folder:
-support\sfk.exe echo [%bluetext%]"%wadpath%"
+support\sfk echo [%greentext%]Finished Sending WADs from folder:
+support\sfk echo [%bluetext%]"%wadpath%"
 echo.
 echo Press any key to exit
 pause>nul
@@ -6159,12 +6485,10 @@ set CurrentWAD=
 ::check if file is empty, if empty it means list completed and goto:continue
 >nul findstr "^" "temp\temp.txt" || goto:skipwads2count
 ::set variable equal to top line
-set /p CurrentWAD= <temp\temp.txt
+set /p CurrentWAD=<temp\temp.txt
 
 ::Remove top line from list
-more +1 "temp\temp.txt" > "temp\temp2.txt"
-::"more" limits lines to about 65535 bytes/characters and the file to about 65535 lines. Also TABs become expanded to spaces
-move /y temp\temp2.txt temp\temp.txt>nul
+support\sfk filter -quiet "temp\temp.txt" -skipfirst=1 -write -yes
 
 
 set /a wads2count=%wads2count%+1
@@ -6172,14 +6496,14 @@ echo.
 echo Unpacking %wads2count% of %wad2count%: "%CurrentWAD%"
 ::if not exist "%CurrentWAD:~0,-4%" mkdir "%CurrentWAD:~0,-4%"
 set errorlevel=
-%WiiPy% wad unpack --skip-hash "%CurrentWAD%" "%CurrentWAD:~0,-4%">nul
+support\rustwii.exe wad unpack --skip-hash "%CurrentWAD%" "%CurrentWAD:~0,-4%">nul
 if /i "%errorlevel%" NEQ "0" goto:UnpackFail2
 
 ::success
 if exist "%CurrentWAD:~0,-4%\*.tmd" (echo WAD Unpacked) & (goto:%EOF%)
 ::fail
 :UnpackFail2
-support\sfk.exe echo [%redtext%]Error Unpacking "%CurrentWAD%"
+support\sfk echo [%redtext%]Error Unpacking "%CurrentWAD%"
 echo %DATE%-%TIME:~0,-6% - Error Unpacking "%CurrentWAD%">>"%wadpath%\WadUnpackerError.log"
 set /a wads2error=%wads2error%+1
 
@@ -6191,44 +6515,46 @@ goto:%EOF%
 
 
 if /i "%AudioOption%" NEQ "on" goto:nosound
-if /i "%wads2error%" EQU "0" (start support\nircmd.exe mediaplay 3000 "%Success.mp3%") else (start support\nircmd.exe mediaplay 3000 "%Fail.mp3%")
+if /i "%wads2error%" EQU "0" (start %Audio% "%Success.mp3%") else (start %Audio% "%Fail.mp3%")
 :nosound
 
 echo.
 echo Finished processing WADs saved here:
-support\sfk.exe echo [%bluetext%]"%wadpath%"
+support\sfk echo [%bluetext%]"%wadpath%"
 echo.
 if /i "%wads2error%" NEQ "0" goto:fail
-support\sfk.exe echo [%greentext%]%wad2count% WADs unpacked successfully!
+support\sfk echo [%greentext%]%wad2count% WADs unpacked successfully!
 echo.
-support\sfk.exe echo [%bluetext%]To Open output folder and exit enter O
+support\sfk echo [%bluetext%]To Open output folder and exit enter O
 echo.
-support\sfk.exe echo [%cyantext%]To copy this information press Ctrl+A then Ctrl+C
+support\sfk echo [%cyantext%]To copy this information press Ctrl+A then Ctrl+C
 echo (To exit you can close this window or press enter)
 
 
 echo.
 set promptO="
-set /p promptO=Enter Selection Here: 
+set /p promptO=Enter Selection Here:
 set "promptO=%promptO:"=%"
 If /i "%promptO%" NEQ "O" exit
-if exist "%wadpath%" explorer "%wadpath%"
+if not defined WINELOADER if exist "%wadpath%" start explorer "%wadpath%"
+if defined WINELOADER if exist "%wadpath%" start "" "%WINDIR%\system32\winebrowser.exe" -nohome "%wadpath%"
 exit
 
 :fail
-support\sfk.exe echo [%redtext%]%wads2error% of %wad2count% WADs failed to unpack, see above for more information.
+support\sfk echo [%redtext%]%wads2error% of %wad2count% WADs failed to unpack, see above for more information.
 echo %wads2error% error(s) logged to: "%wadpath%\WadUnpackerError.log"
 echo.
-support\sfk.exe echo [%bluetext%]To Open output folder and exit enter O
+support\sfk echo [%bluetext%]To Open output folder and exit enter O
 echo.
-support\sfk.exe echo [%cyantext%]To copy this information press Ctrl+A then Ctrl+C
+support\sfk echo [%cyantext%]To copy this information press Ctrl+A then Ctrl+C
 echo (To exit you can close this window or press enter)
 echo.
 set promptO="
-set /p promptO=Enter Selection Here: 
+set /p promptO=Enter Selection Here:
 set "promptO=%promptO:"=%"
 If /i "%promptO%" NEQ "O" exit
-if exist "%wadpath%" explorer "%wadpath%"
+if not defined WINELOADER if exist "%wadpath%" start explorer "%wadpath%"
+if defined WINELOADER if exist "%wadpath%" start "" "%WINDIR%\system32\winebrowser.exe" -nohome "%wadpath%"
 exit
 :notwadfolder
 ::---------------------------------------
@@ -6241,7 +6567,7 @@ goto:notmymfolder
 set "Folder=%wadfile%"
 set "FullPath=%wadpath%"
 set "FullPathback=%wadpathback%"
-support\sfk.exe echo [%bluetext%]Building %mym2csm% csms from myms saved here: "%FullPath%"
+support\sfk echo [%bluetext%]Building %mym2csm% csms from myms saved here: "%FullPath%"
 
 ::echo Folder: "%Folder%"
 ::echo FullPath: "%FullPath%"
@@ -6267,12 +6593,10 @@ set CurrentFile=
 ::check if file is empty, if empty it means list completed and goto:continue
 >nul findstr "^" "temp\temp.txt" || goto:skipcounter
 ::set variable equal to top line
-set /p CurrentFile= <temp\temp.txt
+set /p CurrentFile=<temp\temp.txt
 
 ::Remove top line from list
-more +1 "temp\temp.txt" > "temp\temp2.txt"
-::"more" limits lines to about 65535 bytes/characters and the file to about 65535 lines. Also TABs become expanded to spaces
-move /y temp\temp2.txt temp\temp.txt>nul
+support\sfk filter -quiet "temp\temp.txt" -skipfirst=1 -write -yes
 
 
 set /a counter=%counter%+1
@@ -6281,11 +6605,11 @@ echo set "filenameX=%%CurrentFile:%FullPath%\=%%">temp\temp.bat
 call temp\temp.bat
 ::echo filenameX: "%filenameX%"
 
-::if not exist "%FullPath%\csm" mkdir "%FullPath%\csm"
-::set "outputcsm=%FullPath%\csm\%filenameX:~0,-4%-%mym2csm%.csm"
+::if not exist "%FullPath%\CSM" mkdir "%FullPath%\CSM"
+::set "outputcsm=%FullPath%\CSM\%filenameX:~0,-4%-%mym2csm%.csm"
 set "outputcsm=%CurrentFile:~0,-4%-%mym2csm%.csm"
 echo.
-support\sfk.exe echo [%cyantext%]Theming %counter% of %TotalFiles%: "%filenameX:~0,-4%-%mym2csm%.csm"
+support\sfk echo [%cyantext%]Theming %counter% of %TotalFiles%: "%filenameX:~0,-4%-%mym2csm%.csm"
 
 ::echo cmdinput: "%cmdinput%"
 ::echo dlname: "%dlname%"
@@ -6296,18 +6620,16 @@ support\sfk.exe echo [%cyantext%]Theming %counter% of %TotalFiles%: "%filenameX:
 ::echo code1: %version%
 ::echo md5: %md5%
 
-cd /d temp\themewii
-themewii.exe "%CurrentFile%" "..\%wadname%" "%outputcsm%"
-cd ..\..
+
+support\rustwii.exe theme apply-mym "%CurrentFile%" "temp\%wadname%" "%outputcsm%"
+if /i "%errorlevel%" NEQ "0" if exist "%outputcsm%" del "%outputcsm%">nul
 echo.
-::%WiiPy% theme mym "%CurrentFile%" "temp\%wadname%" "%outputcsm%"
-::if /i "%errorlevel%" NEQ "0" if exist "%outputcsm%" del "%outputcsm%">nul
 
 
 ::success
-if exist "%outputcsm%" (support\sfk.exe echo [%greentext%]CSM Created) & (goto:%EOF%)
+if exist "%outputcsm%" (support\sfk echo [%greentext%]CSM Created) & (goto:%EOF%)
 ::fail
-support\sfk.exe echo [%redtext%]Error Creating CSM
+support\sfk echo [%redtext%]Error Creating CSM
 echo %DATE%-%TIME:~0,-6% - Error Creating CSM "%outputcsm%">>"%FullPath%\ModMii.log"
 set /a Files2error=%Files2error%+1
 
@@ -6318,50 +6640,52 @@ goto:%EOF%
 ::call support\subscripts\TMCL_Portable_Fix_Reversal.bat
 
 ::empty folder check, if not empty goto:%EOF%, if empty delete it
-::dir /A /B "%FullPath%\csm" | findstr /R ".">NUL
-::IF ERRORLEVEL 1 rd /s /q "%FullPath%\csm"> nul
+::dir /A /B "%FullPath%\CSM" | findstr /R ".">NUL
+::IF ERRORLEVEL 1 rd /s /q "%FullPath%\CSM"> nul
 
 
 if /i "%AudioOption%" NEQ "on" goto:nosound
-if /i "%Files2error%" EQU "0" (start support\nircmd.exe mediaplay 3000 "%Success.mp3%") else (start support\nircmd.exe mediaplay 3000 "%Fail.mp3%")
+if /i "%Files2error%" EQU "0" (start %Audio% "%Success.mp3%") else (start %Audio% "%Fail.mp3%")
 :nosound
 
 
 echo.
 echo Finished building csms from myms saved here:
-support\sfk.exe echo [%bluetext%]"%FullPath%"
+support\sfk echo [%bluetext%]"%FullPath%"
 echo.
 if /i "%Files2error%" NEQ "0" goto:fail
-support\sfk.exe echo [%greentext%]%TotalFiles% CSMs were created successfully!
+support\sfk echo [%greentext%]%TotalFiles% CSMs were created successfully!
 echo.
-support\sfk.exe echo [%bluetext%]To Open output folder and exit enter O
+support\sfk echo [%bluetext%]To Open output folder and exit enter O
 echo.
-support\sfk.exe echo [%cyantext%]To copy this information press Ctrl+A then Ctrl+C
+support\sfk echo [%cyantext%]To copy this information press Ctrl+A then Ctrl+C
 echo (To exit you can close this window or press enter)
 echo.
 set promptO="
-set /p promptO=Enter Selection Here: 
+set /p promptO=Enter Selection Here:
 set "promptO=%promptO:"=%"
 If /i "%promptO%" NEQ "O" exit
-if exist "%FullPath%" explorer "%FullPath%"
+if not defined WINELOADER if exist "%FullPath%" start explorer "%FullPath%"
+if defined WINELOADER if exist "%FullPath%" start "" "%WINDIR%\system32\winebrowser.exe" -nohome "%FullPath%"
 exit
 
 :fail
-support\sfk.exe echo [%redtext%]Failed to construct %Files2error% of %TotalFiles% CSMs, see above for more information.
+support\sfk echo [%redtext%]Failed to construct %Files2error% of %TotalFiles% CSMs, see above for more information.
 echo %Files2error% error(s) logged to: "%FullPath%\ModMii.log"
 echo.
-support\sfk.exe echo [%bluetext%]To Open output folder and exit enter O
+support\sfk echo [%bluetext%]To Open output folder and exit enter O
 echo.
-support\sfk.exe echo [%cyantext%]To copy this information press Ctrl+A then Ctrl+C
+support\sfk echo [%cyantext%]To copy this information press Ctrl+A then Ctrl+C
 echo (To exit you can close this window or press enter)
 echo.
 
 echo.
 set promptO="
-set /p promptO=Enter Selection Here: 
+set /p promptO=Enter Selection Here:
 set "promptO=%promptO:"=%"
 If /i "%promptO%" NEQ "O" exit
-if exist "%FullPath%" explorer "%FullPath%"
+if not defined WINELOADER if exist "%FullPath%" start explorer "%FullPath%"
+if defined WINELOADER if exist "%FullPath%" start "" "%WINDIR%\system32\winebrowser.exe" -nohome "%FullPath%"
 exit
 :notmymfolder
 ::---------------------------------------
@@ -6374,7 +6698,7 @@ set "Folder=%wadfile%"
 set "FullPath=%wadpath%"
 set "FullPathback=%wadpathback%"
 echo.
-support\sfk.exe echo [%bluetext%]Updating csms saved here: "%FullPath%"
+support\sfk echo [%bluetext%]Updating csms saved here: "%FullPath%"
 
 ::echo Folder: "%Folder%"
 ::echo FullPath: "%FullPath%"
@@ -6404,13 +6728,10 @@ set CurrentFile=
 ::check if file is empty, if empty it means list completed and goto:continue
 >nul findstr "^" "temp\temp.txt" || goto:skipcounter
 ::set variable equal to top line
-set /p CurrentFile= <temp\temp.txt
+set /p CurrentFile=<temp\temp.txt
 
 ::Remove top line from list
-more +1 "temp\temp.txt" > "temp\temp2.txt"
-::"more" limits lines to about 65535 bytes/characters and the file to about 65535 lines. Also TABs become expanded to spaces
-move /y temp\temp2.txt temp\temp.txt>nul
-
+support\sfk filter -quiet "temp\temp.txt" -skipfirst=1 -write -yes
 
 set /a counter=%counter%+1
 
@@ -6421,23 +6742,20 @@ call temp\temp.bat
 set "outputcsm=%FullPath%\%filenameX%"
 
 echo.
-support\sfk.exe echo [%cyantext%]Theming %counter% of %TotalFiles%: "%filenameX%"
+support\sfk echo [%cyantext%]Theming %counter% of %TotalFiles%: "%filenameX%"
 
 move /y "%outputcsm%" "%FullPath%\%filenameX:~0,-4%_original.csm">nul
 
-cd /d temp\themewii
-themewii.exe "%multimym%" "%FullPath%\%filenameX:~0,-4%_original.csm" "%outputcsm%"
-cd ..\..
-echo.
 
-::%WiiPy% theme mym "%multimym%" "%FullPath%\%filenameX:~0,-4%_original.csm" "%outputcsm%"
-::if /i "%errorlevel%" NEQ "0" if exist "%outputcsm%" del "%outputcsm%">nul
+support\rustwii.exe theme apply-mym "%multimym%" "%FullPath%\%filenameX:~0,-4%_original.csm" "%outputcsm%"
+if /i "%errorlevel%" NEQ "0" if exist "%outputcsm%" del "%outputcsm%">nul
+echo.
 
 
 ::success
-if exist "%outputcsm%" (support\sfk.exe echo [%greentext%]CSM Created) & (goto:%EOF%)
+if exist "%outputcsm%" (support\sfk echo [%greentext%]CSM Created) & (goto:%EOF%)
 ::fail
-support\sfk.exe echo [%redtext%]Error Creating CSM
+support\sfk echo [%redtext%]Error Creating CSM
 echo %DATE%-%TIME:~0,-6% - Error Creating CSM "%outputcsm%">>"%FullPath%\ModMii.log"
 set /a Files2error=%Files2error%+1
 
@@ -6448,50 +6766,53 @@ goto:%EOF%
 ::call support\subscripts\TMCL_Portable_Fix_Reversal.bat
 
 ::empty folder check, if not empty goto:EOF, if empty delete it
-::dir /A /B "%FullPath%\csm" | findstr /R ".">NUL
-::IF ERRORLEVEL 1 rd /s /q "%FullPath%\csm"> nul
+::dir /A /B "%FullPath%\CSM" | findstr /R ".">NUL
+::IF ERRORLEVEL 1 rd /s /q "%FullPath%\CSM"> nul
 
 if /i "%AudioOption%" NEQ "on" goto:nosound
-if /i "%Files2error%" EQU "0" (start support\nircmd.exe mediaplay 3000 "%Success.mp3%") else (start support\nircmd.exe mediaplay 3000 "%Fail.mp3%")
+if /i "%Files2error%" EQU "0" (start %Audio% "%Success.mp3%") else (start %Audio% "%Fail.mp3%")
 :nosound
 
 echo.
 echo Finished building csms from myms saved here:
-support\sfk.exe echo [%bluetext%]"%FullPath%"
+support\sfk echo [%bluetext%]"%FullPath%"
 echo.
 if /i "%Files2error%" NEQ "0" goto:fail
-support\sfk.exe echo [%greentext%]%TotalFiles% CSMs were updated successfully!
+support\sfk echo [%greentext%]%TotalFiles% CSMs were updated successfully!
 echo.
-support\sfk.exe echo [%bluetext%]To Open output folder and exit enter O
+support\sfk echo [%bluetext%]To Open output folder and exit enter O
 echo.
-support\sfk.exe echo [%cyantext%]To copy this information press Ctrl+A then Ctrl+C
+support\sfk echo [%cyantext%]To copy this information press Ctrl+A then Ctrl+C
 echo (To exit you can close this window or press enter)
 
 
 echo.
 set promptO="
-set /p promptO=Enter Selection Here: 
+set /p promptO=Enter Selection Here:
 set "promptO=%promptO:"=%"
 If /i "%promptO%" NEQ "O" exit
-if exist "%FullPath%" explorer "%FullPath%"
+if not defined WINELOADER if exist "%FullPath%" start explorer "%FullPath%"
+if defined WINELOADER if exist "%FullPath%" start "" "%WINDIR%\system32\winebrowser.exe" -nohome "%FullPath%"
 exit
 
 
 :fail
-support\sfk.exe echo [%redtext%]Failed to updated %Files2error% of %TotalFiles% CSMs, see above for more information.
+support\sfk echo [%redtext%]Failed to updated %Files2error% of %TotalFiles% CSMs, see above for more information.
 echo %Files2error% error(s) logged to: "%FullPath%\ModMii.log"
 echo.
-support\sfk.exe echo [%bluetext%]To Open output folder and exit enter O
+support\sfk echo [%bluetext%]To Open output folder and exit enter O
 echo.
-support\sfk.exe echo [%cyantext%]To copy this information press Ctrl+A then Ctrl+C
+support\sfk echo [%cyantext%]To copy this information press Ctrl+A then Ctrl+C
 echo (To exit you can close this window or press enter)
 echo.
 set promptO="
-set /p promptO=Enter Selection Here: 
+set /p promptO=Enter Selection Here:
 set "promptO=%promptO:"=%"
 If /i "%promptO%" NEQ "O" exit
 
-if exist "%FullPath%" explorer "%FullPath%"
+if not defined WINELOADER if exist "%FullPath%" start explorer "%FullPath%"
+if defined WINELOADER if exist "%FullPath%" start "" "%WINDIR%\system32\winebrowser.exe" -nohome "%FullPath%"
+
 exit
 :notcsmfolder
 
@@ -6500,7 +6821,7 @@ exit
 goto:notgameimage
 :gameimage
 
-if exist "%cmdinput%\" goto:imagefolder
+for /f %%A in ('powershell -NoProfile -Command "if (Test-Path -LiteralPath '%cmdinput%' -PathType Container) {'folder'} else {'notfolder'}"') do if "%%A"=="folder" goto:imagefolder
 echo "%cmdinput%">temp\GameImages.txt
 support\sfk -spat filter temp\GameImages.txt -rep _\x22__ -write -yes>nul
 goto:gameimage1
@@ -6519,7 +6840,15 @@ for /f %%a in (temp\GameImages.txt) do set /a Imagetotal+=1
 
 
 ::list files (numbered)
-FINDSTR /N . temp\GameImages.txt>temp\GameImages2.txt
+::FINDSTR /N . temp\GameImages.txt>temp\GameImages2.txt
+
+::FINDSTR /N doesn't work in wine
+set /a n=0
+(for /f "usebackq delims=" %%A in ("temp\GameImages.txt") do (
+    set /a n+=1
+    call echo %%n%%:%%A
+)) > temp\GameImages2.txt
+
 type temp\GameImages2.txt
 
 
@@ -6529,6 +6858,7 @@ cls
 set imageAction="
 
 title ModMii Game Image tools
+if defined WINELOADER support\nircmd.exe win setsize ititle "ModMii Game Image tools" 0 0 1000 520
 support\sfk echo [%redtext%]ModMii v%currentversion% Game Image tools
 echo.
 
@@ -6553,7 +6883,7 @@ support\sfk echo -spat [%cyantext%] \x20 E = Extract game contents
 echo        * Extracted format required for OLDER versions of SNEEK
 echo.
 
-set /p imageAction=Enter Selection Here: 
+set /p imageAction=Enter Selection Here:
 set "imageAction=%imageAction:"=%"
 
 if /i "%imageAction%" NEQ "E" goto:skip
@@ -6579,11 +6909,11 @@ if /i "%imageAction%" NEQ "R" goto:skip
 :CopyOverwrite
 echo.
 support\sfk echo [%cyantext%]Would you like changes to be made to a COPY of the file? (Y/N)
-echo  * To edit the original file enter "N"; this requires less free space and patches Gamecube games faster 
+echo  * To edit the original file enter "N"; this requires less free space and patches GameCube games faster
 echo.
 :CopyQ
 set CopyQ="
-set /p CopyQ=Enter Selection Here: 
+set /p CopyQ=Enter Selection Here:
 set "CopyQ=%CopyQ:"=%"
 if /i "%CopyQ%" EQU "Y" goto:deflicker
 if /i "%CopyQ%" EQU "N" goto:deflicker
@@ -6658,13 +6988,10 @@ set CurrentImage=
 ::check if file is empty, if empty it means list completed and goto:continue
 >nul findstr "^" "temp\GameImages.txt" || goto:skipimage2count2
 ::set variable equal to top line
-set /p CurrentImage= <temp\GameImages.txt
+set /p CurrentImage=<temp\GameImages.txt
 
 ::Remove top line from list
-more +1 "temp\GameImages.txt" > "temp\temp2.txt"
-::"more" limits lines to about 65535 bytes/characters and the file to about 65535 lines. Also TABs become expanded to spaces
-move /y temp\temp2.txt temp\GameImages.txt>nul
-
+support\sfk filter -quiet "temp\GameImages.txt" -skipfirst=1 -write -yes
 
 set /a image2count=%image2count%+1
 
@@ -6689,10 +7016,10 @@ if not exist temp\temp.txt goto:NotGame
 
 ::get type
 set gametype=
-findStr /I /E /C:"Gamecube" temp\temp.txt >nul
+findStr /I /R /C:"GameCube$" temp\temp.txt >nul
 IF not ERRORLEVEL 1 set gametype=GC
 
-findStr /I /E /C:"Wii" temp\temp.txt >nul
+findStr /I /R /C:"Wii$" temp\temp.txt >nul
 IF not ERRORLEVEL 1 set gametype=Wii
 
 ::echo gametype:%gametype%:
@@ -6762,7 +7089,7 @@ set freespaceMB=99999999999999
 if exist temp\freespaceMB.txt del temp\freespaceMB.txt>nul
 support\sfk space "%BackupDrive%">temp\freespaceMB.txt
 support\sfk filter "temp\freespaceMB.txt" -rep _"*freemb="__ -write -yes>nul
-set /p freespaceMB= <temp\freespaceMB.txt
+set /p freespaceMB=<temp\freespaceMB.txt
 if exist temp\freespaceMB.txt del temp\freespaceMB.txt>nul
 ::echo freespaceMB needed on "%BackupDrive%" is %freespaceMB% MB
 if %MegaBytesRequired% GEQ %freespaceMB% goto:NoSpace
@@ -6867,7 +7194,7 @@ goto:PatchError
 
 :nextversion
 ::DISABLED: Version 4 (for games compiled with gxD.a); e.g. "Sega Soccer Slam"; only 1 example?
-::disabled as string gets replaced 3 times and almost no games use it. Can maybe be done with enough research, would need to convert ciso to iso and extract start.dol using gcr.exe (www.romhacking.net/utilities/619) then patch following the process from below link, repack, and analyze changes to ciso\iso to determine how to automate without unpacking
+::disabled as string gets replaced 3 times and almost no games use it. Can maybe be done with enough research, would need to convert CISO to ISO and extract start.dol using gcr.exe (www.romhacking.net/utilities/619) then patch following the process from below link, repack, and analyze changes to CISO\ISO to determine how to automate without unpacking
 ::https://gbatemp.net/threads/possible-to-disable-the-wiis-de-flicker-filter.477163/page-28#post-9623347
 goto:NoPatch
 
@@ -6951,7 +7278,7 @@ if /i "%BackupDrive%" NEQ "%cd:~0,2%" goto:NoCopy
 
 support\sfk calc %MegaBytesRequired%*2>temp\MBrequired.txt
 support\sfk filter temp\MBrequired.txt -rep _".*"__ -write -yes>nul
-set /p MegaBytesRequired= <temp\MBrequired.txt
+set /p MegaBytesRequired=<temp\MBrequired.txt
 if exist temp\MBrequired.txt del temp\MBrequired.txt>nul
 :NoCopy
 
@@ -6960,7 +7287,7 @@ set freespaceMB=99999999999999
 if exist temp\freespaceMB.txt del temp\freespaceMB.txt>nul
 support\sfk space "%cd:~0,2%">temp\freespaceMB.txt
 support\sfk filter "temp\freespaceMB.txt" -rep _"*freemb="__ -write -yes>nul
-set /p freespaceMB= <temp\freespaceMB.txt
+set /p freespaceMB=<temp\freespaceMB.txt
 if exist temp\freespaceMB.txt del temp\freespaceMB.txt>nul
 ::echo freespaceMB needed on "%cd:~0,2%" is %freespaceMB% MB
 if %MegaBytesRequired% GEQ %freespaceMB% goto:NoSpace
@@ -6972,7 +7299,7 @@ set freespaceMB=99999999999999
 if exist temp\freespaceMB.txt del temp\freespaceMB.txt>nul
 support\sfk space "%BackupDrive%">temp\freespaceMB.txt
 support\sfk filter "temp\freespaceMB.txt" -rep _"*freemb="__ -write -yes>nul
-set /p freespaceMB= <temp\freespaceMB.txt
+set /p freespaceMB=<temp\freespaceMB.txt
 if exist temp\freespaceMB.txt del temp\freespaceMB.txt>nul
 ::echo freespaceMB needed on "%BackupDrive%" is %freespaceMB% MB
 if %MegaBytesRequired% GEQ %freespaceMB% goto:NoSpace
@@ -7002,7 +7329,7 @@ goto:%EOF%
 if exist cygdrive rd /s /q cygdrive
 
 
-::get list of dols
+::get list of DOLs
 if exist temp\GameDols.txt del temp\GameDols.txt>nul
 ::check for file types, also in subdirectories
 2>nul dir /s /b /a-d "temp\witdump\*.dol">temp\GameDols.txt
@@ -7013,28 +7340,28 @@ set /a DolNum=%DolNum%+1
 if exist "temp\ImageDol.txt" del "temp\ImageDol.txt">nul
 support\sfk filter temp\GameDols.txt -line=%DolNum% -+"?">"temp\ImageDol.txt"
 
-::delete if file is empty, if empty it means we're out of dols
+::delete if file is empty, if empty it means we're out of DOLs
 >nul findstr "^" "temp\ImageDol.txt" || del "temp\ImageDol.txt"
 if exist "temp\ImageDol.txt" goto:continue
 
-::No (more) dols!
+::No (more) DOLs!
 
 if /i "%DolNum%" NEQ "1" goto:DoneDolPatching
 
 ::ERROR: NO DOLS FOUND! Erase dump\copy and skip image
 if exist "temp\witdump" rd /s /q "temp\witdump">nul
-support\sfk -spat echo [%yellowtext%]Error! No dols found to patch, skipping...
+support\sfk -spat echo [%yellowtext%]Error! No DOLs found to patch, skipping...
 set /a ImagesSkipped=%ImagesSkipped%+1
 goto:%EOF%
 
 
 :continue
 echo.
-::patch each dol
-set /p ImageDol= <"temp\ImageDol.txt"
-echo Patching dol %DolNum%: "%ImageDol%"
+::patch each DOL
+set /p ImageDol=<"temp\ImageDol.txt"
+echo Patching DOL %DolNum%: "%ImageDol%"
 
-::patch dol
+::patch DOL
 ::Disabling GXSetCopyFilter for Wii games
 ::Replace
 set str1=5439800000508BC00E99498000500CC00E906980009949800090E98000994980009109800041820040
@@ -7047,15 +7374,15 @@ set str2=5439800000508BC00E99498000500CC00E906980009949800090E980009949800091098
 if /i "%imageAction%" EQU "D" support\sfk hexfind "%ImageDol%" -binary /%str2%/ >nul
 if /i "%imageAction%" EQU "R" support\sfk hexfind "%ImageDol%" -binary /%str1%/ >nul
 ::ERRORLEVEL 1 means found, 0 means not found
-IF ERRORLEVEL 1 (echo dol patched already) & (set /a DolsAlreadyPatched=%DolsAlreadyPatched%+1) & (goto:NextDol)
+IF ERRORLEVEL 1 (echo DOL patched already) & (set /a DolsAlreadyPatched=%DolsAlreadyPatched%+1) & (goto:NextDol)
 
 ::-firsthit arg used so it will only replace the first hit, have it on good authority that there will never be more than 1 so this speeds things up a bit
 if /i "%imageAction%" EQU "D" support\sfk replace "%ImageDol%" -binary /%str1%/%str2%/ -firsthit -yes>"temp\patches.txt"
 if /i "%imageAction%" EQU "R" support\sfk replace "%ImageDol%" -binary /%str2%/%str1%/ -firsthit -yes>"temp\patches.txt"
 
 ::ERRORLEVEL 1 means replacement successful
-IF ERRORLEVEL 1 (echo dol patched successfully) & (set /a DolsPatched=%DolsPatched%+1) & (goto:NextDol)
-echo dol NOT patched, continuing...
+IF ERRORLEVEL 1 (echo DOL patched successfully) & (set /a DolsPatched=%DolsPatched%+1) & (goto:NextDol)
+echo DOL NOT patched, continuing...
 goto:NextDol
 
 ::::confirm 1 change made in 1 file by finding this output "[001/1/0] " :: NO POINT WHEN USING -firsthit
@@ -7068,14 +7395,14 @@ goto:NextDol
 
 
 :DoneDolPatching
-::processed 1 or more dols here
+::processed 1 or more DOLs here
 
 ::Correct\reduce DolNum count by 1
 set /a DolNum=%DolNum%-1
 
 echo.
-if /i "%DolsAlreadyPatched%" EQU "0" echo %DolNum% dol(s) found: %DolsPatched% patched
-if /i "%DolsAlreadyPatched%" NEQ "0" echo %DolNum% dol(s) found: %DolsPatched% patched and %DolsAlreadyPatched% already patched
+if /i "%DolsAlreadyPatched%" EQU "0" echo %DolNum% DOL(s) found: %DolsPatched% patched
+if /i "%DolsAlreadyPatched%" NEQ "0" echo %DolNum% DOL(s) found: %DolsPatched% patched and %DolsAlreadyPatched% already patched
 
 
 if /i "%DolsPatched%" NEQ "0" goto:continue
@@ -7104,11 +7431,11 @@ echo Reconstructing game file(s)...
 :::noForce
 
 ::ForceSplit is disabled WAY above
-::"--raw" wit.exe argument may be useful if any issues encountered (but wbfs files will much larger)
+::"--raw" wit.exe argument may be useful if any issues encountered (but WBFS files will much larger)
 if /i "%CurrentImageAdj:~-4%" EQU ".iso" %wit% copy "temp\witdump" "%CurrentImageAdj%" --iso%ForceSplit% --progress --overwrite
 if /i "%CurrentImageAdj:~-5%" EQU ".ciso" %wit% copy "temp\witdump" "%CurrentImageAdj%" --ciso%ForceSplit% --progress --overwrite
 ::always split WBFS files
-if /i "%CurrentImageAdj:~-3%" NEQ "iso" %wit% copy "temp\witdump" "%CurrentImageAdj%" --wbfs --split --progress --overwrite
+if /i "%CurrentImageAdj:~-3%" NEQ "ISO" %wit% copy "temp\witdump" "%CurrentImageAdj%" --WBFS --split --progress --overwrite
 
 
 ::Errorlevel 0 means success
@@ -7121,9 +7448,9 @@ set /a TotalDolsPatched=%DolsPatched%+%DolsAlreadyPatched%
 
 if /i "%DolNum%" EQU "%TotalDolsPatched%" goto:PatchSuccess
 
-::Patches made to some but not all dols
+::Patches made to some but not all DOLs
 ::if exist "temp\witdump" rd /s /q "temp\witdump">nul
-support\sfk echo [%megantatext%]Partially Patched; %TotalDolsPatched% of %DolNum% dols patched
+support\sfk echo [%megantatext%]Partially Patched; %TotalDolsPatched% of %DolNum% DOLs patched
 set /a PartiallyPatched=%PartiallyPatched%+1
 goto:%EOF%
 
@@ -7201,16 +7528,16 @@ set /a ImagesSkipped=%ImagesSkipped%+1
 goto:%EOF%
 
 :PatchedAlreadyWii
-::ALL dols patched already
+::ALL DOLs patched already
 if exist "temp\witdump" rd /s /q "temp\witdump">nul
 support\sfk echo [%greentext%]Already Patched!
 set /a PatchedAlready=%PatchedAlready%+1
 goto:%EOF%
 
 :PartiallyPatchedAlreadyWii
-::SOME dols patched already
+::SOME DOLs patched already
 if exist "temp\witdump" rd /s /q "temp\witdump">nul
-support\sfk echo [%yellowtext%]No changes made, %DolsAlreadyPatched% of %DolNum% dols already patched, skipping...
+support\sfk echo [%yellowtext%]No changes made, %DolsAlreadyPatched% of %DolNum% DOLs already patched, skipping...
 set /a ImagesSkipped=%ImagesSkipped%+1
 goto:%EOF%
 
@@ -7236,17 +7563,17 @@ echo.
 support\sfk echo -spat [%redtext%]Finished Processing %image2count% Game Image\x28s\x29
 
 if /i "%AudioOption%" NEQ "on" goto:nosound
-if /i "%ImagesBroken%" EQU "0" (start support\nircmd.exe mediaplay 3000 "%Success.mp3%") else (start support\nircmd.exe mediaplay 3000 "%Fail.mp3%")
+if /i "%ImagesBroken%" EQU "0" (start %Audio% "%Success.mp3%") else (start %Audio% "%Fail.mp3%")
 :nosound
 
-If /i "%ImagesPatched%" NEQ "0" support\sfk.exe echo -spat [%greentext%]%ImagesPatched% Game\x28s\x29 patched successfully
-If /i "%PatchedAlready%" NEQ "0" support\sfk.exe echo -spat [%greentext%]%PatchedAlready% Game\x28s\x29 patched already
-If /i "%PartiallyPatched%" NEQ "0" support\sfk.exe echo -spat [%magentatext%]%PartiallyPatched% Game\x28s\x29 partially patched
-If /i "%ImagesSkipped%" NEQ "0" support\sfk.exe echo -spat [%yellowtext%]%ImagesSkipped% Game\x28s\x29 skipped
-If /i "%ImagesBroken%" NEQ "0" support\sfk.exe echo -spat [%redtext%]%ImagesBroken% Game\x28s\x29 may have been corrupted
+If /i "%ImagesPatched%" NEQ "0" support\sfk echo -spat [%greentext%]%ImagesPatched% Game\x28s\x29 patched successfully
+If /i "%PatchedAlready%" NEQ "0" support\sfk echo -spat [%greentext%]%PatchedAlready% Game\x28s\x29 patched already
+If /i "%PartiallyPatched%" NEQ "0" support\sfk echo -spat [%magentatext%]%PartiallyPatched% Game\x28s\x29 partially patched
+If /i "%ImagesSkipped%" NEQ "0" support\sfk echo -spat [%yellowtext%]%ImagesSkipped% Game\x28s\x29 skipped
+If /i "%ImagesBroken%" NEQ "0" support\sfk echo -spat [%redtext%]%ImagesBroken% Game\x28s\x29 may have been corrupted
 echo See above for details.
 echo.
-support\sfk.exe echo [%cyantext%]To copy this information press Ctrl+A then Ctrl+C
+support\sfk echo [%cyantext%]To copy this information press Ctrl+A then Ctrl+C
 echo (To exit you can close this window or press enter)
 set /p promptO=
 exit
@@ -7259,7 +7586,7 @@ exit
 ::-----------HashMyFiles-----------------
 :HashMyFiles
 
-if not exist "%cmdinput%\" goto:skip
+for /f %%A in ('powershell -NoProfile -Command "if (Test-Path -LiteralPath '%cmdinput%' -PathType Container) {'folder'} else {'notfolder'}"') do if "%%A"=="notfolder" goto:skip
 
 ::empty folder check, if not empty goto something, if empty do nothing
 dir /A /B "%cmdinput%" | findstr /R ".">NUL && goto:HashMyFiles2
@@ -7274,7 +7601,7 @@ if not exist "%cmdinput%" goto:donthash
 set start=
 if exist "%temp%\hexdump.txt" del "%temp%\hexdump.txt">nul
 support\sfk hexdump -pure -nofile -offlen 0x00 0x04 "%cmdinput%">"%temp%\hexdump.txt"
-set /p start= <"%temp%\hexdump.txt"
+set /p start=<"%temp%\hexdump.txt"
 ::4C5A3737 is LZ77 in hex
 ::echo if "%start%" is 4C5A3737 it is already compressed
 
@@ -7292,7 +7619,7 @@ echo.
 echo I don't have a dedicated function for this, do you want to perform one of the following:
 echo.
 
-if exist "%cmdinput%\" goto:skip
+for /f %%A in ('powershell -NoProfile -Command "if (Test-Path -LiteralPath '%cmdinput%' -PathType Container) {'folder'} else {'notfolder'}"') do if "%%A"=="folder" goto:skip
 If /i "%start%" NEQ "4C5A3737" echo  C = save a Compressed copy using LZ77Helper (file is currently decompressed)
 If /i "%start%" EQU "4C5A3737" echo  D = save a Decompressed copy using LZ77Helper (file is currently compressed)
 :skip
@@ -7307,12 +7634,12 @@ echo           Add HashMyFiles to your right-click by choosing the 'Enable Explo
 echo           To hash files in subfolders, copy ^& paste or drag and drop files into the HashMyFiles window.
 echo.
 set promptO="
-set /p promptO=Enter Selection Here: 
+set /p promptO=Enter Selection Here:
 set "promptO=%promptO:"=%"
 If /i "%promptO%" EQU "E" exit
 
 If /i "%promptO%" NEQ "H" goto:skiphash
-if exist "%homedrive%\Program Files (x86)" (set code2=hashmyfiles-x64) else (set code2=hashmyfiles)
+if exist "%systemdrive%\Program Files (x86)" (set code2=hashmyfiles-x64) else (set code2=hashmyfiles)
 
 if exist temp\%code2%\hashmyfiles.exe goto:skipDL
 echo.
@@ -7339,7 +7666,7 @@ exit
 If /i "%promptO%" EQU "C" goto:LaunchLZ77Helper
 If /i "%promptO%" NEQ "D" goto:badkey
 :LaunchLZ77Helper
-if exist "%cmdinput%\" goto:doit
+for /f %%A in ('powershell -NoProfile -Command "if (Test-Path -LiteralPath '%cmdinput%' -PathType Container) {'folder'} else {'notfolder'}"') do if "%%A"=="folder" goto:doit
 
 If /i "%start%" NEQ "4C5A3737" goto:skip
 If /i "%promptO%" EQU "C" goto:badkey
@@ -7397,7 +7724,7 @@ echo  Functions:
 echo.
 echo        W          Wizard
 echo        AW         Abstinence Wizard
-echo        U          USB-Loader Set-up
+echo        U          USB Loader Set-up
 echo        HS         HackMii Solutions
 echo        SU         SysCheck Updater
 echo        RC         Region Change
@@ -7479,12 +7806,12 @@ echo         "Blue" Blue Theme [cannot be used simultaneously with other themes]
 echo         "Orange" Orange Theme [cannot be used simultaneously with other themes]
 echo.
 echo         "USB" Set-up a USB-loader [choose no more than one of each A and B]
-echo          A - "CFG" Use Configurable USB-Loader
+echo          A - "CFG" Use Configurable USB Loader
 echo              "FLOW" Use WiiFlow
-echo              "GX" Use USB-Loader GX [default]
-echo              "CFG-FLOW-GX" Use Configurable USB-Loader, WiiFlow and USB-Loader GX
-echo          B - "USBConfig" Save USB-Loader Config files to USB [default]
-echo              "SDConfig" Save USB-Loader Config files to SD Card
+echo              "GX" Use USB Loader GX [default]
+echo              "CFG-FLOW-GX" Use Configurable USB Loader, WiiFlow and USB Loader GX
+echo          B - "USBConfig" Save USB Loader Config files to USB [default]
+echo              "SDConfig" Save USB Loader Config files to SD Card
 echo.
 echo Extras for Wii only:
 echo.
@@ -7501,37 +7828,6 @@ echo          "Min" Minimal Update - Choose one or more of the following updates
 echo               "HBC" Homebrew Channel and\or Bootmii
 echo               "REC" Recommended cIOSs (and cMIOS if enabled in options)
 echo               "Pri" Priiloader and hacks_hash.ini
-echo.
-echo         "str2hax" to use str2hax
-echo         "MAC:aabbccddeeff" to use Wilbrand 4.3 exploit
-echo         "LetterBomb" to use LetterBomb 4.3 exploit
-echo.
-echo         Force a disc based exploit for 4.3 and ^<2.2 Wii's
-echo               "SmashStack"  Smash Stack (U\E\J\K)
-echo               "IndianaPwns" IndianaPwns (U\E\J)
-echo               "Bathaxx"     Bathaxx (U\E\J)
-echo               "ROTJ"        Return of the Jodi (U\E\J)
-echo               "YuGiOwned"   Yu-Gi Owned (U\E\J)
-echo               "EriHakawai"  Eri Hakawai (U\E\J)
-echo               "Twilight"    Twilight Hack (^<2.2 U\E\J\K)
-echo         "AllExploits" All Exploits
-echo.
-echo         Notes:
-echo         Default for 4.3 Wii's is "AllExploits"
-echo         Default for ^<2.2 Wii's is "AllExploits"
-echo         Guides for 3.0-4.2 Wii's always use Bannerbomb as primary
-echo.
-echo Extras for vWii only (excluding WiiU+vWii):
-echo.
-echo         Force an exploit
-echo               "Browser"  Browser Exploit (U\E\J)
-echo               "SmashStack"  Smash Stack (U\E\J)
-echo               "IndianaPwns" IndianaPwns (U\E\J)
-echo               "Bathaxx"     Bathaxx (U\E\J)
-echo               "ROTJ"        Return of the Jodi (U\E\J)
-echo               "YuGiOwned"   Yu-Gi Owned (U\E\J)
-echo               "EriHakawai"  Eri Hakawai (U\E\J)
-echo         "AllExploits" All Exploits [Default]
 echo.
 support\sfk echo [%bluetext%]Examples:
 echo ModMii.exe W 4.3 U
@@ -7564,25 +7860,6 @@ echo 5) SNKRegion: "U","E","J","K"
 echo.
 echo Extras:
 echo         "Guide" Generate Guide ONLY
-echo.
-echo         "str2hax" to use str2hax
-echo         "MAC:aabbccddeeff" to use Wilbrand 4.3 exploit
-echo         "LetterBomb" to use LetterBomb 4.3 exploit
-echo.
-echo         Force a disc based exploit for 4.3 and ^<2.2 Wii's
-echo               "SmashStack"  Smash Stack (U\E\J\K)
-echo               "IndianaPwns" IndianaPwns (U\E\J)
-echo               "Bathaxx"     Bathaxx (U\E\J)
-echo               "ROTJ"        Return of the Jodi (U\E\J)
-echo               "YuGiOwned"   Yu-Gi Owned (U\E\J)
-echo               "EriHakawai"  Eri Hakawai (U\E\J)
-echo               "Twilight"    Twilight Hack (^<2.2 U\E\J\K)
-echo         "AllExploits" All Exploits
-echo.
-echo         Notes:
-echo         Default for 4.3 Wii's is "AllExploits"
-echo         Default for ^<2.2 Wii's is "AllExploits"
-echo         Guides for 3.0-4.2 Wii's always use Bannerbomb as primary
 echo.
 echo         "Rev:#" Build a Specific Rev # of neek or neek2o
 echo.
@@ -7622,7 +7899,7 @@ echo           "n2o:D" Optional: force override settings to disable neek2o
 echo.
 support\sfk echo [%bluetext%]Examples:
 echo ModMii.exe AW 4.2 SD 4.3 U
-echo ModMii.exe AW o SD 4.3 J SmashStack
+echo ModMii.exe AW o SD 4.3 J
 echo ModMii.exe AW 4.1 UD 4.2 E Orange PLC 249 Pri FLOW CH Rev:64 n2o:E
 echo.
 ::echo Press Any Key to Close the Help Menu...
@@ -7631,20 +7908,20 @@ exit /b
 
 
 :cmdlineUSBhelp
-::title ModMii USB-Loader Set-up Command Line Help
+::title ModMii USB Loader Set-up Command Line Help
 
-support\sfk echo [%redtext%]ModMii USB-Loader Set-up Command Line Help
+support\sfk echo [%redtext%]ModMii USB Loader Set-up Command Line Help
 echo.
 echo ModMii.exe U Extras Options
 echo.
 echo Extras:
 echo         Choose no more than one of each A and B:
-echo          A - "CFG" Use Configurable USB-Loader
+echo          A - "CFG" Use Configurable USB Loader
 echo              "FLOW" Use WiiFlow
-echo              "GX" Use USB-Loader GX [default]
-echo              "CFG-FLOW-GX" Use Configurable USB-Loader, WiiFlow and USB-Loader GX
-echo          B - "USBConfig" Save USB-Loader Config files to USB [default]
-echo              "SDConfig" Save USB-Loader Config files to SD Card
+echo              "GX" Use USB Loader GX [default]
+echo              "CFG-FLOW-GX" Use Configurable USB Loader, WiiFlow and USB Loader GX
+echo          B - "USBConfig" Save USB Loader Config files to USB [default]
+echo              "SDConfig" Save USB Loader Config files to SD Card
 echo.
 echo         "Guide" Generate Guide ONLY
 echo.
@@ -7662,40 +7939,20 @@ exit /b
 
 support\sfk echo [%redtext%]ModMii HackMii Solutions Command Line Help
 echo.
-echo ModMii.exe HS SystemMenu Extras Options
+echo ModMii.exe HS Extras Options
 echo.
-echo ModMii.exe 1 2 Extras Options
+echo ModMii.exe 1 Extras Options
 echo.
 echo 1) HackMii Solutions "HS"
-echo 2) SystemMenu: "4.3","4.2","4.1","4.0","3.X" [3.0-3.5], "O" [other ^<2.2]
 echo.
 echo Extras:
 echo         "Guide" Generate Guide ONLY
-echo.
-echo         "str2hax" to use str2hax
-echo         "MAC:aabbccddeeff" to use Wilbrand 4.3 exploit
-echo         "LetterBomb" to use LetterBomb 4.3 exploit
-echo.
-echo         Force a disc based exploit for 4.3 and ^<2.2 Wii's
-echo               "SmashStack"  Smash Stack (U\E\J\K)
-echo               "IndianaPwns" IndianaPwns (U\E\J)
-echo               "Bathaxx"     Bathaxx (U\E\J)
-echo               "ROTJ"        Return of the Jodi (U\E\J)
-echo               "YuGiOwned"   Yu-Gi Owned (U\E\J)
-echo               "EriHakawai"  Eri Hakawai (U\E\J)
-echo               "Twilight"    Twilight Hack (^<2.2 U\E\J\K)
-echo         "AllExploits" All Exploits
-echo.
-echo         Notes:
-echo         Default for 4.3 Wii's is "AllExploits"
-echo         Default for ^<2.2 Wii's is "AllExploits"
-echo         Guides for 3.0-4.2 Wii's always use Bannerbomb as primary
 echo.
 support\sfk echo [%bluetext%]Examples:
 echo ModMii.exe HS 4.3
 echo ModMii.exe HS 4.1
 echo ModMii.exe HS 3.X
-echo ModMii.exe HS o SmashStack
+echo ModMii.exe HS o Guide
 echo.
 ::echo Press Any Key to Close the Help Menu...
 pause
@@ -7950,7 +8207,7 @@ echo Where;
 echo E = Enabled and D = Disabled
 echo.
 
-support\sfk echo [%cyantext%]Include USB-Loader Forwarder Channel in ModMii Wizard Downloads
+support\sfk echo [%cyantext%]Include USB Loader Forwarder Channel in ModMii Wizard Downloads
 
 echo ModMii.exe [base command] FWD:E
 echo ModMii.exe [base command] FWD:D
@@ -8010,29 +8267,31 @@ exit /b
 
 :cmdlineDhelp
 title ModMii Drag and Drop Help and Info
+if defined WINELOADER support\nircmd.exe win setsize ititle "ModMii Drag and Drop Help and Info" 0 0 1000 720
 support\sfk echo [%redtext%]ModMii Drag and Drop Help and Info
 echo.
-echo Individual or multiple items can be dragged and dropped onto ModMii
-echo or a ModMii shortcut; check out the ModMii Toolbar for quicklaunch access!
+echo Individual or multiple items can be dragged and dropped onto ModMii or
+if not defined WINELOADER if /i %winver% LEQ 10 (echo a ModMii shortcut; check out the ModMii Launchpad Toolbar for quicklaunch access!) else (echo a ModMii shortcut.)
 echo.
+
 echo You can also right-click an item and choose to open it with ModMii.
 echo.
 echo Note: If dragging a folder launches into a "wrong" activity, check that there aren't
 echo       other file types saved in the same folder; i.e. if trying to load a folder of
 echo       myms, make sure there aren't any WADs saved to the same folder or subfolders.
 echo.
-support\sfk echo [%bluetext%]nand tools [%cyantext%](nand.bin, slccmpt.bin)[def]; Extract, Check, Clone or Defragment a Wii or vWii nand
-echo Examples: nand.bin, slccmpt.bin, anything.bin
+support\sfk echo [%bluetext%]NAND tools [%cyantext%](NAND.bin, slccmpt.bin)[def]; Extract, Check, Clone, Defragment or Identify a Wii or vWii NAND
+echo Examples: NAND.bin, slccmpt.bin, anything.bin
 echo.
-support\sfk echo [%bluetext%]Game Image tools [%cyantext%](wbfs, iso, ciso, folder containing these file types)[def];
-echo Disable Deflicker, Re-enable Deflicker, or Extract game contents of Wii and Gamecube games
+support\sfk echo [%bluetext%]Game Image tools [%cyantext%](WBFS, ISO, CISO, folder containing these file types)[def];
+echo Disable Deflicker, Re-enable Deflicker, or Extract game contents of Wii and GameCube games
 echo Examples: SMNP01.wbfs, game.iso, anything.ciso, WBFS Folder, GAMES Folder
 echo.
 support\sfk echo [%bluetext%]HBC Transfer Tool [%cyantext%](zip, 7z, rar, boot.dol, boot.elf, folder containing boot.dol or boot.elf)[def];
 echo Wirelessly transfer apps to the device selected in the Homebrew Channnel (e.g. SD, USB)
 echo Examples: usbloader_gx.7z, yawmME.zip, anyfile.rar, boot.dol, boot.elf, AppFolder (which contains boot.dol or boot.elf)
 echo.
-support\sfk echo [%bluetext%]App Launcher [%cyantext%](wuhb, rpx, wps, dol, elf, folder containing boot.dol or boot.elf)[def];
+support\sfk echo [%bluetext%]App Launcher [%cyantext%](wuhb, rpx, wps, DOL, ELF, folder containing boot.dol or boot.elf)[def];
 echo Launch apps from a PC to a Wii\vWii\WiiU via the internet, without needing the app on an SD Card or USB drive
 echo Examples: anyfile.wuhb, anyfile.rpx, anyfile.wps, anyfile.dol, anyfile.elf, AppFolder containing boot.dol or boot.elf
 echo.
@@ -8051,7 +8310,7 @@ echo.
 support\sfk echo [%bluetext%]WAD Packer [%cyantext%](unpacked WAD folder or component file: app, cert, footer, tik, tmd)[def]; repack WAD
 echo Examples: Any_Unpacked_WAD_Folder, or any file inside an unpacked WAD folder (e.g. 00000000.app, cert, footer, tik, tmd)
 echo.
-support\sfk echo [%bluetext%]CSM Theme Builder [%cyantext%](mym, csm, folder of myms, folder of csms)[def]; Create csm files to install Wii\vWii\Wii-Mini themes
+support\sfk echo [%bluetext%]CSM Theme Builder [%cyantext%](MYM, CSM, folder of myms, folder of csms)[def]; Create CSM files to install Wii\vWii\Wii-Mini themes
 echo Examples: DarkWii_Purple.mym, Random_Theme_4.1U.csm, MYM_Folder, CSM_Folder
 echo.
 support\sfk echo [%bluetext%]SysCheck Updater [%cyantext%](SysCheck.csv)[def]; update only your outdated softmods
@@ -8060,7 +8319,7 @@ echo.
 support\sfk echo [%bluetext%]File Checkup [%cyantext%](SD\USB Drives or Folders)[def]; Update Apps and\or Cleanup un-needed files
 echo Examples: W:, X:, COPY_TO_SD, COPY_TO_USB
 echo.
-support\sfk echo [%bluetext%]Emulated Nand Modifer [%cyantext%](EmuNand Folder)[def]; Edit an Emulated NAND
+support\sfk echo [%bluetext%]Emulated Nand Modifier [%cyantext%](EmuNand Folder)[def]; Edit an Emulated NAND
 echo Examples: pl_us, or any folder containing an Emulated NAND System Menu; i.e. \title\00000001\00000002\content\title.tmd
 echo.
 support\sfk echo [%bluetext%]Load Download Queue [%cyantext%](ModMii_Download_Queue.bat)[def]; Load a ModMii Download Queue
@@ -8124,7 +8383,7 @@ IF ERRORLEVEL 1 (echo Please mark the end of your Drive setting using a question
 
 support\sfk filter -spat temp\cmdinput2.txt -rep _"* DRIVE:"__ -rep _\x3f*__ -write -yes>nul
 support\sfk filter temp\cmdinput2.txt -rep _"^"_"^^"_ -rep _"&"_"^&"_ -rep _"("_"^("_ -rep _")"_"^)"_ -write -yes>nul
-set /p DRIVE= <temp\cmdinput2.txt
+set /p DRIVE=<temp\cmdinput2.txt
 set DRIVE=%DRIVE:"=%
 
 :doublecheckcmd1
@@ -8154,7 +8413,7 @@ support\sfk -spat filter -quiet temp\cmdinput2.txt -rep _\x22_x5f_ -write -yes
 
 
 ::remove hard option from cmdinput.txt
-set /p removeme= <temp\cmdinput2.txt
+set /p removeme=<temp\cmdinput2.txt
 support\sfk -spat filter temp\cmdinput.txt -rep _" Drive:%removeme%?"__ -write -yes>nul
 :nodrivecmd
 
@@ -8170,7 +8429,7 @@ IF ERRORLEVEL 1 (echo Please mark the end of your DriveU setting using a questio
 support\sfk filter -spat temp\cmdinput2.txt -rep _"* DRIVEU:"__ -rep _\x3f*__ -write -yes>nul
 support\sfk filter temp\cmdinput2.txt -rep _"^"_"^^"_ -rep _"&"_"^&"_ -rep _"("_"^("_ -rep _")"_"^)"_ -write -yes>nul
 
-set /p DRIVEU= <temp\cmdinput2.txt
+set /p DRIVEU=<temp\cmdinput2.txt
 set DRIVEU=%DRIVEU:"=%
 
 
@@ -8202,7 +8461,7 @@ support\sfk -spat filter -quiet temp\cmdinput2.txt -rep _\x22_x5f_ -write -yes
 
 
 ::remove hard option from cmdinput.txt
-set /p removeme= <temp\cmdinput2.txt
+set /p removeme=<temp\cmdinput2.txt
 support\sfk -spat filter temp\cmdinput.txt -rep _" DRIVEU:%removeme%?"__ -write -yes>nul
 :noDRIVEUcmd
 
@@ -8218,7 +8477,7 @@ IF ERRORLEVEL 1 (echo Please mark the end of your WADdir setting using a questio
 
 support\sfk filter -spat temp\cmdinput2.txt -rep _"* WADdir:"__ -rep _\x3f*__ -write -yes>nul
 
-set /p addwadfolder= <temp\cmdinput2.txt
+set /p addwadfolder=<temp\cmdinput2.txt
 
 :doublecheckcmd2
 set fixslash=
@@ -8241,7 +8500,7 @@ support\sfk -spat filter -quiet temp\cmdinput2.txt -rep _\x22_x5f_ -write -yes
 ::support\sfk filter -quiet temp\cmdinput2.txt -rep _"""_\x5f_ -write -yes
 
 ::remove hard option from cmdinput.txt
-set /p removeme= <temp\cmdinput2.txt
+set /p removeme=<temp\cmdinput2.txt
 support\sfk -spat filter temp\cmdinput.txt -rep _" WADdir:%removeme%?"__ -write -yes>nul
 :noWADdircmd
 
@@ -8252,7 +8511,7 @@ IF ERRORLEVEL 1 (goto:noPCcmd) else (copy /y temp\cmdinput.txt temp\cmdinput2.tx
 
 support\sfk filter -spat temp\cmdinput2.txt -rep _"* PC:"__ -rep _\x20*__ -write -yes>nul
 
-set /p PCSAVEcmd= <temp\cmdinput2.txt
+set /p PCSAVEcmd=<temp\cmdinput2.txt
 
 if /i "%PCSAVEcmd%" EQU "A" set PCSAVE=Auto
 if /i "%PCSAVEcmd%" EQU "L" set PCSAVE=Local
@@ -8263,7 +8522,7 @@ if exist Support\settings.bat support\sfk filter Support\settings.bat -ls!"Set P
 echo Set PCSAVE=%PCSAVE%>>Support\settings.bat
 
 ::remove hard option from cmdinput.txt
-set /p removeme= <temp\cmdinput2.txt
+set /p removeme=<temp\cmdinput2.txt
 support\sfk filter temp\cmdinput.txt -rep _" PC:%removeme%"__ -write -yes>nul
 :noPCcmd
 
@@ -8274,7 +8533,7 @@ IF ERRORLEVEL 1 (goto:noRScmd) else (copy /y temp\cmdinput.txt temp\cmdinput2.tx
 
 support\sfk filter -spat temp\cmdinput2.txt -rep _"* RS:"__ -rep _\x20*__ -write -yes>nul
 
-set /p ROOTSAVEcmd= <temp\cmdinput2.txt
+set /p ROOTSAVEcmd=<temp\cmdinput2.txt
 
 if /i "%ROOTSAVEcmd%" EQU "E" set ROOTSAVE=ON
 if /i "%ROOTSAVEcmd%" EQU "D" set ROOTSAVE=OFF
@@ -8284,7 +8543,7 @@ if exist Support\settings.bat support\sfk filter Support\settings.bat -ls!"Set R
 echo Set ROOTSAVE=%ROOTSAVE%>>Support\settings.bat
 
 ::remove hard option from cmdinput.txt
-set /p removeme= <temp\cmdinput2.txt
+set /p removeme=<temp\cmdinput2.txt
 support\sfk filter temp\cmdinput.txt -rep _" RS:%removeme%"__ -write -yes>nul
 :noRScmd
 
@@ -8296,7 +8555,7 @@ IF ERRORLEVEL 1 (goto:noCEcmd) else (copy /y temp\cmdinput.txt temp\cmdinput2.tx
 
 support\sfk filter -spat temp\cmdinput2.txt -rep _"* CE:"__ -rep _\x20*__ -write -yes>nul
 
-set /p effectcmd= <temp\cmdinput2.txt
+set /p effectcmd=<temp\cmdinput2.txt
 
 if /i "%effectcmd%" EQU "NS" set effect=No-Spin
 if /i "%effectcmd%" EQU "S" set effect=Spin
@@ -8307,7 +8566,7 @@ if exist Support\settings.bat support\sfk filter Support\settings.bat -ls!"Set e
 echo Set effect=%effect%>>Support\settings.bat
 
 ::remove hard option from cmdinput.txt
-set /p removeme= <temp\cmdinput2.txt
+set /p removeme=<temp\cmdinput2.txt
 support\sfk filter temp\cmdinput.txt -rep _" CE:%removeme%"__ -write -yes>nul
 :noCEcmd
 
@@ -8320,7 +8579,7 @@ IF ERRORLEVEL 1 (goto:no1cmd) else (copy /y temp\cmdinput.txt temp\cmdinput2.txt
 
 support\sfk filter -spat temp\cmdinput2.txt -rep _"* 1:"__ -rep _\x20*__ -write -yes>nul
 
-set /p Option1cmd= <temp\cmdinput2.txt
+set /p Option1cmd=<temp\cmdinput2.txt
 
 if /i "%Option1cmd%" EQU "0" set Option1=off
 if /i "%Option1cmd%" EQU "1" set Option1=on
@@ -8332,7 +8591,7 @@ if exist Support\settings.bat support\sfk filter Support\settings.bat -ls!"Set O
 echo Set Option1=%Option1%>>Support\settings.bat
 
 ::remove hard option from cmdinput.txt
-set /p removeme= <temp\cmdinput2.txt
+set /p removeme=<temp\cmdinput2.txt
 support\sfk filter temp\cmdinput.txt -rep _" 1:%removeme%"__ -write -yes>nul
 :no1cmd
 
@@ -8343,7 +8602,7 @@ IF ERRORLEVEL 1 (goto:noUIOScmd) else (copy /y temp\cmdinput.txt temp\cmdinput2.
 
 support\sfk filter -spat temp\cmdinput2.txt -rep _"* UIOS:"__ -rep _\x20*__ -write -yes>nul
 
-set /p ACTIVEIOScmd= <temp\cmdinput2.txt
+set /p ACTIVEIOScmd=<temp\cmdinput2.txt
 
 if /i "%ACTIVEIOScmd%" EQU "E" set ACTIVEIOS=ON
 if /i "%ACTIVEIOScmd%" EQU "D" set ACTIVEIOS=OFF
@@ -8353,7 +8612,7 @@ if exist Support\settings.bat support\sfk filter Support\settings.bat -ls!"Set A
 echo Set ACTIVEIOS=%ACTIVEIOS%>>Support\settings.bat
 
 ::remove hard option from cmdinput.txt
-set /p removeme= <temp\cmdinput2.txt
+set /p removeme=<temp\cmdinput2.txt
 support\sfk filter temp\cmdinput.txt -rep _" UIOS:%removeme%"__ -write -yes>nul
 :noUIOScmd
 
@@ -8364,7 +8623,7 @@ IF ERRORLEVEL 1 (goto:noAUSKIPcmd) else (copy /y temp\cmdinput.txt temp\cmdinput
 
 support\sfk filter -spat temp\cmdinput2.txt -rep _"* AUSKIP:"__ -rep _\x20*__ -write -yes>nul
 
-set /p AUSKIPcmd= <temp\cmdinput2.txt
+set /p AUSKIPcmd=<temp\cmdinput2.txt
 
 if /i "%AUSKIPcmd%" EQU "E" set AUSKIP=ON
 if /i "%AUSKIPcmd%" EQU "D" set AUSKIP=OFF
@@ -8374,7 +8633,7 @@ if exist Support\settings.bat support\sfk filter Support\settings.bat -ls!"Set A
 echo Set AUSKIP=%AUSKIP%>>Support\settings.bat
 
 ::remove hard option from cmdinput.txt
-set /p removeme= <temp\cmdinput2.txt
+set /p removeme=<temp\cmdinput2.txt
 support\sfk filter temp\cmdinput.txt -rep _" AUSKIP:%removeme%"__ -write -yes>nul
 :noAUSKIPcmd
 
@@ -8386,7 +8645,7 @@ IF ERRORLEVEL 1 (goto:noSOUNDcmd) else (copy /y temp\cmdinput.txt temp\cmdinput2
 
 support\sfk filter -spat temp\cmdinput2.txt -rep _"* SOUND:"__ -rep _\x20*__ -write -yes>nul
 
-set /p AudioOptioncmd= <temp\cmdinput2.txt
+set /p AudioOptioncmd=<temp\cmdinput2.txt
 
 if /i "%AudioOptioncmd%" EQU "E" set AudioOption=ON
 if /i "%AudioOptioncmd%" EQU "D" set AudioOption=OFF
@@ -8396,7 +8655,7 @@ if exist Support\settings.bat support\sfk filter Support\settings.bat -ls!"Set A
 echo Set AudioOption=%AudioOption%>>Support\settings.bat
 
 ::remove hard option from cmdinput.txt
-set /p removeme= <temp\cmdinput2.txt
+set /p removeme=<temp\cmdinput2.txt
 support\sfk filter temp\cmdinput.txt -rep _" SOUND:%removeme%"__ -write -yes>nul
 :noSOUNDcmd
 
@@ -8407,7 +8666,7 @@ IF ERRORLEVEL 1 (goto:noCMIOScmd) else (copy /y temp\cmdinput.txt temp\cmdinput2
 
 support\sfk filter -spat temp\cmdinput2.txt -rep _"* CMIOS:"__ -rep _\x20*__ -write -yes>nul
 
-set /p CMIOSOPTIONcmd= <temp\cmdinput2.txt
+set /p CMIOSOPTIONcmd=<temp\cmdinput2.txt
 
 if /i "%CMIOSOPTIONcmd%" EQU "E" set CMIOSOPTION=ON
 if /i "%CMIOSOPTIONcmd%" EQU "D" set CMIOSOPTION=OFF
@@ -8417,7 +8676,7 @@ if exist Support\settings.bat support\sfk filter Support\settings.bat -ls!"Set C
 echo Set CMIOSOPTION=%CMIOSOPTION%>>Support\settings.bat
 
 ::remove hard option from cmdinput.txt
-set /p removeme= <temp\cmdinput2.txt
+set /p removeme=<temp\cmdinput2.txt
 support\sfk filter temp\cmdinput.txt -rep _" CMIOS:%removeme%"__ -write -yes>nul
 :noCMIOScmd
 
@@ -8430,7 +8689,7 @@ IF ERRORLEVEL 1 (goto:nohermescmd) else (copy /y temp\cmdinput.txt temp\cmdinput
 
 support\sfk filter -spat temp\cmdinput2.txt -rep _"* hermes:"__ -rep _\x20*__ -write -yes>nul
 
-set /p hermesOPTIONcmd= <temp\cmdinput2.txt
+set /p hermesOPTIONcmd=<temp\cmdinput2.txt
 
 if /i "%hermesOPTIONcmd%" EQU "E" set hermesOPTION=ON
 if /i "%hermesOPTIONcmd%" EQU "D" set hermesOPTION=OFF
@@ -8440,19 +8699,19 @@ if exist Support\settings.bat support\sfk filter Support\settings.bat -ls!"Set h
 echo Set hermesOPTION=%hermesOPTION%>>Support\settings.bat
 
 ::remove hard option from cmdinput.txt
-set /p removeme= <temp\cmdinput2.txt
+set /p removeme=<temp\cmdinput2.txt
 support\sfk filter temp\cmdinput.txt -rep _" hermes:%removeme%"__ -write -yes>nul
 :nohermescmd
 
 
 
-::-----------USB-Loader Forwarder: Option---------------
+::-----------USB Loader Forwarder: Option---------------
 findStr /I /C:" FWD:" temp\cmdinput.txt >nul
 IF ERRORLEVEL 1 (goto:noFWDcmd) else (copy /y temp\cmdinput.txt temp\cmdinput2.txt>nul)
 
 support\sfk filter -spat temp\cmdinput2.txt -rep _"* FWD:"__ -rep _\x20*__ -write -yes>nul
 
-set /p FWDOPTIONcmd= <temp\cmdinput2.txt
+set /p FWDOPTIONcmd=<temp\cmdinput2.txt
 
 if /i "%FWDOPTIONcmd%" EQU "E" set FWDOPTION=ON
 if /i "%FWDOPTIONcmd%" EQU "D" set FWDOPTION=OFF
@@ -8462,7 +8721,7 @@ if exist Support\settings.bat support\sfk filter Support\settings.bat -ls!"Set F
 echo Set FWDOPTION=%FWDOPTION%>>Support\settings.bat
 
 ::remove hard option from cmdinput.txt
-set /p removeme= <temp\cmdinput2.txt
+set /p removeme=<temp\cmdinput2.txt
 support\sfk filter temp\cmdinput.txt -rep _" FWD:%removeme%"__ -write -yes>nul
 :noFWDcmd
 
@@ -8473,7 +8732,7 @@ IF ERRORLEVEL 1 (goto:noVERBOSEcmd) else (copy /y temp\cmdinput.txt temp\cmdinpu
 
 support\sfk filter -spat temp\cmdinput2.txt -rep _"* VERBOSE:"__ -rep _\x20*__ -write -yes>nul
 
-set /p ModMiiverbosecmd= <temp\cmdinput2.txt
+set /p ModMiiverbosecmd=<temp\cmdinput2.txt
 
 if /i "%ModMiiverbosecmd%" EQU "E" set ModMiiverbose=ON
 if /i "%ModMiiverbosecmd%" EQU "D" set ModMiiverbose=OFF
@@ -8483,7 +8742,7 @@ if exist Support\settings.bat support\sfk filter Support\settings.bat -ls!"Set M
 echo Set ModMiiverbose=%ModMiiverbose%>>Support\settings.bat
 
 ::remove hard option from cmdinput.txt
-set /p removeme= <temp\cmdinput2.txt
+set /p removeme=<temp\cmdinput2.txt
 support\sfk filter temp\cmdinput.txt -rep _" VERBOSE:%removeme%"__ -write -yes>nul
 :noVERBOSEcmd
 
@@ -8495,7 +8754,7 @@ IF ERRORLEVEL 1 (goto:non2ocmd) else (copy /y temp\cmdinput.txt temp\cmdinput2.t
 
 support\sfk filter -spat temp\cmdinput2.txt -rep _"* n2o:"__ -rep _\x20*__ -write -yes>nul
 
-set /p NEEKcmd= <temp\cmdinput2.txt
+set /p NEEKcmd=<temp\cmdinput2.txt
 
 if /i "%NEEKcmd%" EQU "E" set neek2o=ON
 if /i "%NEEKcmd%" EQU "D" set neek2o=OFF
@@ -8505,7 +8764,7 @@ if exist Support\settings.bat support\sfk filter Support\settings.bat -ls!"Set n
 echo Set neek2o=%neek2o%>>Support\settings.bat
 
 ::remove hard option from cmdinput.txt
-set /p removeme= <temp\cmdinput2.txt
+set /p removeme=<temp\cmdinput2.txt
 support\sfk filter temp\cmdinput.txt -rep _" n2o:%removeme%"__ -write -yes>nul
 :non2ocmd
 
@@ -8517,7 +8776,7 @@ IF ERRORLEVEL 1 (goto:noSSDcmd) else (copy /y temp\cmdinput.txt temp\cmdinput2.t
 
 support\sfk filter -spat temp\cmdinput2.txt -rep _"* SSD:"__ -rep _\x20*__ -write -yes>nul
 
-set /p SSDcmd= <temp\cmdinput2.txt
+set /p SSDcmd=<temp\cmdinput2.txt
 
 if /i "%SSDcmd%" EQU "E" set SSD=ON
 if /i "%SSDcmd%" EQU "D" set SSD=OFF
@@ -8527,7 +8786,7 @@ if exist Support\settings.bat support\sfk filter Support\settings.bat -ls!"Set S
 echo Set SSD=%SSD%>>Support\settings.bat
 
 ::remove hard option from cmdinput.txt
-set /p removeme= <temp\cmdinput2.txt
+set /p removeme=<temp\cmdinput2.txt
 support\sfk filter temp\cmdinput.txt -rep _" SSD:%removeme%"__ -write -yes>nul
 :noSSDcmd
 
@@ -8538,7 +8797,7 @@ IF ERRORLEVEL 1 (goto:nosnkverbosecmd) else (copy /y temp\cmdinput.txt temp\cmdi
 
 support\sfk filter -spat temp\cmdinput2.txt -rep _"* snkverbose:"__ -rep _\x20*__ -write -yes>nul
 
-set /p sneekverbosecmd= <temp\cmdinput2.txt
+set /p sneekverbosecmd=<temp\cmdinput2.txt
 
 if /i "%sneekverbosecmd%" EQU "E" set sneekverbose=ON
 if /i "%sneekverbosecmd%" EQU "D" set sneekverbose=OFF
@@ -8548,7 +8807,7 @@ if exist Support\settings.bat support\sfk filter Support\settings.bat -ls!"Set s
 echo Set sneekverbose=%sneekverbose%>>Support\settings.bat
 
 ::remove hard option from cmdinput.txt
-set /p removeme= <temp\cmdinput2.txt
+set /p removeme=<temp\cmdinput2.txt
 support\sfk filter temp\cmdinput.txt -rep _" snkverbose:%removeme%"__ -write -yes>nul
 :nosnkverbosecmd
 
@@ -8559,7 +8818,7 @@ IF ERRORLEVEL 1 (goto:noFontcmd) else (copy /y temp\cmdinput.txt temp\cmdinput2.
 
 support\sfk filter -spat temp\cmdinput2.txt -rep _"* Font:"__ -rep _\x20*__ -write -yes>nul
 
-set /p SNKFONTcmd= <temp\cmdinput2.txt
+set /p SNKFONTcmd=<temp\cmdinput2.txt
 
 if /i "%SNKFONTcmd%" EQU "B" set SNKFONT=B
 if /i "%SNKFONTcmd%" EQU "W" set SNKFONT=W
@@ -8570,7 +8829,7 @@ if exist Support\settings.bat support\sfk filter Support\settings.bat -ls!"Set S
 echo Set SNKFONT=%SNKFONT%>>Support\settings.bat
 
 ::remove hard option from cmdinput.txt
-set /p removeme= <temp\cmdinput2.txt
+set /p removeme=<temp\cmdinput2.txt
 support\sfk filter temp\cmdinput.txt -rep _" Font:%removeme%"__ -write -yes>nul
 :noFontcmd
 
@@ -8583,13 +8842,13 @@ IF ERRORLEVEL 1 (goto:noGUIcmd) else (copy /y temp\cmdinput.txt temp\cmdinput2.t
 
 support\sfk filter -spat temp\cmdinput2.txt -rep _"* GUI:"__ -rep _\x20*__ -write -yes>nul
 
-set /p GUIModecmd= <temp\cmdinput2.txt
+set /p GUIModecmd=<temp\cmdinput2.txt
 
 if /i "%GUIModecmd%" EQU "E" (set GUIMode=Y) & (set SkinMode=Y)
 if /i "%GUIModecmd%" EQU "D" set GUIMode=
 
 ::remove hard option from cmdinput.txt
-set /p removeme= <temp\cmdinput2.txt
+set /p removeme=<temp\cmdinput2.txt
 support\sfk filter temp\cmdinput.txt -rep _" GUI:%removeme%"__ -write -yes>nul
 
 ::GUI mode mostly the same as Skin Mode except no "wizapp PB OPEN" command, not enabled yet
@@ -8606,7 +8865,7 @@ IF ERRORLEVEL 1 (goto:noSkincmd) else (copy /y temp\cmdinput.txt temp\cmdinput2.
 
 support\sfk filter -spat temp\cmdinput2.txt -rep _"* Skin:"__ -rep _\x20*__ -write -yes>nul
 
-set /p SkinModecmd= <temp\cmdinput2.txt
+set /p SkinModecmd=<temp\cmdinput2.txt
 
 if /i "%SkinModecmd%" EQU "E" set SkinMode=Y
 if /i "%SkinModecmd%" EQU "D" set SkinMode=
@@ -8652,13 +8911,13 @@ start support\wizapp PB OPEN
 :noprogress
 
 ::remove hard option from cmdinput.txt
-set /p removeme= <temp\cmdinput2.txt
+set /p removeme=<temp\cmdinput2.txt
 support\sfk filter temp\cmdinput.txt -rep _" Skin:%removeme%"__ -write -yes>nul
 :noSkincmd
 
 
 ::remove hard options from %cmdinput% to avoid conflict
-set /p cmdinput= <temp\cmdinput.txt
+set /p cmdinput=<temp\cmdinput.txt
 
 :nohardcodedoptions
 
@@ -8670,14 +8929,14 @@ if /i "%SkinMode%" EQU "Y" goto:proceed
 if /i "%cmdlinemode%" NEQ "Y" goto:proceed
 FOR /F "tokens=*" %%g IN ('support\sfk date') do (SET CurDate=%%g)
 if not exist temp\d2xClassicCheck.txt echo whatever>temp\d2xClassicCheck.txt
-findStr /I /X /C:"%CurDate% " "temp\d2xClassicCheck.txt" >nul
+findStr /R /I /C:"^%CurDate% %" "temp\d2xClassicCheck.txt" >nul
 IF NOT ERRORLEVEL 1 goto:proceed
 if exist temp\RecD2XcIOS.txt del temp\RecD2XcIOS.txt>nul
 support\wget --no-check-certificate -q -t 3 -O "temp\RecD2XcIOS.txt" "https://github.com/xflak/stats/releases/latest/download/classic.txt"
 ::delete if file is empty (if empty)
 if exist "temp\RecD2XcIOS.txt" >nul findstr "^" "temp\RecD2XcIOS.txt" || del "temp\RecD2XcIOS.txt"
 if not exist temp\RecD2XcIOS.txt goto:proceed
-set /p RecD2XcIOS= <temp\RecD2XcIOS.txt
+set /p RecD2XcIOS=<temp\RecD2XcIOS.txt
 del "temp\RecD2XcIOS.txt">nul
 if exist "Support\settings.bat" support\sfk filter -spat "Support\settings.bat" -ls!"set \x22RecD2XcIOS=" -write -yes>nul
 echo Set "RecD2XcIOS=%RecD2XcIOS%">> Support\settings.bat
@@ -8716,7 +8975,6 @@ if /i "%two%" EQU "4.0" set FIRMSTART=%two%
 if /i "%two%" EQU "3.X" set FIRMSTART=3.X
 if /i "%two%" EQU "O" set FIRMSTART=O
 if "%firmstart%"=="" (echo "%two%" is not a valid input, try again...) & (if exist support\settings.bak move /y support\settings.bak support\settings.bat>nul) & (@ping 127.0.0.1 -n 5 -w 1000> nul) & (exit)
-
 set REGION=
 if /i "%three%" EQU "U" set REGION=U
 if /i "%three%" EQU "E" set REGION=E
@@ -8728,7 +8986,6 @@ if /i "%three%" EQU "K" set REGION=K
 if "%region%"=="" (echo "%three%" is not a valid Region input, try again...) & (if exist support\settings.bak move /y support\settings.bak support\settings.bat>nul) & (@ping 127.0.0.1 -n 5 -w 1000> nul) & (exit)
 
 if /i "%ctype%" EQU "WiiU" goto:nofirmdefaults
-
 set VIRGIN=Y
 
 if /i "%four%" EQU "4.3" set FIRM=%four%
@@ -8794,7 +9051,6 @@ if /i "%ThemeSelection%" EQU "D" goto:donecmdthemes
 findStr /I /C:" USB" temp\cmdinput.txt >nul
 IF ERRORLEVEL 1 (goto:noUSBcmd) else (set USBGUIDE=Y)
 
-
 ::Loader - GX (or 1) is default
 set LOADER=GX
 findStr /I /C:" CFG-FLOW-GX" temp\cmdinput.txt >nul
@@ -8807,15 +9063,13 @@ findStr /I /C:" FLOW" temp\cmdinput.txt >nul
 IF NOT ERRORLEVEL 1 set LOADER=FLOW
 :donecmdloader
 
-::USB-Loader Config files (USB is default)
+::USB Loader Config files (USB is default)
 findStr /I /C:" SDConfig" temp\cmdinput.txt >nul
 IF ERRORLEVEL 1 (set USBCONFIG=USB) else (set USBCONFIG=SD)
 :noUSBcmd
 
 ::WiiU+vWii is done (WiiU Only done already above)
 if /i "%FIRMSTART%" EQU "U2" goto:go
-::vWii only just needs to collect exploit args then is done
-if /i "%FIRMSTART%" EQU "V" goto:cmdlineDiscExploits
 
 findStr /I /C:" CH" temp\cmdinput.txt >nul
 IF ERRORLEVEL 1 (set MIIQ=N) else (set MIIQ=Y)
@@ -8871,7 +9125,7 @@ IF ERRORLEVEL 1 (set PRIQ=N) else (set PRIQ=Y)
 :notminupdate
 
 
-goto:cmdlineExploitCheck
+goto:go
 
 
 
@@ -8881,146 +9135,9 @@ goto:cmdlineExploitCheck
 set MENU1=H
 
 
-if /i "%two%" EQU "4.3" set FIRMSTART=%two%
-if /i "%two%" EQU "4.2" set FIRMSTART=%two%
-if /i "%two%" EQU "4.1" set FIRMSTART=%two%
-if /i "%two%" EQU "4.0" set FIRMSTART=%two%
-if /i "%two%" EQU "3.X" set FIRMSTART=%two%
-if /i "%two%" EQU "o" set FIRMSTART=%two%
-if "%firmstart%"=="" (echo "%two%" is not a valid input, try again...) & (if exist support\settings.bak move /y support\settings.bak support\settings.bat>nul) & (@ping 127.0.0.1 -n 5 -w 1000> nul) & (exit)
-
 findStr /I /C:" Guide" temp\cmdinput.txt >nul
 IF ERRORLEVEL 1 (set cmdguide=) else (set cmdguide=G)
 if /i "%cmdguide%" EQU "G" set settings=G
-
-
-
-:cmdlineExploitCheck
-if /i "%FIRMSTART%" EQU "4.3" goto:cmdline4.3Exploits
-if /i "%FIRMSTART%" EQU "o" goto:cmdlineDiscExploits
-goto:nocmdlineDiscExploits
-
-
-::-----------MAC:*---------------
-:cmdline4.3Exploits
-findStr /I /C:" MAC:" temp\cmdinput.txt >nul
-IF ERRORLEVEL 1 (goto:noMACcmd) else (copy /y temp\cmdinput.txt temp\cmdinput2.txt>nul)
-
-set EXPLOIT=W
-
-support\sfk filter -spat temp\cmdinput2.txt -rep _"* MAC:"__ -rep _\x20*__ -rep _"-"__ -rep _":"__ -write -yes>nul
-
-set /p macaddress= <temp\cmdinput2.txt
-if "%macaddress%" EQU "s" goto:quickskip
-if "%macaddress%" EQU "S" goto:quickskip
-
-::confirm 12 digits
-if "%macaddress:~11%"=="" goto:badkey
-if not "%macaddress:~12%"=="" goto:badkey
-
-::confirm MAC addy is hex chars
-
-set digit=0
-
-:confirmMACaddycmd
-
-if /i "%SkinMode%" EQU "Y" goto:quickskip
-
-set /a digit=%digit%+1
-set testme=
-if /i "%digit%" EQU "1" set testme=%macaddress:~0,1%
-if /i "%digit%" EQU "2" set testme=%macaddress:~1,1%
-if /i "%digit%" EQU "3" set testme=%macaddress:~2,1%
-if /i "%digit%" EQU "4" set testme=%macaddress:~3,1%
-if /i "%digit%" EQU "5" set testme=%macaddress:~4,1%
-if /i "%digit%" EQU "6" set testme=%macaddress:~5,1%
-if /i "%digit%" EQU "7" set testme=%macaddress:~6,1%
-if /i "%digit%" EQU "8" set testme=%macaddress:~7,1%
-if /i "%digit%" EQU "9" set testme=%macaddress:~8,1%
-if /i "%digit%" EQU "10" set testme=%macaddress:~9,1%
-if /i "%digit%" EQU "11" set testme=%macaddress:~10,1%
-if /i "%digit%" EQU "12" set testme=%macaddress:~11,1%
-
-if "%testme%"=="" goto:quickskip
-
-if /i "%testme%" EQU "0" goto:confirmMACaddycmd
-if /i "%testme%" EQU "1" goto:confirmMACaddycmd
-if /i "%testme%" EQU "2" goto:confirmMACaddycmd
-if /i "%testme%" EQU "3" goto:confirmMACaddycmd
-if /i "%testme%" EQU "4" goto:confirmMACaddycmd
-if /i "%testme%" EQU "5" goto:confirmMACaddycmd
-if /i "%testme%" EQU "6" goto:confirmMACaddycmd
-if /i "%testme%" EQU "7" goto:confirmMACaddycmd
-if /i "%testme%" EQU "8" goto:confirmMACaddycmd
-if /i "%testme%" EQU "9" goto:confirmMACaddycmd
-if /i "%testme%" EQU "a" goto:confirmMACaddycmd
-if /i "%testme%" EQU "b" goto:confirmMACaddycmd
-if /i "%testme%" EQU "c" goto:confirmMACaddycmd
-if /i "%testme%" EQU "d" goto:confirmMACaddycmd
-if /i "%testme%" EQU "e" goto:confirmMACaddycmd
-if /i "%testme%" EQU "f" goto:confirmMACaddycmd
-
-goto:badkey
-:quickskip
-
-::pass
-goto:noMACcmd
-
-:badkey
-
-echo "%macaddress%" is not a valid MAC Address, try again...
-if exist support\settings.bak move /y support\settings.bak support\settings.bat>nul
-@ping 127.0.0.1 -n 5 -w 1000> nul
-exit
-:noMACcmd
-
-
-findStr /I /C:" LetterBomb" temp\cmdinput.txt >nul
-IF not ERRORLEVEL 1 (set EXPLOIT=W) & (set macaddress=S)
-
-
-:cmdlineDiscExploits
-findStr /I /C:" IndianaPwns" temp\cmdinput.txt >nul
-IF not ERRORLEVEL 1 set EXPLOIT=L
-
-findStr /I /C:" Bathaxx" temp\cmdinput.txt >nul
-IF not ERRORLEVEL 1 set EXPLOIT=LB
-
-findStr /I /C:" ROTJ" temp\cmdinput.txt >nul
-IF not ERRORLEVEL 1 set EXPLOIT=LS
-
-findStr /I /C:" YuGiOwned" temp\cmdinput.txt >nul
-IF not ERRORLEVEL 1 set EXPLOIT=Y
-
-findStr /I /C:" SmashStack" temp\cmdinput.txt >nul
-IF not ERRORLEVEL 1 set EXPLOIT=S
-
-if /i "%FIRMSTART%" NEQ "o" goto:notwi
-findStr /I /C:" Twilight" temp\cmdinput.txt >nul
-IF not ERRORLEVEL 1 set EXPLOIT=T
-:notwi
-
-if /i "%FIRMSTART%" NEQ "V" goto:noBE
-findStr /I /C:" Browser" temp\cmdinput.txt >nul
-IF not ERRORLEVEL 1 set EXPLOIT=BE
-:noBE
-
-findStr /I /C:" AllExploits" temp\cmdinput.txt >nul
-IF not ERRORLEVEL 1 set EXPLOIT=?
-
-::apply default exploits
-if not "%EXPLOIT%"=="" goto:nocmdlineDiscExploits
-if /i "%firmstart%" EQU "4.3" set EXPLOIT=?
-if /i "%firmstart%" EQU "o" set EXPLOIT=?
-if /i "%firmstart%" EQU "V" set EXPLOIT=?
-:nocmdlineDiscExploits
-
-
-::set macaddress to (S)kip for letterbomb if no MAC provided and all exploits selected
-if not "%macaddress%"=="" goto:skip
-if /i "%EXPLOIT%" NEQ "?" goto:skip
-if /i "%firmstart%" EQU "4.3" set macaddress=S
-:skip
 
 
 goto:go
@@ -9095,7 +9212,7 @@ IF NOT ERRORLEVEL 1 set LOADER=FLOW
 :donecmdloader
 
 
-::USB-Loader Config files (USB is default)
+::USB Loader Config files (USB is default)
 findStr /I /C:" SDConfig" temp\cmdinput.txt >nul
 IF ERRORLEVEL 1 (set USBCONFIG=USB) else (set USBCONFIG=SD)
 
@@ -9119,7 +9236,7 @@ copy /y temp\cmdinput.txt temp\cmdinput2.txt>nul
 
 support\sfk filter -spat temp\cmdinput2.txt -rep _".csv*"_".csv"_ -write -yes>nul
 
-set /p sysCheckName= <temp\cmdinput2.txt
+set /p sysCheckName=<temp\cmdinput2.txt
 
 if /i "%syscheckname:~0,3%" EQU "SU " set "syscheckname=%syscheckname:~3%"
 
@@ -9134,7 +9251,7 @@ echo "%syscheckname%">temp\cmdinput2.txt
 support\sfk -spat filter temp\cmdinput2.txt -lsrep _\x22__ -lerep _\x22__ -rep _\x5f_\x5c\x22_ -write -yes>nul
 support\sfk -spat filter -quiet temp\cmdinput2.txt -rep _\x22_x5f_ -write -yes
 ::remove cmdinput.txt
-set /p removeme= <temp\cmdinput2.txt
+set /p removeme=<temp\cmdinput2.txt
 support\sfk -spat filter temp\cmdinput.txt -rep _" %removeme%"__ -write -yes>nul
 
 del temp\cmdinput2.txt>nul
@@ -9160,7 +9277,7 @@ findStr /I /C:":endofqueue" "%cmdinput%" >nul
 IF ERRORLEVEL 1 (echo Not a valid ModMii Download Queue...) & (if exist support\settings.bak move /y support\settings.bak support\settings.bat>nul) & (@ping 127.0.0.1 -n 5 -w 1000> nul) & (exit)
 
 support\sfk filter -spat temp\cmdinput.txt -rep _*\__ -write -yes>nul
-set /p two= <temp\cmdinput.txt
+set /p two=<temp\cmdinput.txt
 
 if not exist "temp\DownloadQueues" mkdir "temp\DownloadQueues"
 copy /y "%cmdinput%" "temp\DownloadQueues\%two%">nul
@@ -9229,7 +9346,6 @@ if /i "%cmdguide%" EQU "G" set settings=G
 
 ::parse other variables from other sections
 goto:SNKserialCMD
-::then after goto:cmdlineExploitCheck
 
 
 ::---------------------------------
@@ -9257,10 +9373,10 @@ set neekrev=
 
 support\sfk filter -spat temp\cmdinput2.txt -rep _"* Rev:"__ -rep _\x20*__ -write -yes>nul
 
-set /p CurrentRev= <temp\cmdinput2.txt
+set /p CurrentRev=<temp\cmdinput2.txt
 
 ::remove hard option from cmdinput.txt
-set /p removeme= <temp\cmdinput2.txt
+set /p removeme=<temp\cmdinput2.txt
 support\sfk -spat filter temp\cmdinput.txt -rep _" Rev:%removeme%"__ -write -yes>nul
 
 if /i "%neek2o%" EQU "ON" (set googlecode=neek2o) & (set neekname=neek2o)
@@ -9331,10 +9447,10 @@ if ERRORLEVEL 1 (goto:noSNcmd) else (copy /y temp\cmdinput.txt temp\cmdinput2.tx
 
 support\sfk filter -spat temp\cmdinput2.txt -rep _"* SN:"__ -rep _\x20*__ -write -yes>nul
 
-set /p SNKSERIAL= <temp\cmdinput2.txt
+set /p SNKSERIAL=<temp\cmdinput2.txt
 
 ::remove hard option from cmdinput.txt
-set /p removeme= <temp\cmdinput2.txt
+set /p removeme=<temp\cmdinput2.txt
 support\sfk -spat filter temp\cmdinput.txt -rep _" SN:%removeme%"__ -write -yes>nul
 
 ::limit user input to X# of digits
@@ -9383,10 +9499,10 @@ set neekrev=
 
 support\sfk filter -spat temp\cmdinput2.txt -rep _"* Rev:"__ -rep _\x20*__ -write -yes>nul
 
-set /p CurrentRev= <temp\cmdinput2.txt
+set /p CurrentRev=<temp\cmdinput2.txt
 
 ::remove hard option from cmdinput.txt
-set /p removeme= <temp\cmdinput2.txt
+set /p removeme=<temp\cmdinput2.txt
 support\sfk -spat filter temp\cmdinput.txt -rep _" Rev:%removeme%"__ -write -yes>nul
 
 if /i "%neek2o%" EQU "ON" (set googlecode=neek2o) & (set neekname=neek2o)
@@ -9528,9 +9644,6 @@ if /i "%ThemeSelection%" EQU "O" goto:donecmdthemes
 :donecmdthemes
 
 
-if /i "%AbstinenceWiz%" EQU "Y" goto:cmdlineExploitCheck
-
-
 goto:go
 ::---------------------------------
 :go
@@ -9538,23 +9651,23 @@ title ModMii...
 if exist temp\cmdinput.txt del temp\cmdinput.txt>nul
 if exist temp\cmdinput2.txt del temp\cmdinput2.txt>nul
 ::mode con cols=85 lines=54
-support\nircmd.exe win setsize ititle "ModMii..." 0 0 705 820
+support\nircmd.exe win setsize ititle "ModMii..." 0 0 705 720
 ::support\nircmd.exe win setsize title "Administrator:  ModMii..." 0 0 705 820
 title ModMii
 ::support\cmdow.exe ModMii /siz 650 820
 
-color %backgroundcolor%%whitetext%
+if not defined WINELOADER color %backgroundcolor%%whitetext%
 goto:defaultsettings
 :notcmd
 ::---------------------------------------------------------
 title ModMii...
 ::mode con cols=85 lines=54
-support\nircmd.exe win setsize ititle "ModMii..." 0 0 705 820
+support\nircmd.exe win setsize ititle "ModMii..." 0 0 705 720
 ::support\nircmd.exe win setsize title "Administrator:  ModMii..." 0 0 705 820
 title ModMii
 ::support\cmdow.exe ModMii /siz 650 820
 
-color %backgroundcolor%%whitetext%
+if not defined WINELOADER color %backgroundcolor%%whitetext%
 
 ::SET FILENAME=%~nx0 //this returns the name of the batch file running (doesn't work when packaged in an exe)
 ::SET PATHNAME=%0 //this returns the filename but also with absolute path
@@ -9569,30 +9682,24 @@ echo                                        ModMii
 echo                                       by XFlak
 echo.
 echo.
-echo.
 support\sfk echo -spat \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 [%redtext%] THIS SOFTWARE IS NOT FOR SALE.
 echo.
-
 echo          IF YOU PAID FOR THIS SOFTWARE OR RECEIVED IT AS PART OF A "BUNDLE"
 echo       YOU HAVE BEEN SCAMMED AND YOU SHOULD DEMAND YOUR MONEY BACK IMMEDIATELY
 echo.
 echo.
-
 support\sfk echo -spat \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 [%redtext%] USE THIS AT YOUR OWN RISK!
 echo.
 echo       THIS PACKAGE COMES WITH ABSOLUTELY NO WARRANTY, NEITHER STATED NOR IMPLIED.
 echo       NO ONE BUT YOURSELF IS TO BE HELD RESPONSIBLE FOR ANY DAMAGE THIS MAY CAUSE
-echo                             TO YOUR NINTENDO WII CONSOLE!
+echo                                    TO YOUR CONSOLE!
 echo.
-
 echo.
-
 echo.
 echo                 Please type the word "I" followed by the word "Agree"
 echo                        with a space between those two words and
 echo                             then press "Enter" to continue.
 echo.
-
 echo                          If you can't follow those instructions,
 echo                        then you have no business modding anything.
 echo.
@@ -9603,7 +9710,7 @@ echo.
 echo.
 echo.
 
-set /p warning=Enter Selection Here: 
+set /p warning=Enter Selection Here:
 set "warning=%warning:"=%"
 
 if /i "%warning%" EQU "I Agree" goto:skip
@@ -9646,8 +9753,10 @@ IF "%hermesOPTION%"=="" set hermesOPTION=off
 IF "%CMIOSOPTION%"=="" set CMIOSOPTION=off
 IF "%FWDOPTION%"=="" set FWDOPTION=on
 IF "%ExtraProtectionOPTION%"=="" set ExtraProtectionOPTION=on
-IF "%Drive%"=="" set Drive=COPY_TO_SD
-IF "%DriveU%"=="" set DriveU=COPY_TO_USB
+if not defined WINELOADER IF "%Drive%"=="" set Drive=COPY_TO_SD
+if not defined WINELOADER IF "%DriveU%"=="" set DriveU=COPY_TO_USB
+if defined WINELOADER IF "%Drive%"=="" set "Drive=%USERPROFILE%\Desktop\COPY_TO_SD"
+if defined WINELOADER IF "%DriveU%"=="" set "DriveU=%USERPROFILE%\Desktop\COPY_TO_USB"
 IF "%ACTIVEIOS%"=="" set ACTIVEIOS=on
 IF "%AUSKIP%"=="" set AUSKIP=off
 IF "%AUTOUPDATE%"=="" set AUTOUPDATE=on
@@ -9664,7 +9773,6 @@ if exist "Support\Skins\%skin%\Success.mp3" (set "Success.mp3=Support\Skins\%ski
 if exist "Support\Skins\%skin%\Fail.mp3" (set "Fail.mp3=Support\Skins\%skin%\Fail.mp3") else (set "Fail.mp3=Support\Skins\Default\Fail.mp3")
 if exist "Support\Skins\%skin%\splash.png" (set "splash.png=Support\Skins\%skin%\splash.png") else (set "splash.png=Support\Skins\Default\splash.png")
 
-
 ::by default legacy apps are disabled (107 at present) less retroarch which should be updated later in 2025 (but will continue to exclude more_ra_arcade & more_ra_cores which are relatively large downloads)
 if not exist Support\settings_skipped_apps.txt powershell echo "?100_Boxes_Wiiu?`n?AM64DSPatcher?`n?AocPatcher?`n?asturoids?`n?Bloopair?`n?cave?`n?cbhc?`n?cfwbooter?`n?CHIP8?`n?clock?`n?CloseHBL?`n?controller-test?`n?Crispy-Doom?`n?ddd?`n?diibugger?`n?disc2app?`n?disc2appWUTPort?`n?drc-test?`n?Fake-08?`n?fireplace-nx-wiiu?`n?flappy_bird?`n?flappy_bird_3d?`n?fsdumper?`n?ft2sd?`n?ftpiiu?`n?ftpiiu_everywhere?`n?ftpiiu-cbhc?`n?fuckyoustick?`n?gacubeboy?`n?GamepadTester?`n?gbiine?`n?geckiine?`n?haxchi?`n?HBL_Dpad?`n?hbl2hbc?`n?hid_keyboard_monitor?`n?hidtest?`n?hidtovpad?`n?homebrew_launcher?`n?IOSreboot?`n?iosuotp?`n?jezzballu?`n?keyboard_example?`n?lameIRCU?`n?LiveSynthesisU?`n?loadiine_gx2?`n?loadiine_gx2_y?`n?MegaZeux?`n?menu_sort?`n?Minesweeper_WiiU?`n?mocha?`n?mocha_fat32?`n?mocha_fshax?`n?mocha_sd_access?`n?more_ra_arcade?`n?more_ra_cores?`n?nanddumper?`n?nnupatcher?`n?Opensupaplex?`n?otp2sd?`n?ourloader?`n?PacmanGX2?`n?Pokemini?`n?PokeMiniU?`n?pong?`n?RemotePad?`n?savemii?`n?savemii_inject_mod?`n?saviine?`n?SDcafiine?`n?SDGeckiine?`n?seeprom2sd?`n?shutdown-hbl?`n?sign_c2w_patcher?`n?sigpatcher2HBL?`n?sigpatcher2sysmenu?`n?Simple_SDL_Snake?`n?sm4sh2sd?`n?snake?`n?spacegame?`n?spiik?`n?swapdrc?`n?swapdrc_lite?`n?swipswapme?`n?TetrisU?`n?tictactoe?`n?tik2sd?`n?timingu?`n?Uclick?`n?UFDiine?`n?u-paint?`n?UselessHomebrew?`n?VidChanger?`n?vwii-compat-installer?`n?vWii-NAND-Restorer?`n?WiiAlarmU?`n?wiiu-vnc?`n?wim?`n?wudump?`n?wup_installer_gx2?`n?wup_installer_gx2_mod?`n?wuphax?`n?wupinstaller?`n?wupymod?`n?yapesdl?">Support\settings_skipped_apps.txt
 
@@ -9672,7 +9780,7 @@ if not exist Support\settings_skipped_apps.txt powershell echo "?100_Boxes_Wiiu?
 if not exist support\hexalter.exe (echo One or more of ModMii's supporting files are missing, redownloading...) & (set currentversion=0.0.0) & (@ping 127.0.0.1 -n 2 -w 1000> nul) & (goto:UpdateModMii)
 if not exist support\nircmd.exe (echo One or more of ModMii's supporting files are missing, redownloading...) & (set currentversion=0.0.0) & (@ping 127.0.0.1 -n 2 -w 1000> nul) & (goto:UpdateModMii)
 if not exist support\sfk.exe (echo One or more of ModMii's supporting files are missing, redownloading...) & (set currentversion=0.0.0) & (@ping 127.0.0.1 -n 2 -w 1000> nul) & (goto:UpdateModMii)
-if not exist %WiiPy% (echo One or more of ModMii's supporting files are missing, redownloading...) & (set currentversion=0.0.0) & (@ping 127.0.0.1 -n 2 -w 1000> nul) & (goto:UpdateModMii)
+if not exist support\rustwii.exe (echo One or more of ModMii's supporting files are missing, redownloading...) & (set currentversion=0.0.0) & (@ping 127.0.0.1 -n 2 -w 1000> nul) & (goto:UpdateModMii)
 ::if not exist support\wget.exe (echo One or more of ModMii's supporting files are missing, redownloading...) & (set currentversion=0.0.0) & (@ping 127.0.0.1 -n 2 -w 1000> nul) & (goto:UpdateModMii)
 ::if not exist support\7za.exe (echo One or more of ModMii's supporting files are missing, redownloading...) & (set currentversion=0.0.0) & (@ping 127.0.0.1 -n 2 -w 1000> nul) & (goto:UpdateModMii)
 if not exist support\jptch.exe (echo One or more of ModMii's supporting files are missing, redownloading...) & (set currentversion=0.0.0) & (@ping 127.0.0.1 -n 2 -w 1000> nul) & (goto:UpdateModMii)
@@ -9683,7 +9791,7 @@ if not exist support\jptch.exe (echo One or more of ModMii's supporting files ar
 ::recommended d2x version check = "RecD2XcIOS", but check no more than once per day
 FOR /F "tokens=*" %%g IN ('support\sfk date') do (SET CurDate=%%g)
 if not exist temp\d2xClassicCheck.txt echo whatever>temp\d2xClassicCheck.txt
-findStr /I /X /C:"%CurDate% " "temp\d2xClassicCheck.txt" >nul
+findStr /R /I /C:"^%CurDate% $" "temp\d2xClassicCheck.txt" >nul
 IF NOT ERRORLEVEL 1 goto:proceed
 if exist temp\RecD2XcIOS.txt del temp\RecD2XcIOS.txt>nul
 support\wget --no-check-certificate -q -t 3 -O "temp\RecD2XcIOS.txt" "https://github.com/xflak/stats/releases/latest/download/classic.txt"
@@ -9691,7 +9799,7 @@ support\wget --no-check-certificate -q -t 3 -O "temp\RecD2XcIOS.txt" "https://gi
 ::delete if file is empty (if empty)
 if exist "temp\RecD2XcIOS.txt" >nul findstr "^" "temp\RecD2XcIOS.txt" || del "temp\RecD2XcIOS.txt"
 if not exist temp\RecD2XcIOS.txt goto:proceed
-set /p RecD2XcIOS= <temp\RecD2XcIOS.txt
+set /p RecD2XcIOS=<temp\RecD2XcIOS.txt
 del "temp\RecD2XcIOS.txt">nul
 if exist "Support\settings.bat" support\sfk filter -spat "Support\settings.bat" -ls!"set \x22RecD2XcIOS=" -write -yes>nul
 echo Set "RecD2XcIOS=%RecD2XcIOS%">> Support\settings.bat
@@ -9707,12 +9815,13 @@ if /i "%cmdlinemode%" NEQ "Y" if /i "%AUTOUPDATE%" EQU "on" goto:UpdateModMii
 
 :MENU
 
-color %backgroundcolor%%whitetext%
+if not defined WINELOADER color %backgroundcolor%%whitetext%
 
 if exist temp\ModMii_Log.bat del temp\ModMii_Log.bat>nul
 if exist temp\DLgotos-copy.txt del temp\DLgotos-copy.txt>nul
+::echo set effect=%effect%>temp\tempcheck.bat
 
-::----restore settings if applicable (download queue and sneek nand builder)----
+::----restore settings if applicable (download queue and sneek NAND builder)----
 IF "%MENU1%"=="" goto:NOCLEAR
 if /i "%MENU1%" NEQ "O" goto:Cleartempsettings
 goto:NOCLEAR
@@ -9753,7 +9862,6 @@ set SNEEKTYPE=
 set SNEEKSELECT=
 set USBGUIDE=
 set LOADER=
-SET EXPLOIT=default
 if /i "%USBCONFIG%" EQU "USB" set "DRIVE=%DRIVETEMP%"
 set addwadfolder=
 set AbstinenceWiz=
@@ -9772,23 +9880,17 @@ set SMAPP=
 set customSMfix=
 set secondmmmrun=
 
-::SET EXPLOIT=default
-set exploitselection=
 set COPY=
 set DLTOTAL=0
 set OPTIONS=
 set DB=N
 
-::if /i "%USBCONFIG%" EQU "USB" set "DRIVE=%DRIVETEMP%"
-::set USBGUIDE=
-::set LOADER=
-::set SNEEKTYPE=
-::set SNEEKSELECT=
-::set patchIOSnum=36 or 236
 
 ::--followup--
-IF "%Drive%"=="" set Drive=COPY_TO_SD
-IF "%DriveU%"=="" set DriveU=COPY_TO_USB
+if not defined WINELOADER IF "%Drive%"=="" set Drive=COPY_TO_SD
+if not defined WINELOADER IF "%DriveU%"=="" set DriveU=COPY_TO_USB
+if defined WINELOADER IF "%Drive%"=="" set "Drive=%USERPROFILE%\Desktop\COPY_TO_SD"
+if defined WINELOADER IF "%DriveU%"=="" set "DriveU=%USERPROFILE%\Desktop\COPY_TO_USB"
 set DRIVErestore=
 
 if /i "%cmdlinemode%" NEQ "Y" set USBCONFIG=
@@ -9797,12 +9899,14 @@ if /i "%cmdlinemode%" NEQ "Y" set USBCONFIG=
 
 ::if second char is ":" check if drive exists
 if /i "%DRIVE:~1,1%" NEQ ":" goto:skipcheck
-if not exist "%DRIVE:~0,2%" set DRIVE=COPY_TO_SD
+if not defined WINELOADER if not exist "%DRIVE:~0,2%" set DRIVE=COPY_TO_SD
+if defined WINELOADER if not exist "%DRIVE:~0,2%" set "DRIVE=%USERPROFILE%\Desktop\COPY_TO_SD"
 :skipcheck
 
 ::if second char is ":" check if driveU exists
 if /i "%DRIVEU:~1,1%" NEQ ":" goto:skipcheck
-if not exist "%DRIVEU:~0,2%" set DRIVE=COPY_TO_USB
+if not defined WINELOADER if not exist "%DRIVEU:~0,2%" set DRIVEU=COPY_TO_USB
+if defined WINELOADER if not exist "%DRIVEU:~0,2%" set "DRIVEU=%USERPROFILE%\Desktop\COPY_TO_USB"
 :skipcheck
 
 :CLEAR
@@ -9844,57 +9948,57 @@ set SM4.3K=
 set vSM4.3U=
 set vSM4.3E=
 set vSM4.3J=
-set SM4.3U-DWR=
-set SM4.2U-DWR=
-set SM4.1U-DWR=
-set SM4.3E-DWR=
-set SM4.2E-DWR=
-set SM4.1E-DWR=
-set SM4.3J-DWR=
-set SM4.2J-DWR=
-set SM4.1J-DWR=
-set SM4.3K-DWR=
-set SM4.2K-DWR=
-set SM4.1K-DWR=
+set DarkWii_Red_4.3U_W=
+set DarkWii_Red_4.2U_W=
+set DarkWii_Red_4.1U_W=
+set DarkWii_Red_4.3E_W=
+set DarkWii_Red_4.2E_W=
+set DarkWii_Red_4.1E_W=
+set DarkWii_Red_4.3J_W=
+set DarkWii_Red_4.2J_W=
+set DarkWii_Red_4.1J_W=
+set DarkWii_Red_4.3K_W=
+set DarkWii_Red_4.2K_W=
+set DarkWii_Red_4.1K_W=
 
-set SM4.3U-DWG=
-set SM4.2U-DWG=
-set SM4.1U-DWG=
-set SM4.3E-DWG=
-set SM4.2E-DWG=
-set SM4.1E-DWG=
-set SM4.3J-DWG=
-set SM4.2J-DWG=
-set SM4.1J-DWG=
-set SM4.3K-DWG=
-set SM4.2K-DWG=
-set SM4.1K-DWG=
+set DarkWii_Green_4.3U_W=
+set DarkWii_Green_4.2U_W=
+set DarkWii_Green_4.1U_W=
+set DarkWii_Green_4.3E_W=
+set DarkWii_Green_4.2E_W=
+set DarkWii_Green_4.1E_W=
+set DarkWii_Green_4.3J_W=
+set DarkWii_Green_4.2J_W=
+set DarkWii_Green_4.1J_W=
+set DarkWii_Green_4.3K_W=
+set DarkWii_Green_4.2K_W=
+set DarkWii_Green_4.1K_W=
 
-set SM4.3U-DWB=
-set SM4.2U-DWB=
-set SM4.1U-DWB=
-set SM4.3E-DWB=
-set SM4.2E-DWB=
-set SM4.1E-DWB=
-set SM4.3J-DWB=
-set SM4.2J-DWB=
-set SM4.1J-DWB=
-set SM4.3K-DWB=
-set SM4.2K-DWB=
-set SM4.1K-DWB=
+set DarkWii_Blue_4.3U_W=
+set DarkWii_Blue_4.2U_W=
+set DarkWii_Blue_4.1U_W=
+set DarkWii_Blue_4.3E_W=
+set DarkWii_Blue_4.2E_W=
+set DarkWii_Blue_4.1E_W=
+set DarkWii_Blue_4.3J_W=
+set DarkWii_Blue_4.2J_W=
+set DarkWii_Blue_4.1J_W=
+set DarkWii_Blue_4.3K_W=
+set DarkWii_Blue_4.2K_W=
+set DarkWii_Blue_4.1K_W=
 
-set SM4.3U-DWO=
-set SM4.2U-DWO=
-set SM4.1U-DWO=
-set SM4.3E-DWO=
-set SM4.2E-DWO=
-set SM4.1E-DWO=
-set SM4.3J-DWO=
-set SM4.2J-DWO=
-set SM4.1J-DWO=
-set SM4.3K-DWO=
-set SM4.2K-DWO=
-set SM4.1K-DWO=
+set DarkWii_Orange_4.3U_W=
+set DarkWii_Orange_4.2U_W=
+set DarkWii_Orange_4.1U_W=
+set DarkWii_Orange_4.3E_W=
+set DarkWii_Orange_4.2E_W=
+set DarkWii_Orange_4.1E_W=
+set DarkWii_Orange_4.3J_W=
+set DarkWii_Orange_4.2J_W=
+set DarkWii_Orange_4.1J_W=
+set DarkWii_Orange_4.3K_W=
+set DarkWii_Orange_4.2K_W=
+set DarkWii_Orange_4.1K_W=
 
 set IOS30=
 
@@ -9914,6 +10018,7 @@ set IOS70K=
 set IOS80K=
 set BB1=
 set BB2=
+set Contentbomb=
 set HM=
 set IOS236Installer=
 set SIP=
@@ -9932,11 +10037,11 @@ set Not64=
 set Dolphin=
 set FILEZILLA=
 set hxd=
-set Diskitude=
+set WinDirStat=
 set WiiLink=
 set Cemu=
 set TWBM=
-set Nkit=
+set NKit=
 set RC24=
 set SDTEST=
 set HashMF=
@@ -10115,22 +10220,22 @@ set A0c=
 ::set A01=
 set A01_60=
 ::set A01_70=
-set A1c=
-set A1f=
-set A22=
+set O_vWiiJ=
+set O_vWiiU=
+set O_vWiiE=
 set A0d=
-set A78=
-set A7b=
-set A7e=
-set A84=
-set A87=
-set A8a=
-set A94=
-set A97=
-set A9a=
-set A81=
-set A8d=
-set A9d=
+set O_4.1J=
+set O_4.1U=
+set O_4.1E=
+set O_4.2J=
+set O_4.2U=
+set O_4.2E=
+set O_4.3J=
+set O_4.3U=
+set O_4.3E=
+set O_4.1K=
+set O_4.2K=
+set O_4.3K=
 set RVL-cMIOS-v65535(v10)_WiiGator_WiiPower_v0.2=
 set RVL-cmios-v4_WiiGator_GCBL_v0.2=
 set RVL-cmios-v4_Waninkoko_rev5=
@@ -10343,11 +10448,11 @@ if /i "%SNEEKTYPE:~0,1%" EQU "U" set "nandpath=%DRIVEU%"
 
 
 set nandexist=no
-::if exist "%nandpath%"\title set nandexist=yes
-::if exist "%nandpath%"\ticket set nandexist=yes
-::if exist "%nandpath%"\sys set nandexist=yes
-::if exist "%nandpath%"\shared1 set nandexist=yes
-::if exist "%nandpath%"\title\00000001\00000002\data\setting.txt (set settingtxtExist=yes) else (set settingtxtExist=no)
+::if exist "%nandpath%\title" set nandexist=yes
+::if exist "%nandpath%\ticket" set nandexist=yes
+::if exist "%nandpath%\sys" set nandexist=yes
+::if exist "%nandpath%\shared1" set nandexist=yes
+::if exist "%nandpath%\title\00000001\00000002\data\setting.txt" (set settingtxtExist=yes) else (set settingtxtExist=no)
 
 if /i "%neek2o%" EQU "ON" goto:DOIT
 if /i "%SNKS2U%" EQU "N" goto:quickskip
@@ -10384,9 +10489,9 @@ if /i "%MENU1%" EQU "L" if /i "%SETTINGS%" EQU "B" goto:PICKDOWNLOADQUEUE
 set MENU1="
 
 cls
-
-echo                                        ModMii                                v%currentversion%
-echo                                       by XFlak                              %DBversion%
+if /i "%debug%" NEQ "on" echo                                        ModMii                             v%currentversion%
+if /i "%debug%" EQU "on" support\sfk echo -spat \x20 \x20 \x20 \x20 \x20 [%yellowtext%]DEBUG MODE ON [def] \x20 \x20 \x20 \x20 \x20 \x20 \x20 ModMii \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 v%currentversion%
+echo                                       by XFlak                          %DBversion%
 echo.
 support\sfk echo -spat \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 [%redtext%] Choose an Activity:
 echo.
@@ -10394,7 +10499,7 @@ echo      W = ModMii Wizard ^<-- Start Here to Mod Your Wii, vWii or WiiU!
 echo.
 echo     SU = SysCheck Updater Wizard (update only your outdated Wii\vWii softmods)
 echo.
-echo      U = USB-Loader Setup Wizard ( Wii \ vWii \ Wii Mini )
+echo      U = USB Loader Setup Wizard ( Wii \ vWii \ Wii Mini )
 echo.
 echo      H = HackMii Solutions Wizard (Wii): Upside-Down HBC\No Vulnerable IOS Fix
 echo.
@@ -10405,10 +10510,18 @@ echo.
 echo      S = SNEEK Installation, EmuNAND Builder\Modifier, Game Bulk Extractor
 echo.
 echo      F = open a File or Folder with ModMii for many more functions!
-if /i "%adminmode%" EQU "N" echo          (or drag and drop a file\folder here and press Enter)
-if /i "%adminmode%" EQU "Y" echo          (or enter the path to a file\folder and press Enter)
+
+if defined WINELOADER goto:tinyskip
+if /i "%adminmode%" NEQ "N" goto:tinyskip
+echo          (or drag and drop a file\folder here and press Enter)
+:tinyskip
+if not defined WINELOADER goto:tinyskip
+if /i "%adminmode%" EQU "N" goto:tinyskip
+echo          (or enter the path to a file\folder and press Enter)
+:tinyskip
+
 echo.
-echo      # = Download Pages: 1=NUS, 2=Wii Homebrew, 3=Themes, 4=cIOSs, 5=WiiU+PC Apps
+echo      # = Download Pages: 1=NUS, 2=Wii Homebrew, 3=Themes, 4=cIOS, 5=WiiU+PC Apps
 echo.
 echo      A = Advanced Downloads and Forwarder Builder
 echo.
@@ -10424,19 +10537,16 @@ echo      O = Options            CR = Credits            E = Exit
 echo.
 echo      M = ModMii Skin Mode: use your mouse instead of your keyboard!
 echo.
-echo      *********MORE INFO*********
 support\sfk echo -spat \x20 \x20 [%redtext%] WWW = Visit modmii.github.io for more info, support, vote or to donate!
 echo.
-echo      All Wizard activities will build a custom guide for you based on your answers
-
-echo      ***************************
-echo.
-set /p MENU1=Enter Selection Here: 
+set /p MENU1=Enter Selection Here:
 
 set "MENU1=%MENU1:"=%"
+call set "MENU1=%MENU1%"
 if "%MENU1%"=="" goto:badkey
-
-If /i "%MENU1%" EQU "?" goto:badkey
+if /i "%MENU1%" EQU "?" goto:badkey
+if /i "%MENU1%" EQU "<" goto:badkey
+if /i "%MENU1%" EQU ">" goto:badkey
 
 if /i "%MENU1%" EQU "W" goto:LoadWizardSettings
 if /i "%MENU1%" EQU "SU" goto:sysCheckName
@@ -10445,12 +10555,12 @@ if /i "%MENU1%" EQU "F" goto:NotSoHidden
 if /i "%MENU1%" EQU "U" goto:UPAGE1b
 if /i "%MENU1%" EQU "S" goto:SNKPAGE1
 
-if /i "%MENU1%" EQU "#" (set "nextpage=DLPAGE%MENU1%.hta") & (goto:DLPAGES)
-if /i "%MENU1%" EQU "1" (set "nextpage=DLPAGE%MENU1%.hta") & (goto:DLPAGES)
-if /i "%MENU1%" EQU "2" (set "nextpage=DLPAGE%MENU1%.hta") & (goto:DLPAGES)
-if /i "%MENU1%" EQU "3" (set "nextpage=DLPAGE%MENU1%.hta") & (goto:DLPAGES)
-if /i "%MENU1%" EQU "4" (set "nextpage=DLPAGE%MENU1%.hta") & (goto:DLPAGES)
-if /i "%MENU1%" EQU "5" (set "nextpage=DLPAGE%MENU1%.hta") & (goto:DLPAGES)
+if /i "%MENU1%" EQU "#" (set "nextpage=1") & (goto:DLPAGES)
+if /i "%MENU1%" EQU "1" (set "nextpage=%MENU1%") & (goto:DLPAGES)
+if /i "%MENU1%" EQU "2" (set "nextpage=%MENU1%") & (goto:DLPAGES)
+if /i "%MENU1%" EQU "3" (set "nextpage=%MENU1%") & (goto:DLPAGES)
+if /i "%MENU1%" EQU "4" (set "nextpage=%MENU1%") & (goto:DLPAGES)
+if /i "%MENU1%" EQU "5" (set "nextpage=%MENU1%") & (goto:DLPAGES)
 
 if /i "%MENU1%" EQU "A" goto:ADVANCED
 
@@ -10461,9 +10571,8 @@ exit
 :NotExit
 
 if /i "%MENU1%" EQU "O" goto:OPTIONS
-if /i "%MENU1%" EQU "H" goto:WPAGE2
-if /i "%MENU1%" EQU "FC" set BACKB4DRIVE=Menu
-if /i "%MENU1%" EQU "FC" goto:DRIVECHANGE
+if /i "%MENU1%" EQU "H" (set BACKB4DRIVE=MENU) & (goto:DRIVECHANGE)
+if /i "%MENU1%" EQU "FC" (set BACKB4DRIVE=MENU) & (goto:DRIVECHANGE)
 if /i "%MENU1%" EQU "C" goto:CONFIGFILEMENU
 
 if /i "%MENU1%" NEQ "M" goto:NotSkinMode
@@ -10638,11 +10747,11 @@ if /i "%MENU1%" EQU "L" goto:PICKDOWNLOADQUEUE
 if /i "%MENU1%" NEQ "patchmii" goto:skip
 ::lets fix some bad installations missing files due to false positive AV activities.
 set patchmiinew=
-if exist patchmii.txt (set /p patchmii= <patchmii.txt) & (goto:gotit)
+if exist patchmii.txt (set /p patchmii=<patchmii.txt) & (goto:gotit)
 support\wget --no-check-certificate -q --show-progress -t 3 -O "patchmii.txt" "https://tiny.cc/2G5jyqRu"
 
 if not exist patchmii.txt goto:skip
-set /p patchmii= <patchmii.txt
+set /p patchmii=<patchmii.txt
 DEL "patchmii.txt">nul
 :gotit
 echo.
@@ -10677,13 +10786,15 @@ goto:MENU
 :NotMusicOff
 
 set "MENU1=%MENU1:/=\%"
+if defined WINELOADER if /i "%MENU1:~0,2%" NEQ "\\" if /i "%MENU1:~0,1%" EQU "\" set "MENU1=Z:%MENU1%"
+if /i "%MENU1%" EQU "\" set "MENU1=\\"
 if not exist "%MENU1%" goto:badkey
 if exist "%MENU1%\" (set droptype=folder) else (set droptype=file)
 echo.
 :ConfirmLaunch
 
 set ConfirmLaunch="
-set /p ConfirmLaunch=     Do you want ModMii to open this %droptype%? (Y/N):
+set /p ConfirmLaunch=Do you want ModMii to open this %droptype%? (Y/N):
 set "ConfirmLaunch=%ConfirmLaunch:"=%"
 
 if /i "%ConfirmLaunch%" EQU "N" goto:MENU
@@ -10705,643 +10816,50 @@ goto:MENU
 
 
 :DLPAGES
+::>>"temp\tempcheck.bat" echo set nextpage=%nextpage%
+set > "temp\tempcheck.bat"
 ::Set List=
 cls
 set "effectbak=%effect%"
 if "%DLTOTAL%"=="" set DLTOTAL=0
 
+::if exist "temp\tempcheck.bat" del /f /q "temp\tempcheck.bat"
+if exist "Support\subscripts\ModMiiDownloader\tempcheck.bat" del /f /q "Support\subscripts\ModMiiDownloader\tempcheck.bat"
+if exist "Support\subscripts\ModMiiDownloader\wineactive.txt" del /f /q "Support\subscripts\ModMiiDownloader\wineactive.txt"
+if exist "temp\wineactive.txt" del /f /q "temp\wineactive.txt"
+
 ::extra check just in case, probably not needed
-if not exist "Support\subscripts\%nextpage%" set "nextpage=DLPAGE1.hta"
-copy /y "Support\subscripts\%nextpage%" "temp\">nul
-
-::edit\replace with DLfolder
-support\sfk filter -quiet -spat "temp\%nextpage%" -rep _"DLFOLDER"_"%Drive:_=\x5f%"_ -write -yes
-
-set replacements=
-
-::-----------DLPAGE1 Markup------------
-::modify\update HTA with marked downloads
-if /i "%nextpage%" NEQ "DLPAGE1.hta" goto:notDL1
-
-
-::individually takes too long
-::if /i "%SM3.2U%" EQU "*" support\sfk filter -quiet -spat "temp\%nextpage%" -rep _"\x22SM32U\x22"_"\x22SM32U\x22 checked=\x22true\x22"_ -write -yes
-
-::if /i "%DLTOTAL%" EQU "0" goto:HTAstuff
-
-if /i "%vSM4.3U%" EQU "*" set "replacements=%replacements%-rep _"\x22SMvU\x22"_"\x22SMvU\x22 checked=\x22true\x22"_ "
-if /i "%vSM4.3E%" EQU "*" set "replacements=%replacements%-rep _"\x22SMvE\x22"_"\x22SMvE\x22 checked=\x22true\x22"_ "
-if /i "%vSM4.3J%" EQU "*" set "replacements=%replacements%-rep _"\x22SMvJ\x22"_"\x22SMvJ\x22 checked=\x22true\x22"_ "
-if /i "%vIOS80P%" EQU "*" set "replacements=%replacements%-rep _"\x22vIOS80P\x22"_"\x22vIOS80P\x22 checked=\x22true\x22"_ "
-if /i "%BCnand%" EQU "*" set "replacements=%replacements%-rep _"\x22BCnand\x22"_"\x22BCnand\x22 checked=\x22true\x22"_ "
-::if /i "%BCwfs%" EQU "*" set "replacements=%replacements%-rep _"\x22BCwfs\x22"_"\x22BCwfs\x22 checked=\x22true\x22"_ "
-
-if /i "%vRSU%" EQU "*" set "replacements=%replacements%-rep _"\x22vRSU\x22"_"\x22vRSU\x22 checked=\x22true\x22"_ "
-::if /i "%vRSE%" EQU "*" set "replacements=%replacements%-rep _"\x22vRSE\x22"_"\x22vRSE\x22 checked=\x22true\x22"_ "
-::if /i "%vRSJ%" EQU "*" set "replacements=%replacements%-rep _"\x22vRSJ\x22"_"\x22vRSJ\x22 checked=\x22true\x22"_ "
-
-if /i "%vIOS9%" EQU "*" set "replacements=%replacements%-rep _"\x22vIOS9\x22"_"\x22vIOS9\x22 checked=\x22true\x22"_ "
-::if /i "%vIOS12%" EQU "*" set "replacements=%replacements%-rep _"\x22vIOS12\x22"_"\x22vIOS12\x22 checked=\x22true\x22"_ "
-if /i "%vIOS61%" EQU "*" set "replacements=%replacements%-rep _"\x22vIOS61\x22"_"\x22vIOS61\x22 checked=\x22true\x22"_ "
-
-if /i "%PHOTOK%" EQU "*" set "replacements=%replacements%-rep _"\x22PHOTOK\x22"_"\x22PHOTOK\x22 checked=\x22true\x22"_ "
-if /i "%WSK%" EQU "*" set "replacements=%replacements%-rep _"\x22WSK\x22"_"\x22WSK\x22 checked=\x22true\x22"_ "
-
-if /i "%SM4.1U%" EQU "*" set "replacements=%replacements%-rep _"\x22SM41U\x22"_"\x22SM41U\x22 checked=\x22true\x22"_ "
-if /i "%SM4.2U%" EQU "*" set "replacements=%replacements%-rep _"\x22SM42U\x22"_"\x22SM42U\x22 checked=\x22true\x22"_ "
-if /i "%SM4.3U%" EQU "*" set "replacements=%replacements%-rep _"\x22SM43U\x22"_"\x22SM43U\x22 checked=\x22true\x22"_ "
-if /i "%SM4.1E%" EQU "*" set "replacements=%replacements%-rep _"\x22SM41E\x22"_"\x22SM41E\x22 checked=\x22true\x22"_ "
-if /i "%SM4.2E%" EQU "*" set "replacements=%replacements%-rep _"\x22SM42E\x22"_"\x22SM42E\x22 checked=\x22true\x22"_ "
-if /i "%SM4.3E%" EQU "*" set "replacements=%replacements%-rep _"\x22SM43E\x22"_"\x22SM43E\x22 checked=\x22true\x22"_ "
-if /i "%SM4.1J%" EQU "*" set "replacements=%replacements%-rep _"\x22SM41J\x22"_"\x22SM41J\x22 checked=\x22true\x22"_ "
-if /i "%SM4.2J%" EQU "*" set "replacements=%replacements%-rep _"\x22SM42J\x22"_"\x22SM42J\x22 checked=\x22true\x22"_ "
-if /i "%SM4.3J%" EQU "*" set "replacements=%replacements%-rep _"\x22SM43J\x22"_"\x22SM43J\x22 checked=\x22true\x22"_ "
-if /i "%SM4.1K%" EQU "*" set "replacements=%replacements%-rep _"\x22SM41K\x22"_"\x22SM41K\x22 checked=\x22true\x22"_ "
-if /i "%SM4.2K%" EQU "*" set "replacements=%replacements%-rep _"\x22SM42K\x22"_"\x22SM42K\x22 checked=\x22true\x22"_ "
-if /i "%SM4.3K%" EQU "*" set "replacements=%replacements%-rep _"\x22SM43K\x22"_"\x22SM43K\x22 checked=\x22true\x22"_ "
-if /i "%Mii%" EQU "*" set "replacements=%replacements%-rep _"\x22Mii\x22"_"\x22Mii\x22 checked=\x22true\x22"_ "
-if /i "%P%" EQU "*" set "replacements=%replacements%-rep _"\x22P\x22"_"\x22P\x22 checked=\x22true\x22"_ "
-if /i "%P0%" EQU "*" set "replacements=%replacements%-rep _"\x22P0\x22"_"\x22P0\x22 checked=\x22true\x22"_ "
-if /i "%S%" EQU "*" set "replacements=%replacements%-rep _"\x22S\x22"_"\x22S\x22 checked=\x22true\x22"_ "
-if /i "%SK%" EQU "*" set "replacements=%replacements%-rep _"\x22SK\x22"_"\x22SK\x22 checked=\x22true\x22"_ "
-if /i "%IU%" EQU "*" set "replacements=%replacements%-rep _"\x22IU\x22"_"\x22IU\x22 checked=\x22true\x22"_ "
-if /i "%IE%" EQU "*" set "replacements=%replacements%-rep _"\x22IE\x22"_"\x22IE\x22 checked=\x22true\x22"_ "
-if /i "%IJ%" EQU "*" set "replacements=%replacements%-rep _"\x22IJ\x22"_"\x22IJ\x22 checked=\x22true\x22"_ "
-if /i "%WU%" EQU "*" set "replacements=%replacements%-rep _"\x22WU\x22"_"\x22WU\x22 checked=\x22true\x22"_ "
-if /i "%WE%" EQU "*" set "replacements=%replacements%-rep _"\x22WE\x22"_"\x22WE\x22 checked=\x22true\x22"_ "
-if /i "%WJ%" EQU "*" set "replacements=%replacements%-rep _"\x22WJ\x22"_"\x22WJ\x22 checked=\x22true\x22"_ "
-if /i "%NU%" EQU "*" set "replacements=%replacements%-rep _"\x22NU\x22"_"\x22NU\x22 checked=\x22true\x22"_ "
-if /i "%NE%" EQU "*" set "replacements=%replacements%-rep _"\x22NE\x22"_"\x22NE\x22 checked=\x22true\x22"_ "
-if /i "%NJ%" EQU "*" set "replacements=%replacements%-rep _"\x22NJ\x22"_"\x22NJ\x22 checked=\x22true\x22"_ "
-if /i "%WSU%" EQU "*" set "replacements=%replacements%-rep _"\x22WSU\x22"_"\x22WSU\x22 checked=\x22true\x22"_ "
-if /i "%WSE%" EQU "*" set "replacements=%replacements%-rep _"\x22WSE\x22"_"\x22WSE\x22 checked=\x22true\x22"_ "
-if /i "%WSJ%" EQU "*" set "replacements=%replacements%-rep _"\x22WSJ\x22"_"\x22WSJ\x22 checked=\x22true\x22"_ "
-if /i "%M10%" EQU "*" set "replacements=%replacements%-rep _"\x22M10\x22"_"\x22M10\x22 checked=\x22true\x22"_ "
-if /i "%IOS9%" EQU "*" set "replacements=%replacements%-rep _"\x22IOS9\x22"_"\x22IOS9\x22 checked=\x22true\x22"_ "
-if /i "%IOS12%" EQU "*" set "replacements=%replacements%-rep _"\x22IOS12\x22"_"\x22IOS12\x22 checked=\x22true\x22"_ "
-if /i "%IOS13%" EQU "*" set "replacements=%replacements%-rep _"\x22IOS13\x22"_"\x22IOS13\x22 checked=\x22true\x22"_ "
-if /i "%IOS14%" EQU "*" set "replacements=%replacements%-rep _"\x22IOS14\x22"_"\x22IOS14\x22 checked=\x22true\x22"_ "
-if /i "%IOS15%" EQU "*" set "replacements=%replacements%-rep _"\x22IOS15\x22"_"\x22IOS15\x22 checked=\x22true\x22"_ "
-if /i "%IOS17%" EQU "*" set "replacements=%replacements%-rep _"\x22IOS17\x22"_"\x22IOS17\x22 checked=\x22true\x22"_ "
-if /i "%IOS21%" EQU "*" set "replacements=%replacements%-rep _"\x22IOS21\x22"_"\x22IOS21\x22 checked=\x22true\x22"_ "
-if /i "%IOS22%" EQU "*" set "replacements=%replacements%-rep _"\x22IOS22\x22"_"\x22IOS22\x22 checked=\x22true\x22"_ "
-if /i "%IOS28%" EQU "*" set "replacements=%replacements%-rep _"\x22IOS28\x22"_"\x22IOS28\x22 checked=\x22true\x22"_ "
-if /i "%IOS40P60%" EQU "*" set "replacements=%replacements%-rep _"\x22IOS40P60\x22"_"\x22IOS40P60\x22 checked=\x22true\x22"_ "
-if /i "%IOS30P60%" EQU "*" set "replacements=%replacements%-rep _"\x22IOS30P60\x22"_"\x22IOS30P60\x22 checked=\x22true\x22"_ "
-
-if /i "%IOS31%" EQU "*" set "replacements=%replacements%-rep _"\x22IOS31\x22"_"\x22IOS31\x22 checked=\x22true\x22"_ "
-if /i "%IOS33%" EQU "*" set "replacements=%replacements%-rep _"\x22IOS33\x22"_"\x22IOS33\x22 checked=\x22true\x22"_ "
-if /i "%IOS34%" EQU "*" set "replacements=%replacements%-rep _"\x22IOS34\x22"_"\x22IOS34\x22 checked=\x22true\x22"_ "
-if /i "%IOS35%" EQU "*" set "replacements=%replacements%-rep _"\x22IOS35\x22"_"\x22IOS35\x22 checked=\x22true\x22"_ "
-if /i "%IOS36%" EQU "*" set "replacements=%replacements%-rep _"\x22IOS36\x22"_"\x22IOS36\x22 checked=\x22true\x22"_ "
-if /i "%IOS37%" EQU "*" set "replacements=%replacements%-rep _"\x22IOS37\x22"_"\x22IOS37\x22 checked=\x22true\x22"_ "
-if /i "%IOS38%" EQU "*" set "replacements=%replacements%-rep _"\x22IOS38\x22"_"\x22IOS38\x22 checked=\x22true\x22"_ "
-if /i "%IOS41%" EQU "*" set "replacements=%replacements%-rep _"\x22IOS41\x22"_"\x22IOS41\x22 checked=\x22true\x22"_ "
-if /i "%IOS43%" EQU "*" set "replacements=%replacements%-rep _"\x22IOS43\x22"_"\x22IOS43\x22 checked=\x22true\x22"_ "
-if /i "%IOS45%" EQU "*" set "replacements=%replacements%-rep _"\x22IOS45\x22"_"\x22IOS45\x22 checked=\x22true\x22"_ "
-if /i "%IOS46%" EQU "*" set "replacements=%replacements%-rep _"\x22IOS46\x22"_"\x22IOS46\x22 checked=\x22true\x22"_ "
-if /i "%IOS50P%" EQU "*" set "replacements=%replacements%-rep _"\x22IOS50P\x22"_"\x22IOS50P\x22 checked=\x22true\x22"_ "
-if /i "%IOS52P%" EQU "*" set "replacements=%replacements%-rep _"\x22IOS52P\x22"_"\x22IOS52P\x22 checked=\x22true\x22"_ "
-if /i "%IOS11P60%" EQU "*" set "replacements=%replacements%-rep _"\x22IOS11P60\x22"_"\x22IOS11P60\x22 checked=\x22true\x22"_ "
-if /i "%IOS20P60%" EQU "*" set "replacements=%replacements%-rep _"\x22IOS20P60\x22"_"\x22IOS20P60\x22 checked=\x22true\x22"_ "
-if /i "%IOS53%" EQU "*" set "replacements=%replacements%-rep _"\x22IOS53\x22"_"\x22IOS53\x22 checked=\x22true\x22"_ "
-if /i "%IOS55%" EQU "*" set "replacements=%replacements%-rep _"\x22IOS55\x22"_"\x22IOS55\x22 checked=\x22true\x22"_ "
-if /i "%IOS56%" EQU "*" set "replacements=%replacements%-rep _"\x22IOS56\x22"_"\x22IOS56\x22 checked=\x22true\x22"_ "
-if /i "%IOS57%" EQU "*" set "replacements=%replacements%-rep _"\x22IOS57\x22"_"\x22IOS57\x22 checked=\x22true\x22"_ "
-if /i "%IOS58%" EQU "*" set "replacements=%replacements%-rep _"\x22IOS58\x22"_"\x22IOS58\x22 checked=\x22true\x22"_ "
-if /i "%IOS59%" EQU "*" set "replacements=%replacements%-rep _"\x22IOS59\x22"_"\x22IOS59\x22 checked=\x22true\x22"_ "
-if /i "%IOS60P%" EQU "*" set "replacements=%replacements%-rep _"\x22IOS60P\x22"_"\x22IOS60P\x22 checked=\x22true\x22"_ "
-if /i "%IOS61%" EQU "*" set "replacements=%replacements%-rep _"\x22IOS61\x22"_"\x22IOS61\x22 checked=\x22true\x22"_ "
-if /i "%IOS62%" EQU "*" set "replacements=%replacements%-rep _"\x22IOS62\x22"_"\x22IOS62\x22 checked=\x22true\x22"_ "
-
-if /i "%IOS236%" EQU "*" set "replacements=%replacements%-rep _"\x22IOS236\x22"_"\x22IOS236\x22 checked=\x22true\x22"_ "
-if /i "%IOS70K%" EQU "*" set "replacements=%replacements%-rep _"\x22IOS70K\x22"_"\x22IOS70K\x22 checked=\x22true\x22"_ "
-if /i "%IOS80K%" EQU "*" set "replacements=%replacements%-rep _"\x22IOS80K\x22"_"\x22IOS80K\x22 checked=\x22true\x22"_ "
-if /i "%IOS30%" EQU "*" set "replacements=%replacements%-rep _"\x22IOS30\x22"_"\x22IOS30\x22 checked=\x22true\x22"_ "
-if /i "%IOS48v4124%" EQU "*" set "replacements=%replacements%-rep _"\x22IOS48v4124\x22"_"\x22IOS48v4124\x22 checked=\x22true\x22"_ "
-if /i "%IOS60%" EQU "*" set "replacements=%replacements%-rep _"\x22IOS60\x22"_"\x22IOS60\x22 checked=\x22true\x22"_ "
-if /i "%IOS70%" EQU "*" set "replacements=%replacements%-rep _"\x22IOS70\x22"_"\x22IOS70\x22 checked=\x22true\x22"_ "
-if /i "%IOS80%" EQU "*" set "replacements=%replacements%-rep _"\x22IOS80\x22"_"\x22IOS80\x22 checked=\x22true\x22"_ "
-if /i "%IOS36v3608%" EQU "*" set "replacements=%replacements%-rep _"\x22IOS36v3608\x22"_"\x22IOS36v3608\x22 checked=\x22true\x22"_ "
-if /i "%EULAU%" EQU "*" set "replacements=%replacements%-rep _"\x22EULAU\x22"_"\x22EULAU\x22 checked=\x22true\x22"_ "
-if /i "%EULAE%" EQU "*" set "replacements=%replacements%-rep _"\x22EULAE\x22"_"\x22EULAE\x22 checked=\x22true\x22"_ "
-if /i "%EULAJ%" EQU "*" set "replacements=%replacements%-rep _"\x22EULAJ\x22"_"\x22EULAJ\x22 checked=\x22true\x22"_ "
-if /i "%EULAK%" EQU "*" set "replacements=%replacements%-rep _"\x22EULAK\x22"_"\x22EULAK\x22 checked=\x22true\x22"_ "
-if /i "%RSU%" EQU "*" set "replacements=%replacements%-rep _"\x22RSU\x22"_"\x22RSU\x22 checked=\x22true\x22"_ "
-if /i "%RSE%" EQU "*" set "replacements=%replacements%-rep _"\x22RSE\x22"_"\x22RSE\x22 checked=\x22true\x22"_ "
-if /i "%RSJ%" EQU "*" set "replacements=%replacements%-rep _"\x22RSJ\x22"_"\x22RSJ\x22 checked=\x22true\x22"_ "
-if /i "%RSK%" EQU "*" set "replacements=%replacements%-rep _"\x22RSK\x22"_"\x22RSK\x22 checked=\x22true\x22"_ "
-if /i "%BC%" EQU "*" set "replacements=%replacements%-rep _"\x22BC\x22"_"\x22BC\x22 checked=\x22true\x22"_ "
-if /i "%cBC%" EQU "*" set "replacements=%replacements%-rep _"\x22cBC\x22"_"\x22cBC\x22 checked=\x22true\x22"_ "
-if /i "%A0e%" EQU "*" set "replacements=%replacements%-rep _"\x22A0e\x22"_"\x22A0e\x22 checked=\x22true\x22"_ "
-::if /i "%A0e_70%" EQU "*" set "replacements=%replacements%-rep _"\x22A0e\x5f70\x22"_"\x22A0e\x5f70\x22 checked=\x22true\x22"_ "
-::if /i "%A0e_60%" EQU "*" set "replacements=%replacements%-rep _"\x22A0e\x5f60\x22"_"\x22A0e\x5f60\x22 checked=\x22true\x22"_ "
-if /i "%A0c%" EQU "*" set "replacements=%replacements%-rep _"\x22A0c\x22"_"\x22A0c\x22 checked=\x22true\x22"_ "
-::if /i "%A01%" EQU "*" set "replacements=%replacements%-rep _"\x22A01\x22"_"\x22A01\x22 checked=\x22true\x22"_ "
-::if /i "%A01_70%" EQU "*" set "replacements=%replacements%-rep _"\x22A01\x5f70\x22"_"\x22A01\x5f70\x22 checked=\x22true\x22"_ "
-if /i "%A01_60%" EQU "*" set "replacements=%replacements%-rep _"\x22A01\x5f60\x22"_"\x22A01\x5f60\x22 checked=\x22true\x22"_ "
-if /i "%A0d%" EQU "*" set "replacements=%replacements%-rep _"\x22A0d\x22"_"\x22A0d\x22 checked=\x22true\x22"_ "
-:notDL1
-
-
-
-::-----------DLPAGE2 Markup------------
-::modify\update HTA with marked downloads
-if /i "%nextpage%" NEQ "DLPAGE2.hta" goto:notDL2
-
-::individually takes too long
-::if /i "%SM3.2U%" EQU "*" support\sfk filter -quiet -spat "temp\%nextpage%" -rep _"\x22SM32U\x22"_"\x22SM32U\x22 checked=\x22true\x22"_ -write -yes
-
-::if /i "%DLTOTAL%" EQU "0" goto:HTAstuff
-if /i "%CheatZip%" EQU "*" set "replacements=%replacements%-rep _"\x22CheatZip\x22"_"\x22CheatZip\x22 checked=\x22true\x22"_ "
-if /i "%OSClib%" EQU "*" set "replacements=%replacements%-rep _"\x22OSClib\x22"_"\x22OSClib\x22 checked=\x22true\x22"_ "
-
-if /i "%csminstaller%" EQU "*" set "replacements=%replacements%-rep _"\x22ci\x22"_"\x22ci\x22 checked=\x22true\x22"_ "
-
-if /i "%vWii80Installer%" EQU "*" set "replacements=%replacements%-rep _"\x22vWii80Installer\x22"_"\x22vWii80Installer\x22 checked=\x22true\x22"_ "
-if /i "%BlueMii%" EQU "*" set "replacements=%replacements%-rep _"\x22BlueMii\x22"_"\x22BlueMii\x22 checked=\x22true\x22"_ "
-if /i "%v43DB%" EQU "*" set "replacements=%replacements%-rep _"\x22v43DB\x22"_"\x22v43DB\x22 checked=\x22true\x22"_ "
-if /i "%SCR%" EQU "*" set "replacements=%replacements%-rep _"\x22SCR\x22"_"\x22SCR\x22 checked=\x22true\x22"_ "
-if /i "%OHBC113%" EQU "*" set "replacements=%replacements%-rep _"\x22OHBC113\x22"_"\x22OHBC113\x22 checked=\x22true\x22"_ "
-if /i "%OHBC114%" EQU "*" set "replacements=%replacements%-rep _"\x22OHBC114\x22"_"\x22OHBC114\x22 checked=\x22true\x22"_ "
-
-if /i "%usbfolder%" EQU "*" set "replacements=%replacements%-rep _"\x22usbfolder\x22"_"\x22usbfolder\x22 checked=\x22true\x22"_ "
-if /i "%neogamma%" EQU "*" set "replacements=%replacements%-rep _"\x22neogamma\x22"_"\x22neogamma\x22 checked=\x22true\x22"_ "
-if /i "%AccioHacks%" EQU "*" set "replacements=%replacements%-rep _"\x22AccioHacks\x22"_"\x22AccioHacks\x22 checked=\x22true\x22"_ "
-if /i "%usbgx%" EQU "*" set "replacements=%replacements%-rep _"\x22usbgx\x22"_"\x22usbgx\x22 checked=\x22true\x22"_ "
-if /i "%nintendont%" EQU "*" set "replacements=%replacements%-rep _"\x22nintendont\x22"_"\x22nintendont\x22 checked=\x22true\x22"_ "
-if /i "%FLOW%" EQU "*" set "replacements=%replacements%-rep _"\x22FLOW\x22"_"\x22FLOW\x22 checked=\x22true\x22"_ "
-if /i "%USBX%" EQU "*" set "replacements=%replacements%-rep _"\x22USBX\x22"_"\x22USBX\x22 checked=\x22true\x22"_ "
-::if /i "%RC24%" EQU "*" set "replacements=%replacements%-rep _"\x22RC24\x22"_"\x22RC24\x22 checked=\x22true\x22"_ "
-if /i "%mmm%" EQU "*" set "replacements=%replacements%-rep _"\x22mmm\x22"_"\x22mmm\x22 checked=\x22true\x22"_ "
-if /i "%MyM%" EQU "*" set "replacements=%replacements%-rep _"\x22MyM\x22"_"\x22MyM\x22 checked=\x22true\x22"_ "
-if /i "%CleanRip%" EQU "*" set "replacements=%replacements%-rep _"\x22CleanRip\x22"_"\x22CleanRip\x22 checked=\x22true\x22"_ "
-if /i "%ARC%" EQU "*" set "replacements=%replacements%-rep _"\x22ARC\x22"_"\x22ARC\x22 checked=\x22true\x22"_ "
-if /i "%KK%" EQU "*" set "replacements=%replacements%-rep _"\x22KK\x22"_"\x22KK\x22 checked=\x22true\x22"_ "
-if /i "%HM%" EQU "*" set "replacements=%replacements%-rep _"\x22HM\x22"_"\x22HM\x22 checked=\x22true\x22"_ "
-if /i "%HMold%" EQU "*" set "replacements=%replacements%-rep _"\x22HMold\x22"_"\x22HMold\x22 checked=\x22true\x22"_ "
-if /i "%DumpMii%" EQU "*" set "replacements=%replacements%-rep _"\x22DumpMii\x22"_"\x22DumpMii\x22 checked=\x22true\x22"_ "
-if /i "%syscheck%" EQU "*" set "replacements=%replacements%-rep _"\x22syscheck\x22"_"\x22syscheck\x22 checked=\x22true\x22"_ "
-if /i "%yawm%" EQU "*" set "replacements=%replacements%-rep _"\x22yawm\x22"_"\x22yawm\x22 checked=\x22true\x22"_ "
-if /i "%Pri%" EQU "*" set "replacements=%replacements%-rep _"\x22Pri\x22"_"\x22Pri\x22 checked=\x22true\x22"_ "
-if /i "%IOS236Installer%" EQU "*" set "replacements=%replacements%-rep _"\x22IOS236Installer\x22"_"\x22IOS236Installer\x22 checked=\x22true\x22"_ "
-if /i "%SIP%" EQU "*" set "replacements=%replacements%-rep _"\x22SIP\x22"_"\x22SIP\x22 checked=\x22true\x22"_ "
-if /i "%PLC%" EQU "*" set "replacements=%replacements%-rep _"\x22PLC\x22"_"\x22PLC\x22 checked=\x22true\x22"_ "
-if /i "%OHBC%" EQU "*" set "replacements=%replacements%-rep _"\x22OHBC\x22"_"\x22OHBC\x22 checked=\x22true\x22"_ "
-if /i "%bootmiisd%" EQU "*" set "replacements=%replacements%-rep _"\x22bootmiisd\x22"_"\x22bootmiisd\x22 checked=\x22true\x22"_ "
-if /i "%PL%" EQU "*" set "replacements=%replacements%-rep _"\x22PL\x22"_"\x22PL\x22 checked=\x22true\x22"_ "
-if /i "%Casper%" EQU "*" set "replacements=%replacements%-rep _"\x22Casper\x22"_"\x22Casper\x22 checked=\x22true\x22"_ "
-if /i "%ftpii%" EQU "*" set "replacements=%replacements%-rep _"\x22ftpii\x22"_"\x22ftpii\x22 checked=\x22true\x22"_ "
-if /i "%WiiMC%" EQU "*" set "replacements=%replacements%-rep _"\x22WiiMC\x22"_"\x22WiiMC\x22 checked=\x22true\x22"_ "
-if /i "%fceugx%" EQU "*" set "replacements=%replacements%-rep _"\x22fceugx\x22"_"\x22fceugx\x22 checked=\x22true\x22"_ "
-if /i "%snes9xgx%" EQU "*" set "replacements=%replacements%-rep _"\x22snes9xgx\x22"_"\x22snes9xgx\x22 checked=\x22true\x22"_ "
-if /i "%vbagx%" EQU "*" set "replacements=%replacements%-rep _"\x22vbagx\x22"_"\x22vbagx\x22 checked=\x22true\x22"_ "
-if /i "%SGM%" EQU "*" set "replacements=%replacements%-rep _"\x22SGM\x22"_"\x22SGM\x22 checked=\x22true\x22"_ "
-if /i "%WIIX%" EQU "*" set "replacements=%replacements%-rep _"\x22WIIX\x22"_"\x22WIIX\x22 checked=\x22true\x22"_ "
-if /i "%HBB%" EQU "*" set "replacements=%replacements%-rep _"\x22HBB\x22"_"\x22HBB\x22 checked=\x22true\x22"_ "
-if /i "%WII64%" EQU "*" set "replacements=%replacements%-rep _"\x22WII64\x22"_"\x22WII64\x22 checked=\x22true\x22"_ "
-if /i "%Not64%" EQU "*" set "replacements=%replacements%-rep _"\x22Not64\x22"_"\x22Not64\x22 checked=\x22true\x22"_ "
-if /i "%WIISX%" EQU "*" set "replacements=%replacements%-rep _"\x22WIISX\x22"_"\x22WIISX\x22 checked=\x22true\x22"_ "
-if /i "%locked%" EQU "*" set "replacements=%replacements%-rep _"\x22locked\x22"_"\x22locked\x22 checked=\x22true\x22"_ "
-if /i "%FLOWF%" EQU "*" set "replacements=%replacements%-rep _"\x22FLOWF\x22"_"\x22FLOWF\x22 checked=\x22true\x22"_ "
-if /i "%S2U%" EQU "*" set "replacements=%replacements%-rep _"\x22S2U\x22"_"\x22S2U\x22 checked=\x22true\x22"_ "
-if /i "%nswitch%" EQU "*" set "replacements=%replacements%-rep _"\x22nswitch\x22"_"\x22nswitch\x22 checked=\x22true\x22"_ "
-if /i "%BB1%" EQU "*" set "replacements=%replacements%-rep _"\x22BB1\x22"_"\x22BB1\x22 checked=\x22true\x22"_ "
-if /i "%BB2%" EQU "*" set "replacements=%replacements%-rep _"\x22BB2\x22"_"\x22BB2\x22 checked=\x22true\x22"_ "
-if /i "%Twi%" EQU "*" set "replacements=%replacements%-rep _"\x22Twi\x22"_"\x22Twi\x22 checked=\x22true\x22"_ "
-if /i "%Twi2%" EQU "*" set "replacements=%replacements%-rep _"\x22Twi2\x22"_"\x22Twi2\x22 checked=\x22true\x22"_ "
-if /i "%YUGI%" EQU "*" set "replacements=%replacements%-rep _"\x22YUGI\x22"_"\x22YUGI\x22 checked=\x22true\x22"_ "
-if /i "%Bathaxx%" EQU "*" set "replacements=%replacements%-rep _"\x22Bathaxx\x22"_"\x22Bathaxx\x22 checked=\x22true\x22"_ "
-if /i "%ROTJ%" EQU "*" set "replacements=%replacements%-rep _"\x22ROTJ\x22"_"\x22ROTJ\x22 checked=\x22true\x22"_ "
-if /i "%TOS%" EQU "*" set "replacements=%replacements%-rep _"\x22TOS\x22"_"\x22TOS\x22 checked=\x22true\x22"_ "
-if /i "%smash%" EQU "*" set "replacements=%replacements%-rep _"\x22smash\x22"_"\x22smash\x22 checked=\x22true\x22"_ "
-if /i "%pwns%" EQU "*" set "replacements=%replacements%-rep _"\x22pwns\x22"_"\x22pwns\x22 checked=\x22true\x22"_ "
-if /i "%Wilbrand%" EQU "*" set "replacements=%replacements%-rep _"\x22Wilbrand\x22"_"\x22Wilbrand\x22 checked=\x22true\x22"_ "
-:notDL2
-
-
-
-::-----------DLPAGE3 Markup------------
-::modify\update HTA with marked downloads
-if /i "%nextpage%" NEQ "DLPAGE3.hta" goto:notDL3
-set "replacements=%replacements%-rep _"\x22%effect%\x22"_"\x22%effect%\x22 checked=\x22true\x22"_ "
-
-::if /i "%DLTOTAL%" EQU "0" goto:HTAstuff
-
-if /i "%MyM%" EQU "*" set "replacements=%replacements%-rep _"\x22MyM\x22"_"\x22MyM\x22 checked=\x22true\x22"_ "
-
-
-if /i "%csminstaller%" EQU "*" set "replacements=%replacements%-rep _"\x22ci\x22"_"\x22ci\x22 checked=\x22true\x22"_ "
-
-if /i "%A1c%" EQU "*" set "replacements=%replacements%-rep _"\x22A1c\x22"_"\x22A1c\x22 checked=\x22true\x22"_ "
-if /i "%A1f%" EQU "*" set "replacements=%replacements%-rep _"\x22A1f\x22"_"\x22A1f\x22 checked=\x22true\x22"_ "
-if /i "%A22%" EQU "*" set "replacements=%replacements%-rep _"\x22A22\x22"_"\x22A22\x22 checked=\x22true\x22"_ "
-
-if /i "%DarkWii_Red_vWiiU%" EQU "*" set "replacements=%replacements%-rep _"\x22R\x5fvU\x22"_"\x22R\x5fvU\x22 checked=\x22true\x22"_ "
-
-if /i "%DarkWii_Green_vWiiU%" EQU "*" set "replacements=%replacements%-rep _"\x22G\x5fvU\x22"_"\x22G\x5fvU\x22 checked=\x22true\x22"_ "
-
-if /i "%DarkWii_Blue_vWiiU%" EQU "*" set "replacements=%replacements%-rep _"\x22B\x5fvU\x22"_"\x22B\x5fvU\x22 checked=\x22true\x22"_ "
-
-if /i "%darkwii_orange_vWiiU%" EQU "*" set "replacements=%replacements%-rep _"\x22O\x5fvU\x22"_"\x22O\x5fvU\x22 checked=\x22true\x22"_ "
-
-
-
-if /i "%DarkWii_Red_vWiiJ%" EQU "*" set "replacements=%replacements%-rep _"\x22R\x5fvJ\x22"_"\x22R\x5fvJ\x22 checked=\x22true\x22"_ "
-
-if /i "%DarkWii_Green_vWiiJ%" EQU "*" set "replacements=%replacements%-rep _"\x22G\x5fvJ\x22"_"\x22G\x5fvJ\x22 checked=\x22true\x22"_ "
-
-if /i "%DarkWii_Blue_vWiiJ%" EQU "*" set "replacements=%replacements%-rep _"\x22B\x5fvJ\x22"_"\x22B\x5fvJ\x22 checked=\x22true\x22"_ "
-
-if /i "%darkwii_orange_vWiiJ%" EQU "*" set "replacements=%replacements%-rep _"\x22O\x5fvJ\x22"_"\x22O\x5fvJ\x22 checked=\x22true\x22"_ "
-
-
-if /i "%DarkWii_Red_vWiiE%" EQU "*" set "replacements=%replacements%-rep _"\x22R\x5fvE\x22"_"\x22R\x5fvE\x22 checked=\x22true\x22"_ "
-
-if /i "%DarkWii_Green_vWiiE%" EQU "*" set "replacements=%replacements%-rep _"\x22G\x5fvE\x22"_"\x22G\x5fvE\x22 checked=\x22true\x22"_ "
-
-if /i "%DarkWii_Blue_vWiiE%" EQU "*" set "replacements=%replacements%-rep _"\x22B\x5fvE\x22"_"\x22B\x5fvE\x22 checked=\x22true\x22"_ "
-
-if /i "%darkwii_orange_vWiiE%" EQU "*" set "replacements=%replacements%-rep _"\x22O\x5fvE\x22"_"\x22O\x5fvE\x22 checked=\x22true\x22"_ "
-
-if /i "%DarkWii_Red_4.3U%" EQU "*" set "replacements=%replacements%-rep _"\x22DarkWii\x5fRed\x5f43U\x22"_"\x22DarkWii\x5fRed\x5f43U\x22 checked=\x22true\x22"_ "
-if /i "%DarkWii_Red_4.2U%" EQU "*" set "replacements=%replacements%-rep _"\x22DarkWii\x5fRed\x5f42U\x22"_"\x22DarkWii\x5fRed\x5f42U\x22 checked=\x22true\x22"_ "
-if /i "%DarkWii_Green_4.3U%" EQU "*" set "replacements=%replacements%-rep _"\x22DarkWii\x5fGreen\x5f43U\x22"_"\x22DarkWii\x5fGreen\x5f43U\x22 checked=\x22true\x22"_ "
-if /i "%DarkWii_Red_4.1U%" EQU "*" set "replacements=%replacements%-rep _"\x22DarkWii\x5fRed\x5f41U\x22"_"\x22DarkWii\x5fRed\x5f41U\x22 checked=\x22true\x22"_ "
-if /i "%DarkWii_Green_4.2U%" EQU "*" set "replacements=%replacements%-rep _"\x22DarkWii\x5fGreen\x5f42U\x22"_"\x22DarkWii\x5fGreen\x5f42U\x22 checked=\x22true\x22"_ "
-if /i "%DarkWii_Green_4.1U%" EQU "*" set "replacements=%replacements%-rep _"\x22DarkWii\x5fGreen\x5f41U\x22"_"\x22DarkWii\x5fGreen\x5f41U\x22 checked=\x22true\x22"_ "
-if /i "%DarkWii_Blue_4.3U%" EQU "*" set "replacements=%replacements%-rep _"\x22DarkWii\x5fBlue\x5f43U\x22"_"\x22DarkWii\x5fBlue\x5f43U\x22 checked=\x22true\x22"_ "
-if /i "%DarkWii_Blue_4.2U%" EQU "*" set "replacements=%replacements%-rep _"\x22DarkWii\x5fBlue\x5f42U\x22"_"\x22DarkWii\x5fBlue\x5f42U\x22 checked=\x22true\x22"_ "
-if /i "%DarkWii_Blue_4.1U%" EQU "*" set "replacements=%replacements%-rep _"\x22DarkWii\x5fBlue\x5f41U\x22"_"\x22DarkWii\x5fBlue\x5f41U\x22 checked=\x22true\x22"_ "
-if /i "%darkwii_orange_4.3U%" EQU "*" set "replacements=%replacements%-rep _"\x22DarkWii\x5forange\x5f43U\x22"_"\x22DarkWii\x5forange\x5f43U\x22 checked=\x22true\x22"_ "
-if /i "%darkwii_orange_4.2U%" EQU "*" set "replacements=%replacements%-rep _"\x22DarkWii\x5forange\x5f42U\x22"_"\x22DarkWii\x5forange\x5f42U\x22 checked=\x22true\x22"_ "
-if /i "%darkwii_orange_4.1U%" EQU "*" set "replacements=%replacements%-rep _"\x22DarkWii\x5forange\x5f41U\x22"_"\x22DarkWii\x5forange\x5f41U\x22 checked=\x22true\x22"_ "
-if /i "%DarkWii_Red_4.3E%" EQU "*" set "replacements=%replacements%-rep _"\x22DarkWii\x5fRed\x5f43E\x22"_"\x22DarkWii\x5fRed\x5f43E\x22 checked=\x22true\x22"_ "
-if /i "%DarkWii_Red_4.2E%" EQU "*" set "replacements=%replacements%-rep _"\x22DarkWii\x5fRed\x5f42E\x22"_"\x22DarkWii\x5fRed\x5f42E\x22 checked=\x22true\x22"_ "
-if /i "%DarkWii_Red_4.1E%" EQU "*" set "replacements=%replacements%-rep _"\x22DarkWii\x5fRed\x5f41E\x22"_"\x22DarkWii\x5fRed\x5f41E\x22 checked=\x22true\x22"_ "
-if /i "%DarkWii_Green_4.3E%" EQU "*" set "replacements=%replacements%-rep _"\x22DarkWii\x5fGreen\x5f43E\x22"_"\x22DarkWii\x5fGreen\x5f43E\x22 checked=\x22true\x22"_ "
-if /i "%DarkWii_Green_4.2E%" EQU "*" set "replacements=%replacements%-rep _"\x22DarkWii\x5fGreen\x5f42E\x22"_"\x22DarkWii\x5fGreen\x5f42E\x22 checked=\x22true\x22"_ "
-if /i "%DarkWii_Green_4.1E%" EQU "*" set "replacements=%replacements%-rep _"\x22DarkWii\x5fGreen\x5f41E\x22"_"\x22DarkWii\x5fGreen\x5f41E\x22 checked=\x22true\x22"_ "
-if /i "%DarkWii_Blue_4.3E%" EQU "*" set "replacements=%replacements%-rep _"\x22DarkWii\x5fBlue\x5f43E\x22"_"\x22DarkWii\x5fBlue\x5f43E\x22 checked=\x22true\x22"_ "
-if /i "%DarkWii_Blue_4.2E%" EQU "*" set "replacements=%replacements%-rep _"\x22DarkWii\x5fBlue\x5f42E\x22"_"\x22DarkWii\x5fBlue\x5f42E\x22 checked=\x22true\x22"_ "
-if /i "%DarkWii_Blue_4.1E%" EQU "*" set "replacements=%replacements%-rep _"\x22DarkWii\x5fBlue\x5f41E\x22"_"\x22DarkWii\x5fBlue\x5f41E\x22 checked=\x22true\x22"_ "
-if /i "%darkwii_orange_4.3E%" EQU "*" set "replacements=%replacements%-rep _"\x22DarkWii\x5forange\x5f43E\x22"_"\x22DarkWii\x5forange\x5f43E\x22 checked=\x22true\x22"_ "
-if /i "%darkwii_orange_4.2E%" EQU "*" set "replacements=%replacements%-rep _"\x22DarkWii\x5forange\x5f42E\x22"_"\x22DarkWii\x5forange\x5f42E\x22 checked=\x22true\x22"_ "
-if /i "%darkwii_orange_4.1E%" EQU "*" set "replacements=%replacements%-rep _"\x22DarkWii\x5forange\x5f41E\x22"_"\x22DarkWii\x5forange\x5f41E\x22 checked=\x22true\x22"_ "
-if /i "%DarkWii_Red_4.3J%" EQU "*" set "replacements=%replacements%-rep _"\x22DarkWii\x5fRed\x5f43J\x22"_"\x22DarkWii\x5fRed\x5f43J\x22 checked=\x22true\x22"_ "
-if /i "%DarkWii_Red_4.2J%" EQU "*" set "replacements=%replacements%-rep _"\x22DarkWii\x5fRed\x5f42J\x22"_"\x22DarkWii\x5fRed\x5f42J\x22 checked=\x22true\x22"_ "
-if /i "%DarkWii_Red_4.1J%" EQU "*" set "replacements=%replacements%-rep _"\x22DarkWii\x5fRed\x5f41J\x22"_"\x22DarkWii\x5fRed\x5f41J\x22 checked=\x22true\x22"_ "
-if /i "%DarkWii_Green_4.3J%" EQU "*" set "replacements=%replacements%-rep _"\x22DarkWii\x5fGreen\x5f43J\x22"_"\x22DarkWii\x5fGreen\x5f43J\x22 checked=\x22true\x22"_ "
-if /i "%DarkWii_Green_4.2J%" EQU "*" set "replacements=%replacements%-rep _"\x22DarkWii\x5fGreen\x5f42J\x22"_"\x22DarkWii\x5fGreen\x5f42J\x22 checked=\x22true\x22"_ "
-if /i "%DarkWii_Green_4.1J%" EQU "*" set "replacements=%replacements%-rep _"\x22DarkWii\x5fGreen\x5f41J\x22"_"\x22DarkWii\x5fGreen\x5f41J\x22 checked=\x22true\x22"_ "
-if /i "%DarkWii_Blue_4.3J%" EQU "*" set "replacements=%replacements%-rep _"\x22DarkWii\x5fBlue\x5f43J\x22"_"\x22DarkWii\x5fBlue\x5f43J\x22 checked=\x22true\x22"_ "
-if /i "%DarkWii_Blue_4.2J%" EQU "*" set "replacements=%replacements%-rep _"\x22DarkWii\x5fBlue\x5f42J\x22"_"\x22DarkWii\x5fBlue\x5f42J\x22 checked=\x22true\x22"_ "
-if /i "%DarkWii_Blue_4.1J%" EQU "*" set "replacements=%replacements%-rep _"\x22DarkWii\x5fBlue\x5f41J\x22"_"\x22DarkWii\x5fBlue\x5f41J\x22 checked=\x22true\x22"_ "
-if /i "%darkwii_orange_4.3J%" EQU "*" set "replacements=%replacements%-rep _"\x22DarkWii\x5forange\x5f43J\x22"_"\x22DarkWii\x5forange\x5f43J\x22 checked=\x22true\x22"_ "
-if /i "%darkwii_orange_4.2J%" EQU "*" set "replacements=%replacements%-rep _"\x22DarkWii\x5forange\x5f42J\x22"_"\x22DarkWii\x5forange\x5f42J\x22 checked=\x22true\x22"_ "
-if /i "%darkwii_orange_4.1J%" EQU "*" set "replacements=%replacements%-rep _"\x22DarkWii\x5forange\x5f41J\x22"_"\x22DarkWii\x5forange\x5f41J\x22 checked=\x22true\x22"_ "
-if /i "%DarkWii_Red_4.3K%" EQU "*" set "replacements=%replacements%-rep _"\x22DarkWii\x5fRed\x5f43K\x22"_"\x22DarkWii\x5fRed\x5f43K\x22 checked=\x22true\x22"_ "
-if /i "%DarkWii_Red_4.2K%" EQU "*" set "replacements=%replacements%-rep _"\x22DarkWii\x5fRed\x5f42K\x22"_"\x22DarkWii\x5fRed\x5f42K\x22 checked=\x22true\x22"_ "
-if /i "%DarkWii_Red_4.1K%" EQU "*" set "replacements=%replacements%-rep _"\x22DarkWii\x5fRed\x5f41K\x22"_"\x22DarkWii\x5fRed\x5f41K\x22 checked=\x22true\x22"_ "
-if /i "%DarkWii_Green_4.3K%" EQU "*" set "replacements=%replacements%-rep _"\x22DarkWii\x5fGreen\x5f43K\x22"_"\x22DarkWii\x5fGreen\x5f43K\x22 checked=\x22true\x22"_ "
-if /i "%DarkWii_Green_4.2K%" EQU "*" set "replacements=%replacements%-rep _"\x22DarkWii\x5fGreen\x5f42K\x22"_"\x22DarkWii\x5fGreen\x5f42K\x22 checked=\x22true\x22"_ "
-if /i "%DarkWii_Green_4.1K%" EQU "*" set "replacements=%replacements%-rep _"\x22DarkWii\x5fGreen\x5f41K\x22"_"\x22DarkWii\x5fGreen\x5f41K\x22 checked=\x22true\x22"_ "
-if /i "%DarkWii_Blue_4.3K%" EQU "*" set "replacements=%replacements%-rep _"\x22DarkWii\x5fBlue\x5f43K\x22"_"\x22DarkWii\x5fBlue\x5f43K\x22 checked=\x22true\x22"_ "
-if /i "%DarkWii_Blue_4.2K%" EQU "*" set "replacements=%replacements%-rep _"\x22DarkWii\x5fBlue\x5f42K\x22"_"\x22DarkWii\x5fBlue\x5f42K\x22 checked=\x22true\x22"_ "
-if /i "%DarkWii_Blue_4.1K%" EQU "*" set "replacements=%replacements%-rep _"\x22DarkWii\x5fBlue\x5f41K\x22"_"\x22DarkWii\x5fBlue\x5f41K\x22 checked=\x22true\x22"_ "
-if /i "%darkwii_orange_4.3K%" EQU "*" set "replacements=%replacements%-rep _"\x22DarkWii\x5forange\x5f43K\x22"_"\x22DarkWii\x5forange\x5f43K\x22 checked=\x22true\x22"_ "
-if /i "%darkwii_orange_4.2K%" EQU "*" set "replacements=%replacements%-rep _"\x22DarkWii\x5forange\x5f42K\x22"_"\x22DarkWii\x5forange\x5f42K\x22 checked=\x22true\x22"_ "
-if /i "%darkwii_orange_4.1K%" EQU "*" set "replacements=%replacements%-rep _"\x22DarkWii\x5forange\x5f41K\x22"_"\x22DarkWii\x5forange\x5f41K\x22 checked=\x22true\x22"_ "
-
-::split into 2 commands
-support\sfk filter -quiet -spat "temp\%nextpage%" %replacements%-write -yes
-
-set replacements=
-
-if /i "%SM4.3U-DWR%" EQU "*" set "replacements=%replacements%-rep _"\x22SM43U\x5fDWR\x22"_"\x22SM43U\x5fDWR\x22 checked=\x22true\x22"_ "
-if /i "%SM4.2U-DWR%" EQU "*" set "replacements=%replacements%-rep _"\x22SM42U\x5fDWR\x22"_"\x22SM42U\x5fDWR\x22 checked=\x22true\x22"_ "
-if /i "%SM4.1U-DWR%" EQU "*" set "replacements=%replacements%-rep _"\x22SM41U\x5fDWR\x22"_"\x22SM41U\x5fDWR\x22 checked=\x22true\x22"_ "
-if /i "%SM4.3U-DWG%" EQU "*" set "replacements=%replacements%-rep _"\x22SM43U\x5fDWG\x22"_"\x22SM43U\x5fDWG\x22 checked=\x22true\x22"_ "
-if /i "%SM4.2U-DWG%" EQU "*" set "replacements=%replacements%-rep _"\x22SM42U\x5fDWG\x22"_"\x22SM42U\x5fDWG\x22 checked=\x22true\x22"_ "
-if /i "%SM4.1U-DWG%" EQU "*" set "replacements=%replacements%-rep _"\x22SM41U\x5fDWG\x22"_"\x22SM41U\x5fDWG\x22 checked=\x22true\x22"_ "
-if /i "%SM4.3U-DWB%" EQU "*" set "replacements=%replacements%-rep _"\x22SM43U\x5fDWB\x22"_"\x22SM43U\x5fDWB\x22 checked=\x22true\x22"_ "
-if /i "%SM4.2U-DWB%" EQU "*" set "replacements=%replacements%-rep _"\x22SM42U\x5fDWB\x22"_"\x22SM42U\x5fDWB\x22 checked=\x22true\x22"_ "
-if /i "%SM4.1U-DWB%" EQU "*" set "replacements=%replacements%-rep _"\x22SM41U\x5fDWB\x22"_"\x22SM41U\x5fDWB\x22 checked=\x22true\x22"_ "
-if /i "%SM4.3U-DWO%" EQU "*" set "replacements=%replacements%-rep _"\x22SM43U\x5fDWO\x22"_"\x22SM43U\x5fDWO\x22 checked=\x22true\x22"_ "
-if /i "%SM4.2U-DWO%" EQU "*" set "replacements=%replacements%-rep _"\x22SM42U\x5fDWO\x22"_"\x22SM42U\x5fDWO\x22 checked=\x22true\x22"_ "
-if /i "%SM4.1U-DWO%" EQU "*" set "replacements=%replacements%-rep _"\x22SM41U\x5fDWO\x22"_"\x22SM41U\x5fDWO\x22 checked=\x22true\x22"_ "
-if /i "%SM4.3E-DWR%" EQU "*" set "replacements=%replacements%-rep _"\x22SM43E\x5fDWR\x22"_"\x22SM43E\x5fDWR\x22 checked=\x22true\x22"_ "
-if /i "%SM4.2E-DWR%" EQU "*" set "replacements=%replacements%-rep _"\x22SM42E\x5fDWR\x22"_"\x22SM42E\x5fDWR\x22 checked=\x22true\x22"_ "
-if /i "%SM4.1E-DWR%" EQU "*" set "replacements=%replacements%-rep _"\x22SM41E\x5fDWR\x22"_"\x22SM41E\x5fDWR\x22 checked=\x22true\x22"_ "
-if /i "%SM4.3E-DWG%" EQU "*" set "replacements=%replacements%-rep _"\x22SM43E\x5fDWG\x22"_"\x22SM43E\x5fDWG\x22 checked=\x22true\x22"_ "
-if /i "%SM4.2E-DWG%" EQU "*" set "replacements=%replacements%-rep _"\x22SM42E\x5fDWG\x22"_"\x22SM42E\x5fDWG\x22 checked=\x22true\x22"_ "
-if /i "%SM4.1E-DWG%" EQU "*" set "replacements=%replacements%-rep _"\x22SM41E\x5fDWG\x22"_"\x22SM41E\x5fDWG\x22 checked=\x22true\x22"_ "
-if /i "%SM4.3E-DWB%" EQU "*" set "replacements=%replacements%-rep _"\x22SM43E\x5fDWB\x22"_"\x22SM43E\x5fDWB\x22 checked=\x22true\x22"_ "
-if /i "%SM4.2E-DWB%" EQU "*" set "replacements=%replacements%-rep _"\x22SM42E\x5fDWB\x22"_"\x22SM42E\x5fDWB\x22 checked=\x22true\x22"_ "
-if /i "%SM4.1E-DWB%" EQU "*" set "replacements=%replacements%-rep _"\x22SM41E\x5fDWB\x22"_"\x22SM41E\x5fDWB\x22 checked=\x22true\x22"_ "
-if /i "%SM4.3E-DWO%" EQU "*" set "replacements=%replacements%-rep _"\x22SM43E\x5fDWO\x22"_"\x22SM43E\x5fDWO\x22 checked=\x22true\x22"_ "
-if /i "%SM4.2E-DWO%" EQU "*" set "replacements=%replacements%-rep _"\x22SM42E\x5fDWO\x22"_"\x22SM42E\x5fDWO\x22 checked=\x22true\x22"_ "
-if /i "%SM4.1E-DWO%" EQU "*" set "replacements=%replacements%-rep _"\x22SM41E\x5fDWO\x22"_"\x22SM41E\x5fDWO\x22 checked=\x22true\x22"_ "
-if /i "%SM4.3J-DWR%" EQU "*" set "replacements=%replacements%-rep _"\x22SM43J\x5fDWR\x22"_"\x22SM43J\x5fDWR\x22 checked=\x22true\x22"_ "
-if /i "%SM4.2J-DWR%" EQU "*" set "replacements=%replacements%-rep _"\x22SM42J\x5fDWR\x22"_"\x22SM42J\x5fDWR\x22 checked=\x22true\x22"_ "
-if /i "%SM4.1J-DWR%" EQU "*" set "replacements=%replacements%-rep _"\x22SM41J\x5fDWR\x22"_"\x22SM41J\x5fDWR\x22 checked=\x22true\x22"_ "
-if /i "%SM4.3J-DWG%" EQU "*" set "replacements=%replacements%-rep _"\x22SM43J\x5fDWG\x22"_"\x22SM43J\x5fDWG\x22 checked=\x22true\x22"_ "
-if /i "%SM4.2J-DWG%" EQU "*" set "replacements=%replacements%-rep _"\x22SM42J\x5fDWG\x22"_"\x22SM42J\x5fDWG\x22 checked=\x22true\x22"_ "
-if /i "%SM4.1J-DWG%" EQU "*" set "replacements=%replacements%-rep _"\x22SM41J\x5fDWG\x22"_"\x22SM41J\x5fDWG\x22 checked=\x22true\x22"_ "
-if /i "%SM4.3J-DWB%" EQU "*" set "replacements=%replacements%-rep _"\x22SM43J\x5fDWB\x22"_"\x22SM43J\x5fDWB\x22 checked=\x22true\x22"_ "
-if /i "%SM4.2J-DWB%" EQU "*" set "replacements=%replacements%-rep _"\x22SM42J\x5fDWB\x22"_"\x22SM42J\x5fDWB\x22 checked=\x22true\x22"_ "
-if /i "%SM4.1J-DWB%" EQU "*" set "replacements=%replacements%-rep _"\x22SM41J\x5fDWB\x22"_"\x22SM41J\x5fDWB\x22 checked=\x22true\x22"_ "
-if /i "%SM4.3J-DWO%" EQU "*" set "replacements=%replacements%-rep _"\x22SM43J\x5fDWO\x22"_"\x22SM43J\x5fDWO\x22 checked=\x22true\x22"_ "
-if /i "%SM4.2J-DWO%" EQU "*" set "replacements=%replacements%-rep _"\x22SM42J\x5fDWO\x22"_"\x22SM42J\x5fDWO\x22 checked=\x22true\x22"_ "
-if /i "%SM4.1J-DWO%" EQU "*" set "replacements=%replacements%-rep _"\x22SM41J\x5fDWO\x22"_"\x22SM41J\x5fDWO\x22 checked=\x22true\x22"_ "
-if /i "%SM4.3K-DWR%" EQU "*" set "replacements=%replacements%-rep _"\x22SM43K\x5fDWR\x22"_"\x22SM43K\x5fDWR\x22 checked=\x22true\x22"_ "
-if /i "%SM4.2K-DWR%" EQU "*" set "replacements=%replacements%-rep _"\x22SM42K\x5fDWR\x22"_"\x22SM42K\x5fDWR\x22 checked=\x22true\x22"_ "
-if /i "%SM4.1K-DWR%" EQU "*" set "replacements=%replacements%-rep _"\x22SM41K\x5fDWR\x22"_"\x22SM41K\x5fDWR\x22 checked=\x22true\x22"_ "
-if /i "%SM4.3K-DWG%" EQU "*" set "replacements=%replacements%-rep _"\x22SM43K\x5fDWG\x22"_"\x22SM43K\x5fDWG\x22 checked=\x22true\x22"_ "
-if /i "%SM4.2K-DWG%" EQU "*" set "replacements=%replacements%-rep _"\x22SM42K\x5fDWG\x22"_"\x22SM42K\x5fDWG\x22 checked=\x22true\x22"_ "
-if /i "%SM4.1K-DWG%" EQU "*" set "replacements=%replacements%-rep _"\x22SM41K\x5fDWG\x22"_"\x22SM41K\x5fDWG\x22 checked=\x22true\x22"_ "
-if /i "%SM4.3K-DWB%" EQU "*" set "replacements=%replacements%-rep _"\x22SM43K\x5fDWB\x22"_"\x22SM43K\x5fDWB\x22 checked=\x22true\x22"_ "
-if /i "%SM4.2K-DWB%" EQU "*" set "replacements=%replacements%-rep _"\x22SM42K\x5fDWB\x22"_"\x22SM42K\x5fDWB\x22 checked=\x22true\x22"_ "
-if /i "%SM4.1K-DWB%" EQU "*" set "replacements=%replacements%-rep _"\x22SM41K\x5fDWB\x22"_"\x22SM41K\x5fDWB\x22 checked=\x22true\x22"_ "
-if /i "%SM4.3K-DWO%" EQU "*" set "replacements=%replacements%-rep _"\x22SM43K\x5fDWO\x22"_"\x22SM43K\x5fDWO\x22 checked=\x22true\x22"_ "
-if /i "%SM4.2K-DWO%" EQU "*" set "replacements=%replacements%-rep _"\x22SM42K\x5fDWO\x22"_"\x22SM42K\x5fDWO\x22 checked=\x22true\x22"_ "
-if /i "%SM4.1K-DWO%" EQU "*" set "replacements=%replacements%-rep _"\x22SM41K\x5fDWO\x22"_"\x22SM41K\x5fDWO\x22 checked=\x22true\x22"_ "
-if /i "%A7b%" EQU "*" set "replacements=%replacements%-rep _"\x22A7b\x22"_"\x22A7b\x22 checked=\x22true\x22"_ "
-if /i "%A87%" EQU "*" set "replacements=%replacements%-rep _"\x22A87\x22"_"\x22A87\x22 checked=\x22true\x22"_ "
-if /i "%A97%" EQU "*" set "replacements=%replacements%-rep _"\x22A97\x22"_"\x22A97\x22 checked=\x22true\x22"_ "
-if /i "%A7e%" EQU "*" set "replacements=%replacements%-rep _"\x22A7e\x22"_"\x22A7e\x22 checked=\x22true\x22"_ "
-if /i "%A8a%" EQU "*" set "replacements=%replacements%-rep _"\x22A8a\x22"_"\x22A8a\x22 checked=\x22true\x22"_ "
-if /i "%A9a%" EQU "*" set "replacements=%replacements%-rep _"\x22A9a\x22"_"\x22A9a\x22 checked=\x22true\x22"_ "
-if /i "%A78%" EQU "*" set "replacements=%replacements%-rep _"\x22A78\x22"_"\x22A78\x22 checked=\x22true\x22"_ "
-if /i "%A84%" EQU "*" set "replacements=%replacements%-rep _"\x22A84\x22"_"\x22A84\x22 checked=\x22true\x22"_ "
-if /i "%A94%" EQU "*" set "replacements=%replacements%-rep _"\x22A94\x22"_"\x22A94\x22 checked=\x22true\x22"_ "
-if /i "%A81%" EQU "*" set "replacements=%replacements%-rep _"\x22A81\x22"_"\x22A81\x22 checked=\x22true\x22"_ "
-if /i "%A8d%" EQU "*" set "replacements=%replacements%-rep _"\x22A8d\x22"_"\x22A8d\x22 checked=\x22true\x22"_ "
-if /i "%A9d%" EQU "*" set "replacements=%replacements%-rep _"\x22A9d\x22"_"\x22A9d\x22 checked=\x22true\x22"_ "
-
-:notDL3
-
-
-
-
-::-----------DLPAGE4 Markup------------
-::modify\update HTA with marked downloads
-if /i "%nextpage%" NEQ "DLPAGE4.hta" goto:notDL4
-
-set "replacements=%replacements%-rep _"d2xversion"_"%d2x-beta-rev%"_ "
-
-
-if exist Support\d2x-beta\ciosmaps.xml (set xml=Support\d2x-beta\ciosmaps.xml) else (set xml=Support\d2xModules\ciosmaps.xml)
-echo ->temp\null_ciosmaps_vWii.xml
-if exist "Support\d2x-beta\" (set vxml=temp\null_ciosmaps_vWii.xml) else (set vxml=Support\d2xModules\ciosmaps_vWii.xml)
-if exist Support\d2x-beta\ciosmaps_vWii.xml set vxml=Support\d2x-beta\ciosmaps_vWii.xml
-
-findStr /I /C:"base ios=\"37\"" "%xml%" >nul
-IF ERRORLEVEL 1 set "replacements=%replacements%-rep _"d2x37NA--\x3e\x3cth"_"d2x37NA--\x3e\x3cth disabled"_ "
-IF ERRORLEVEL 1 set "replacements=%replacements%-rep _" And (c249\x5f37\x5fd2x.checked = True)"__ -rep _" And (c250\x5f37\x5fd2x.checked = True)"__ "
-IF ERRORLEVEL 1 set "replacements=%replacements%-rep _"c249\x5f37\x5fd2x.checked = checkstatus"__ -rep _"c250\x5f37\x5fd2x.checked = checkstatus"__ "
-IF ERRORLEVEL 1 (set cIOS249[37]-d2x-v10-beta52=) & (set cIOS250[37]-d2x-v10-beta52=)
-
-findStr /I /C:"base ios=\"38\"" "%xml%" >nul
-IF ERRORLEVEL 1 set "replacements=%replacements%-rep _"d2x38NA--\x3e\x3cth"_"d2x38NA--\x3e\x3cth disabled"_ "
-IF ERRORLEVEL 1 set "replacements=%replacements%-rep _" And (c249\x5f38\x5fd2x.checked = True)"__ -rep _" And (c250\x5f38\x5fd2x.checked = True)"__ -rep _" And (c248\x5f38\x5fd2x.checked = True)"__ "
-IF ERRORLEVEL 1 set "replacements=%replacements%-rep _"c249\x5f38\x5fd2x.checked = checkstatus"__ -rep _"c250\x5f38\x5fd2x.checked = checkstatus"__ -rep _"c248\x5f38\x5fd2x.checked = checkstatus"__ "
-IF ERRORLEVEL 1 (set cIOS249[38]-d2x-v10-beta52=) & (set cIOS250[38]-d2x-v10-beta52=) & (set cIOS248[38]-d2x-v10-beta52=)
-
-findStr /I /C:"base ios=\"53\"" "%xml%" >nul
-IF ERRORLEVEL 1 set "replacements=%replacements%-rep _"d2x53NA--\x3e\x3cth"_"d2x53NA--\x3e\x3cth disabled"_ "
-IF ERRORLEVEL 1 set "replacements=%replacements%-rep _" And (c249\x5f53\x5fd2x.checked = True)"__ -rep _" And (c250\x5f53\x5fd2x.checked = True)"__ "
-IF ERRORLEVEL 1 set "replacements=%replacements%-rep _"c249\x5f53\x5fd2x.checked = checkstatus"__ -rep _"c250\x5f53\x5fd2x.checked = checkstatus"__ "
-IF ERRORLEVEL 1 (set cIOS249[53]-d2x-v10-beta52=) & (set cIOS250[53]-d2x-v10-beta52=)
-
-findStr /I /C:"base ios=\"55\"" "%xml%" >nul
-IF ERRORLEVEL 1 set "replacements=%replacements%-rep _"d2x55NA--\x3e\x3cth"_"d2x55NA--\x3e\x3cth disabled"_ "
-IF ERRORLEVEL 1 set "replacements=%replacements%-rep _" And (c249\x5f55\x5fd2x.checked = True)"__ -rep _" And (c250\x5f55\x5fd2x.checked = True)"__ "
-IF ERRORLEVEL 1 set "replacements=%replacements%-rep _"c249\x5f55\x5fd2x.checked = checkstatus"__ -rep _"c250\x5f55\x5fd2x.checked = checkstatus"__ "
-IF ERRORLEVEL 1 (set cIOS249[55]-d2x-v10-beta52=) & (set cIOS250[55]-d2x-v10-beta52=)
-
-findStr /I /C:"base ios=\"56\"" "%xml%" >nul
-IF ERRORLEVEL 1 set "replacements=%replacements%-rep _"d2x56NA--\x3e\x3cth"_"d2x56NA--\x3e\x3cth disabled"_ "
-IF ERRORLEVEL 1 set "replacements=%replacements%-rep _" And (c249\x5f56\x5fd2x.checked = True)"__ -rep _" And (c250\x5f56\x5fd2x.checked = True)"__ "
-IF ERRORLEVEL 1 set "replacements=%replacements%-rep _"c249\x5f56\x5fd2x.checked = checkstatus"__ -rep _"c250\x5f56\x5fd2x.checked = checkstatus"__ "
-IF ERRORLEVEL 1 (set cIOS249[56]-d2x-v10-beta52=) & (set cIOS250[56]-d2x-v10-beta52=)
-
-findStr /I /C:"base ios=\"57\"" "%xml%" >nul
-IF ERRORLEVEL 1 set "replacements=%replacements%-rep _"d2x57NA--\x3e\x3cth"_"d2x57NA--\x3e\x3cth disabled"_ "
-IF ERRORLEVEL 1 set "replacements=%replacements%-rep _" And (c249\x5f57\x5fd2x.checked = True)"__ -rep _" And (c250\x5f57\x5fd2x.checked = True)"__ "
-IF ERRORLEVEL 1 set "replacements=%replacements%-rep _"c249\x5f57\x5fd2x.checked = checkstatus"__ -rep _"c250\x5f57\x5fd2x.checked = checkstatus"__ "
-IF ERRORLEVEL 1 (set cIOS249[57]-d2x-v10-beta52=) & (set cIOS250[57]-d2x-v10-beta52=)
-
-findStr /I /C:"base ios=\"58\"" "%xml%" >nul
-IF ERRORLEVEL 1 set "replacements=%replacements%-rep _"d2x58NA--\x3e\x3cth"_"d2x58NA--\x3e\x3cth disabled"_ "
-IF ERRORLEVEL 1 set "replacements=%replacements%-rep _" And (c249\x5f58\x5fd2x.checked = True)"__ -rep _" And (c250\x5f58\x5fd2x.checked = True)"__ -rep _" And (c251\x5f58\x5fd2x.checked = True)"__ "
-IF ERRORLEVEL 1 set "replacements=%replacements%-rep _"c249\x5f58\x5fd2x.checked = checkstatus"__ -rep _"c250\x5f58\x5fd2x.checked = checkstatus"__ -rep _"c251\x5f58\x5fd2x.checked = checkstatus"__ "
-IF ERRORLEVEL 1 (set cIOS249[58]-d2x-v10-beta52=) & (set cIOS250[58]-d2x-v10-beta52=) & (set cIOS251[58]-d2x-v10-beta52=)
-
-findStr /I /C:"base ios=\"60\"" "%xml%" >nul
-IF ERRORLEVEL 1 set "replacements=%replacements%-rep _"d2x60NA--\x3e\x3cth"_"d2x60NA--\x3e\x3cth disabled"_ "
-IF ERRORLEVEL 1 set "replacements=%replacements%-rep _" And (c249\x5f60\x5fd2x.checked = True)"__ -rep _" And (c250\x5f60\x5fd2x.checked = True)"__ "
-IF ERRORLEVEL 1 set "replacements=%replacements%-rep _"c249\x5f60\x5fd2x.checked = checkstatus"__ -rep _"c250\x5f60\x5fd2x.checked = checkstatus"__ "
-IF ERRORLEVEL 1 (set cIOS249[60]-d2x-v10-beta52=) & (set cIOS250[60]-d2x-v10-beta52=)
-
-findStr /I /C:"base ios=\"70\"" "%xml%" >nul
-IF ERRORLEVEL 1 set "replacements=%replacements%-rep _"d2x70NA--\x3e\x3cth"_"d2x70NA--\x3e\x3cth disabled"_ "
-IF ERRORLEVEL 1 set "replacements=%replacements%-rep _" And (c249\x5f70\x5fd2x.checked = True)"__ -rep _" And (c250\x5f70\x5fd2x.checked = True)"__ "
-IF ERRORLEVEL 1 set "replacements=%replacements%-rep _"c249\x5f70\x5fd2x.checked = checkstatus"__ -rep _"c250\x5f70\x5fd2x.checked = checkstatus"__ "
-IF ERRORLEVEL 1 (set cIOS249[70]-d2x-v10-beta52=) & (set cIOS250[70]-d2x-v10-beta52=)
-
-findStr /I /C:"base ios=\"80\"" "%xml%" >nul
-IF ERRORLEVEL 1 set "replacements=%replacements%-rep _"d2x80NA--\x3e\x3cth"_"d2x80NA--\x3e\x3cth disabled"_ "
-IF ERRORLEVEL 1 set "replacements=%replacements%-rep _" And (c249\x5f80\x5fd2x.checked = True)"__ -rep _" And (c250\x5f80\x5fd2x.checked = True)"__ "
-IF ERRORLEVEL 1 set "replacements=%replacements%-rep _"c249\x5f80\x5fd2x.checked = checkstatus"__ -rep _"c250\x5f80\x5fd2x.checked = checkstatus"__ "
-IF ERRORLEVEL 1 (set cIOS249[80]-d2x-v10-beta52=) & (set cIOS250[80]-d2x-v10-beta52=)
-
-findStr /I /C:"base ios=\"38\"" "%vxml%" >nul
-IF ERRORLEVEL 1 set "replacements=%replacements%-rep _"d2xvWii38NA--\x3e\x3cth"_"d2xvWii38NA--\x3e\x3cth disabled"_ -rep _" And (c248\x5f38\x5fd2x\x5fvWii.checked = True)"__ -rep _"c248\x5f38\x5fd2x\x5fvWii.checked = checkstatus"__ "
-IF ERRORLEVEL 1 set cIOS248[38]-d2x-vWii=
-
-findStr /I /C:"base ios=\"56\"" "%vxml%" >nul
-IF ERRORLEVEL 1 set "replacements=%replacements%-rep _"d2xvWii56NA--\x3e\x3cth"_"d2xvWii56NA--\x3e\x3cth disabled"_ -rep _" And (c249\x5f56\x5fd2x\x5fvWii.checked = True)"__ -rep _"c249\x5f56\x5fd2x\x5fvWii.checked = checkstatus"__ "
-IF ERRORLEVEL 1 set cIOS249[56]-d2x-vWii=
-
-findStr /I /C:"base ios=\"57\"" "%vxml%" >nul
-IF ERRORLEVEL 1 set "replacements=%replacements%-rep _"d2xvWii57NA--\x3e\x3cth"_"d2xvWii57NA--\x3e\x3cth disabled"_ -rep _" And (c250\x5f57\x5fd2x\x5fvWii.checked = True)"__ -rep _"c250\x5f57\x5fd2x\x5fvWii.checked = checkstatus"__ "
-IF ERRORLEVEL 1 set cIOS250[57]-d2x-vWii=
-
-findStr /I /C:"base ios=\"58\"" "%vxml%" >nul
-IF ERRORLEVEL 1 set "replacements=%replacements%-rep _"d2xvWii58NA--\x3e\x3cth"_"d2xvWii58NA--\x3e\x3cth disabled"_ -rep _" And (c251\x5f58\x5fd2x\x5fvWii.checked = True)"__ -rep _"c251\x5f58\x5fd2x\x5fvWii.checked = checkstatus"__ "
-IF ERRORLEVEL 1 set cIOS251[58]-d2x-vWii=
-
-::if /i "%DLTOTAL%" EQU "0" goto:HTAstuff
-
-if /i "%cIOS223[37-38]-v4%" EQU "*" set "replacements=%replacements%-rep _"\x22c223\x5f37\x5f38\x5fv4\x22"_"\x22c223\x5f37\x5f38\x5fv4\x22 checked=\x22true\x22"_ "
-if /i "%cIOS222[38]-v4%" EQU "*" set "replacements=%replacements%-rep _"\x22c222\x5f38\x5fv4\x22"_"\x22c222\x5f38\x5fv4\x22 checked=\x22true\x22"_ "
-
-if /i "%cIOS222[38]-v5%" EQU "*" set "replacements=%replacements%-rep _"\x22c222\x5f38\x5fv5\x22"_"\x22c222\x5f38\x5fv5\x22 checked=\x22true\x22"_ "
-if /i "%cIOS224[57]-v5%" EQU "*" set "replacements=%replacements%-rep _"\x22c224\x5f57\x5fv5\x22"_"\x22c224\x5f57\x5fv5\x22 checked=\x22true\x22"_ "
-if /i "%cIOS223[37]-v5%" EQU "*" set "replacements=%replacements%-rep _"\x22c223\x5f37\x5fv5\x22"_"\x22c223\x5f37\x5fv5\x22 checked=\x22true\x22"_ "
-
-if /i "%cIOS202[60]-v5.1R%" EQU "*" set "replacements=%replacements%-rep _"\x22c202\x5f60\x5fv51R\x22"_"\x22c202\x5f60\x5fv51R\x22 checked=\x22true\x22"_ "
-if /i "%cIOS222[38]-v5.1R%" EQU "*" set "replacements=%replacements%-rep _"\x22c222\x5f38\x5fv51R\x22"_"\x22c222\x5f38\x5fv51R\x22 checked=\x22true\x22"_ "
-if /i "%cIOS224[57]-v5.1R%" EQU "*" set "replacements=%replacements%-rep _"\x22c224\x5f57\x5fv51R\x22"_"\x22c224\x5f57\x5fv51R\x22 checked=\x22true\x22"_ "
-if /i "%cIOS223[37]-v5.1R%" EQU "*" set "replacements=%replacements%-rep _"\x22c223\x5f37\x5fv51R\x22"_"\x22c223\x5f37\x5fv51R\x22 checked=\x22true\x22"_ "
-
-if /i "%cIOS249-v17b%" EQU "*" set "replacements=%replacements%-rep _"\x22c249\x5fv17b\x22"_"\x22c249\x5fv17b\x22 checked=\x22true\x22"_ "
-if /i "%cIOS250-v17b%" EQU "*" set "replacements=%replacements%-rep _"\x22c250\x5fv17b\x22"_"\x22c250\x5fv17b\x22 checked=\x22true\x22"_ "
-
-if /i "%cIOS249-v14%" EQU "*" set "replacements=%replacements%-rep _"\x22c249\x5fv14\x22"_"\x22c249\x5fv14\x22 checked=\x22true\x22"_ "
-if /i "%cIOS250-v14%" EQU "*" set "replacements=%replacements%-rep _"\x22c250\x5fv14\x22"_"\x22c250\x5fv14\x22 checked=\x22true\x22"_ "
-
-if /i "%cIOS249[37]-v19%" EQU "*" set "replacements=%replacements%-rep _"\x22c249\x5f37\x5fv19\x22"_"\x22c249\x5f37\x5fv19\x22 checked=\x22true\x22"_ "
-if /i "%cIOS249[38]-v19%" EQU "*" set "replacements=%replacements%-rep _"\x22c249\x5f38\x5fv19\x22"_"\x22c249\x5f38\x5fv19\x22 checked=\x22true\x22"_ "
-if /i "%cIOS249[57]-v19%" EQU "*" set "replacements=%replacements%-rep _"\x22c249\x5f57\x5fv19\x22"_"\x22c249\x5f57\x5fv19\x22 checked=\x22true\x22"_ "
-if /i "%cIOS250[37]-v19%" EQU "*" set "replacements=%replacements%-rep _"\x22c250\x5f37\x5fv19\x22"_"\x22c250\x5f37\x5fv19\x22 checked=\x22true\x22"_ "
-if /i "%cIOS250[38]-v19%" EQU "*" set "replacements=%replacements%-rep _"\x22c250\x5f38\x5fv19\x22"_"\x22c250\x5f38\x5fv19\x22 checked=\x22true\x22"_ "
-if /i "%cIOS250[57]-v19%" EQU "*" set "replacements=%replacements%-rep _"\x22c250\x5f57\x5fv19\x22"_"\x22c250\x5f57\x5fv19\x22 checked=\x22true\x22"_ "
-
-if /i "%cIOS249[56]-v20%" EQU "*" set "replacements=%replacements%-rep _"\x22c249\x5f56\x5fv20\x22"_"\x22c249\x5f56\x5fv20\x22 checked=\x22true\x22"_ "
-if /i "%cIOS250[57]-v20%" EQU "*" set "replacements=%replacements%-rep _"\x22c250\x5f57\x5fv20\x22"_"\x22c250\x5f57\x5fv20\x22 checked=\x22true\x22"_ "
-if /i "%cIOS249[38]-v20%" EQU "*" set "replacements=%replacements%-rep _"\x22c249\x5f38\x5fv20\x22"_"\x22c249\x5f38\x5fv20\x22 checked=\x22true\x22"_ "
-if /i "%cIOS250[38]-v20%" EQU "*" set "replacements=%replacements%-rep _"\x22c250\x5f38\x5fv20\x22"_"\x22c250\x5f38\x5fv20\x22 checked=\x22true\x22"_ "
-if /i "%cIOS250[56]-v20%" EQU "*" set "replacements=%replacements%-rep _"\x22c250\x5f56\x5fv20\x22"_"\x22c250\x5f56\x5fv20\x22 checked=\x22true\x22"_ "
-if /i "%cIOS249[57]-v20%" EQU "*" set "replacements=%replacements%-rep _"\x22c249\x5f57\x5fv20\x22"_"\x22c249\x5f57\x5fv20\x22 checked=\x22true\x22"_ "
-
-if /i "%cIOS249[37]-v21%" EQU "*" set "replacements=%replacements%-rep _"\x22c249\x5f37\x5fv21\x22"_"\x22c249\x5f37\x5fv21\x22 checked=\x22true\x22"_ "
-if /i "%cIOS250[37]-v21%" EQU "*" set "replacements=%replacements%-rep _"\x22c250\x5f37\x5fv21\x22"_"\x22c250\x5f37\x5fv21\x22 checked=\x22true\x22"_ "
-if /i "%cIOS249[38]-v21%" EQU "*" set "replacements=%replacements%-rep _"\x22c249\x5f38\x5fv21\x22"_"\x22c249\x5f38\x5fv21\x22 checked=\x22true\x22"_ "
-if /i "%cIOS250[38]-v21%" EQU "*" set "replacements=%replacements%-rep _"\x22c250\x5f38\x5fv21\x22"_"\x22c250\x5f38\x5fv21\x22 checked=\x22true\x22"_ "
-if /i "%cIOS249[53]-v21%" EQU "*" set "replacements=%replacements%-rep _"\x22c249\x5f53\x5fv21\x22"_"\x22c249\x5f53\x5fv21\x22 checked=\x22true\x22"_ "
-if /i "%cIOS250[53]-v21%" EQU "*" set "replacements=%replacements%-rep _"\x22c250\x5f53\x5fv21\x22"_"\x22c250\x5f53\x5fv21\x22 checked=\x22true\x22"_ "
-if /i "%cIOS249[55]-v21%" EQU "*" set "replacements=%replacements%-rep _"\x22c249\x5f55\x5fv21\x22"_"\x22c249\x5f55\x5fv21\x22 checked=\x22true\x22"_ "
-if /i "%cIOS250[55]-v21%" EQU "*" set "replacements=%replacements%-rep _"\x22c250\x5f55\x5fv21\x22"_"\x22c250\x5f55\x5fv21\x22 checked=\x22true\x22"_ "
-if /i "%cIOS249[56]-v21%" EQU "*" set "replacements=%replacements%-rep _"\x22c249\x5f56\x5fv21\x22"_"\x22c249\x5f56\x5fv21\x22 checked=\x22true\x22"_ "
-if /i "%cIOS250[56]-v21%" EQU "*" set "replacements=%replacements%-rep _"\x22c250\x5f56\x5fv21\x22"_"\x22c250\x5f56\x5fv21\x22 checked=\x22true\x22"_ "
-if /i "%cIOS249[57]-v21%" EQU "*" set "replacements=%replacements%-rep _"\x22c249\x5f57\x5fv21\x22"_"\x22c249\x5f57\x5fv21\x22 checked=\x22true\x22"_ "
-if /i "%cIOS250[57]-v21%" EQU "*" set "replacements=%replacements%-rep _"\x22c250\x5f57\x5fv21\x22"_"\x22c250\x5f57\x5fv21\x22 checked=\x22true\x22"_ "
-if /i "%cIOS249[58]-v21%" EQU "*" set "replacements=%replacements%-rep _"\x22c249\x5f58\x5fv21\x22"_"\x22c249\x5f58\x5fv21\x22 checked=\x22true\x22"_ "
-if /i "%cIOS250[58]-v21%" EQU "*" set "replacements=%replacements%-rep _"\x22c250\x5f58\x5fv21\x22"_"\x22c250\x5f58\x5fv21\x22 checked=\x22true\x22"_ "
-
-if /i "%cIOS248[38]-d2x-v10-beta52%" EQU "*" set "replacements=%replacements%-rep _"\x22c248\x5f38\x5fd2x\x22"_"\x22c248\x5f38\x5fd2x\x22 checked=\x22true\x22"_ "
-
-if /i "%cIOS251[58]-d2x-v10-beta52%" EQU "*" set "replacements=%replacements%-rep _"\x22c251\x5f58\x5fd2x\x22"_"\x22c251\x5f58\x5fd2x\x22 checked=\x22true\x22"_ "
-if /i "%cIOS249[37]-d2x-v10-beta52%" EQU "*" set "replacements=%replacements%-rep _"\x22c249\x5f37\x5fd2x\x22"_"\x22c249\x5f37\x5fd2x\x22 checked=\x22true\x22"_ "
-if /i "%cIOS249[38]-d2x-v10-beta52%" EQU "*" set "replacements=%replacements%-rep _"\x22c249\x5f38\x5fd2x\x22"_"\x22c249\x5f38\x5fd2x\x22 checked=\x22true\x22"_ "
-if /i "%cIOS249[53]-d2x-v10-beta52%" EQU "*" set "replacements=%replacements%-rep _"\x22c249\x5f53\x5fd2x\x22"_"\x22c249\x5f53\x5fd2x\x22 checked=\x22true\x22"_ "
-if /i "%cIOS249[55]-d2x-v10-beta52%" EQU "*" set "replacements=%replacements%-rep _"\x22c249\x5f55\x5fd2x\x22"_"\x22c249\x5f55\x5fd2x\x22 checked=\x22true\x22"_ "
-if /i "%cIOS249[56]-d2x-v10-beta52%" EQU "*" set "replacements=%replacements%-rep _"\x22c249\x5f56\x5fd2x\x22"_"\x22c249\x5f56\x5fd2x\x22 checked=\x22true\x22"_ "
-if /i "%cIOS249[57]-d2x-v10-beta52%" EQU "*" set "replacements=%replacements%-rep _"\x22c249\x5f57\x5fd2x\x22"_"\x22c249\x5f57\x5fd2x\x22 checked=\x22true\x22"_ "
-if /i "%cIOS249[58]-d2x-v10-beta52%" EQU "*" set "replacements=%replacements%-rep _"\x22c249\x5f58\x5fd2x\x22"_"\x22c249\x5f58\x5fd2x\x22 checked=\x22true\x22"_ "
-if /i "%cIOS249[60]-d2x-v10-beta52%" EQU "*" set "replacements=%replacements%-rep _"\x22c249\x5f60\x5fd2x\x22"_"\x22c249\x5f60\x5fd2x\x22 checked=\x22true\x22"_ "
-if /i "%cIOS249[70]-d2x-v10-beta52%" EQU "*" set "replacements=%replacements%-rep _"\x22c249\x5f70\x5fd2x\x22"_"\x22c249\x5f70\x5fd2x\x22 checked=\x22true\x22"_ "
-if /i "%cIOS249[80]-d2x-v10-beta52%" EQU "*" set "replacements=%replacements%-rep _"\x22c249\x5f80\x5fd2x\x22"_"\x22c249\x5f80\x5fd2x\x22 checked=\x22true\x22"_ "
-if /i "%cIOS250[37]-d2x-v10-beta52%" EQU "*" set "replacements=%replacements%-rep _"\x22c250\x5f37\x5fd2x\x22"_"\x22c250\x5f37\x5fd2x\x22 checked=\x22true\x22"_ "
-if /i "%cIOS250[38]-d2x-v10-beta52%" EQU "*" set "replacements=%replacements%-rep _"\x22c250\x5f38\x5fd2x\x22"_"\x22c250\x5f38\x5fd2x\x22 checked=\x22true\x22"_ "
-if /i "%cIOS250[53]-d2x-v10-beta52%" EQU "*" set "replacements=%replacements%-rep _"\x22c250\x5f53\x5fd2x\x22"_"\x22c250\x5f53\x5fd2x\x22 checked=\x22true\x22"_ "
-if /i "%cIOS250[55]-d2x-v10-beta52%" EQU "*" set "replacements=%replacements%-rep _"\x22c250\x5f55\x5fd2x\x22"_"\x22c250\x5f55\x5fd2x\x22 checked=\x22true\x22"_ "
-if /i "%cIOS250[56]-d2x-v10-beta52%" EQU "*" set "replacements=%replacements%-rep _"\x22c250\x5f56\x5fd2x\x22"_"\x22c250\x5f56\x5fd2x\x22 checked=\x22true\x22"_ "
-if /i "%cIOS250[57]-d2x-v10-beta52%" EQU "*" set "replacements=%replacements%-rep _"\x22c250\x5f57\x5fd2x\x22"_"\x22c250\x5f57\x5fd2x\x22 checked=\x22true\x22"_ "
-if /i "%cIOS250[58]-d2x-v10-beta52%" EQU "*" set "replacements=%replacements%-rep _"\x22c250\x5f58\x5fd2x\x22"_"\x22c250\x5f58\x5fd2x\x22 checked=\x22true\x22"_ "
-if /i "%cIOS250[60]-d2x-v10-beta52%" EQU "*" set "replacements=%replacements%-rep _"\x22c250\x5f60\x5fd2x\x22"_"\x22c250\x5f60\x5fd2x\x22 checked=\x22true\x22"_ "
-if /i "%cIOS250[70]-d2x-v10-beta52%" EQU "*" set "replacements=%replacements%-rep _"\x22c250\x5f70\x5fd2x\x22"_"\x22c250\x5f70\x5fd2x\x22 checked=\x22true\x22"_ "
-if /i "%cIOS250[80]-d2x-v10-beta52%" EQU "*" set "replacements=%replacements%-rep _"\x22c250\x5f80\x5fd2x\x22"_"\x22c250\x5f80\x5fd2x\x22 checked=\x22true\x22"_ "
-
-if /i "%cIOS248[38]-d2x-vWii%" EQU "*" set "replacements=%replacements%-rep _"\x22c248\x5f38\x5fd2x\x5fvWii\x22"_"\x22c248\x5f38\x5fd2x\x5fvWii\x22 checked=\x22true\x22"_ "
-if /i "%cIOS249[56]-d2x-vWii%" EQU "*" set "replacements=%replacements%-rep _"\x22c249\x5f56\x5fd2x\x5fvWii\x22"_"\x22c249\x5f56\x5fd2x\x5fvWii\x22 checked=\x22true\x22"_ "
-if /i "%cIOS250[57]-d2x-vWii%" EQU "*" set "replacements=%replacements%-rep _"\x22c250\x5f57\x5fd2x\x5fvWii\x22"_"\x22c250\x5f57\x5fd2x\x5fvWii\x22 checked=\x22true\x22"_ "
-if /i "%cIOS251[58]-d2x-vWii%" EQU "*" set "replacements=%replacements%-rep _"\x22c251\x5f58\x5fd2x\x5fvWii\x22"_"\x22c251\x5f58\x5fd2x\x5fvWii\x22 checked=\x22true\x22"_ "
-
-if /i "%Swiss_cMIOS%" EQU "*" set "replacements=%replacements%-rep _"\x22Swiss\x5fcMIOS\x22"_"\x22Swiss\x5fcMIOS\x22 checked=\x22true\x22"_ "
-
-if /i "%RVL-cMIOS-v65535(v10)_WiiGator_WiiPower_v0.2%" EQU "*" set "replacements=%replacements%-rep _"\x22cMIOS\x5fWiiPower\x22"_"\x22cMIOS\x5fWiiPower\x22 checked=\x22true\x22"_ "
-if /i "%RVL-cmios-v4_WiiGator_GCBL_v0.2%" EQU "*" set "replacements=%replacements%-rep _"\x22cmios\x5fWiiGator\x22"_"\x22cmios\x5fWiiGator\x22 checked=\x22true\x22"_ "
-if /i "%RVL-cmios-v4_Waninkoko_rev5%" EQU "*" set "replacements=%replacements%-rep _"\x22cmios\x5fWanin\x22"_"\x22cmios\x5fWanin\x22 checked=\x22true\x22"_ "
-if /i "%DML%" EQU "*" set "replacements=%replacements%-rep _"\x22DML\x22"_"\x22DML\x22 checked=\x22true\x22"_ "
-if /i "%DiosMios%" EQU "*" set "replacements=%replacements%-rep _"\x22DiosMios\x22"_"\x22DiosMios\x22 checked=\x22true\x22"_ "
-:notDL4
-
-
-
-
-
-
-::-----------DLPAGE5 Markup------------
-::modify\update HTA with marked downloads
-if /i "%nextpage%" NEQ "DLPAGE5.hta" goto:notDL5
-
-::individually takes too long
-::if /i "%SM3.2U%" EQU "*" support\sfk filter -quiet -spat "temp\%nextpage%" -rep _"\x22SM32U\x22"_"\x22SM32U\x22 checked=\x22true\x22"_ -write -yes
-
-::if /i "%DLTOTAL%" EQU "0" goto:HTAstuff
-if /i "%AccountSwap%" EQU "*" set "replacements=%replacements%-rep _"\x22AccountSwap\x22"_"\x22AccountSwap\x22 checked=\x22true\x22"_ "
-if /i "%UWUVCI%" EQU "*" set "replacements=%replacements%-rep _"\x22UWUVCI\x22"_"\x22UWUVCI\x22 checked=\x22true\x22"_ "
-if /i "%UStealth%" EQU "*" set "replacements=%replacements%-rep _"\x22UStealth\x22"_"\x22UStealth\x22 checked=\x22true\x22"_ "
-if /i "%WiiLink%" EQU "*" set "replacements=%replacements%-rep _"\x22WiiLink\x22"_"\x22WiiLink\x22 checked=\x22true\x22"_ "
-if /i "%NUSGet%" EQU "*" set "replacements=%replacements%-rep _"\x22NUSGet\x22"_"\x22NUSGet\x22 checked=\x22true\x22"_ "
-if /i "%Cemu%" EQU "*" set "replacements=%replacements%-rep _"\x22Cemu\x22"_"\x22Cemu\x22 checked=\x22true\x22"_ "
-if /i "%TWBM%" EQU "*" set "replacements=%replacements%-rep _"\x22TWBM\x22"_"\x22TWBM\x22 checked=\x22true\x22"_ "
-if /i "%wbm%" EQU "*" set "replacements=%replacements%-rep _"\x22wbm\x22"_"\x22wbm\x22 checked=\x22true\x22"_ "
-if /i "%f32%" EQU "*" set "replacements=%replacements%-rep _"\x22f32\x22"_"\x22f32\x22 checked=\x22true\x22"_ "
-if /i "%SMW%" EQU "*" set "replacements=%replacements%-rep _"\x22SMW\x22"_"\x22SMW\x22 checked=\x22true\x22"_ "
-if /i "%CM%" EQU "*" set "replacements=%replacements%-rep _"\x22CM\x22"_"\x22CM\x22 checked=\x22true\x22"_ "
-if /i "%WiiGSC%" EQU "*" set "replacements=%replacements%-rep _"\x22WiiGSC\x22"_"\x22WiiGSC\x22 checked=\x22true\x22"_ "
-if /i "%ohnes%" EQU "*" set "replacements=%replacements%-rep _"\x22ohnes\x22"_"\x22ohnes\x22 checked=\x22true\x22"_ "
-if /i "%Dolphin%" EQU "*" set "replacements=%replacements%-rep _"\x22Dolphin\x22"_"\x22Dolphin\x22 checked=\x22true\x22"_ "
-if /i "%OSC%" EQU "*" set "replacements=%replacements%-rep _"\x22OSC\x22"_"\x22OSC\x22 checked=\x22true\x22"_ "
-if /i "%FILEZILLA%" EQU "*" set "replacements=%replacements%-rep _"\x22FILEZILLA\x22"_"\x22FILEZILLA\x22 checked=\x22true\x22"_ "
-if /i "%hxd%" EQU "*" set "replacements=%replacements%-rep _"\x22hxd\x22"_"\x22hxd\x22 checked=\x22true\x22"_ "
-if /i "%Diskitude%" EQU "*" set "replacements=%replacements%-rep _"\x22Diskitude\x22"_"\x22Diskitude\x22 checked=\x22true\x22"_ "
-if /i "%Nkit%" EQU "*" set "replacements=%replacements%-rep _"\x22Nkit\x22"_"\x22Nkit\x22 checked=\x22true\x22"_ "
-if /i "%SDTEST%" EQU "*" set "replacements=%replacements%-rep _"\x22SDTEST\x22"_"\x22SDTEST\x22 checked=\x22true\x22"_ "
-if /i "%HashMF%" EQU "*" set "replacements=%replacements%-rep _"\x22HashMF\x22"_"\x22HashMF\x22 checked=\x22true\x22"_ "
-if /i "%ThemeMiiMod%" EQU "*" set "replacements=%replacements%-rep _"\x22ThemeMiiMod\x22"_"\x22ThemeMiiMod\x22 checked=\x22true\x22"_ "
-if /i "%GCBM%" EQU "*" set "replacements=%replacements%-rep _"\x22GCBM\x22"_"\x22GCBM\x22 checked=\x22true\x22"_ "
-
-if /i "%HBASlib%" EQU "*" set "replacements=%replacements%-rep _"\x22HBASlib\x22"_"\x22HBASlib\x22 checked=\x22true\x22"_ "
-if /i "%Bloopair%" EQU "*" set "replacements=%replacements%-rep _"\x22Bloopair\x22"_"\x22Bloopair\x22 checked=\x22true\x22"_ "
-if /i "%Inkay%" EQU "*" set "replacements=%replacements%-rep _"\x22Inkay\x22"_"\x22Inkay\x22 checked=\x22true\x22"_ "
-if /i "%EnvironmentLoader%" EQU "*" set "replacements=%replacements%-rep _"\x22EnvLoad\x22"_"\x22EnvLoad\x22 checked=\x22true\x22"_ "
-if /i "%Nanddumper%" EQU "*" set "replacements=%replacements%-rep _"\x22Nanddumper\x22"_"\x22Nanddumper\x22 checked=\x22true\x22"_ "
-if /i "%Wiiload Plugin%" EQU "*" set "replacements=%replacements%-rep _"\x22WiiloadPlugin\x22"_"\x22WiiloadPlugin\x22 checked=\x22true\x22"_ "
-if /i "%FTPiiU Plugin%" EQU "*" set "replacements=%replacements%-rep _"\x22FTPiiUPlugin\x22"_"\x22FTPiiUPlugin\x22 checked=\x22true\x22"_ "
-if /i "%Aroma%" EQU "*" set "replacements=%replacements%-rep _"\x22Aroma\x22"_"\x22Aroma\x22 checked=\x22true\x22"_ "
-if /i "%wudd%" EQU "*" set "replacements=%replacements%-rep _"\x22wudd\x22"_"\x22wudd\x22 checked=\x22true\x22"_ "
-if /i "%GiveMiiYouTube%" EQU "*" set "replacements=%replacements%-rep _"\x22GMYT\x22"_"\x22GMYT\x22 checked=\x22true\x22"_ "
-if /i "%wup_installer_gx2_wuhb%" EQU "*" set "replacements=%replacements%-rep _"\x22wupgx2\x22"_"\x22wupgx2\x22 checked=\x22true\x22"_ "
-if /i "%evWii%" EQU "*" set "replacements=%replacements%-rep _"\x22evWii\x22"_"\x22evWii\x22 checked=\x22true\x22"_ "
-if /i "%WiiUIdent%" EQU "*" set "replacements=%replacements%-rep _"\x22WiiUIdent\x22"_"\x22WiiUIdent\x22 checked=\x22true\x22"_ "
-if /i "%WiiVCLaunch%" EQU "*" set "replacements=%replacements%-rep _"\x22WiiVCLaunch\x22"_"\x22WiiVCLaunch\x22 checked=\x22true\x22"_ "
-if /i "%Tiramisu%" EQU "*" set "replacements=%replacements%-rep _"\x22Tiramisu\x22"_"\x22Tiramisu\x22 checked=\x22true\x22"_ "
-if /i "%Screenshot_WUPS%" EQU "*" set "replacements=%replacements%-rep _"\x22ScrWUPS\x22"_"\x22ScrWUPS\x22 checked=\x22true\x22"_ "
-if /i "%appstore%" EQU "*" set "replacements=%replacements%-rep _"\x22appstore\x22"_"\x22appstore\x22 checked=\x22true\x22"_ "
-if /i "%SaveMiiModWUTPort%" EQU "*" set "replacements=%replacements%-rep _"\x22SaveMii\x22"_"\x22SaveMii\x22 checked=\x22true\x22"_ "
-if /i "%CompatTitleInstaller%" EQU "*" set "replacements=%replacements%-rep _"\x22CompatIns\x22"_"\x22CompatIns\x22 checked=\x22true\x22"_ "
-:notDL5
-
-
-
+rem  if not exist "Support\subscripts\%nextpage%" set "nextpage=DLPAGE1.hta"
+rem  copy /y "Support\subscripts\%nextpage%" "temp\">nul
 
 :HTAstuff
-::edit DLPAGE with saved checkmarks
-support\sfk filter -quiet -spat "temp\%nextpage%" %replacements%-write -yes
-
 ::make window transparent and hidden
+
 title ModMiiDownloadMode
-support\nircmd.exe win trans ititle "ModMiiDownloadMode" 0
-support\nircmd.exe win hide ititle "ModMiiDownloadMode"
-support\nircmd.exe win trans ititle "Administrator:  ModMiiDownloadMode" 0
-support\nircmd.exe win hide ititle "Administrator:  ModMiiDownloadMode"
+::if defined WINELOADER goto:skip
+::if /i "%debug%" NEQ "on" support\nircmd.exe win trans ititle "ModMiiDownloadMode" 0
+
+if /i "%debug%" NEQ "on" support\nircmd.exe win hide ititle "ModMiiDownloadMode"
+::if /i "%debug%" NEQ "on" support\nircmd.exe win trans ititle "Administrator:  ModMiiDownloadMode" 0
+::if /i "%debug%" NEQ "on" support\nircmd.exe win hide ititle "Administrator:  ModMiiDownloadMode"
+:skip
+
 
 ::-----------This is where the magic happens------------------
-if exist "temp\tempcheck.bat" del /f /q "temp\tempcheck.bat"
-::mshta.exe saved to C:\Windows\System32 and\or C:\Windows\SysWOW64; specifying it be used to open hta files in case users don't have proper file associations set up
-start /wait mshta "%cd%\temp\%nextpage%"
+
+if /i "%debug%" EQU "on" Support\subscripts\ModMiiDownloader\ModMiiDownloader.exe
+if /i "%debug%" NEQ "on" Support\subscripts\ModMiiDownloader\ModMiiDownloader.exe >nul
 
 if not exist "temp\tempcheck.bat" goto:err
+
 set nextgoto=
 ::set nextpage=
 
+
 call temp\tempcheck.bat
 ::if exist "temp\tempcheck.bat" del /f /q "temp\tempcheck.bat"
+
+if /i "%Wilbrand%" NEQ "*" set macaddress=
 
 if /i "%effect%" EQU "%effectbak%" goto:noCEchange
 if exist Support\settings.bat support\sfk filter Support\settings.bat -ls!"Set effect=" -write -yes>nul
@@ -11349,13 +10867,15 @@ echo Set effect=%effect%>>Support\settings.bat
 :noCEchange
 
 ::make window visible, focused and activated
-if /i "%nextgoto%" EQU "DLPAGES" goto:stayhidden
-start /wait support\nircmd.exe win trans ititle "ModMiiDownloadMode" 255
+::if /i "%nextgoto%" EQU "DLPAGES" goto:stayhidden
+if defined WINELOADER (start /wait support\subscripts\unhide.exe ModMiiDownloadMode) & (goto:skip)
+::start /wait support\nircmd.exe win trans ititle "ModMiiDownloadMode" 255
 start /wait support\nircmd.exe win focus ititle "ModMiiDownloadMode"
 start /wait support\nircmd.exe win activate ititle "ModMiiDownloadMode"
-start /wait support\nircmd.exe win trans ititle "Administrator:  ModMiiDownloadMode" 255
-start /wait support\nircmd.exe win focus ititle "Administrator:  ModMiiDownloadMode"
-start /wait support\nircmd.exe win activate ititle "Administrator:  ModMiiDownloadMode"
+::start /wait support\nircmd.exe win trans ititle "Administrator:  ModMiiDownloadMode" 255
+::start /wait support\nircmd.exe win focus ititle "Administrator:  ModMiiDownloadMode"
+::start /wait support\nircmd.exe win activate ititle "Administrator:  ModMiiDownloadMode"
+:skip
 
 title ModMii
 :stayhidden
@@ -11381,15 +10901,17 @@ goto:DOWNLOADQUEUE
 
 
 :err
-start /wait support\nircmd.exe win trans ititle "ModMiiDownloadMode" 255
+if defined WINELOADER (start /wait support\subscripts\unhide.exe ModMiiDownloadMode) & (goto:skip)
+::start /wait support\nircmd.exe win trans ititle "ModMiiDownloadMode" 255
 start /wait support\nircmd.exe win focus ititle "ModMiiDownloadMode"
 start /wait support\nircmd.exe win activate ititle "ModMiiDownloadMode"
-start /wait support\nircmd.exe win trans ititle "Administrator:  ModMiiDownloadMode" 255
-start /wait support\nircmd.exe win focus ititle "Administrator:  ModMiiDownloadMode"
-start /wait support\nircmd.exe win activate ititle "Administrator:  ModMiiDownloadMode"
+::start /wait support\nircmd.exe win trans ititle "Administrator:  ModMiiDownloadMode" 255
+::start /wait support\nircmd.exe win focus ititle "Administrator:  ModMiiDownloadMode"
+::start /wait support\nircmd.exe win activate ititle "Administrator:  ModMiiDownloadMode"
+:skip
 title ModMii
 echo.
-echo ERROR: temp\tempcheck.txt not found!
+echo ERROR: temp\tempcheck.bat not found!
 echo.
 echo Potential solution can be found here:
 echo https://www.partitionwizard.com/clone-disk/this-operation-has-been-cancelled-due-to-restrictions.html
@@ -11398,11 +10920,6 @@ pause
 cls
 goto:MENU
 
-::--------------------------------------------------------------------
-
-
-
-
 
 
 
@@ -11410,32 +10927,36 @@ goto:MENU
 :NotSoHidden
 cls
 set cmdlinemodeswitchoff=
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
 echo.
 echo.
+if defined WINELOADER goto:tinyskip
+if /i "%adminmode%" NEQ "N" goto:tinyskip
+echo    Drag and drop a file or folder here and press Enter to open it with ModMii!
+echo    Or enter the path to a file or folder to open it with ModMii!
+:tinyskip
 echo.
-if /i "%adminmode%" EQU "N" echo    Drag and drop a file or folder here and press Enter to open it with ModMii!
-if /i "%adminmode%" EQU "Y" echo    Enter the path to a file or folder and press Enter to open it with ModMii!
 echo.
 echo.
-echo    Multi-item drag and drop is only supported when items are dropped onto ModMii or
-echo    a ModMii shortcut; check out the ModMii Launchpad Toolbar for quicklaunch access!
+echo    Multi-item drag and drop is only supported when items are dropped onto
+if not defined WINELOADER echo    ModMii or a ModMii shortcut.
+if not defined WINELOADER if /i %winver% LEQ 10 (echo    ModMii or a ModMii shortcut; check out ModMii's Launchpad Toolbar for quicklaunch access!) else (echo    ModMii or a ModMii shortcut.)
 echo.
-echo    You can also right-click an item ^& choose "Open with" and browse for ModMii.exe.
-echo    Or use the Context Menu Installer to add "Open with ModMii" to your right-click.
+
+echo    You can also right-click an item ^& choose "Open with" and browse for ModMii.
+if not defined WINELOADER echo    Or the Context Menu Installer can add "Open with ModMii" to your right-click.
 echo.
-echo    If dragging a folder launches into a "wrong" activity, check that there aren't
-echo    other file types saved in the same folder; e.g. if trying to load a folder of
-echo    myms, make sure there aren't any WADs saved to the same folder or subfolders.
-echo.
+echo    If dragging a folder launches into a "wrong" activity, check that there
+echo    aren't other file types saved in the same folder; e.g. if trying to load a
+echo    folder of MYMs, make sure there aren't any WADs saved to the same folder
+echo    or subfolders.
 echo.
 echo.
 echo       H = Help and Info on supported file\folder types
 echo.
-echo       L = Launchpad Toolbar info and Installer\Uninstaller
-echo.
-echo       C = Context Menu info and Installer\Uninstaller
+if not defined WINELOADER if /i %winver% LEQ 10 (echo       L = Launchpad Toolbar info and Installer\Uninstaller) & (echo.)
+if not defined WINELOADER echo       C = Context Menu info and Installer\Uninstaller
 echo.
 echo       B = Back
 echo       M = Main Menu
@@ -11443,11 +10964,14 @@ echo.
 
 
 set NotSoHidden="
-set /p NotSoHidden=Enter Selection Here: 
+set /p NotSoHidden=Enter Selection Here:
 set "NotSoHidden=%NotSoHidden:"=%"
+call set "NotSoHidden=%NotSoHidden%"
 
 if "%NotSoHidden%"=="" goto:badkey
-
+if /i "%NotSoHidden%" EQU "?" goto:badkey
+if /i "%NotSoHidden%" EQU "<" goto:badkey
+if /i "%NotSoHidden%" EQU ">" goto:badkey
 
 ::echo "%NotSoHidden%"
 if /i "%NotSoHidden%" EQU "M" goto:noextravars
@@ -11455,8 +10979,34 @@ if /i "%NotSoHidden%" EQU "B" goto:noextravars
 
 if /i "%NotSoHidden%" EQU "H" (start Support\ModMii.bat D) & (goto:NotSoHidden)
 
-if /i "%NotSoHidden%" EQU "L" (set B4Context=NotSoHidden) & (goto:LaunchpadCheck)
-if /i "%NotSoHidden%" EQU "C" (set B4Context=NotSoHidden) & (goto:ContextCheck)
+if not defined WINELOADER if /i %winver% LEQ 10 if /i "%NotSoHidden%" EQU "L" (set B4Context=NotSoHidden) & (goto:LaunchpadCheck)
+if not defined WINELOADER if /i "%NotSoHidden%" EQU "C" (set B4Context=NotSoHidden) & (goto:ContextCheck)
+
+
+::replace all instances of /home/username/.wine/drive_c in path(s) with C: ( where WINE_HOST_HOME=/home/username ) (2 of 2)
+if exist temp\temp.bat del temp\temp.bat>nul
+if defined WINELOADER echo set "NotSoHidden=%%NotSoHidden:%WINE_HOST_HOME%/.wine/drive_c=C:%%">>temp\temp.bat
+::save forced relative path to block modmii from tampering with itself
+echo set "oneRel=%%NotSoHidden:%cd%=%%">>temp\temp.bat
+call temp\temp.bat
+
+::fix slash direction if applicable
+set "NotSoHidden=%NotSoHidden:/=\%"
+if defined WINELOADER if /i "%NotSoHidden:~0,2%" NEQ "\\" if /i "%NotSoHidden:~0,1%" EQU "\" set "NotSoHidden=Z:%NotSoHidden%"
+if /i "%NotSoHidden%" EQU "\" set "NotSoHidden=\\"
+
+set "oneRel=%oneRel:/=\%"
+if defined WINELOADER if /i "%oneRel:~0,2%" NEQ "\\" if /i "%oneRel:~0,1%" EQU "\" set "oneRel=Z:%oneRel%"
+if /i "%oneRel%" EQU "\" set "oneRel=\\"
+::block modmii from tampering with itself
+if /i "%oneRel%" EQU "\" goto:badkey
+if /i "%oneRel:~0,8%" EQU "Support\" goto:badkey
+if /i "%oneRel:~0,9%" EQU "\Support\" goto:badkey
+if /i "%oneRel:~0,8%" EQU "temp\" goto:badkey
+if /i "%oneRel:~0,9%" EQU "\temp\" goto:badkey
+if /i "%oneRel:~-13%" EQU "Uninstall.exe" goto:badkey
+if /i "%oneRel:~-10%" EQU "ModMii.exe" goto:badkey
+if /i "%oneRel:~-14%" EQU "ModMiiSkin.exe" goto:badkey
 
 
 if exist "%NotSoHidden%" start ModMii.exe "%NotSoHidden%"
@@ -11503,7 +11053,7 @@ goto:LaunchpadUninstaller
 :LaunchpadConfirm
 Set LaunchpadConfirm="
 cls
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
 echo.
 echo.
@@ -11530,7 +11080,7 @@ echo.
 echo           M = Main Menu
 echo.
 echo.
-set /p LaunchpadConfirm=Enter Selection Here: 
+set /p LaunchpadConfirm=Enter Selection Here:
 set "LaunchpadConfirm=%LaunchpadConfirm:"=%"
 
 if /i "%LaunchpadConfirm%" EQU "Y" goto:skipprompt
@@ -11589,7 +11139,7 @@ support\nircmd.exe shortcut "%cd%\ModMiiSkin.exe" "C:\ModMii\temp\ModMii Launchp
 >>"%TEMP%.\TEMP.REG" ECHO   00,00,00,00,00,00,00,36,00,00,00,00,00,00,00,01,00,00,00
 >>"%TEMP%.\TEMP.REG" ECHO.
 
-::for some reason [START /WAIT REGEDIT /S "%TEMP%\TEMP.REG] isn't working when launched via modmii.exe, powershell is a workaround https://stackoverflow.com/a/52226150
+::for some reason [START /WAIT REGEDIT /S "%TEMP%\TEMP.REG"] isn't working when launched via modmii.exe, powershell is a workaround https://stackoverflow.com/a/52226150
 ::to make verbose, remove this part:  *>&1 | Out-Null
 ::"Invoke-Command {reg import \\server\share\test.reg *>&1 | Out-Null}"
 powershell "Invoke-Command {reg import '"%TEMP%.\TEMP.REG"' *>&1 | Out-Null}"
@@ -11604,13 +11154,13 @@ goto:restartexplorer
 ::check for backups matching computer name
 dir /T:C /O-d "%cd%\temp\Toolbar_backup\Toolbar_backup_%computername%_*.reg">temp\temp.txt
 support\sfk filter -quiet temp\temp.txt -and+".reg" -rep _"* "__ -write -yes
-set /p ToolbarOldBackup= <temp\temp.txt
+set /p ToolbarOldBackup=<temp\temp.txt
 
 :LaunchpadUninstaller2
 cls
 Set LaunchpadUn="
 cls
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
 echo.
 echo.
@@ -11626,7 +11176,7 @@ echo.
 echo           B = Back
 echo           M = Main Menu
 echo.
-set /p LaunchpadUn=Enter Selection Here: 
+set /p LaunchpadUn=Enter Selection Here:
 set "LaunchpadUn=%LaunchpadUn:"=%"
 
 if /i "%LaunchpadUn%" EQU "C" goto:ClearToolbar
@@ -11699,7 +11249,7 @@ if exist "temp\shellcheck.txt" goto:ContextUninstall
 
 Set ContextConfirm="
 cls
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
 echo.
 echo.
@@ -11708,11 +11258,12 @@ echo.
 echo   This can be removed later if you change your mind.
 echo.
 echo.
-echo   Warning: Opening multiple files simultaneously from the right-click context
-echo            menu may lead to conficting instances of ModMii and unexpected results.
+echo   Warning: Opening multiple files simultaneously may lead to conficting
+echo            instances of ModMii and unexpected results.
 echo.
-echo    Multi-item drag and drop is only supported when items are dropped onto ModMii or
-echo    a ModMii shortcut; check out the ModMii Launchpad Toolbar for quicklaunch access!
+echo   Multi-item drag and drop is only supported when items are dropped onto
+echo   ModMii or a ModMii shortcut; check out the ModMii Launchpad Toolbar for
+echo   quicklaunch access!
 echo.
 echo.
 echo.
@@ -11725,7 +11276,7 @@ echo           N = No, take me (B)ack!
 echo           M = Main Menu
 echo.
 echo.
-set /p ContextConfirm=Enter Selection Here: 
+set /p ContextConfirm=Enter Selection Here:
 set "ContextConfirm=%ContextConfirm:"=%"
 
 if /i "%ContextConfirm%" EQU "Y" goto:installcontext
@@ -11771,7 +11322,7 @@ if /i "%ContextConfirm%" EQU "S" >>"%TEMP%.\TEMP.REG" ECHO "Extended"=""
 
 
 
-::for some reason [START /WAIT REGEDIT /S "%TEMP%\TEMP.REG] isn't working when launched via modmii.exe, powershell is a workaround https://stackoverflow.com/a/52226150
+::for some reason [START /WAIT REGEDIT /S "%TEMP%\TEMP.REG"] isn't working when launched via modmii.exe, powershell is a workaround https://stackoverflow.com/a/52226150
 ::to make verbose, remove this part:  *>&1 | Out-Null
 ::"Invoke-Command {reg import \\server\share\test.reg *>&1 | Out-Null}"
 echo.
@@ -11791,11 +11342,12 @@ goto:%B4Context%
 :ContextUninstall
 Set ContextConfirm="
 cls
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
 echo.
 echo.
-echo   Would you like to remove "Open with ModMii" from your right-click context menu?
+echo     Would you like to remove "Open with ModMii" from your right-click
+echo     context menu?
 echo.
 echo.
 echo.
@@ -11806,7 +11358,7 @@ echo.
 echo           M = Main Menu
 echo.
 echo.
-set /p ContextConfirm=Enter Selection Here: 
+set /p ContextConfirm=Enter Selection Here:
 set "ContextConfirm=%ContextConfirm:"=%"
 
 if /i "%ContextConfirm%" EQU "Y" goto:uninstallcontext
@@ -11849,7 +11401,7 @@ goto:ContextUninstall
 
 
 
-::for some reason [START /WAIT REGEDIT /S "%TEMP%\TEMP.REG] isn't working when launched via modmii.exe, powershell is a workaround https://stackoverflow.com/a/52226150
+::for some reason [START /WAIT REGEDIT /S "%TEMP%\TEMP.REG"] isn't working when launched via modmii.exe, powershell is a workaround https://stackoverflow.com/a/52226150
 ::to make verbose, remove this part:  *>&1 | Out-Null
 ::"Invoke-Command {reg import \\server\share\test.reg *>&1 | Out-Null}"
 echo.
@@ -11867,93 +11419,67 @@ goto:%B4Context%
 
 
 
-::..................................................OPTIONS.................................................. 
+::..................................................OPTIONS..................................................
 .......
 :OPTIONS
-
 
 Set WLAST=
 Set Options="
 set cheatoption=
 cls
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
 echo.
 
 support\sfk echo -spat \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 [%redtext%] Choose an Option:
 echo.
-::replace \ with itself using "\x5c" so sfk -spat doesn't misinterprate \t or similar as commands
-support\sfk echo -spat \x20 \x20 D = Change Drive letter: Current Setting: [%cyantext%]"%Drive:\=\x5c%"
+::replace \ with itself using "\x5c" so sfk -spat doesn't misinterpret \t or similar as commands
+support\sfk echo -spat \x20 \x20 D = Change SD/Primary Device drive letter: Current Setting: [%cyantext%]"%Drive:\=\x5c%"
+support\sfk echo -spat \x20 \x20DU = Change USB drive letter: Current Setting: [%cyantext%]"%DriveU:\=\x5c%"
 echo.
-support\sfk echo -spat \x20 \x20DU = Change Drive letter for USB: Current Setting: [%cyantext%]"%DriveU:\=\x5c%"
+support\sfk echo -spat \x20 d2x = d2x cIOS Version: Current Setting: [%cyantext%]v%d2x-beta-rev%
+
+if /i "%hermesOPTION%" EQU "OFF" support\sfk echo -spat \x20 \x20 H = Include Hermes cIOSs (202 ^& 222-224) [%redtext%](Disabled)
+if /i "%hermesOPTION%" EQU "ON" support\sfk echo -spat \x20 \x20 H = Include Hermes cIOSs (202 ^& 222-224) [%greentext%](Enabled)
+
+if /i "%CMIOSOPTION%" EQU "OFF" support\sfk echo -spat \x20 \x20CM = Include cMIOS with recommended Wii cIOSs [%redtext%](Disabled)
+if /i "%CMIOSOPTION%" EQU "ON" support\sfk echo -spat \x20 \x20CM = Include cMIOS with recommended Wii cIOSs [%greentext%](Enabled)
+echo         * Enables older unchipped Wii's to play GameCube backup discs
+
+if /i "%ACTIVEIOS%" EQU "OFF" support\sfk echo -spat \x20 \x20 U = Update Active IOSs in Wizards/SysCheck-Updater [%redtext%](Disabled)
+if /i "%ACTIVEIOS%" EQU "ON" support\sfk echo -spat \x20 \x20 U = Update Active IOSs in Wizards/SysCheck-Updater [%greentext%](Enabled)
+
+if /i "%ExtraProtectionOPTION%" EQU "OFF" support\sfk echo -spat \x20 \x20 E = Extra Brick Protection [%redtext%](Disabled)
+if /i "%ExtraProtectionOPTION%" EQU "ON" support\sfk echo -spat \x20 \x20 E = Extra Brick Protection [%greentext%](Enabled)
+echo         *  Wii: Installs patched IOS60 in System Menu IOS slots
+echo         * vWii: Installs patched vWii IOS80
 echo.
-support\sfk echo -spat \x20 d2x = change d2x cIOS version built: Current Setting: [%cyantext%]v%d2x-beta-rev%
-echo.
-if /i "%hermesOPTION%" EQU "OFF" support\sfk echo -spat \x20 \x20 H = Hermes Wii cIOSs (202 ^& 222-224) will also be recommended [%redtext%](Disabled)
-if /i "%hermesOPTION%" EQU "ON" support\sfk echo -spat \x20 \x20 H = Hermes Wii cIOSs (202 ^& 222-224) will also be recommended [%greentext%](Enabled)
+::Yes, I know a patched vIOS80 isn't technically extra brick protection
 
-::echo         * Generally no longer necessary but may still be useful in some cases
-echo.
+>nul findstr "^" "Support\settings_skipped_apps.txt" || support\sfk echo -spat \x20 \x20SA = Skipped Apps for File Checkup ^& OSC\HBAS [%cyantext%](None)
+>nul findstr "^" "Support\settings_skipped_apps.txt" && support\sfk echo -spat \x20 \x20SA = Skipped Apps for File Checkup ^& OSC\HBAS [%yellowtext%](Selected)
 
+if /i "%AUSKIP%" EQU "OFF" support\sfk echo -spat \x20 \x20AU = Skip update checks for cached downloads [%redtext%](Disabled)
+if /i "%AUSKIP%" EQU "ON" support\sfk echo -spat \x20 \x20AU = Skip update checks for cached downloads [%greentext%](Enabled)
 
-if /i "%CMIOSOPTION%" EQU "OFF" support\sfk echo -spat \x20 \x20CM = cMIOS included with recommended Wii cIOSs [%redtext%](Disabled)
-if /i "%CMIOSOPTION%" EQU "ON" support\sfk echo -spat \x20 \x20CM = cMIOS included with recommended Wii cIOSs [%greentext%](Enabled)
-echo         * A cMIOS allows older non-chipped Wii's to play GameCube backup discs
-echo.
+if /i "%FWDOPTION%" EQU "OFF" support\sfk echo -spat \x20 FWD = Install USB Loader Forwarder in ModMii Wizard Guides [%redtext%](Disabled)
+if /i "%FWDOPTION%" EQU "ON" support\sfk echo -spat \x20 FWD = Install USB Loader Forwarder in ModMii Wizard Guides [%greentext%](Enabled)
 
-if /i "%ExtraProtectionOPTION%" EQU "OFF" support\sfk echo -spat \x20 \x20            E = Extra Brick Protection in ModMii Wizard Wii Guides [%redtext%](Disabled)
-if /i "%ExtraProtectionOPTION%" EQU "ON" support\sfk echo -spat \x20 \x20            E = Extra Brick Protection in ModMii Wizard Wii Guides [%greentext%](Enabled)
-echo         * When enabled, a patched IOS60 will be installed to other system menu
-echo           IOS slots to prevent bricks from users manually up\downgrading
-echo.
+support\sfk echo -spat \x20 \x20PC = PC Programs Location: Current Setting: [%cyantext%]%PCSAVE%
+if /i "%PCSAVE%" EQU "Local" echo         * Saved to %systemdrive% with Start Menu/Desktop shortcuts
+if /i "%PCSAVE%" EQU "Portable" echo         * Saved portably to selected drive
+if /i "%PCSAVE%" EQU "Auto" echo         * Local with shortcuts if running from %systemdrive%, otherwise portable
 
-if /i "%ACTIVEIOS%" EQU "OFF" support\sfk echo -spat \x20 \x20 U = Update IOSs. Wizard/SysCheck-Updater to update Active IOSs [%redtext%](Disabled)
-if /i "%ACTIVEIOS%" EQU "ON" support\sfk echo -spat \x20 \x20 U = Update IOSs. Wizard/SysCheck-Updater to update Active IOSs [%greentext%](Enabled)
-echo.
-
->nul findstr "^" "Support\settings_skipped_apps.txt" || support\sfk echo -spat \x20 \x20SA = Skipped Apps for File Checkup ^& OSC\HBAS Downloads [%cyantext%](None)
->nul findstr "^" "Support\settings_skipped_apps.txt" && support\sfk echo -spat \x20 \x20SA = Skipped Apps for File Checkup ^& OSC\HBAS Downloads [%yellowtext%](Some)
-echo.
-
-
-if /i "%AUSKIP%" EQU "OFF" support\sfk echo -spat \x20 \x20AU = Auto-Updating downloads will skip update check if cached [%redtext%](Disabled)
-if /i "%AUSKIP%" EQU "ON" support\sfk echo -spat \x20 \x20AU = Auto-Updating downloads will skip update check if cached [%greentext%](Enabled)
-echo.
-
-if /i "%FWDOPTION%" EQU "OFF" support\sfk echo -spat \x20 FWD = Install USB-Loader Forwarder in ModMii Wizard Guides [%redtext%](Disabled)
-if /i "%FWDOPTION%" EQU "ON" support\sfk echo -spat \x20 FWD = Install USB-Loader Forwarder in ModMii Wizard Guides [%greentext%](Enabled)
-echo.
-
-
-support\sfk echo -spat \x20 \x20PC = PC Programs Save Location: Current Setting: [%cyantext%]%PCSAVE%
-if /i "%PCSAVE%" EQU "Local" echo         * PC Programs saved to %HomeDrive%
-if /i "%PCSAVE%" EQU "Local" echo         * Shortcuts will be installed to Start Menu and Desktop
-
-if /i "%PCSAVE%" EQU "Portable" echo         * PC programs saved portably to one of the above Drive Settings
-
-if /i "%PCSAVE%" NEQ "Auto" goto:skip
-echo         * PC programs saved to %homedrive% with shortcuts if running ModMii from %homedrive%
-echo         * PC programs saved portably if not running ModMii from %homedrive%
-:skip
-
-echo.
-if /i "%ROOTSAVE%" EQU "ON" support\sfk echo -spat \x20 \x20RS = Root Save: Save IOSs\MIOSs to Root instead of WAD Folder [%greentext%](Enabled)
-if /i "%ROOTSAVE%" EQU "OFF" support\sfk echo -spat \x20 \x20RS = Root Save: Save IOSs\MIOSs to Root instead of WAD Folder [%redtext%](Disabled)
-echo         * Does NOT affect ModMii Wizard and only applies to IOSs\MIOSs
-::echo         * Useful for Wii Apps that require IOSs\MIOSs saved to Root
+if /i "%ROOTSAVE%" EQU "ON" support\sfk echo -spat \x20 \x20RS = Save IOSs\MIOSs to Root (not WAD Folder) [%greentext%](Enabled)
+if /i "%ROOTSAVE%" EQU "OFF" support\sfk echo -spat \x20 \x20RS = Save IOSs\MIOSs to Root (not WAD Folder) [%redtext%](Disabled)
+echo         * Not applicable to Wizards and only applies to IOSs\MIOSs
 echo.
 
-
-
-
-if /i "%neek2o%" EQU "off" support\sfk echo -spat \x20 n2o = neek2o - build mod of s\uneek instead of original [%redtext%](Disabled)
-if /i "%neek2o%" EQU "on" support\sfk echo -spat \x20 n2o = neek2o - build mod of s\uneek instead of original [%greentext%](Enabled)
-
-
+if /i "%neek2o%" EQU "off" support\sfk echo -spat \x20 n2o = neek2o - Build mod of S\UNEEK instead of original [%redtext%](Disabled)
+if /i "%neek2o%" EQU "on" support\sfk echo -spat \x20 n2o = neek2o - Build mod of S\UNEEK instead of original [%greentext%](Enabled)
 
 if /i "%SSD%" EQU "off" support\sfk echo -spat \x20 SSD = SNEEK and SNEEK+DI SD Access [%redtext%](Disabled)
 if /i "%SSD%" EQU "on" support\sfk echo -spat \x20 SSD = SNEEK and SNEEK+DI SD Access [%greentext%](Enabled)
-
 
 if /i "%SNKFONT%" EQU "W" support\sfk echo -spat \x20 \x20 F = Font.bin Colour for SNEEK/UNEEK [%cyantext%](Black text on White background)
 if /i "%SNKFONT%" EQU "B" support\sfk echo -spat \x20 \x20 F = Font.bin Colour for SNEEK/UNEEK [%cyantext%](White text on Black background)
@@ -11963,28 +11489,27 @@ if /i "%sneekverbose%" EQU "off" support\sfk echo -spat \x20 \x20SV = SNEEK Verb
 if /i "%sneekverbose%" EQU "on" support\sfk echo -spat \x20 \x20SV = SNEEK Verbose Output [%greentext%](Enabled)
 echo.
 
-if /i "%ModMiiverbose%" EQU "off" support\sfk echo -spat \x20 \x20 V = Verbose for ModMii Skin ^& nandBinCheck [%redtext%](Disabled)
-if /i "%ModMiiverbose%" EQU "on" support\sfk echo -spat \x20 \x20 V = Verbose for ModMii Skin ^& nandBinCheck [%greentext%](Enabled)
+if /i "%AudioOption%" EQU "OFF" support\sfk echo -spat \x20 \x20SO = Play Sound on Completion [%redtext%](Disabled)
+if /i "%AudioOption%" EQU "ON" support\sfk echo -spat \x20 \x20SO = Play Sound on Completion [%greentext%](Enabled)
+
+if /i "%ModMiiverbose%" EQU "off" support\sfk echo -spat \x20 \x20 V = Verbose Output for ModMii Skin ^& nandBinCheck [%redtext%](Disabled)
+if /i "%ModMiiverbose%" EQU "on" support\sfk echo -spat \x20 \x20 V = Verbose Output for ModMii Skin ^& nandBinCheck [%greentext%](Enabled)
 echo.
 
+if /i "%AUTOUPDATE%" EQU "OFF" support\sfk echo -spat \x20 \x20 A = Auto-Update ModMii at Startup [%redtext%](Disabled)
+if /i "%AUTOUPDATE%" EQU "ON" support\sfk echo -spat \x20 \x20 A = Auto-Update ModMii at Startup [%greentext%](Enabled)
 
-if /i "%AudioOption%" EQU "OFF" support\sfk echo -spat \x20 \x20SO = Play sound at Finish [%redtext%](Disabled)
-if /i "%AudioOption%" EQU "ON" support\sfk echo -spat \x20 \x20SO = Play sound at Finish [%greentext%](Enabled)
-echo.
+echo     N = Check for ModMii Updates Now
+echo    DD = Download Dependencies Now (instead of when needed)
 
-
-if /i "%AUTOUPDATE%" EQU "OFF" support\sfk echo -spat \x20 \x20 A = Auto-Update ModMii at program start [%redtext%](Disabled)
-if /i "%AUTOUPDATE%" EQU "ON" support\sfk echo -spat \x20 \x20 A = Auto-Update ModMii at program start [%greentext%](Enabled)
-echo     N = Check for New versions of ModMii right now
-echo    DD = Download Dependencies now instead of when needed (e.g. wiiload, etc.)
-
-echo     C = Context Menu info and Installer\Uninstaller
-echo     L = Launchpad Toolbar info and Installer\Uninstaller
+if not defined WINELOADER echo     C = Context Menu info and Installer\Uninstaller
+if not defined WINELOADER if /i %winver% LEQ 10 echo     L = Launchpad Toolbar info and Installer\Uninstaller
 echo.
 echo     R = Restore Default Settings                   M = Main Menu
 echo.
-set /p OPTIONS=Enter Selection Here: 
+set /p OPTIONS=Enter Selection Here:
 set "OPTIONS=%OPTIONS:"=%"
+
 
 ::if /i "%OPTIONS%" EQU "S" goto:SaveSettings
 if /i "%OPTIONS%" EQU "R" goto:RestoreSettings
@@ -11994,8 +11519,8 @@ if /i "%OPTIONS%" EQU "SA" goto:SkipUpdateSettings
 if /i "%OPTIONS%" EQU "DD" goto:Dependencies
 if /i "%OPTIONS%" EQU "N" goto:UpdateModMii
 
-if /i "%OPTIONS%" EQU "L" (set B4Context=OPTIONS) & (goto:LaunchpadCheck)
-if /i "%OPTIONS%" EQU "C" (set B4Context=OPTIONS) & (goto:ContextCheck)
+if not defined WINELOADER if /i %winver% LEQ 10 if /i "%OPTIONS%" EQU "L" (set B4Context=OPTIONS) & (goto:LaunchpadCheck)
+if not defined WINELOADER if /i "%OPTIONS%" EQU "C" (set B4Context=OPTIONS) & (goto:ContextCheck)
 
 if /i "%OPTIONS%" EQU "D" (set BACKB4DRIVE=OPTIONS) & (goto:DRIVECHANGE)
 if /i "%OPTIONS%" EQU "DU" (set BACKB4DRIVEU=OPTIONS) & (goto:DRIVEUCHANGE)
@@ -12121,7 +11646,7 @@ goto:OPTIONS
 set /a DepFCount=0
 call Support\subscripts\dependency.bat ShowMiiVWiiKeys
 if /i "%dependency%" EQU "F" set /a DepFCount+=1
-call Support\subscripts\dependency.bat nand-tools
+call Support\subscripts\dependency.bat wii-tools
 if /i "%dependency%" EQU "F" set /a DepFCount+=1
 call Support\subscripts\dependency.bat nandBinCheck
 if /i "%dependency%" EQU "F" set /a DepFCount+=1
@@ -12141,12 +11666,12 @@ call Support\subscripts\dependency.bat wit
 if /i "%dependency%" EQU "F" set /a DepFCount+=1
 call Support\subscripts\dependency.bat LZ77Helper
 if /i "%dependency%" EQU "F" set /a DepFCount+=1
-call Support\subscripts\dependency.bat themewii
-if /i "%dependency%" EQU "F" set /a DepFCount+=1
+::call Support\subscripts\dependency.bat themewii
+::if /i "%dependency%" EQU "F" set /a DepFCount+=1
 echo.
 if %DepFCount% EQU 0 (echo Dependencies downloaded Successfully!) else (echo %DepFCount% dependencies failed to download...)
 if /i "%AudioOption%" NEQ "on" (@ping 127.0.0.1 -n 4 -w 1000> nul) & (goto:OPTIONS)
-if %DepFCount% EQU 0 (start support\nircmd.exe mediaplay 3000 "%Success.mp3%") else (start support\nircmd.exe mediaplay 3000 "%Fail.mp3%")
+if %DepFCount% EQU 0 (start %Audio% "%Success.mp3%") else (start %Audio% "%Fail.mp3%")
 @ping 127.0.0.1 -n 4 -w 1000> nul
 goto:OPTIONS
 
@@ -12156,10 +11681,12 @@ set d2x-beta-rev=%d2x-bundled%
 Set LegacyCIOS=
 if exist support\d2x-beta rd /s /q support\d2x-beta
 set KeepInvalidOverride=N
+set MaxAttempts=2
 Set AutoDetectNL=
 Set AutoDetectDF=
 Set WiiPyInfo=
 Set ODBinfo=
+Set HashInfo=
 
 if not exist Support\settings_skipped_apps.txt goto:notall
 ::Loop through the following once for EACH line in *.txt
@@ -12190,8 +11717,10 @@ set hermesOPTION=off
 set CMIOSOPTION=off
 set FWDOPTION=on
 set ExtraProtectionOPTION=on
-set Drive=COPY_TO_SD
-set DriveU=COPY_TO_USB
+if not defined WINELOADER set Drive=COPY_TO_SD
+if not defined WINELOADER set DriveU=COPY_TO_USB
+if defined WINELOADER set "Drive=%USERPROFILE%\Desktop\COPY_TO_SD"
+if defined WINELOADER set "DriveU=%USERPROFILE%\Desktop\COPY_TO_USB"
 set ACTIVEIOS=on
 set AUSKIP=off
 set AUTOUPDATE=on
@@ -12215,7 +11744,7 @@ set "Fail.mp3=Support\Skins\Default\Fail.mp3"
 set "splash.png=Support\Skins\Default\splash.png"
 ::Set RecD2XcIOS=
 
-color %backgroundcolor%%whitetext%
+if not defined WINELOADER color %backgroundcolor%%whitetext%
 goto:savesettingsnow
 
 
@@ -12223,7 +11752,7 @@ goto:savesettingsnow
 
 :SaveSettings
 cls
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
 echo.
 :savesettingsnow
@@ -12255,10 +11784,14 @@ if not "%AutoDetectNL%"=="" echo set AutoDetectNL=%AutoDetectNL%>> Support\setti
 if not "%AutoDetectDF%"=="" echo set AutoDetectDF=%AutoDetectDF%>> Support\settings.bat
 
 if /i "%KeepInvalidOverride%" EQU "Y" echo set KeepInvalidOverride=Y>> Support\settings.bat
+if /i "%MaxAttempts%" NEQ "2" echo set MaxAttempts=%MaxAttempts%>> Support\settings.bat
+
 if not "%LegacyCIOS%"=="" echo set LegacyCIOS=%LegacyCIOS%>> Support\settings.bat
 
 if /i "%WiiPyInfo%" EQU "Y" echo set WiiPyInfo=Y>> Support\settings.bat
 if /i "%ODBinfo%" EQU "Y" echo set ODBinfo=Y>> Support\settings.bat
+if /i "%HashInfo%" EQU "Y" echo set HashInfo=Y>> Support\settings.bat
+if /i "%LogInfo%" EQU "Y" echo set LogInfo=Y>> Support\settings.bat
 if /i "%debug%" EQU "on" echo set debug=on>> Support\settings.bat
 
 echo set AGREEDVERSION=%currentversion%>> Support\settings.bat
@@ -12315,59 +11848,58 @@ goto:OPTIONS
 :DRIVECHANGE
 set "drivetemp=%DRIVE%"
 cls
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
 echo.
 echo.
-if /i "%MENU1%" NEQ "FC" echo         Enter the drive letter (or Path) to save files for your SD Card
-if /i "%MENU1%" EQU "FC" echo         Enter the drive letter (or Path) of the SD Card or USB HDD to scan
+if /i "%MENU1%" NEQ "FC" echo     Enter the drive letter (or Path) to save files for your SD Card
+if /i "%MENU1%" EQU "FC" echo     Enter the drive letter (or Path) of the SD Card or USB HDD to scan
 echo.
-support\sfk echo -spat \x20 \x20 \x20 \x20 \x20 Current Setting: [%cyantext%]"%Drive:\=\x5c%"
+support\sfk echo -spat \x20 \x20 Current Setting: [%cyantext%]"%Drive:\=\x5c%"
 echo.
-echo         Notes: * To continue using Current Settings
-echo                  leave the selection blank and hit enter.
+echo     Notes: * To continue using Current Settings
+echo              leave the selection blank and hit enter.
 echo.
-if /i "%adminmode%" EQU "N" echo                * You can drag and drop the Drive/folder onto this
-if /i "%adminmode%" EQU "N" echo                  window to save yourself having to manually type it.
-if /i "%adminmode%" EQU "N" echo.
+if defined WINELOADER goto:tinyskip
+if /i "%adminmode%" NEQ "N" goto:tinyskip
+echo            * You can drag and drop the Drive/folder onto this
+echo              window to save yourself having to manually type it.
+echo.
+:tinyskip
 if /i "%MENU1%" EQU "FC" goto:skipinfo
-echo                * If you experience errors, try using default settings.
+echo            * If you experience errors, try using default settings.
 echo.
-echo                * If your SD Card is not already formatted as FAT32 (or if
-echo                  you are unsure), it may save some time by using default settings.
+echo            * If your SD Card is not already formatted as FAT32 (or if
+echo              you are unsure), it may save some time by using default settings.
 echo.
-echo                * If your Wii's SD Card reader is broken, you can use a Hard Drive
-echo                  formatted as FAT32 in place of an SD Card to complete most things
-echo                  (SD notably required for Bootmii ^& SNEEK).
+echo            * If your Wii's SD Card reader is broken, you can use a Hard Drive
+echo              formatted as FAT32 in place of an SD Card to complete most things
+echo              (SD notably required for Bootmii ^& SNEEK).
 echo.
-echo                * If you don't have an SD Card or Hard Drive, you can launch apps ^&
-echo                  install WADs over the internet to your Wii or vWii from your PC.
-echo                  Just open dols, elfs, or WADs with ModMii. Note that some apps may
-echo                  not work or support all features if they need an SD or HDD.
+echo            * If you don't have an SD Card or Hard Drive, you can launch apps ^&
+echo              install WADs over the internet to your Wii or vWii from your PC.
+echo              Just open DOLs, ELFs, or WADs with ModMii. Note that some apps may
+echo              not work or support all features if they need an SD or HDD.
 echo.
 :skipinfo
-echo         EXAMPLES
+echo     EXAMPLES
+echo      * L:
+echo      * %%userprofile%%\Desktop\COPY_TO_SD
+echo      * C:\Users\XFlak\Desktop\New Folder
+echo      * ModMii\4.2U
+echo          Note: this creates ModMii\4.2U folders where this program is Saved
 echo.
-echo            L:
+if not defined WINELOADER echo     D = Default Setting: COPY_TO_SD
+if defined WINELOADER echo     D = Default Setting: "%USERPROFILE%\Desktop\COPY_TO_SD"
 echo.
-echo            %%userprofile%%\Desktop\COPY_TO_SD
-echo.
-echo            ModMii\4.2U
-echo                  Note: this creates ModMii\4.2U folders where this program is Saved
-echo.
-echo            C:\Users\XFlak\Desktop\New Folder
-echo.
-echo.
-echo         D = Default Setting: COPY_TO_SD
-echo.
-echo         B = Back
-echo.
-echo         M = Main Menu
+echo     B = Back
+echo     M = Main Menu
 echo.
 
 if "%Drivetemp%"=="" set Drivetemp="
-set /p Drivetemp=     Enter Selection Here:
+set /p Drivetemp=Enter Selection Here:
 set "Drivetemp=%Drivetemp:"=%"
+call set "Drivetemp=%Drivetemp%"
 if "%Drivetemp%"=="" (echo You Have Entered an Incorrect Key) & (@ping 127.0.0.1 -n 2 -w 1000> nul) & (goto:DRIVECHANGE)
 if /i "%DRIVETEMP%" EQU "?" (echo You Have Entered an Incorrect Key) & (@ping 127.0.0.1 -n 2 -w 1000> nul) & (goto:DRIVECHANGE)
 if /i "%DRIVETEMP%" EQU "<" (echo You Have Entered an Incorrect Key) & (@ping 127.0.0.1 -n 2 -w 1000> nul) & (goto:DRIVECHANGE)
@@ -12375,10 +11907,9 @@ if /i "%DRIVETEMP%" EQU ">" (echo You Have Entered an Incorrect Key) & (@ping 12
 
 if /i "%DRIVETEMP%" EQU "M" goto:MENU
 if /i "%DRIVETEMP%" EQU "B" goto:%BACKB4DRIVE%
-if /i "%DRIVETEMP%" EQU "D" set DRIVETEMP=COPY_TO_SD
 
-
-
+if /i "%DRIVETEMP%" EQU "D" if not defined WINELOADER set DRIVETEMP=COPY_TO_SD
+if /i "%DRIVETEMP%" EQU "D" if defined WINELOADER set "DRIVETEMP=%USERPROFILE%\Desktop\COPY_TO_SD"
 
 :doublecheck
 set fixslash=
@@ -12390,7 +11921,8 @@ if /i "%fixslash%" EQU "yes" goto:doublecheck
 :skip
 
 set "DRIVETEMP=%DRIVETEMP:/=\%"
-
+if defined WINELOADER if /i "%DRIVETEMP:~0,2%" NEQ "\\" if /i "%DRIVETEMP:~0,1%" EQU "\" set "DRIVETEMP=Z:%DRIVETEMP%"
+if /i "%DRIVETEMP%" EQU "\" set "DRIVETEMP=\\"
 ::if second char is ":" check if drive exists
 if /i "%DRIVETEMP:~1,1%" NEQ ":" goto:skipcheck
 if exist "%DRIVETEMP:~0,2%" (goto:skipcheck) else (echo.)
@@ -12448,7 +11980,7 @@ set CleanPrompt="
 echo.
 echo Would you like to scan this location for files to update or clean\remove? (Y/N)
 echo.
-set /p CleanPrompt=Enter Selection Here: 
+set /p CleanPrompt=Enter Selection Here:
 set "CleanPrompt=%CleanPrompt:"=%"
 
 if /i "%CleanPrompt%" EQU "N" goto:skip
@@ -12470,6 +12002,8 @@ if /i "%USBCONFIG%" EQU "USB" (goto:DRIVEUCHANGE) else (goto:download)
 ::if /i "%AbstinenceWiz%" EQU "Y" (set B4SNKPAGE3=DRIVECHANGE) & (goto:snkpage3)
 
 if /i "%MENU1%" EQU "RC" (set BACKB4QUEUE=DRIVECHANGE) & (goto:download)
+
+if /i "%MENU1%" EQU "H" (set BACKB4QUEUE=DRIVECHANGE) & (goto:HACKMIISOLUTION)
 
 if /i "%SNEEKTYPE%" EQU "U" (set BACKB4DRIVEU=DRIVECHANGE) & (goto:DRIVEUCHANGE)
 
@@ -12494,54 +12028,50 @@ goto:%BACKB4DRIVE%
 :DRIVEUCHANGE
 set "driveUtemp=%DRIVEU%"
 cls
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
 echo.
 echo.
+echo     Enter the drive letter (or Path) to save files for your USB Hard Drive
 echo.
-echo         Enter the drive letter (or Path) to save files for your USB Hard Drive
+support\sfk echo -spat \x20 \x20 Current Setting: [%cyantext%]"%DriveU:\=\x5c%"
 echo.
-support\sfk echo -spat \x20 \x20 \x20 \x20 \x20 Current Setting: [%cyantext%]"%DriveU:\=\x5c%"
+echo     Notes: * To continue using Current Settings
+echo              leave the selection blank and hit enter.
 echo.
-echo         Notes: * To continue using Current Settings
-echo                  leave the selection blank and hit enter.
+if defined WINELOADER goto:tinyskip
+if /i "%adminmode%" NEQ "N" goto:tinyskip
+echo            * You can drag and drop the Drive/folder onto this
+echo              window to save yourself having to manually type it.
 echo.
-if /i "%adminmode%" EQU "N" echo                * You can drag and drop the Drive/folder onto this
-if /i "%adminmode%" EQU "N" echo                  window to save yourself having to manually type it.
-if /i "%adminmode%" EQU "N" echo.
-echo                * If you experience errors, try using default settings.
+:tinyskip
+echo            * If you experience errors, try using default settings.
 echo.
-echo                * If your Hard Drive is not already formatted properly (or if
-echo                  you are unsure), it may save some time by using default settings.
+echo            * If your Hard Drive is not already formatted properly (or if
+echo              you are unsure), it may save some time by using default settings.
 echo.
-echo                * If you don't have an SD Card or Hard Drive, you can launch apps ^&
-echo                  install WADs over the internet to your Wii or vWii from your PC.
-echo                  Just open dols, elfs, or WADs with ModMii. Note that some apps may
-echo                  not work or support all features if they need an SD or HDD.
+echo            * If you don't have an SD Card or Hard Drive, you can launch apps ^&
+echo              install WADs over the internet to your Wii or vWii from your PC.
+echo              Just open DOLs, ELFs, or WADs with ModMii. Note that some apps may
+echo              not work or support all features if they need an SD or HDD.
 echo.
-echo         EXAMPLES
+echo     EXAMPLES
+echo      * L:
+echo      * %%userprofile%%\Desktop\COPY_TO_USB
+echo      * C:\Users\XFlak\Desktop\New Folder
+echo      * ModMii\4.2U
+echo          Note: this creates ModMii\4.2U folders where this program is Saved
 echo.
-echo            L:
+if not defined WINELOADER echo     D = Default Setting: COPY_TO_USB
+if defined WINELOADER echo     D = Default Setting: "%USERPROFILE%\Desktop\COPY_TO_USB"
 echo.
-echo            %%userprofile%%\Desktop\COPY_TO_USB
-echo.
-echo            ModMii\4.2U
-echo                  Note: this creates ModMii\4.2U folders where this program is Saved
-echo.
-echo            C:\Users\XFlak\Desktop\New Folder
-echo.
-echo.
-echo         D = Default Setting: COPY_TO_USB
-echo.
-echo.
-echo         B = Back
-echo.
-echo         M = Main Menu
-echo.
+echo     B = Back
+echo     M = Main Menu
 echo.
 if "%DriveUtemp%"=="" set DriveUtemp="
-set /p DriveUtemp=Enter Selection Here: 
+set /p DriveUtemp=Enter Selection Here:
 set "DriveUtemp=%DriveUtemp:"=%"
+call set "DriveUtemp=%DriveUtemp%"
 if "%DriveUtemp%"=="" (echo You Have Entered an Incorrect Key) & (@ping 127.0.0.1 -n 2 -w 1000> nul) & (goto:DRIVEUCHANGE)
 if /i "%DRIVEUTEMP%" EQU "?" (echo You Have Entered an Incorrect Key) & (@ping 127.0.0.1 -n 2 -w 1000> nul) & (goto:DRIVEUCHANGE)
 if /i "%DRIVEUTEMP%" EQU ">" (echo You Have Entered an Incorrect Key) & (@ping 127.0.0.1 -n 2 -w 1000> nul) & (goto:DRIVEUCHANGE)
@@ -12552,7 +12082,9 @@ if /i "%DRIVEUTEMP%" EQU "M" goto:MENU
 if /i "%LoadWizSettings%" EQU "Y" set BACKB4DRIVEU=DRIVECHANGE
 if /i "%DRIVEUTEMP%" EQU "B" goto:%BACKB4DRIVEU%
 
-if /i "%DRIVEUTEMP%" EQU "D" set DRIVEUTEMP=COPY_TO_USB
+if /i "%DRIVEUTEMP%" EQU "D" if not defined WINELOADER set DRIVEUTEMP=COPY_TO_USB
+if /i "%DRIVEUTEMP%" EQU "D" if defined WINELOADER set "DRIVEUTEMP=%USERPROFILE%\Desktop\COPY_TO_USB"
+
 
 :doublecheckU
 set fixslash=
@@ -12563,7 +12095,8 @@ if /i "%fixslash%" EQU "yes" set "DRIVEUTEMP=%DRIVEUTEMP:~0,-1%"
 if /i "%fixslash%" EQU "yes" goto:doublecheckU
 
 set "DRIVEUTEMP=%DRIVEUTEMP:/=\%"
-
+if defined WINELOADER if /i "%DRIVEUTEMP:~0,2%" NEQ "\\" if /i "%DRIVEUTEMP:~0,1%" EQU "\" set "DRIVEUTEMP=Z:%DRIVEUTEMP%"
+if /i "%DRIVEUTEMP%" EQU "\" set "DRIVEUTEMP=\\"
 ::if second char is ":" check if drive exists
 if /i "%DRIVEUTEMP:~1,1%" NEQ ":" goto:skipcheck
 if exist "%DRIVEUTEMP:~0,2%" (goto:skipcheck) else (echo.)
@@ -12614,7 +12147,7 @@ set CleanPrompt="
 echo.
 echo Would you like to scan this location for files to update or clean\remove? (Y/N)
 echo.
-set /p CleanPrompt=Enter Selection Here: 
+set /p CleanPrompt=Enter Selection Here:
 set "CleanPrompt=%CleanPrompt:"=%"
 
 if /i "%CleanPrompt%" EQU "N" goto:skip
@@ -12664,7 +12197,7 @@ goto:Options
 
 
 cls
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
 echo.
 echo.
@@ -12678,7 +12211,7 @@ echo.
 if exist "temp\currentversion.txt" del "temp\currentversion.txt">nul
 if exist "temp\currentversionInfo.txt" del "temp\currentversionInfo.txt">nul
 
-if /i "%debug%" EQU "on" goto:skip
+if /i "%debug%" EQU "on" if exist temp\updater.bat (echo Debug mode enabled, using local temp\updater.bat instead...) & (goto:skip)
 if exist temp\updater.bat attrib -h temp\updater.bat
 if exist temp\updater.bat del temp\updater.bat>nul
 
@@ -12715,7 +12248,7 @@ if "%newversion%"=="" goto:updatefail
 
 if %currentversion% LSS %newversion% goto:openchangelog
 
-if /i "%debug%" EQU "on" goto:debugskip
+if /i "%debug%" EQU "on" if exist temp\updater.bat (echo Debug mode enabled, so I won't delete temp\updater.bat...) & (goto:debugskip)
 if exist temp\updater.bat attrib -h temp\updater.bat
 if exist temp\updater.bat del temp\updater.bat>nul
 :debugskip
@@ -12744,10 +12277,8 @@ start %changelogURL%
 set updatenow="
 
 cls
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
-echo.
-echo.
 echo.
 echo.
 
@@ -12769,8 +12300,7 @@ if /i "%currentversion%" NEQ "0.0.0" echo                N = No, do not update
 if /i "%currentversion%" EQU "0.0.0" echo                N = No, do not update\fix ModMii and Exit
 echo.
 echo.
-echo.
-set /p updatenow=Enter Selection Here: 
+set /p updatenow=Enter Selection Here:
 set "updatenow=%updatenow:"=%"
 
 if /i "%updatenow%" NEQ "N" goto:skip
@@ -12838,7 +12368,7 @@ if not exist "%DRIVE%%CleanItem%" goto:EOF
 
 ::check settings_skipped_apps.txt
 if not exist Support\settings_skipped_apps.txt goto:NoUpdateSettings
-findStr /X /C:"%CleanItem%" "Support\settings_skipped_apps.txt" >nul
+findStr /R /C:"^%CleanItem%$" "Support\settings_skipped_apps.txt" >nul
 IF ERRORLEVEL 1 goto:NoUpdateSettings
 if "%SkipCleanReturnTo%"=="" support\sfk echo %CleanItem% Detected, [%yellowtext%]skipping [def]as per ModMii settings...
 set /a CLEANcountSkip+=1
@@ -12868,16 +12398,43 @@ if errorlevel 1 goto:EOF
 
 ::check settings_skipped_apps.txt
 if not exist Support\settings_skipped_apps.txt goto:NoUpdateSettings
-findStr /X /C:"%CleanItem%" "Support\settings_skipped_apps.txt" >nul
+findStr /R /C:"^%CleanItem%$" "Support\settings_skipped_apps.txt" >nul
 IF ERRORLEVEL 1 goto:NoUpdateSettings
 if "%SkipCleanReturnTo%"=="" support\sfk echo %CleanItem% Detected, [%yellowtext%]skipping [def]as per ModMii settings...
 set /a CLEANcountSkip+=1
 goto:EOF
 :NoUpdateSettings
 
-
-
 echo %CleanItem% >>temp\CleanItems.txt
+set /a cleanitems+=1
+goto:EOF
+:quickskip
+
+
+
+::wilbrand (PUNE_69) & letterbomb (HABA_#1) checks
+for /d /r "%DRIVE%\private\wii\title\HAEA" %%A in (PUNE_69 HABA_#1) do call :processCleanPrivate %%A
+goto:quickskip
+:processCleanPrivate
+set CleanItem=%*
+if not exist "%CleanItem%" goto:EOF
+
+::force relative path
+echo %CleanItem%>temp\Cleantemp.txt
+support\sfk filter -spat -quiet temp\Cleantemp.txt -lsrep _"%Drive:_=\x5f%"__ -lsrep _"%cd:_=\x5f%\%Drive:_=\x5f%"__ -write -yes
+set /p CleanItem=<temp\Cleantemp.txt
+
+::check settings_skipped_apps.txt
+if not exist Support\settings_skipped_apps.txt goto:NoUpdateSettings
+::slashes in path interfere's with findStr /R, not needed in this case since wilbrand and letterbomb will always be unique
+findStr /C:"%CleanItem%" "Support\settings_skipped_apps.txt" >nul
+IF ERRORLEVEL 1 goto:NoUpdateSettings
+if "%SkipCleanReturnTo%"=="" support\sfk echo %CleanItem% Detected, [%yellowtext%]skipping [def]as per ModMii settings...
+set /a CLEANcountSkip+=1
+goto:EOF
+:NoUpdateSettings
+
+echo %CleanItem%>>temp\CleanItems.txt
 set /a cleanitems+=1
 goto:EOF
 :quickskip
@@ -12885,6 +12442,7 @@ goto:EOF
 if exist temp\CleanItems.txt support\sfk filter -quiet temp\CleanItems.txt -lerep _" "__ -write -yes
 if exist temp\CleanItems.txt support\sfk filter "temp\CleanItems.txt" -unique -no-empty-lines -no-blank-lines -write -yes>nul
 if exist temp\CleanItems.txt sort temp\CleanItems.txt /o temp\CleanItems.txt
+
 
 ::echo %cleanitems%
 
@@ -12987,7 +12545,7 @@ goto:skip
 
 echo %name% Detected, checking for updates...
 echo.
-if not exist "%homedrive%\Windows\System32\certutil.exe" (echo certutil.exe missing, unable to check if up to date, skipping...) & (@ping 127.0.0.1 -n 2 -w 1000> nul) & (goto:skip)
+if not exist "%SystemRoot%\System32\certutil.exe" (echo certutil.exe missing, unable to check if up to date, skipping...) & (@ping 127.0.0.1 -n 2 -w 1000> nul) & (goto:skip)
 
 if not exist "temp\check_versions.date" goto:nodatecheck
 if not exist "temp\check_versions.txt" goto:nodatecheck
@@ -13030,7 +12588,7 @@ set "md5=%line%"
 ::update even if missing files so long as wiiu\environments\aroma\root.rpx exists
 if not exist "%Drive%\%AromaPart%" goto:failcheck
 certutil -hashfile "%Drive%\%AromaPart%" SHA1>"temp\sha1.txt"
-findStr /I /B /C:"%md5%" "temp\sha1.txt" >nul
+findStr /I /R /C:"^%md5%" "temp\sha1.txt" >nul
 IF NOT ERRORLEVEL 1 goto:EOF
 :failcheck
 set /a OtherUpdateItems=%OtherUpdateItems%+1
@@ -13055,7 +12613,7 @@ goto:skip
 set "DrivePC=%Drive%"
 if /i "%PCSAVE%" EQU "Local" set DrivePC=Program Files
 if /i "%PCSAVE%" NEQ "Auto" goto:skip
-if /i "%Homedrive%" EQU "%ModMiiDrive%" set DrivePC=Program Files
+if /i "%systemdrive%" EQU "%ModMiiDrive%" set DrivePC=Program Files
 :skip
 
 ::if exist "%DrivePC%\OpenShopChannel\" (SET /a updateitems=%updateitems%+1) & (set OSC=*)
@@ -13075,7 +12633,7 @@ set SkipUpdateReturnTo=
 if /i "%cleanitems%" NEQ "0" goto:FileCleanup2
 if /i "%updateitems%" NEQ "0" goto:FileCleanup2
 cls
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
 echo.
 echo.
@@ -13089,8 +12647,8 @@ if /i "%CLEANcountSkip%" NEQ "0" support\sfk echo -spat \x20 \x20 [%yellowtext%]
 
 if /i "%OSCupdateitems%" EQU "0" goto:skip
 if not exist temp\OSCcountCurrent.txt goto:skip
-set /p OSCcountCurrent= <temp\OSCcountCurrent.txt
-set /p OSCcountSkip= <temp\OSCcountSkip.txt
+set /p OSCcountCurrent=<temp\OSCcountCurrent.txt
+set /p OSCcountSkip=<temp\OSCcountSkip.txt
 set "OSCcountCurrent=%OSCcountCurrent:~0,-1%"
 set "OSCcountSkip=%OSCcountSkip:~0,-1%"
 echo      %OSCcountCurrent% OSC Wii apps were checked for updates
@@ -13102,8 +12660,8 @@ if not exist Support\settings_skipped_apps.txt support\sfk echo -spat \x20 \x20 
 
 if /i "%HBASupdateitems%" EQU "0" goto:skip
 if not exist temp\HBAScountCurrent.txt goto:skip
-set /p HBAScountCurrent= <temp\HBAScountCurrent.txt
-set /p HBAScountSkip= <temp\HBAScountSkip.txt
+set /p HBAScountCurrent=<temp\HBAScountCurrent.txt
+set /p HBAScountSkip=<temp\HBAScountSkip.txt
 set "HBAScountCurrent=%HBAScountCurrent:~0,-1%"
 set "HBAScountSkip=%HBAScountSkip:~0,-1%"
 echo      %HBAScountCurrent% HBAS WiiU apps were checked for updates
@@ -13176,7 +12734,7 @@ goto:MENU
 :FileCleanup2
 cls
 set clean=
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
 echo.
 echo                                     FILE CHECKUP
@@ -13187,8 +12745,8 @@ echo.
 if /i "%CLEANcountSkip%" NEQ "0" support\sfk echo -spat \x20 \x20 \x20 [%yellowtext%] %CLEANcountSkip% detected items skipped from File Cleanup checks as per Settings
 
 if not exist temp\OSCcountCurrent.txt goto:skip
-set /p OSCcountCurrent= <temp\OSCcountCurrent.txt
-set /p OSCcountSkip= <temp\OSCcountSkip.txt
+set /p OSCcountCurrent=<temp\OSCcountCurrent.txt
+set /p OSCcountSkip=<temp\OSCcountSkip.txt
 set "OSCcountCurrent=%OSCcountCurrent:~0,-1%"
 set "OSCcountSkip=%OSCcountSkip:~0,-1%"
 
@@ -13200,8 +12758,8 @@ if not exist Support\settings_skipped_apps.txt support\sfk echo -spat \x20 \x20 
 :skip
 
 if not exist temp\HBAScountCurrent.txt goto:skip
-set /p HBAScountCurrent= <temp\HBAScountCurrent.txt
-set /p HBAScountSkip= <temp\HBAScountSkip.txt
+set /p HBAScountCurrent=<temp\HBAScountCurrent.txt
+set /p HBAScountSkip=<temp\HBAScountSkip.txt
 set "HBAScountCurrent=%HBAScountCurrent:~0,-1%"
 set "HBAScountSkip=%HBAScountSkip:~0,-1%"
 
@@ -13320,11 +12878,11 @@ if /i "%cleanitems%" EQU "0" (echo        No Files to Clean Found) & (echo.) & (
 
 support\sfk echo -spat \x20 \x20 \x20 [%redtext%] File Cleanup; delete the following %cleanitems% items?
 echo.
-echo        After you are finished modding your Wii you can delete certain files to free
-echo        up space and ensure no one can access potentially dangerous apps on your Wii.
+echo        After you're finished modding your console you can delete some files to
+echo        free space or ensure no one can access potentially dangerous apps on it.
 echo.
-echo        Note: Instead of deleting Wii\vWii apps, you can move them to a Locked Folder
-echo              in the HBC (downloadable via ModMii's Download Page 2).
+echo        Note: Instead of deleting Wii\vWii apps, you can move them to a Locked
+echo              Folder in the HBC (downloadable via ModMii's Download Page 2).
 
 set "listitems=%updateitems%"
 set cleanitems=0
@@ -13344,9 +12902,9 @@ echo.
 echo.
 echo        Note: All the above files, with the possible exception of custom WADs,
 echo              can be retrieved again later using ModMii or other sources
-::if exist "%DRIVE%"\bootmii echo.
-::if exist "%DRIVE%"\bootmii echo          * bootmii folder will be renamed bootmii_off during cleanup; To access
-::if exist "%DRIVE%"\bootmii echo            bootmii in the future make sure it is named "bootmii" and on your SD Card
+::if exist "%DRIVE%\bootmii" echo.
+::if exist "%DRIVE%\bootmii" echo          * bootmii folder will be renamed bootmii_off during cleanup; To access
+::if exist "%DRIVE%\bootmii" echo            bootmii in the future make sure it is named "bootmii" and on your SD Card
 :noFileCleanup
 echo.
 
@@ -13374,7 +12932,7 @@ if not "%REALDRIVE%"=="" set "DRIVE=%REALDRIVE%"
 
 
 if "%clean%"=="" set clean="
-set /p clean=Enter Selection Here: 
+set /p clean=Enter Selection Here:
 set "clean=%clean:"=%"
 
 
@@ -13479,7 +13037,7 @@ findStr /I /C:"/meta.xml" "temp\HBASmanifest.install" >nul
 IF ERRORLEVEL 1 goto:skipmeta
 
 support\sfk filter -quiet -spat "temp\HBASmanifest.install" -+"meta.xml" -rep _"*: "__ -rep _/_\_ -rep _"\meta.xml*"__ -rep _"*\x5c"__ >temp\temp.txt
-set /p CurrentApp= <temp\temp.txt
+set /p CurrentApp=<temp\temp.txt
 if exist temp\temp.txt del temp\temp.txt >nul
 :skipmeta
 
@@ -13577,7 +13135,7 @@ goto:FileCleanup2
 set RestoreUpdate=
 if exist "temp\contents_\" rd /s /q temp\contents_
 cls
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
 echo.
 echo.
@@ -13620,12 +13178,12 @@ if /i "%AppType%" EQU "Other" support\sfk echo -spat \x20 \x20 \x20 [%yellowtext
 if /i "%AppType%" NEQ "Clean" goto:notClean
 if not exist "%DRIVE%%CurrentApp%" goto:NotDetected
 
-findStr /X /C:"%CurrentApp%" "Support\subscripts\GamesaveExploits.txt" >nul
+findStr /R /C:"^%CurrentApp%$" "Support\subscripts\GamesaveExploits.txt" >nul
 IF ERRORLEVEL 1 goto:Detected
 
 support\sfk md5 "%DRIVE%%CurrentApp%">"temp\CurrentApp.md5"
-set /p md5= <"temp\CurrentApp.md5"
-findStr /X /C:"%md5%" "Support\subscripts\GamesaveExploits.txt" >nul
+set /p md5=<"temp\CurrentApp.md5"
+findStr /R /C:"^%md5%$" "Support\subscripts\GamesaveExploits.txt" >nul
 IF NOT ERRORLEVEL 1 goto:Detected
 
 :NotDetected
@@ -13649,7 +13207,7 @@ if /i "%SkipUpdateNum%" NEQ "0" (echo.) & (echo    If the list above does not de
 echo.
 if /i "%SkipUpdateNum%" NEQ "0" echo           # = Enter an app number from above to remove it from the skip list
 if /i "%SkipUpdateNum%" NEQ "0" echo           R = Remove all apps from skip list
-echo           D = Default: only skip "Legacy" HBAS apps ^& extra\large RetroArch Cores
+echo           D = Default: skip "Legacy" HBAS apps ^& extra\large RetroArch Cores
 echo           O = Add more OSC Wii Apps to skip update list
 echo           H = Add more HBAS WiiU Apps to skip update list
 ::later maybe add Other Apps (nanddumper, EnvironmentLoader, Aroma, etc.), currently can only be skipped if detected by FC function
@@ -13658,7 +13216,7 @@ echo           B = Back
 echo           M = Main Menu
 echo.
 if "%RestoreUpdate%"=="" set RestoreUpdate="
-set /p RestoreUpdate=Enter Selection Here: 
+set /p RestoreUpdate=Enter Selection Here:
 set "RestoreUpdate=%RestoreUpdate:"=%"
 
 if /i "%RestoreUpdate%" EQU "M" goto:MENU
@@ -13737,7 +13295,7 @@ set rescan="
 echo.
 echo Would you like to rescan your device for updates? (Y^/N)
 echo.
-set /p rescan=Enter Selection Here: 
+set /p rescan=Enter Selection Here:
 set "rescan=%rescan:"=%"
 if /i "%rescan%" EQU "Y" goto:FileCleanup
 if /i "%rescan%" EQU "N" goto:SkipUpdateSettings
@@ -13836,7 +13394,7 @@ set LatestVersion=
 ::below fixes meta's that have 00 bytes and may make the OHBC 1.1.4 or ModMii crash upon inspecting the meta
 support\sfk replace "%DRIVE%\apps\%CurrentApp%\meta.xml" -binary /00// -yes>nul
 support\sfk filter -quiet "%DRIVE%\apps\%CurrentApp%\meta.xml" -+"/version" -rep _"*<version>"__ -rep _"</version*"__ >temp\version.txt
-set /p CurrentAppVersion= <temp\version.txt
+set /p CurrentAppVersion=<temp\version.txt
 if /i "%CurrentAppVersion:~0,1%" EQU "v" set "CurrentAppVersion=%CurrentAppVersion:~1%"
 
 if exist temp\version.txt del temp\version.txt>nul
@@ -13866,7 +13424,7 @@ goto:SkipUpdateSettings
 ::below fixes meta's that have 00 bytes and may make the OHBC 1.1.4 or ModMii crash upon inspecting the meta
 support\sfk replace "temp\meta.xml" -binary /00// -yes>nul
 support\sfk filter -quiet "temp\meta.xml" -+"/version" -rep _"*<version>"__ -rep _"</version*"__ >temp\version.txt
-set /p LatestVersion= <temp\version.txt
+set /p LatestVersion=<temp\version.txt
 if /i "%LatestVersion:~0,1%" EQU "v" set "LatestVersion=%LatestVersion:~1%"
 if exist temp\version.txt del temp\version.txt>nul
 if exist temp\meta.xml del temp\meta.xml>nul
@@ -13879,7 +13437,7 @@ echo %OSCcountCurrent% >temp\OSCcountCurrent.txt
 echo %OSCcountSkip% >temp\OSCcountSkip.txt
 @ping 127.0.0.1 -n 2 -w 1000> nul
 goto:quickskip
- 
+
 :notlatest
 
 ::check for version numbers that are greater
@@ -13957,7 +13515,7 @@ if exist temp\temp.txt del temp\temp.txt>nul
 set WiiUpriorNum=
 findStr /I /C:"?%WiiUappName%?" "temp\HBASnameNumbered.txt">temp\temp.txt
 support\sfk filter -quiet "temp\temp.txt" -rep _":?*"__ -write -yes
-set /p WiiUpriorNum= <temp\temp.txt
+set /p WiiUpriorNum=<temp\temp.txt
 set /a WiiUpriorNum=%WiiUpriorNum%-1
 ::echo WiiUpriorNum: %WiiUpriorNum%
 if exist temp\temp.txt del temp\temp.txt>nul
@@ -13965,10 +13523,10 @@ if exist temp\temp.txt del temp\temp.txt>nul
 
 if /i "%WiiUpriorNum%" EQU "0" (set PriorWiiUappName=) & (goto:skip)
 
-findStr /I /B /C:"%WiiUpriorNum%:" "temp\HBASnameNumbered.txt">temp\temp.txt
+findStr /I /R /C:"^%WiiUpriorNum%:" "temp\HBASnameNumbered.txt">temp\temp.txt
 support\sfk filter -quiet "temp\temp.txt" -rep _"*:?"__ -write -yes
 
-set /p PriorWiiUappName= <temp\temp.txt
+set /p PriorWiiUappName=<temp\temp.txt
 set "PriorWiiUappName=%PriorWiiUappName:~0,-1%"
 ::echo PriorWiiUappName: %PriorWiiUappName%
 if exist temp\temp.txt del temp\temp.txt>nul
@@ -13988,17 +13546,17 @@ IF ERRORLEVEL 1 goto:skipmeta
 ::get meta path
 
 support\sfk filter -quiet "temp\HBASmanifest.install" -+"meta.xml" -rep _"*: "__ -rep _/_\_ >temp\temp.txt
-set /p file2check= <temp\temp.txt
+set /p file2check=<temp\temp.txt
 
 support\sfk filter -quiet -spat "temp\temp.txt" -rep _"\meta.xml*"__ -rep _"*\x5c"__ -write -yes
 ::CurrentApp adjusted here
-set /p CurrentApp= <temp\temp.txt
+set /p CurrentApp=<temp\temp.txt
 if exist temp\temp.txt del temp\temp.txt >nul
 :skipmeta
 
 if not "%file2check%"=="" goto:SkipFile2Check
 support\sfk filter -spat -quiet "temp\HBASmanifest.install" -!".png\x22" -rep _"*: "__ >temp\temp.txt
-set /p file2check= <temp\temp.txt
+set /p file2check=<temp\temp.txt
 if exist temp\temp.txt del temp\temp.txt >nul
 ::echo %file2check%
 :SkipFile2Check
@@ -14045,7 +13603,7 @@ goto:GetLatestVersion
 ::below fixes meta's that have 00 bytes and may make the OHBC 1.1.4 or ModMii crash upon inspecting the meta
 support\sfk replace "%DRIVE%\wiiu\apps\%CurrentApp%\meta.xml" -binary /00// -yes>nul
 support\sfk filter -quiet "%DRIVE%\wiiu\apps\%CurrentApp%\meta.xml" -+"/version" -rep _"*<version>"__ -rep _"</version*"__ -rep _"&"__ >temp\version.txt
-set /p CurrentAppVersion= <temp\version.txt
+set /p CurrentAppVersion=<temp\version.txt
 if /i "%CurrentAppVersion:~0,1%" EQU "v" set "CurrentAppVersion=%CurrentAppVersion:~1%"
 if exist temp\version.txt del temp\version.txt>nul
 
@@ -14054,7 +13612,7 @@ if exist temp\version.txt del temp\version.txt>nul
 :GetLatestVersion
 
 support\sfk filter -spat -quiet "temp\HBASinfo.json" -ls+"*\x22version\x22: \x22" -rep _"*version\x22: \x22"__ -rep _"\x22,*"__ >temp\version.txt
-set /p LatestVersion= <temp\version.txt
+set /p LatestVersion=<temp\version.txt
 if /i "%LatestVersion:~0,1%" EQU "v" set "LatestVersion=%LatestVersion:~1%"
 if exist temp\version.txt del temp\version.txt>nul
 if exist temp\meta.xml del temp\meta.xml>nul
@@ -14064,7 +13622,7 @@ if exist temp\meta.xml del temp\meta.xml>nul
 if "%Filedate%"=="" goto:skip
 ::get date
 support\sfk filter -spat -quiet "temp\HBASinfo.json" -ls+"*\x22appCreated\x22: \x22" -rep _"*appCreated\x22: \x22"__ -rep _"\x22,*"__ >temp\temp.txt
-set /p LatestFiledate= <temp\temp.txt
+set /p LatestFiledate=<temp\temp.txt
 if exist temp\temp.txt del temp\temp.txt>nul
 ::echo Actual Filedate: %Filedate%
 ::echo Date from repo.json and info.json: %LatestFiledate%
@@ -14191,7 +13749,7 @@ goto:SkipUpdateSettings
 set SkipUpdate=
 
 cls
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
 echo.
 echo.
@@ -14253,7 +13811,7 @@ echo           B = Back
 echo           M = Main Menu
 echo.
 if "%SkipUpdate%"=="" set SkipUpdate="
-set /p SkipUpdate=Enter Selection Here: 
+set /p SkipUpdate=Enter Selection Here:
 set "SkipUpdate=%SkipUpdate:"=%"
 
 if /i "%SkipUpdate%" NEQ "M" goto:skip
@@ -14314,7 +13872,7 @@ goto:AddToSkipUpdateSettingsOSC
 set SkipUpdate=
 
 cls
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
 echo.
 echo.
@@ -14377,7 +13935,7 @@ echo           B = Back
 echo           M = Main Menu
 echo.
 if "%SkipUpdate%"=="" set SkipUpdate="
-set /p SkipUpdate=Enter Selection Here: 
+set /p SkipUpdate=Enter Selection Here:
 set "SkipUpdate=%SkipUpdate:"=%"
 
 if /i "%SkipUpdate%" NEQ "M" goto:skip
@@ -14478,7 +14036,7 @@ goto:EOF
 echo.
 echo.
 
-set /p clean2=Enter Selection Here: 
+set /p clean2=Enter Selection Here:
 set "clean2=%clean2:"=%"
 if /i "%clean2%" EQU "Y" goto:cleannow3
 if /i "%clean2%" EQU "N" goto:FileCleanup2
@@ -14493,7 +14051,7 @@ goto:FileCleanup2
 
 
 cls
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
 echo.
 echo.
@@ -14561,12 +14119,11 @@ set REGIONCHANGE="
 
 
 cls
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
 echo.
 echo.
 echo         Are you sure you want to Region Change your Wii?
-echo.
 echo.
 echo         Important Notes:
 echo         ----------------
@@ -14578,10 +14135,8 @@ echo.
 echo         * An alternative to region changing is to use an Emulated NAND
 echo           and\or SNEEK\UNEEK to emulate a different region System Menu.
 echo.
-echo.
 echo         If you still want to region change your Wii, read the following
 echo         warnings before continuing:
-echo.
 echo.
 echo         Warnings:
 echo         ---------
@@ -14590,11 +14145,11 @@ echo         * If you use the Wii Shopping Channel, you must start the channel a
 echo           delete your account before starting this guide on your Wii.
 echo           If you don't the Wii Shop Channel will error.
 echo.
-echo         * ModMii's Region Change guide assumes your Wii has already been softmodded
-echo           and SD Card ^(or USB^) properly formatted by following the ModMii Wizard
-echo           or SysCheck Updater Wizard. If this is not the case please do so before
-echo           going any further. Do not attempt to region change your Wii without
-echo           either an SD card or USB.
+echo         * ModMii's Region Change guide assumes your Wii has already been
+echo           softmodded and SD Card (or USB) properly formatted by following the
+echo           ModMii or SysCheck Updater Wizards. If this is not the case please
+echo           do so before going any further. Do NOT attempt to region change your
+echo           Wii without either an SD card or USB Hard Drive.
 echo.
 echo.
 echo                Y = Yes
@@ -14603,10 +14158,7 @@ echo.
 echo                B = Back
 echo                M = Main Menu
 echo.
-echo.
-echo.
-echo.
-set /p REGIONCHANGE=Enter Selection Here: 
+set /p REGIONCHANGE=Enter Selection Here:
 set "REGIONCHANGE=%REGIONCHANGE:"=%"
 
 if /i "%REGIONCHANGE%" EQU "B" goto:MENU
@@ -14634,7 +14186,7 @@ set LoadWizSettings=
 if not exist Wizard_Settings.bat goto:WPAGE0
 
 cls
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
 echo.
 echo.
@@ -14663,7 +14215,7 @@ echo.
 echo.
 echo.
 if "%LoadWizSettings%"=="" set LoadWizSettings="
-set /p LoadWizSettings=Enter Selection Here: 
+set /p LoadWizSettings=Enter Selection Here:
 set "LoadWizSettings=%LoadWizSettings:"=%"
 
 :LoadWizardSettings2
@@ -14702,7 +14254,7 @@ set FIRMSTART="
 
 
 cls
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
 echo.
 echo.
@@ -14730,7 +14282,7 @@ echo         Super Smash Brothers Brawl, LEGO Indiana Jones, LEGO Batman, LEGO S
 echo         Yu-Gi-Oh! 5D's, or Tales of Symphonia Dawn of the New World.
 echo.
 echo.
-set /p FIRMSTART=Enter Selection Here: 
+set /p FIRMSTART=Enter Selection Here:
 set "FIRMSTART=%FIRMSTART:"=%"
 
 if exist Wizard_Settings.bat goto:backtoloadwiz
@@ -14765,7 +14317,7 @@ set ThemeSelection=N
 
 
 cls
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
 echo.
 echo.
@@ -14775,8 +14327,9 @@ echo.
 echo.
 echo         Note: Only answer No if you know specifically what you want to update.
 echo.
-echo         Alternatively, you can check if there are any recommended changes to the
-echo         mods already installed on your Wii using ModMii's SysCheck Updater Wizard.
+echo         Alternatively, you can check if there are any recommended changes
+echo         to the mods already installed on your Wii using ModMii's
+echo         SysCheck Updater Wizard.
 echo.
 echo.
 echo                Y = Yes
@@ -14786,9 +14339,7 @@ echo                B = Back
 echo                M = Main Menu
 echo.
 echo.
-echo.
-echo.
-set /p VIRGIN=Enter Selection Here: 
+set /p VIRGIN=Enter Selection Here:
 set "VIRGIN=%VIRGIN:"=%"
 
 if /i "%VIRGIN%" EQU "B" goto:WPAGE0
@@ -14804,10 +14355,8 @@ goto:WPAGE1
 :WPAGE2
 set FIRMSTART="
 
-set backb4HACKMIISOLUTION=WPAGE2
-
 cls
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
 echo.
 echo.
@@ -14829,15 +14378,12 @@ echo.
 echo         What is your current System Menu Version?
 echo.
 echo.
-echo     Enter "Help" for an instructional video on checking your System Menu Version.
+echo         Enter "Help" to open a video on checking your System Menu Version.
 echo.
-echo         Note: to check this, turn on your wii, click the Wii button in the
+echo         Note: to check this, turn on your Wii, click the Wii button in the
 echo               bottom left of the main system menu, click Wii Settings,
-echo               then you should see the System Menu in the top right of the screen
-echo               (ie. 4.2U, 4.1J, 3.2E, etc.)
-echo.
-echo.
-echo.
+echo               then locate the System Menu version in the top right of
+echo               the screen (i.e. 4.2U, 4.1J, 3.2E, etc.)
 echo.
 echo.
 echo                4.3 = 4.3
@@ -14848,16 +14394,12 @@ echo                3.X = 3.0-3.5
 echo                  O = Other (under 2.2)
 echo.
 echo.
-echo.
-echo.
 echo                B = Back
 echo                M = Main Menu
 echo.
-echo.
-echo.
-echo.
 
-set /p FIRMSTART=Enter Selection Here: 
+
+set /p FIRMSTART=Enter Selection Here:
 set "FIRMSTART=%FIRMSTART:"=%"
 
 
@@ -14865,15 +14407,15 @@ set "FIRMSTART=%FIRMSTART:"=%"
 if /i "%FIRMSTART%" EQU "M" goto:MENU
 
 if /i "%FIRMSTART%" NEQ "Help" goto:nohelp
-start https://www.youtube.com/embed/1Z2MtFcllTY
+start https://www.youtube.com/watch?v=1Z2MtFcllTY
 goto:WPAGE2
 :nohelp
 
 if /i "%FIRMSTART%" EQU "3.x" set FIRMSTART=3.X
 
 if /i "%AbstinenceWiz%" NEQ "Y" goto:NotAbstinenceWiz
-if /i "%FIRMSTART%" EQU "4.3" goto:WPAGE3
-if /i "%FIRMSTART%" EQU "O" goto:WPAGE3
+if /i "%FIRMSTART%" EQU "4.3" goto:NEEKrevSelect
+if /i "%FIRMSTART%" EQU "O" goto:NEEKrevSelect
 if /i "%FIRMSTART%" EQU "4.2" goto:NEEKrevSelect
 if /i "%FIRMSTART%" EQU "4.1" goto:NEEKrevSelect
 if /i "%FIRMSTART%" EQU "4.0" goto:NEEKrevSelect
@@ -14903,16 +14445,11 @@ goto:WPAGE2
 
 ::...................................Wizard Page3 - REGION...............................
 :WPAGE3
-if /i "%FIRMSTART%" EQU "4.3" goto:WPAGE3hard
-if /i "%FIRMSTART%" EQU "o" goto:WPAGE3hard
-if /i "%MENU1%" EQU "H" goto:HACKMIISOLUTION
-:WPAGE3hard
-
 
 set REGION="
 
 cls
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
 echo.
 echo.
@@ -14928,10 +14465,10 @@ echo         Enter "Help" for an instructional video on checking your System Men
 echo.
 echo         Note: to check this, turn on your Wii, click the Wii button in the
 echo               bottom left of the main system menu, click Wii Settings,
-echo               then you should see the System Menu in the top right of the screen
-echo               (ie. 4.2U, 4.1J, 3.2E, etc.)
+echo               then locate the System Menu version in the top right of
+echo               the screen (i.e. 4.2U, 4.1J, 3.2E, etc.)
 echo.
-echo         Note: If your Wii was Region Changed choose the region you are currently on
+echo         If your Wii was Region Changed choose the region you are currently on
 goto:skiptext
 :skip
 echo         Note: to check this on your WiiU click the System Settings button
@@ -14958,7 +14495,7 @@ echo                M = Main Menu
 echo.
 echo.
 
-set /p REGION=Enter Selection Here: 
+set /p REGION=Enter Selection Here:
 set "REGION=%REGION:"=%"
 
 if /i "%REGION%" EQU "M" goto:MENU
@@ -14978,30 +14515,14 @@ if /i "%REGION%" EQU "B" (set REGION=) & (goto:RCPAGE1)
 goto:badkey
 :notRC
 
-::download page redirect for Wilbrand
-if /i "%MENU1%" EQU "1" goto:Wilbrand
-if /i "%MENU1%" EQU "2" goto:Wilbrand
-if /i "%MENU1%" EQU "3" goto:Wilbrand
-if /i "%MENU1%" EQU "4" goto:Wilbrand
-if /i "%MENU1%" EQU "5" goto:Wilbrand
-if /i "%MENU1%" EQU "A" goto:Wilbrand
-goto:notWilbrand
-:Wilbrand
-if /i "%REGION%" EQU "B" (set REGION=) & (goto:macaddress)
-if /i "%REGION%" EQU "U" goto:DOWNLOADQUEUE
-if /i "%REGION%" EQU "E" goto:DOWNLOADQUEUE
-if /i "%REGION%" EQU "K" goto:DOWNLOADQUEUE
-if /i "%REGION%" EQU "J" goto:DOWNLOADQUEUE
-:notWilbrand
-
 if /i "%FIRMSTART%" EQU "U2" goto:U2
 if /i "%FIRMSTART%" EQU "v" goto:vWii
 
 ::Wii
-if /i "%REGION%" EQU "U" goto:WPAGE3C
-if /i "%REGION%" EQU "E" goto:WPAGE3C
-if /i "%REGION%" EQU "J" goto:WPAGE3C
-if /i "%REGION%" EQU "K" goto:WPAGE3C
+if /i "%REGION%" EQU "U" goto:WPAGE3D
+if /i "%REGION%" EQU "E" goto:WPAGE3D
+if /i "%REGION%" EQU "J" goto:WPAGE3D
+if /i "%REGION%" EQU "K" goto:WPAGE3D
 if /i "%REGION%" EQU "B" (set REGION=) & (goto:WPAGE2)
 goto:notvWii
 
@@ -15015,16 +14536,16 @@ goto:notvWii
 
 
 :vWii
-if /i "%REGION%" EQU "U" goto:WPAGE3Cv
-if /i "%REGION%" EQU "E" goto:WPAGE3Cv
-if /i "%REGION%" EQU "J" goto:WPAGE3Cv
+if /i "%REGION%" EQU "U" goto:WPAGE21
+if /i "%REGION%" EQU "E" goto:WPAGE21
+if /i "%REGION%" EQU "J" goto:WPAGE21
 if /i "%REGION%" EQU "B" (set REGION=) & (goto:WPAGE20)
 :notvWii
 
 if /i "%REGION%" NEQ "Help" goto:nohelp
 if /i "%FIRMSTART%" EQU "U2" goto:nohelp
 if /i "%FIRMSTART%" EQU "v" goto:nohelp
-start https://www.youtube.com/embed/1Z2MtFcllTY
+start https://www.youtube.com/watch?v=1Z2MtFcllTY
 goto:WPAGE3
 :nohelp
 
@@ -15035,208 +14556,13 @@ goto:WPAGE3
 
 
 
-::...................................Wizard Page3C - Exploit...............................
-:WPAGE3Cv
-
-SET EXPLOIT=default
-set exploitselection=yes
-
-cls
-echo                                        ModMii                                v%currentversion%
-echo                                       by XFlak
-echo.
-echo.
-
-
-echo    Select the Exploit you would like to use on your vWii.
-echo.
-echo.
-echo     BE = Browser Exploit: no disc required, but needs SD Card ^& internet^^ on WiiU
-echo          * Choose this if your WiiU is already modded and running Aroma
-echo          ^^ Internet on the WiiU is not needed if it's already running Aroma
-echo.
-echo.
-echo  The exploits below do not need internet, only an SD Card ^& one of these Wii games:
-echo.
-echo      S = Super Smash Brothers Brawl
-echo      L = LEGO Indiana Jones
-echo     LB = LEGO Batman
-echo     LS = LEGO Star Wars
-echo      Y = Yu-Gi-Oh! 5D's
-echo    TOS = Tales of Symphonia: Dawn of the New World
-echo      ? = If you're not sure, download all of the above and decide later
-echo.
-echo.
-echo.
-echo        B = Back
-echo        M = Main Menu
-echo.
-echo.
-echo.
-echo.
-if "%EXPLOIT%"=="" set EXPLOIT="
-set /p EXPLOIT=Enter Selection Here: 
-set "EXPLOIT=%EXPLOIT:"=%"
-
-if /i "%EXPLOIT%" EQU "M" goto:MENU
-
-if /i "%EXPLOIT%" EQU "B" goto:WPAGE3
-
-if /i "%EXPLOIT%" EQU "BE" goto:WPAGE21
-if /i "%EXPLOIT%" EQU "S" goto:WPAGE21
-if /i "%EXPLOIT%" EQU "Y" goto:WPAGE21
-if /i "%EXPLOIT%" EQU "L" goto:WPAGE21
-if /i "%EXPLOIT%" EQU "LB" goto:WPAGE21
-if /i "%EXPLOIT%" EQU "LS" goto:WPAGE21
-if /i "%EXPLOIT%" EQU "TOS" goto:WPAGE21
-if /i "%EXPLOIT%" EQU "?" goto:WPAGE21
-
-
-echo You Have Entered an Incorrect Key
-@ping 127.0.0.1 -n 2 -w 1000> nul
-goto:WPAGE3Cv
-
-
-
-
-
-
-
-
-
-::...................................Wizard Page3C - Exploit...............................
-:WPAGE3C
-
-SET EXPLOIT=default
-set exploitselection=
-if /i "%VIRGIN%" EQU "N" goto:WPAGE3D
-
-if /i "%FIRMSTART%" EQU "4.3" goto:WPAGE3Cnext
-if /i "%FIRMSTART%" EQU "o" goto:WPAGE3Cnext
-
-
-goto:WPAGE4
-
-
-::Only virgin 4.3 U/E/J wii's or <2.2 U/E/J Wii's will make it this far
-:WPAGE3Cnext
-
-set backb4HACKMIISOLUTION=WPAGE3c
-
-
-set exploitselection=yes
-
-cls
-echo                                        ModMii                                v%currentversion%
-echo                                       by XFlak
-echo.
-echo.
-
-
-echo      Select the Exploit you would like to use on your Wii.
-echo.
-echo.
-echo                X = str2hax: no disc or SD card needed, but requires internet on Wii
-
-if /i "%FIRMSTART%" EQU "o" goto:skipbomb
-echo                W = Wilbrand\LetterBomb: no disc needed, but requires SD card
-:skipbomb
-echo.
-echo.
-echo      The exploits below require you own one of the following games:
-
-
-echo.
-echo                S = Super Smash Brothers Brawl
-if /i "%REGION%" NEQ "K" echo                L = LEGO Indiana Jones
-if /i "%REGION%" NEQ "K" echo               LB = LEGO Batman
-if /i "%REGION%" NEQ "K" echo               LS = LEGO Star Wars
-if /i "%REGION%" NEQ "K" echo                Y = Yu-Gi-Oh! 5D's
-if /i "%REGION%" NEQ "K" echo              TOS = Tales of Symphonia: Dawn of the New World
-
-
-if /i "%FIRMSTART%" EQU "o" echo                T = Twilight Princess: The Legend of Zelda
-if /i "%FIRMSTART%" EQU "o" echo.
-echo                ? = If you're not sure, download all of the above and decide later
-echo.
-echo.
-echo.
-
-
-
-if /i "%FIRMSTART%" NEQ "o" goto:skipOmsg
-support\sfk echo -spat \x20 \x20[%redtext%] Important Notes:
-echo.
-echo     Alternatively, you can update your Wii to v3.0-4.3 then repeat the
-echo     Wizard using your new System Menu in order to hack your
-echo     Wii without requiring a games or internet on your Wii
-echo.
-:skipOmsg
-
-support\sfk echo -spat \x20 \x20[%redtext%] NOTE IF YOU ARE MISSING AN SD CARD
-echo     Using str2hax you can install the HBC even if you don't have an SD card,
-echo     or if your SD card reader is broken. But without an sd card you will 
-echo     not be able to install bootmii and make a NAND backup.
-echo     You can still proceed with the remaining steps of your custom ModMii guide
-echo     using a FAT32 formatted USB hard drive in place of an SD card.
-echo     More help on formatting your HDD if you use ModMii to set up a USB Loader. 
-echo.
-echo.
-echo.
-echo.
-echo.
-echo                B = Back
-echo                M = Main Menu
-echo.
-echo.
-echo.
-echo.
-if "%EXPLOIT%"=="" set EXPLOIT="
-set /p EXPLOIT=Enter Selection Here: 
-set "EXPLOIT=%EXPLOIT:"=%"
-
-if /i "%EXPLOIT%" EQU "M" goto:MENU
-
-if /i "%EXPLOIT%" EQU "B" goto:WPAGE3
-
-if /i "%FIRMSTART%" NEQ "o" goto:twilightnotavailable
-if /i "%EXPLOIT%" EQU "T" goto:WPAGE3D
-:twilightnotavailable
-
-::ALL except KOR
-if /i "%REGION%" EQU "K" goto:skip
-
-if /i "%EXPLOIT%" EQU "Y" goto:WPAGE3D
-if /i "%EXPLOIT%" EQU "L" goto:WPAGE3D
-if /i "%EXPLOIT%" EQU "LB" goto:WPAGE3D
-if /i "%EXPLOIT%" EQU "LS" goto:WPAGE3D
-if /i "%EXPLOIT%" EQU "TOS" goto:WPAGE3D
-:skip
-
-if /i "%FIRMSTART%" EQU "o" goto:notbomb
-if /i "%EXPLOIT%" EQU "W" goto:macaddress
-if /i "%EXPLOIT%" EQU "?" goto:macaddress
-:notbomb
-
-if /i "%EXPLOIT%" EQU "X" goto:WPAGE3D
-if /i "%EXPLOIT%" EQU "?" goto:WPAGE3D
-if /i "%EXPLOIT%" EQU "S" goto:WPAGE3D
-
-
-echo You Have Entered an Incorrect Key
-@ping 127.0.0.1 -n 2 -w 1000> nul
-goto:WPAGE3C
-
-
-
-
 ::----------------------------------------MAC ADDRESS---------------------------------
 :macaddress
 set macaddress="
 
 
 cls
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
 echo.
 echo.
@@ -15261,58 +14587,38 @@ echo.
 echo.
 echo.
 echo.
-if /i "%MENU1%" EQU "1" (echo         B = Back out and skip this download) & (goto:skip)
-if /i "%MENU1%" EQU "2" (echo         B = Back out and skip this download) & (goto:skip)
-if /i "%MENU1%" EQU "3" (echo         B = Back out and skip this download) & (goto:skip)
-if /i "%MENU1%" EQU "4" (echo         B = Back out and skip this download) & (goto:skip)
-if /i "%MENU1%" EQU "5" (echo         B = Back out and skip this download) & (goto:skip)
-if /i "%MENU1%" EQU "A" (echo         B = Back out and skip this download) & (goto:skip)
-echo         S = Skip this for now and enter it later if you're not near your Wii
+echo         S = Skip this download and continue
 echo         B = Back
-:skip
 echo         M = Main Menu
 echo.
 echo.
 echo.
 echo.
 
-set /p macaddress=Enter Selection Here: 
+set /p macaddress=Enter Selection Here:
 set "macaddress=%macaddress:"=%"
 
 if /i "%macaddress%" EQU "M" goto:MENU
 
-if /i "%macaddress%" NEQ "B" goto:notback
+if /i "%macaddress%" EQU "B" (set macaddress=) & (goto:DLPAGES)
+
+if /i "%macaddress%" NEQ "S" goto:notback
 set Wilbrand=
 set macaddress=
-if /i "%MENU1%" EQU "1" goto:DOWNLOADQUEUE
-if /i "%MENU1%" EQU "2" goto:DOWNLOADQUEUE
-if /i "%MENU1%" EQU "3" goto:DOWNLOADQUEUE
-if /i "%MENU1%" EQU "4" goto:DOWNLOADQUEUE
-if /i "%MENU1%" EQU "5" goto:DOWNLOADQUEUE
-if /i "%MENU1%" EQU "A" goto:DOWNLOADQUEUE
-goto:WPAGE3C
+echo set Wilbrand=>>temp\tempcheck.bat
+goto:DOWNLOADQUEUE
 :notback
 
 if /i "%macaddress%" NEQ "Help" goto:nohelp
-start https://www.youtube.com/embed/V52piPXM1tE
+start https://www.youtube.com/watch?v=V52piPXM1tE
 goto:macaddress
 :nohelp
-
-::don't allow skipping for manual downloads
-if /i "%MENU1%" EQU "1" goto:skip
-if /i "%MENU1%" EQU "2" goto:skip
-if /i "%MENU1%" EQU "3" goto:skip
-if /i "%MENU1%" EQU "4" goto:skip
-if /i "%MENU1%" EQU "5" goto:skip
-if /i "%MENU1%" EQU "A" goto:skip
-if /i "%macaddress%" EQU "S" goto:WPAGE3D
-:skip
 
 echo %macaddress% >temp\temp.txt
 
 support\sfk filter "temp\temp.txt" -rep _" "__ -rep _"-"__ -rep _":"__ -write -yes>nul
 
-set /p macaddress= <temp\temp.txt
+set /p macaddress=<temp\temp.txt
 
 ::confirm 12 digits
 if "%macaddress:~11%"=="" goto:badkey
@@ -15368,18 +14674,9 @@ if /i "%testme%" EQU "f" goto:confirmMACaddy
 goto:badkey
 :quickskip
 
-
 ::echo %macaddress%
 
-if /i "%MENU1%" EQU "1" goto:WPAGE3
-if /i "%MENU1%" EQU "2" goto:WPAGE3
-if /i "%MENU1%" EQU "3" goto:WPAGE3
-if /i "%MENU1%" EQU "4" goto:WPAGE3
-if /i "%MENU1%" EQU "5" goto:WPAGE3
-if /i "%MENU1%" EQU "A" goto:WPAGE3
-
-goto:WPAGE3D
-
+goto:WilbrandSM
 
 :badkey
 echo You Have Entered an Incorrect Key
@@ -15388,6 +14685,89 @@ goto:macaddress
 
 
 
+::...................................Wizard Page3 - REGION...............................
+:WilbrandSM
+set REGION="
+set FIRMSTART=
+
+cls
+echo                                        ModMii                             v%currentversion%
+echo                                       by XFlak
+echo.
+echo.
+echo         What is your System Menu Version?
+echo.
+echo                Examples: 4.3U, 4.2E, 3.3J, 3.0K
+echo.
+echo.
+echo         Enter "Help" for an instructional video on checking your System Menu.
+echo.
+echo         Note: to check this, turn on your Wii, click the Wii button in the
+echo               bottom left of the main system menu, click Wii Settings,
+echo               then locate the System Menu version in the top right of
+echo               the screen (i.e. 4.2U, 4.1J, 3.2E, etc.)
+echo.
+echo         Note: If your Wii was Region Changed choose the region you are currently on
+echo.
+echo.
+echo.
+echo.
+echo         S = Skip this download and continue
+echo         B = Back
+echo         M = Main Menu
+echo.
+echo.
+
+set /p REGION=Enter Selection Here:
+set "REGION=%REGION:"=%"
+if "%REGION%"=="" goto:badkey
+
+if /i "%REGION%" EQU "M" goto:MENU
+if /i "%REGION%" EQU "B" (set REGION=) & (goto:macaddress)
+if /i "%REGION%" EQU "Help" (start https://www.youtube.com/watch?v=1Z2MtFcllTY) & (goto:WilbrandSM)
+
+if /i "%REGION%" NEQ "S" goto:notback
+set Wilbrand=
+set macaddress=
+echo set Wilbrand=>>temp\tempcheck.bat
+goto:DOWNLOADQUEUE
+:notback
+
+::limit user input to X# of digits
+if not "%REGION:~4%"=="" (goto:badkey)
+if "%REGION:~3%"=="" (goto:badkey)
+
+if /i "%REGION:~0,3%" EQU "4.3" set "FIRMSTART=%REGION:~0,3%"
+if /i "%REGION:~0,3%" EQU "4.2" set "FIRMSTART=%REGION:~0,3%"
+if /i "%REGION:~0,3%" EQU "4.1" set "FIRMSTART=%REGION:~0,3%"
+if /i "%REGION:~0,3%" EQU "4.0" set "FIRMSTART=%REGION:~0,3%"
+if /i "%REGION:~0,3%" EQU "3.5" set "FIRMSTART=%REGION:~0,3%"
+if /i "%REGION:~0,3%" EQU "3.4" set "FIRMSTART=%REGION:~0,3%"
+if /i "%REGION:~0,3%" EQU "3.3" set "FIRMSTART=%REGION:~0,3%"
+if /i "%REGION:~0,3%" EQU "3.2" set "FIRMSTART=%REGION:~0,3%"
+if /i "%REGION:~0,3%" EQU "3.1" set "FIRMSTART=%REGION:~0,3%"
+if /i "%REGION:~0,3%" EQU "3.0" set "FIRMSTART=%REGION:~0,3%"
+if "%FIRMSTART%"=="" goto:badkey
+
+if /i "%REGION%" EQU "3.0K" goto:badkey
+if /i "%REGION%" EQU "3.1K" goto:badkey
+if /i "%REGION%" EQU "3.2K" goto:badkey
+if /i "%REGION%" EQU "3.4K" goto:badkey
+if /i "%REGION%" EQU "3.5U" goto:badkey
+if /i "%REGION%" EQU "3.5E" goto:badkey
+if /i "%REGION%" EQU "3.5J" goto:badkey
+if /i "%REGION%" EQU "4.0K" goto:badkey
+
+if /i "%REGION:~-1%" EQU "j" (set REGION=J) & (goto:DOWNLOADQUEUE)
+if /i "%REGION:~-1%" EQU "k" (set REGION=K) & (goto:DOWNLOADQUEUE)
+if /i "%REGION:~-1%" EQU "u" (set REGION=U) & (goto:DOWNLOADQUEUE)
+if /i "%REGION:~-1%" EQU "e" (set REGION=E) & (goto:DOWNLOADQUEUE)
+
+
+:badkey
+echo You Have Entered an Incorrect Key
+@ping 127.0.0.1 -n 2 -w 1000> nul
+goto:WilbrandSM
 
 
 
@@ -15396,25 +14776,25 @@ goto:macaddress
 ::...................................Wizard Page3D - Active IOSs...............................
 :WPAGE3D
 if /i "%AbstinenceWiz%" EQU "Y" goto:NEEKrevSelect
-if /i "%MENU1%" EQU "H" goto:HACKMIISOLUTION
 SET UpdatesIOSQ=
 
 if /i "%ACTIVEIOS%" EQU "off" goto:WPAGE4
 if /i "%Virgin%" EQU "N" goto:forceQ
-if /i "%FIRMSTART%" LSS "4.3" goto:WPAGE4
 if /i "%FIRMSTART%" EQU "o" goto:WPAGE4
+if /i "%FIRMSTART%" LSS "4.3" goto:WPAGE4
 
 
 ::Only 4.3 Wii's without active IOS "ON" will make it this far
 :forceQ
 
 cls
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
 echo.
 echo.
 
-if /i "%Virgin%" EQU "N" echo    Download active IOSs and some extra brick protection (patched System Menu IOSs)?
+if /i "%Virgin%" EQU "N" echo      Would you like to download active IOSs and some extra brick
+if /i "%Virgin%" EQU "N" echo      protection (patched System Menu IOSs)?
 if /i "%Virgin%" NEQ "N" echo      Would you like to download active IOSs?
 
 echo.
@@ -15422,18 +14802,19 @@ echo.
 echo.
 echo      N = No
 echo.
-if /i "%Virgin%" EQU "N" echo      If you previously used ModMii to fully softmod your Wii you should already
-if /i "%Virgin%" EQU "N" echo      have these installed.
+if /i "%Virgin%" EQU "N" echo      If you previously used ModMii to fully softmod your Wii you should
+if /i "%Virgin%" EQU "N" echo      already have these installed.
+if /i "%FirmStart%" EQU "4.3" echo.
 if /i "%FirmStart%" EQU "4.3" echo      You're on System Menu 4.3, so you likely already have the latest IOSs.
 if /i "%FirmStart%" EQU "4.3" echo      If your Wii has truly never been modified before, you can say No.
 echo.
 echo.
 echo      Y = Yes
 echo.
-echo      If your Wii has DarkCorp/cIOSCorp installed, you can say Yes to overwrite it.
-echo      If original Wii discs or WiiWare are not working properly, say Yes to fix it.
+echo      If your Wii has DarkCorp/cIOSCorp you can say Yes to overwrite it.
+echo      If original games are not working properly say Yes to fix it.
 echo.
-echo      If unsure, there is no harm in saying yes, it just may take a bit longer.
+echo      If unsure, there's no harm in saying Yes, it just may take a bit longer.
 echo.
 echo.
 echo.
@@ -15450,30 +14831,13 @@ echo.
 echo.
 echo.
 if "%UpdatesIOSQ%"=="" set UpdatesIOSQ="
-set /p UpdatesIOSQ=Enter Selection Here: 
+set /p UpdatesIOSQ=Enter Selection Here:
 set "UpdatesIOSQ=%UpdatesIOSQ:"=%"
 
 if /i "%UpdatesIOSQ%" EQU "M" goto:MENU
 if /i "%UpdatesIOSQ%" EQU "Y" goto:WPAGE4
 if /i "%UpdatesIOSQ%" EQU "N" goto:WPAGE4
-
-
-if /i "%VIRGIN%" EQU "N" goto:backtowpage3
-::if /i "%REGION%" EQU "K" goto:backtowpage3
-if /i "%exploit%" EQU "W" goto:backtomacaddress
-if /i "%exploit%" EQU "?" goto:backtomacaddress
-
-goto:backtowpage3c
-
-:backtomacaddress
-
-if /i "%UpdatesIOSQ%" EQU "B" goto:macaddress
-
-:backtowpage3
 if /i "%UpdatesIOSQ%" EQU "B" goto:WPAGE3
-
-:backtowpage3c
-if /i "%UpdatesIOSQ%" EQU "B" goto:WPAGE3c
 
 
 echo You Have Entered an Incorrect Key
@@ -15485,23 +14849,17 @@ goto:WPAGE3D
 
 
 
-
-
-
-
-
 ::...................................Wizard Page4 - New System Menu...............................
 :WPAGE4
-if /i "%MENU1%" EQU "H" goto:HACKMIISOLUTION
 set FIRM="
 cls
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
 echo.
 echo.
 echo         Select the new System Menu you would like to upgrade/downgrade to.
 
-if /i "%MENU1%" NEQ "RC" (echo.) & (echo.) & (echo.) & (echo   Note: if current system menu = new system menu, a system menu is not downloaded)
+if /i "%MENU1%" NEQ "RC" (echo.) & (echo.) & (echo.) & (echo         Note: if your current system menu is the same as the new one you select) & (echo               ModMii won't download a new one)
 echo.
 echo.
 echo.
@@ -15522,8 +14880,9 @@ if /i "%FIRMSTART%" EQU "4.1" (support\sfk echo -spat \x20 \x20 \x20 \x20 \x20 \
 
 echo.
 echo.
-echo   ModMii recommends against unnecessarily changing system menus if already on 4.1
-echo   or higher. 4.2 and 4.3 add nothing except failed attempts to prevent homebrew.
+echo         ModMii recommends against unnecessarily changing system menus if
+echo         already on 4.1+, since 4.2 ^& 4.3 added nothing except failed attempts
+echo         to prevent homebrew.
 echo.
 echo.
 
@@ -15532,9 +14891,7 @@ echo                B = Back
 echo                M = Main Menu
 echo.
 echo.
-echo.
-echo.
-set /p FIRM=Enter Selection Here: 
+set /p FIRM=Enter Selection Here:
 set "FIRM=%FIRM:"=%"
 
 if /i "%FIRM%" EQU "M" goto:MENU
@@ -15553,9 +14910,9 @@ if /i "%FIRM%" EQU "4.3" goto:WPAGE5
 
 if /i "%FIRM%" NEQ "B" goto:notback
 if /i "%VIRGIN%" EQU "N" goto:noexploits
-if /i "%FIRMSTART%" EQU "o" goto:wpage3c
-if /i "%FIRMSTART%" NEQ "4.3" goto:wpage3
-if /i "%ACTIVEIOS%" EQU "off" (goto:wpage3c) else (goto:WPAGE3D)
+if /i "%FIRMSTART%" NEQ "4.3" goto:WPAGE3
+if /i "%ACTIVEIOS%" EQU "off" goto:WPAGE3
+goto:WPAGE3D
 :noexploits
 if /i "%ACTIVEIOS%" EQU "off" (goto:wpage3) else (goto:WPAGE3D)
 :notback
@@ -15581,7 +14938,7 @@ if /i "%MENU1%" EQU "S" (set REGIONTEMP=%SNKREGION%) else (set REGIONTEMP=%REGIO
 
 
 cls
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
 echo.
 echo.
@@ -15626,8 +14983,8 @@ echo.
 echo.
 echo       Note: since Nintendo has shut down WiiConnect24 other channels like News,
 echo             Wii Speak, etc. require WiiLink. These can be installed later
-echo             using the WiiLink Patcher from ModMii's Download Page 5
-echo             or from https://wiilink24.com
+echo             using the WiiLink Patcher GUI from ModMii's Download Page 5
+echo             or from https://wiilink.ca
 echo.
 echo                A = All
 echo                S = Some
@@ -15642,9 +14999,7 @@ echo                B = Back
 echo                M = Main Menu
 echo.
 echo.
-echo.
-echo.
-set /p MORE=Enter Selection Here: 
+set /p MORE=Enter Selection Here:
 set "MORE=%MORE:"=%"
 
 if /i "%MENU1%" NEQ "S" goto:miniskip
@@ -15687,7 +15042,7 @@ if /i "%MORE%" EQU "A" goto:WPAGE7
 
 set PIC="
 cls
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
 echo.
 echo.
@@ -15720,9 +15075,7 @@ echo                B = Back
 echo                M = Main Menu
 echo.
 echo.
-echo.
-echo.
-set /p PIC=Enter Selection Here: 
+set /p PIC=Enter Selection Here:
 set "PIC=%PIC:"=%"
 
 if /i "%MENU1%" NEQ "S" goto:miniskip
@@ -15751,7 +15104,7 @@ if /i "%MORE%" EQU "A" goto:WPAGE8
 
 set NET="
 cls
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
 echo.
 echo.
@@ -15782,9 +15135,7 @@ echo                B = Back
 echo                M = Main Menu
 echo.
 echo.
-echo.
-echo.
-set /p NET=Enter Selection Here: 
+set /p NET=Enter Selection Here:
 set "NET=%NET:"=%"
 
 if /i "%MENU1%" NEQ "S" goto:miniskip
@@ -15815,7 +15166,7 @@ set Weather="
 
 cls
 
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
 echo.
 echo.
@@ -15823,8 +15174,8 @@ echo      Install the Weather Channel?
 echo.
 echo.
 echo      Note: requires WiiLink to work
-echo      Check it out after finishing with ModMii at https://wiilink24.com
-echo      or download the WiiLink Patcher from ModMii's Download Page 5
+echo      Check it out after finishing with ModMii at https://wiilink.ca
+echo      or download the WiiLink Patcher GUI from ModMii's Download Page 5
 echo.
 echo                Y = Yes
 echo                N = No
@@ -15833,9 +15184,7 @@ echo                B = Back
 echo                M = Main Menu
 echo.
 echo.
-echo.
-echo.
-set /p WEATHER=Enter Selection Here: 
+set /p WEATHER=Enter Selection Here:
 set "WEATHER=%WEATHER:"=%"
 
 if /i "%WEATHER%" EQU "Y" goto:WPAGE9
@@ -15858,7 +15207,7 @@ set NEWS="
 
 cls
 
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
 echo.
 echo.
@@ -15866,8 +15215,8 @@ echo      Install the News Channel?
 echo.
 echo.
 echo      Note: requires WiiLink to work
-echo      Check it out after finishing with ModMii at https://wiilink24.com
-echo      or download the WiiLink Patcher from ModMii's Download Page 5
+echo      Check it out after finishing with ModMii at https://wiilink.ca
+echo      or download the WiiLink Patcher GUI from ModMii's Download Page 5
 echo.
 echo                Y = Yes
 echo                N = No
@@ -15876,9 +15225,7 @@ echo                B = Back
 echo                M = Main Menu
 echo.
 echo.
-echo.
-echo.
-set /p NEWS=Enter Selection Here: 
+set /p NEWS=Enter Selection Here:
 set "NEWS=%NEWS:"=%"
 
 if /i "%NEWS%" EQU "Y" goto:WPAGE10
@@ -15900,7 +15247,7 @@ set MIIQ="
 
 cls
 
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
 echo.
 echo.
@@ -15926,9 +15273,7 @@ echo                B = Back
 echo                M = Main Menu
 echo.
 echo.
-echo.
-echo.
-set /p MIIQ=Enter Selection Here: 
+set /p MIIQ=Enter Selection Here:
 set "MIIQ=%MIIQ:"=%"
 
 if /i "%MENU1%" NEQ "S" goto:miniskip
@@ -15960,7 +15305,7 @@ set Shop="
 
 cls
 
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
 echo.
 echo.
@@ -15993,9 +15338,7 @@ echo                B = Back
 echo                M = Main Menu
 echo.
 echo.
-echo.
-echo.
-set /p SHOP=Enter Selection Here: 
+set /p SHOP=Enter Selection Here:
 set "SHOP=%SHOP:"=%"
 
 if /i "%MENU1%" NEQ "S" goto:miniskip
@@ -16026,7 +15369,7 @@ set Speak="
 
 cls
 
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
 echo.
 echo.
@@ -16034,8 +15377,8 @@ echo      Install the Wii Speak Channel?
 echo.
 echo.
 echo      Note: requires WiiLink and Wiimmfi to work
-echo      Check them out after finishing with ModMii at https://wiilink24.com
-echo      or download the WiiLink Patcher from ModMii's Download Page 5
+echo      Check them out after finishing with ModMii at https://wiilink.ca
+echo      or download the WiiLink Patcher GUI from ModMii's Download Page 5
 echo.
 echo                Y = Yes
 echo                N = No
@@ -16044,9 +15387,7 @@ echo                B = Back
 echo                M = Main Menu
 echo.
 echo.
-echo.
-echo.
-set /p Speak=Enter Selection Here: 
+set /p Speak=Enter Selection Here:
 set "Speak=%Speak:"=%"
 
 if /i "%Speak%" EQU "Y" goto:WPAGE13
@@ -16074,7 +15415,7 @@ set RECCIOS=
 set PRIQ=
 set ThemeSelection=N
 cls
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
 echo.
 echo.
@@ -16093,7 +15434,7 @@ echo           * Priiloader (or system menu hacks)
 echo.
 echo           * A System Menu Theme
 echo.
-echo           * USB-Loader
+echo           * USB Loader
 echo.
 echo.
 echo                Y = Yes
@@ -16103,9 +15444,7 @@ echo                B = Back
 echo                M = Main Menu
 echo.
 echo.
-echo.
-echo.
-set /p Advanced=Enter Selection Here: 
+set /p Advanced=Enter Selection Here:
 set "Advanced=%Advanced:"=%"
 
 if /i "%Advanced%" EQU "M" goto:MENU
@@ -16138,11 +15477,11 @@ set HMInstaller="
 
 cls
 
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
 echo.
 echo.
-echo      Would you like to install and\or update the Homebrew Channel and\or Bootmii?
+echo      Would you like to install or update the Homebrew Channel or Bootmii?
 echo.
 echo      Note: This will download the HackMii Installer and IOS58
 echo.
@@ -16164,9 +15503,7 @@ echo                B = Back
 echo                M = Main Menu
 echo.
 echo.
-echo.
-echo.
-set /p HMInstaller=Enter Selection Here: 
+set /p HMInstaller=Enter Selection Here:
 set "HMInstaller=%HMInstaller:"=%"
 
 if /i "%HMInstaller%" EQU "Y" goto:WPAGE14
@@ -16176,7 +15513,7 @@ if /i "%HMInstaller%" EQU "B" goto:WPAGE13
 
 
 if /i "%HMInstaller%" NEQ "Help" goto:nohelp
-start https://www.youtube.com/embed/EaoCGT2pOx0
+start https://www.youtube.com/watch?v=EaoCGT2pOx0
 
 goto:WPAGE13B
 :nohelp
@@ -16193,7 +15530,7 @@ set RECCIOS="
 
 cls
 
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
 echo.
 echo.
@@ -16231,9 +15568,7 @@ echo                B = Back
 echo                M = Main Menu
 echo.
 echo.
-echo.
-echo.
-set /p RECCIOS=Enter Selection Here: 
+set /p RECCIOS=Enter Selection Here:
 set "RECCIOS=%RECCIOS:"=%"
 
 if /i "%RECCIOS%" EQU "Y" goto:WPAGE19
@@ -16257,7 +15592,7 @@ set PRIQ="
 
 cls
 
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
 echo.
 echo.
@@ -16278,7 +15613,7 @@ echo.
 echo.
 echo.
 
-set /p PRIQ=Enter Selection Here: 
+set /p PRIQ=Enter Selection Here:
 set "PRIQ=%PRIQ:"=%"
 
 if /i "%PRIQ%" EQU "Y" goto:WPAGE20
@@ -16307,7 +15642,7 @@ if "%ThemeChoice%"=="" goto:WPAGE5
 
 cls
 
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
 echo.
 echo.
@@ -16330,17 +15665,15 @@ echo      Would you like to install a custom vWii theme or fix* the aspect ratio
 echo      Everybody Votes and Check Mii Out channels?
 echo.
 echo        *43DB fixes included in all vWii themes built by ModMii, including the boring
-echo         Default, and any csm's built by user provided *.mym themes
+echo         Default, and any CSMs built by user provided *.mym themes
 :skip
 
 echo.
-echo.
 echo         WWW = View Available Themes ^& Channel Effects on Youtube
-echo.
 echo.
 support\sfk echo -spat \x20 \x20 \x20 \x20 \x20CE = Channel Effect* for custom system menu themes: [%cyantext%]%effect%
 echo           * Choose from 3 effects: No-Spin, Spin and Fast-Spin
-if /i "%SNEEKSELECT%" EQU "5" echo           * Channel Effects also get applied to user provided mym's, but not csm's
+if /i "%SNEEKSELECT%" EQU "5" echo           * Channel Effects are applied to user provided MYMs, but not CSMs
 echo.
 echo.
 if /i "%MENU1%" EQU "RC" (echo           N = No, I want the same old boring default System Menu) & (goto:tinyskip)
@@ -16350,11 +15683,15 @@ if /i "%MENU1%" NEQ "S" (echo           N = No, do not change the theme) & (goto
 if /i "%SNEEKSELECT%" NEQ "5" echo           N = No, do not change the theme
 if /i "%SNEEKSELECT%" EQU "5" echo           N = No, do not change the theme (or leave selection blank)
 echo.
-echo   mym ^| csm = Apply theme from any mym or csm file for your System Menu version
-echo           * Enter the path to any mym or csm file you'd like to use and hit Enter
-if /i "%adminmode%" EQU "N" echo           * You can drop the file onto this window instead of typing it
-echo           * Channel Effects also get applied to user provided mym's, but not csm's
-echo           * If a theme causes issues change it using ModMii's EmuNAND Modifer
+echo   MYM ^| CSM = Apply theme from any MYM or CSM for your System Menu version
+echo           * Enter the path to any MYM or CSM file you'd like to use
+
+if defined WINELOADER goto:smallskip
+if /i "%adminmode%" NEQ "N" goto:smallskip
+echo           * You can drop the file onto this window instead of typing it
+:smallskip
+echo           * Channel Effects are applied to user provided MYMs, but not CSMs
+echo           * If a theme causes issues change it using ModMii's EmuNAND Modifier
 :tinyskip
 echo.
 echo           R = DarkWii Red Theme - %effect%
@@ -16369,15 +15706,17 @@ if /i "%ctype:~0,3%" EQU "Wii" echo           D = Default theme, select to resto
 if /i "%ctype%" EQU "WiiU" echo               and fix the aspect ratio used in a couple channels
 if /i "%SNEEKSELECT%" EQU "5" echo           D = Default Theme (restore original theme to the Emulated NAND)
 echo.
-echo.
 echo           B = Back
-echo.
 echo           M = Main Menu
 echo.
-echo.
 if "%ThemeSelection%"=="" set ThemeSelection="
-set /p ThemeSelection=Enter Selection Here: 
+set /p ThemeSelection=Enter Selection Here:
 set "ThemeSelection=%ThemeSelection:"=%"
+call set "ThemeSelection=%ThemeSelection%"
+
+if /i "%ThemeSelection%" EQU "?" goto:WPAGE20
+if /i "%ThemeSelection%" EQU "<" goto:WPAGE20
+if /i "%ThemeSelection%" EQU ">" goto:WPAGE20
 
 if /i "%MENU1%" NEQ "S" goto:miniskip
 if /i "%SNEEKSELECT%" NEQ "5" goto:miniskip
@@ -16436,13 +15775,47 @@ if /i "%ThemeSelection%" EQU "D" goto:WPAGE21
 if /i "%MENU1%" NEQ "S" goto:quickskip
 if /i "%ThemeSelection%" EQU "B" goto:SNKPAGE5
 
-::support for custom mym and csm files for EmuNAND only
+::support for custom MYM and CSM files for EmuNAND only
 ::if /i "%SNEEKSELECT%" NEQ "5" goto:quickskip
 set "ThemeSelection=%ThemeSelection:/=\%"
+if defined WINELOADER if /i "%ThemeSelection:~0,2%" NEQ "\\" if /i "%ThemeSelection:~0,1%" EQU "\" set "ThemeSelection=Z:%ThemeSelection%"
+if /i "%ThemeSelection%" EQU "\" set "ThemeSelection=\\"
 if not exist "%ThemeSelection%" goto:quickskip
 if /i "%ThemeSelection:~1,1%" NEQ ":" set "ThemeSelection=%cd%\%ThemeSelection%"
-if /i "%ThemeSelection:~-4%" EQU ".csm" goto:WPAGE5
 if /i "%ThemeSelection:~-4%" EQU ".mym" goto:WPAGE5
+if /i "%ThemeSelection:~-4%" NEQ ".csm" goto:quickskip
+::check if CSM is aligned with emunand system menu
+echo.
+call Support\subscripts\CollectCSMinfo.bat "%ThemeSelection%"
+echo.
+echo    CSM Info: %csmplatform% %csmmenu% %csmregion%
+::echo CSM SM Code: %csmcode%
+if /i "%csmthemeid%" NEQ "Unknown" echo  Theme name: %csmthemename%
+echo   File size: %csmfilesize% MB
+::echo Theme ID: %csmthemeid%
+echo Spin effect: %csmspin%
+::echo Base content: %csmbasecontent%
+echo   Signature: %csmsignature%
+echo.
+set CSMaction=
+if /i "%csmplatform%" EQU "Unknown Console" (echo Warning: CSM is for Unknown Console type) & (set CSMaction=warning)
+if /i "%csmmenu%" EQU "Unknown System Menu" (echo Warning: CSM is for Unknown System Menu version) & (set CSMaction=warning)
+if /i "%csmregion%" EQU "Unknown Region" (echo Warning: CSM is for Unknown Region) & (set CSMaction=warning)
+if "%SNKVERSION%"=="" (echo Warning: Unable to determine EmuNAND type and may not align with CSM) & (set CSMaction=warning)
+
+if /i "%CSMaction%" EQU "warning" (@ping 127.0.0.1 -n 4 -w 1000> nul) & (goto:WPAGE5)
+
+if /i "%SNKVERSION%" EQU "V" if /i "%csmplatform%" NEQ "vWii" (echo Console Type Mismatch!) & (set CSMaction=block)
+if /i "%SNKVERSION%" NEQ "V" if /i "%csmplatform%" NEQ "Wii" (echo Console Type Mismatch!) & (set CSMaction=block)
+if /i "%SNKVERSION%" EQU "V" if /i "%csmmenu%" NEQ "4.3" (echo System Menu Version Mismatch!) & (set CSMaction=block)
+if /i "%SNKVERSION%" NEQ "V" if /i "%csmmenu%" NEQ "%SNKVERSION%" (echo System Menu Version Mismatch!) & (set CSMaction=block)
+if /i "%SNKREGION%" NEQ "%csmregion%" (echo Region Mismatch!) & (set CSMaction=block)
+
+if /i "%CSMaction%" NEQ "block" (@ping 127.0.0.1 -n 4 -w 1000> nul) & (goto:WPAGE5)
+echo.
+echo Try a different CSM that's aligned with your EmuNAND
+@ping 127.0.0.1 -n 4 -w 1000> nul
+goto:WPAGE20
 :quickskip
 
 if /i "%ThemeSelection%" EQU "R" goto:WPAGE5
@@ -16497,17 +15870,17 @@ set USBGUIDE="
 
 cls
 
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
 echo.
 echo.
-echo      Would you like to set up a USB-Loader now?
+echo      Would you like to set up a USB Loader now?
 echo.
 echo.
 echo      Notes
 echo      =====
 echo.
-echo      * USB-Loaders allow the Wii to play games off a USB Hard Drive or SD Card.
+echo      * USB Loaders allow the Wii to play games off a USB Hard Drive or SD Card.
 echo.
 echo      * This step can always be done by itself later on from ModMii's Main Menu.
 echo.
@@ -16522,16 +15895,14 @@ echo                B = Back
 echo                M = Main Menu
 echo.
 echo.
-echo.
-echo.
-set /p USBGUIDE=Enter Selection Here: 
+set /p USBGUIDE=Enter Selection Here:
 set "USBGUIDE=%USBGUIDE:"=%"
 
 if /i "%USBGUIDE%" EQU "M" goto:MENU
 
 if /i "%USBGUIDE%" NEQ "B" goto:notback
 if /i "%FIRMSTART%" EQU "U2" goto:WPAGE3
-if /i "%FIRMSTART%" EQU "V" goto:WPAGE3Cv
+if /i "%FIRMSTART%" EQU "V" goto:WPAGE3
 goto:WPAGE20
 :notback
 
@@ -16549,7 +15920,7 @@ goto:WPAGE21
 set WLAST="
 
 cls
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
 echo.
 echo.
@@ -16564,7 +15935,6 @@ if /i "%FIRMSTART%" EQU "V" (echo           * Install and\or update all recommen
 goto:wiiinfo
 :moreinfo
 if not "%REGION%"=="" echo           * Console Region is %REGION%
-if /i "%FIRMSTART%" EQU "V" goto:listexploits
 goto:themeconfirm
 :wiiinfo
 
@@ -16575,27 +15945,6 @@ if /i "%FIRMSTART%" NEQ "o" echo           * Current System Menu is %FIRMSTART%%
 if /i "%FIRMSTART%" EQU "o" echo           * Current System Menu is less than 2.2%REGION%
 
 echo           * Desired System Menu is %FIRM%%REGION%
-
-:listexploits
-if /i "%EXPLOIT%" EQU "BE" echo           * Browser Exploit selected
-if /i "%EXPLOIT%" EQU "S" echo           * Super Smash Brothers Brawl exploit selected
-if /i "%EXPLOIT%" EQU "L" echo           * LEGO Indiana Jones exploit selected
-if /i "%EXPLOIT%" EQU "Y" echo           * Yu-Gi-Oh! 5D's exploit selected
-if /i "%EXPLOIT%" EQU "LB" echo           * LEGO Batman exploit selected
-if /i "%EXPLOIT%" EQU "LS" echo           * LEGO Star Wars exploit selected
-if /i "%EXPLOIT%" EQU "TOS" echo           * Tales of Symphonia Dawn of the New World exploit selected
-if /i "%EXPLOIT%" EQU "T" echo           * Twilight Princess: The Legend of Zelda exploit selected
-if /i "%EXPLOIT%" EQU "W" echo           * Wilbrand\LetterBomb exploit selected
-if /i "%EXPLOIT%" EQU "X" echo           * str2hax exploit selected
-if /i "%EXPLOIT%" EQU "?"  echo           * Download all available exploits and choose one later
-if /i "%FIRMSTART%" EQU "V" goto:themeconfirm
-
-if /i "%macaddress%" EQU "S" goto:skip
-if /i "%macaddress%" EQU "B" goto:skip
-if /i "%FIRMSTART%" NEQ "4.3" goto:skip
-if "%macaddress%"=="" goto:skip
-if not "%macaddress%"=="" (echo.) & (echo           * MAC Address: %macaddress%)
-:skip
 
 echo.
 if /i "%PIC%" EQU "Y" echo           * Install the Photo Channel
@@ -16627,12 +15976,12 @@ if /i "%ThemeSelection%" EQU "D" echo           * Install Default Wii Theme
 :usbConfirm
 if /i "%USBGUIDE%" NEQ "Y" goto:skipusb
 echo.
-if /i "%LOADER%" EQU "CFG" echo           * Download Configurable USB-Loader
+if /i "%LOADER%" EQU "CFG" echo           * Download Configurable USB Loader
 if /i "%LOADER%" EQU "FLOW" echo           * Download WiiFlow
-if /i "%LOADER%" EQU "GX" echo           * Download USB-Loader GX
-if /i "%LOADER%" EQU "ALL" echo           * Download all USB-Loaders available in ModMii
-if /i "%USBCONFIG%" EQU "USB" echo           * USB-Loader Settings and config files saved to USB Hard Drive
-if /i "%USBCONFIG%" NEQ "USB" echo           * USB-Loader Settings and config files saved to SD Card
+if /i "%LOADER%" EQU "GX" echo           * Download USB Loader GX
+if /i "%LOADER%" EQU "ALL" echo           * Download all USB Loaders available in ModMii
+if /i "%USBCONFIG%" EQU "USB" echo           * USB Loader Settings and config files saved to USB Hard Drive
+if /i "%USBCONFIG%" NEQ "USB" echo           * USB Loader Settings and config files saved to SD Card
 
 
 :skipusb
@@ -16653,9 +16002,7 @@ echo                B = Back
 echo                M = Main Menu
 echo.
 echo.
-echo.
-echo.
-set /p WLAST=Enter Selection Here: 
+set /p WLAST=Enter Selection Here:
 set "WLAST=%WLAST:"=%"
 
 ::if /i "%LoadWizSettings%" EQU "Y" goto:skip
@@ -16792,7 +16139,7 @@ goto:WPAGELAST
 :SaveWizardSettings
 
 cls
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
 echo.
 
@@ -16821,7 +16168,6 @@ echo set Speak=%Speak%>> Wizard_Settings.bat
 echo set HMInstaller=%HMInstaller%>> Wizard_Settings.bat
 echo set PRIQ=%PRIQ%>> Wizard_Settings.bat
 echo set ThemeSelection=%ThemeSelection%>> Wizard_Settings.bat
-echo set EXPLOIT=%EXPLOIT%>> Wizard_Settings.bat
 echo set MORE=%MORE%>> Wizard_Settings.bat
 echo set ADVANCED=%ADVANCED%>> Wizard_Settings.bat
 echo set UpdatesIOSQ=%UpdatesIOSQ%>> Wizard_Settings.bat
@@ -16829,7 +16175,6 @@ echo set RECCIOS=%RECCIOS%>> Wizard_Settings.bat
 echo set USBGUIDE=%USBGUIDE%>> Wizard_Settings.bat
 echo set LOADER=%LOADER%>> Wizard_Settings.bat
 echo set USBCONFIG=%USBCONFIG%>> Wizard_Settings.bat
-echo set macaddress=%macaddress%>> Wizard_Settings.bat
 
 
 if exist Wizard_Settings.bat echo                                 Wizard Settings Saved.
@@ -16838,39 +16183,38 @@ if exist Wizard_Settings.bat echo                                 Wizard Setting
 goto:WPAGELAST
 
 
-::...................................USB-Loader Setup Page1b - Loader?...............................
+::...................................USB Loader Setup Page1b - Loader?...............................
 :UPAGE1b
 set LOADER="
 set usbfolder=
 set FLOW=
 cls
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
 echo.
-echo         What USB-Loader would you like to use?
+echo.
+echo         What USB Loader would you like to use?
 echo.
 echo.
 echo.
-support\sfk echo -spat \x20 \x20 \x20 [%greentext%] 1 = USB-Loader GX (RECOMMENDED)
+support\sfk echo -spat \x20 \x20 \x20 [%greentext%] 1 = USB Loader GX (RECOMMENDED)
 echo.
-echo        2 = Configurable USB-Loader
+echo        2 = Configurable USB Loader
 echo.
 echo        3 = WiiFlow
 echo.
 echo        4 = All of the above
 echo.
 echo.
-echo    Note: The "Nintendont" Gamecube plugin is supported by all of these
+echo    Note: The "Nintendont" GameCube plugin is supported by all of these
 echo          loaders and will also be downloaded.
 echo.
 echo.
 echo         B = Back
-echo.
 echo         M = Main Menu
 echo.
 echo.
-echo.
-set /p LOADER=Enter Selection Here: 
+set /p LOADER=Enter Selection Here:
 set "LOADER=%LOADER:"=%"
 
 if /i "%LOADER%" EQU "M" goto:MENU
@@ -16880,13 +16224,9 @@ if /i "%LOADER%" EQU "B" goto:MENU
 :skip
 if /i "%LOADER%" EQU "B" goto:WPAGE21
 
-
-set f32=*
-set wbm=*
+if not defined WINELOADER (set f32=*) & (set TWBM=*) & (set NKit=*)
 set nintendont=*
 set CleanRip=*
-set GCBM=*
-set Nkit=*
 
 if /i "%LOADER%" EQU "1" (set LOADER=GX) & (set usbgx=*) & (goto:UPAGE2)
 if /i "%LOADER%" EQU "2" (set LOADER=CFG) & (set usbfolder=*) & (goto:UPAGE2)
@@ -16900,53 +16240,46 @@ goto:UPAGE1b
 
 
 
-::...................................USB-Loader Setup Page2 - Config on USB vs SD?...............................
+::...................................USB Loader Setup Page2 - Config on USB vs SD?...............................
 :UPAGE2
 set USBCONFIG="
 cls
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
 echo.
 echo.
-echo        Where would you like to save your USB-Loader app, games and covers?
+echo        Where would you like to save your USB Loader app, games and covers?
 echo.
 echo.
 echo        USB = USB (Files saved to "%DRIVEU%")
 echo.
-support\sfk echo -spat \x20 \x20 \x20 \x20 \x20 [%greentext%] Pros:[def] *SD Card not required to launch USB-Loader
-echo                  *USB-Loader files and games can take up a relatively small
+support\sfk echo -spat \x20 \x20 \x20 \x20 \x20 [%greentext%] Pros:[def] *SD Card not required to launch USB Loader
+echo                  *USB Loader files and games can take up a relatively small
 echo                   amount of larger USB Hard Drives
 echo.
-support\sfk echo -spat \x20 \x20 \x20 \x20 \x20 [%redtext%] Cons:[def] *Cannot launch the USB-Loader without USB Hard Drive
+support\sfk echo -spat \x20 \x20 \x20 \x20 \x20 [%redtext%] Cons:[def] *Cannot launch the USB Loader without USB Hard Drive
 echo                  *Slightly slower loading time (almost negligible)
 echo.
 echo.
 echo.
 echo         SD = SD (Files saved to "%DRIVE%")
 echo.
-support\sfk echo -spat \x20 \x20 \x20 \x20 \x20 [%greentext%] Pros:[def] *USB Hard Drive not required to launch USB-Loader
+support\sfk echo -spat \x20 \x20 \x20 \x20 \x20 [%greentext%] Pros:[def] *USB Hard Drive not required to launch USB Loader
 echo                  *Slightly faster loading time (almost negligible)
 echo.
-support\sfk echo -spat \x20 \x20 \x20 \x20 \x20 [%redtext%] Cons:[def] *Cannot launch the USB-Loader without SD Card
-echo                  *USB-Loader files and games can take up a relatively large
+support\sfk echo -spat \x20 \x20 \x20 \x20 \x20 [%redtext%] Cons:[def] *Cannot launch the USB Loader without SD Card
+echo                  *USB Loader files and games can take up a relatively large
 echo                   amount of smaller SD Cards
-echo                  *Wii games launched from SD cannot use EmuNANDs saved to SD for
-echo                   gamesaves, Mii's, etc. nor can they access the SD Card in-game
-echo                   for DLC, custom stages, etc.
-echo                  *No USB keyboard support for 'Animal Crossing' if launched from SD
-echo.
-::echo.
-::echo        Note: USB-Loaders can detect games on SD and USB if you want to use both
+echo                  *Wii games launched from SD cannot use EmuNANDs saved to SD
+echo                   for gamesaves, Mii's, etc. nor can they access the SD Card
+echo                   in-game for DLC, custom stages, etc.
+echo                  *No USB keyboard support for 'Animal Crossing'
 echo.
 echo.
 echo         B = Back
-echo.
 echo         M = Main Menu
 echo.
-echo.
-echo.
-echo.
-set /p USBCONFIG=Enter Selection Here: 
+set /p USBCONFIG=Enter Selection Here:
 set "USBCONFIG=%USBCONFIG:"=%"
 
 if /i "%USBCONFIG%" EQU "B" goto:UPAGE1b
@@ -16987,41 +16320,35 @@ set SNKS2U=
 set SNKnswitch=
 set PRIIFOUND=
 cls
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
-echo.
 echo.
 echo         Which of the following SNEEK Actions would you like to perform?
 echo.
+echo               1 = SNEEK Installation (Wii Only)
 echo.
-echo                1 = SNEEK Installation (Wii Only)
+echo               2 = Emulated NAND Builder (Wii or vWii)
+echo                   * Can also be used without SNEEK via USB Loaders directly
 echo.
-echo                2 = Emulated NAND Builder (Wii or vWii)
-echo                    * Can also be used without SNEEK via USB-Loaders directly
+echo               3 = All the above (Wii Only: Recommended for 1st time SNEEK users)
 echo.
-echo                3 = All the above (Wii Only: Recommended for 1st time SNEEK users)
+echo               4 = Game Bulk Extractor
+echo                   * Extracted format required for OLDER versions of SNEEK
+echo                   * Supported inputs include ISO, CISO and WBFS files
 echo.
-echo.
-echo                4 = Game Bulk Extractor
-echo                    * Extracted format required for OLDER versions of SNEEK
-echo                    * Supported inputs include ISO, CISO and WBFS files
-echo.
-echo                5 = Emulated NAND Modifier
-echo                    * Edit your existing Emulated NAND
+echo               5 = Emulated NAND Modifier
+echo                   * Edit your existing Emulated NAND
 echo   Requirements:
 echo.
-echo         * If you don't have Bootmii installed in order to run SNEEK you will
-echo           have to first use the ModMii Wizard or the Abstinence Wizard.
-echo           Or launch neek without bootmii using USB Loader GX or nSwitch.
-echo.
-echo         * To optimize the speed of your SNEEK or SNEEK+DI emulated nand,
-echo           your SD card should be formatted using 32KB sector sizes.
-echo.
-echo         * UNEEK and UNEEK+DI require the External Hard Drive be formatted 
-echo           as FAT32 using cluster sizes 32KB or lower. If you don't know how to
-echo           format your drive this way, run ModMii's USB-Loader Setup.
-echo.
-echo         * SNEEK+DI and UNEEK+DI always use the 1st partition if multiple are found.
+echo      * If you don't have Bootmii installed in order to run SNEEK you will
+echo        have to first use the ModMii Wizard or the Abstinence Wizard.
+echo        Or launch neek without bootmii using USB Loader GX or nSwitch.
+echo      * To optimize the speed of your SNEEK or SNEEK+DI emulated NAND,
+echo        your SD card should be formatted using 32KB sector sizes.
+echo      * UNEEK and UNEEK+DI require the External Hard Drive be formatted
+echo        as FAT32 using cluster sizes 32KB or lower. If you don't know how to
+echo        format your drive this way, run ModMii's USB Loader Setup.
+echo      * SNEEK+DI and UNEEK+DI always use the 1st partition if multiple are found.
 echo.
 
 if /i "%neek2o%" EQU "on" (set neekURL=https://tiny.cc/neek2o) else (set neekURL=https://code.google.com/p/sneek)
@@ -17035,10 +16362,10 @@ echo.
 support\sfk echo -spat \x20 \x20 \x20 \x20 [%redtext%] This is also a great place to learn more about SNEEK in general.
 support\sfk echo -spat \x20 \x20 \x20 \x20 [%redtext%] Another great resource is the guide here: tiny.cc/SNEEK-DI
 echo.
-echo                B = Back
-echo                M = Main Menu
+echo      B = Back
+echo      M = Main Menu
 echo.
-set /p SNEEKSELECT=Enter Selection Here: 
+set /p SNEEKSELECT=Enter Selection Here:
 set "SNEEKSELECT=%SNEEKSELECT:"=%"
 
 if /i "%SNEEKSELECT%" EQU "B" goto:MENU
@@ -17047,7 +16374,7 @@ if /i "%SNEEKSELECT%" EQU "1" goto:NEEKrevSelect
 if /i "%SNEEKSELECT%" EQU "2" goto:SNKPAGE2
 if /i "%SNEEKSELECT%" EQU "3" goto:NEEKrevSelect
 if /i "%SNEEKSELECT%" EQU "4" goto:SNKDISCEX
-if /i "%SNEEKSELECT%" EQU "5" goto:SNKNANDSELECTOR
+if /i "%SNEEKSELECT%" EQU "5" goto:SNKNANDsELECTOR
 
 echo You Have Entered an Incorrect Key
 @ping 127.0.0.1 -n 2 -w 1000> nul
@@ -17074,11 +16401,8 @@ support\wget --no-check-certificate -q -t 3 -O "temp\list.txt" "https://sourcefo
 
 if not exist temp\list.txt goto:nowifi
 ::copy /y "temp\list.txt" "temp\list2.txt">nul
-
-support\sfk filter -spat "temp\list.txt" -and+"/download\x22" -and+"%neekname%-rev" -rep _"/download\x22"__ -rep _*"/"__ -rep _".zip*"__ -rep _"*files/"__ -rep _%neekname%-rev__ -rep _\x2528_\x28_ -rep _\x2529_\x29_ -rep _\x2520_\x20_ -rep _\x253B_\x3B_ -rep _\x252C_\x2C_ -write -yes>nul
-
+support\sfk filter -spat "temp\list.txt" -and+"/download\x22" -and+"%neekname%-rev" -!"\x22sha1\x22" -rep _"/download\x22"__ -rep _*"/"__ -rep _".zip*"__ -rep _"*files/"__ -rep _%neekname%-rev__ -rep _\x2528_\x28_ -rep _\x2529_\x29_ -rep _\x2520_\x20_ -rep _\x253B_\x3B_ -rep _\x252C_\x2C_ -write -yes>nul
 support\sfk filter -spat "temp\list.txt" -!"\x22" -!"n" -unique -no-empty-lines -no-blank-lines -write -yes>nul
-
 
 :nowifi
 
@@ -17108,7 +16432,7 @@ if /i "%neekTOTAL%" EQU "0" (echo Unable to connect to the internet and no %neek
 
 Set neekrev=
 cls
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
 echo.
 echo.
@@ -17141,12 +16465,11 @@ goto:EOF
 echo.
 echo.
 echo                B = Back
-echo.
 echo                M = Main Menu
 echo.
 echo.
 if "%neekrev%"=="" set neekrev="
-set /p neekrev=Enter Selection Here: 
+set /p neekrev=Enter Selection Here:
 set "neekrev=%neekrev:"=%"
 if "%neekrev%"=="" goto:badkey
 
@@ -17154,13 +16477,7 @@ if /i "%neekrev%" EQU "M" goto:MENU
 
 :back
 
-if /i "%AbstinenceWiz%" NEQ "Y" goto:NotAbstinenceWiz
-if /i "%neekrev%" NEQ "B" goto:NotAbstinenceWiz
-if /i "%FIRMSTART%" EQU "4.3" goto:WPAGE3C
-if /i "%FIRMSTART%" EQU "o" goto:WPAGE3C
-goto:WPAGE2
-:NotAbstinenceWiz
-
+if /i "%AbstinenceWiz%" EQU "Y" if /i "%neekrev%" EQU "B" goto:WPAGE2
 if /i "%neekrev%" EQU "B" goto:SNKPAGE1
 
 ::if not numeric goto:badkey
@@ -17251,7 +16568,7 @@ if exist temp\list.txt for /f %%a in (temp\list.txt) do set /a DMLTOTAL+=1
 
 Set DMLrev=
 cls
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
 echo.
 echo.
@@ -17295,12 +16612,11 @@ goto:EOF
 echo.
 echo.
 echo                B = Back
-echo.
 echo                M = Main Menu
 echo.
 echo.
 if "%DMLrev%"=="" set DMLrev="
-set /p DMLrev=Enter Selection Here: 
+set /p DMLrev=Enter Selection Here:
 set "DMLrev=%DMLrev:"=%"
 if "%DMLrev%"=="" goto:badkey
 
@@ -17358,54 +16674,50 @@ goto:CurrentDMLRevSelect2
 :SNKPAGE2
 set SNEEKTYPE="
 cls
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
 echo.
 if /i "%SNEEKSELECT%" NEQ "2" echo         What type of SNEEK would you like to install?
 if /i "%SNEEKSELECT%" EQU "2" echo         What type of SNEEK would you like to build an emulated NAND for?
 
-if /i "%SNEEKSELECT%" EQU "2" (echo.) & (echo   Note: Any type of SNEEK can be selected if the EmuNAND will be used without SNEEK) & (echo         via USB-Loaders directly)
-echo.
+if /i "%SNEEKSELECT%" NEQ "1" echo.
+if /i "%SNEEKSELECT%" EQU "2" (echo   Note: Any type of SNEEK can be selected if the EmuNAND will be used without SNEEK) & (echo         via USB Loaders directly)
 if /i "%SNEEKSELECT%" NEQ "1" echo   Note: EmuNANDs built for any type of SNEEK work with any other type of SNEEK.
 if /i "%SNEEKSELECT%" NEQ "1" echo         Also, ANY region Wii\vWii can use ANY region emulated NAND
 echo.
 echo         UD = UNEEK+DI
-echo              * Emulated nand/memory is on FAT32 External Hard Drive
+echo              * Emulated NAND/memory is on FAT32 External Hard Drive
 echo              * Load Wii games off your FAT32 External Hard Drive
 echo              * You can load apps off an SD Card via the Homebrew Channel
 echo              * DVD-Drive access is disabled for games while running UNEEK+DI
 echo                but can be used in apps (ie. WiiXplorer)
-echo.
 echo         SD = SNEEK+DI
-echo              * Emulated nand/memory is on SD Card
+echo              * Emulated NAND/memory is on SD Card
 echo              * Load Wii games off your FAT32 External Hard Drive
 echo              * Load GameCube games off your SD Card using DML
 echo              * You can load apps off a FAT32 USB HDD via the Homebrew Channel
 echo              * DVD-Drive access is disabled for games while running SNEEK+DI
 echo                but can be used in apps (ie. WiiXplorer)
-echo.
 echo          U = UNEEK
-echo              * Emulated nand/memory is on FAT32 External Hard Drive
+echo              * Emulated NAND/memory is on FAT32 External Hard Drive
 echo              * You cannot load any games off your Hard Drive
 echo              * You can load apps off an SD Card via the Homebrew Channel
 echo              * DVD-Drive access is enabled
-echo              * Backup disc loading requires DarkCorp installed on emulated nand
+echo              * Backup disc loading requires DarkCorp installed on emulated NAND
 echo                (Newer Wii's have a DVD-Drive that prevents backup disc loading)
-echo.
 echo          S = SNEEK
-echo              * Emulated nand/memory is on SD Card
+echo              * Emulated NAND/memory is on SD Card
 ::echo              * You can load ONE game at a time off your FAT32 External Hard Drive
 echo              * You cannot load any games off your Hard Drive
 echo              * You can load apps off a FAT32 USB HDD via the Homebrew Channel
 echo              * DVD-Drive access is enabled
-echo              * Backup disc loading requires DarkCorp installed on emulated nand
+echo              * Backup disc loading requires DarkCorp installed on emulated NAND
 echo                (Newer Wii's have a DVD-Drive that prevents backup disc loading)
 echo.
 echo          B = Back
-echo.
 echo          M = Main Menu
 echo.
-set /p SNEEKTYPE=Enter Selection Here: 
+set /p SNEEKTYPE=Enter Selection Here:
 set "SNEEKTYPE=%SNEEKTYPE:"=%"
 if "%SNEEKTYPE%"=="" goto:badkey
 
@@ -17433,7 +16745,7 @@ if /i "%SNEEKTYPE%" EQU "UD" set BACKB4DRIVE=SNKPAGE2
 if /i "%SNEEKTYPE%" EQU "SD" goto:DRIVECHANGE
 if /i "%SNEEKTYPE%" EQU "S" goto:DRIVECHANGE
 
-::if only building nand, no need to set drive, only driveU
+::if only building NAND, no need to set drive, only driveU
 if /i "%SNEEKSELECT%" EQU "2" goto:skip
 if /i "%SNEEKTYPE%" EQU "UD" goto:DRIVECHANGE
 if /i "%SNEEKTYPE%" EQU "U" goto:DRIVECHANGE
@@ -17467,7 +16779,7 @@ if /i "%SNEEKTYPE%" EQU "SD" set DITYPE=on
 
 set SNKREGION=
 cls
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
 echo.
 echo.
@@ -17484,7 +16796,7 @@ echo               the real region of your console
 echo.
 if /i "%neek2o%" EQU "ON" goto:skip
 support\sfk echo -spat \x20 \x20 [%redtext%] Warning:[def] JPN\Korean NANDs specifically do NOT have Region Free hacks
-echo               enabled by default. This only applies to WiiWare/VC Games, 
+echo               enabled by default. This only applies to WiiWare/VC Games,
 echo               the DI/Game Menu can still play Wii Games of All Regions.
 echo               However, you can still enable region free hacks using Priiloader.
 :skip
@@ -17498,14 +16810,13 @@ echo.
 echo.
 echo.
 echo                B = Back
-echo.
 echo                M = Main Menu
 echo.
 echo.
 echo.
 echo.
 if "%SNKREGION%"=="" set SNKREGION="
-set /p SNKREGION=Enter Selection Here: 
+set /p SNKREGION=Enter Selection Here:
 set "SNKREGION=%SNKREGION:"=%"
 if "%SNKREGION%"=="" goto:badkey
 
@@ -17553,7 +16864,7 @@ set SNKVERSION="
 
 
 cls
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
 echo.
 echo.
@@ -17585,13 +16896,10 @@ echo.
 echo.
 echo.
 echo                B = Back
-echo.
 echo                M = Main Menu
 echo.
 echo.
-echo.
-echo.
-set /p SNKVERSION=Enter Selection Here: 
+set /p SNKVERSION=Enter Selection Here:
 set "SNKVERSION=%SNKVERSION:"=%"
 if "%SNKVERSION%"=="" goto:badkey
 
@@ -17622,7 +16930,7 @@ set SNKPLC=
 set SNKOHBC=N
 
 cls
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
 echo.
 echo.
@@ -17654,20 +16962,17 @@ IF NOT ERRORLEVEL 1 support\sfk echo [%greentext%] - postLoader Forwarder Channe
 
 
 echo.
-echo.
-if /i "%SNKVERSION%" EQU "V" echo  Would you like the Open Homebrew Channel (OHBC v1.1.3)
-if /i "%SNKVERSION%" NEQ "V" echo  Would you like the Open Homebrew Channel (LULZ v1.1.5; aka v1.1.3 but with LULZ ID)
+if /i "%SNKVERSION%" EQU "V" echo  Would you like the Open Homebrew Channel (OHBC 1.1.3)
+if /i "%SNKVERSION%" NEQ "V" echo  Would you like the Open Homebrew Channel (LULZ 1.1.5; aka 1.1.3 but LULZ ID)
 echo  and\or a postLoader Forwarder Channel (BOST) on your emulated NAND?
 echo.
-echo.
 echo         postLoader aims to replace the Homebrew Channel, Forwarders,
-echo         USB-Loaders with emulated NAND support, etc.
+echo         USB Loaders with emulated NAND support, etc.
 echo.
 echo         It used to be impossible to install the latest Homebrew Channel
-echo         to emulated nands so this gained much popularity as an alternative.
+echo         to emulated NANDs so this gained much popularity as an alternative.
 echo.
 echo         Today you can use the Open Homebrew Channel by FIX94 on your EmuNAND.
-echo.
 echo.
 echo                Y = Yes, install both
 echo                O = Open Homebrew Channel only
@@ -17677,12 +16982,10 @@ if /i "%SNEEKSELECT%" EQU "5" echo                N = None (or leave selection b
 echo.
 echo.
 echo                B = Back
-echo.
 echo                M = Main Menu
 echo.
-echo.
 if "%SNKPLC%"=="" set SNKPLC="
-set /p SNKPLC=Enter Selection Here: 
+set /p SNKPLC=Enter Selection Here:
 set "SNKPLC=%SNKPLC:"=%"
 
 if /i "%SNEEKSELECT%" NEQ "5" goto:miniskip
@@ -17692,7 +16995,7 @@ if "%SNKPLC%"=="" set SNKPLC=N
 if "%SNKPLC%"=="" goto:badkey
 
 if /i "%SNKPLC%" NEQ "B" goto:miniskip
-if /i "%SNEEKSELECT%" EQU "5" (goto:SNKNANDSELECTOR) else (goto:SNKPAGE4)
+if /i "%SNEEKSELECT%" EQU "5" (goto:SNKNANDsELECTOR) else (goto:SNKPAGE4)
 :miniskip
 
 if /i "%SNKPLC%" EQU "M" goto:MENU
@@ -17717,11 +17020,11 @@ set SNKCIOS=
 set SNKcBC=
 set SNKPRI=
 
-::for vWii emunands skip cIOS, DML/NMM & Priiloader
+::for vWii emuNANDs skip cIOS, DML/NMM & Priiloader
 if /i "%SNKVERSION%" EQU "V" goto:SNKPAGE4c
 
 cls
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
 echo.
 echo.
@@ -17745,13 +17048,8 @@ IF ERRORLEVEL 1 support\sfk echo [%greentext%] - cIOS249 rev14 Detected on EmuNA
 
 echo.
 echo.
-echo         Some apps that require a cIOS will only work on s\uneek with cIOS rev14.
-echo         For example, SaveGame Manager GX will work on s\uneek with cIOS rev14.
-echo.
-echo.
-echo.
-echo.
-echo.
+echo         Some apps that require cIOS will only work on s\uneek with cIOS rev14.
+echo         For example, SaveGame Manager GX.
 echo.
 echo.
 echo.
@@ -17764,14 +17062,13 @@ echo.
 echo.
 echo.
 echo                B = Back
-echo.
 echo                M = Main Menu
 echo.
 echo.
 echo.
 echo.
 if "%SNKCIOS%"=="" set SNKCIOS="
-set /p SNKCIOS=Enter Selection Here: 
+set /p SNKCIOS=Enter Selection Here:
 set "SNKCIOS=%SNKCIOS:"=%"
 
 if /i "%SNEEKSELECT%" NEQ "5" goto:miniskip
@@ -17796,7 +17093,7 @@ goto:SNKPAGE4a2
 
 set SNKcBC=
 
-::::for vWii emunands skip cIOS, DML/NMM & Priiloader
+::::for vWii emuNANDs skip cIOS, DML/NMM & Priiloader
 ::if /i "%SNKVERSION%" EQU "V" goto:SNKPAGE4c
 
 if /i "%AbstinenceWiz%" EQU "Y" goto:SNKPAGE4b
@@ -17804,7 +17101,7 @@ if /i "%AbstinenceWiz%" EQU "Y" goto:SNKPAGE4b
 if /i "%SNEEKSELECT%" EQU "5" set sneektype=SD
 
 cls
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
 echo.
 echo.
@@ -17814,12 +17111,10 @@ echo.
 
 if /i "%SNEEKTYPE%" EQU "SD" (echo         Would you like DML or NMM on your emulated NAND?) else (echo         Would you like NMM on your emulated NAND?)
 echo.
-echo.
 
-if /i "%SNEEKTYPE%" EQU "SD" echo.
 if /i "%SNEEKTYPE%" EQU "SD" echo         DML is installed to real NAND and can be accessed via an emulated NAND.
 if /i "%SNEEKTYPE%" EQU "SD" echo.
-if /i "%SNEEKTYPE%" EQU "SD" echo         DML (Dios Mios Lite) is a tool which allows you to run Gamecube games
+if /i "%SNEEKTYPE%" EQU "SD" echo         DML (Dios Mios Lite) is a tool which allows you to run GameCube games
 if /i "%SNEEKTYPE%" EQU "SD" echo         from an SD Card. Compatability is not 100%% and it only works with
 if /i "%SNEEKTYPE%" EQU "SD" echo         SNEEK+DI. For best results your SD card should be formatted
 if /i "%SNEEKTYPE%" EQU "SD" echo         using 64KB sector sizes when running DML.
@@ -17828,17 +17123,14 @@ if /i "%SNEEKTYPE%" EQU "SD" echo         DML requires either Sneek+DI r157+ or 
 if /i "%SNEEKTYPE%" EQU "SD" echo.
 if /i "%SNEEKTYPE%" EQU "SD" echo         Note: Since Nintendont, DML is generally not used anymore.
 if /i "%SNEEKTYPE%" EQU "SD" echo.
-if /i "%SNEEKTYPE%" EQU "SD" echo.
 
 echo         NMM (No More Memory-Cards) redirects all GameCube Memory Card access
 echo         to the SD card. This allow saving\loading GameCube game saves
 echo         without a GC Memory Card.
 echo.
-echo.
 if /i "%SNEEKTYPE%" EQU "SD" echo         Note: NMM and DML cannot both be installed at the same time
 echo.
 if /i "%SNEEKSELECT%" EQU "5" echo         Note: DML currently only works when using SNEEK+DI
-echo.
 echo.
 
 if /i "%SNEEKSELECT%" NEQ "5" goto:nowarning
@@ -17847,9 +17139,9 @@ if /i "%BCTYPE%" EQU "NONE" goto:nowarning
 if /i "%BCTYPE%" EQU "NMM" support\sfk echo -spat \x20 \x20 [%yellowtext%] WARNING: Answering anything other than %BCtype% will uninstall %BCtype%
 if /i "%BCTYPE%" EQU "DML" support\sfk echo -spat \x20 \x20 [%yellowtext%] Outdated DML will be uninstalled from the Emulated NAND
 if /i "%BCTYPE%" EQU "DML" support\sfk echo -spat \x20 \x20 [%yellowtext%] as newer versions need to be installed to the real NAND
+echo.
 :nowarning
 
-echo.
 
 if /i "%SNEEKTYPE%" EQU "SD" echo              DML = DML
 if /i "%SNEEKTYPE%" EQU "SD" echo.
@@ -17858,15 +17150,11 @@ echo.
 if /i "%SNEEKSELECT%" NEQ "5" echo                N = No
 if /i "%SNEEKSELECT%" EQU "5" echo                N = No (or leave selection blank)
 echo.
-echo.
-echo.
 echo                B = Back
-echo.
 echo                M = Main Menu
 echo.
-echo.
 if "%SNKcBC%"=="" set SNKcBC="
-set /p SNKcBC=Enter Selection Here: 
+set /p SNKcBC=Enter Selection Here:
 set "SNKcBC=%SNKcBC:"=%"
 
 if /i "%SNEEKSELECT%" NEQ "5" goto:miniskip
@@ -17898,7 +17186,7 @@ goto:SNKPAGE4a3
 
 set SNKPRI=
 
-::::for vWii emunands skip cIOS, DML/NMM & Priiloader
+::::for vWii emuNANDs skip cIOS, DML/NMM & Priiloader
 ::if /i "%SNKVERSION%" EQU "V" goto:SNKPAGE4c
 
 if /i "%SNEEKSELECT%" EQU "5" (set sneektype=) else (goto:nocheck)
@@ -17907,7 +17195,7 @@ if "%SMAPP%"=="" goto:SNKPAGE4c
 
 
 cls
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
 echo.
 echo.
@@ -17916,8 +17204,8 @@ echo.
 echo.
 echo         Would you like Priiloader (^& System Menu Hacks) on your EmuNAND?
 echo.
-echo         Doing this will allow you to enable system menu hacks on your emulated NAND.
-echo         It will also permit autobooting sneek to apps of your choice (ie. WiiFlow).
+echo         This allows you to enable system menu hacks on your emulated NAND.
+echo         It also permits autobooting neek to apps of your choice.
 echo.
 echo.
 echo         Note: neek2o rev93-96 will bypass Priiloader if detected on EmuNAND.
@@ -17927,11 +17215,11 @@ echo               your emulated NAND is booting up or use the Load Priiloader a
 echo.
 echo.
 if /i "%SNEEKSELECT%" NEQ "5" goto:tinyskip
-if /i "%PRIIFOUND%" EQU "YES" support\sfk echo -spat \x20 [%yellowtext%] NOTICE: Priiloader was detected on your EmuNAND. Answering No will remove it.
-if /i "%PRIIFOUND%" EQU "YES" support\sfk echo -spat \x20 [%yellowtext%] \x20 \x20  \x20 \x20 Answering Yes or leaving the selection blank will retain your CURRENT Priiloader.
+if /i "%PRIIFOUND%" EQU "YES" support\sfk echo -spat \x20 [%yellowtext%] NOTICE: Priiloader detected on EmuNAND. Answer No to remove it. Enter Yes
+if /i "%PRIIFOUND%" EQU "YES" support\sfk echo -spat \x20 [%yellowtext%] \x20 \x20  \x20 \x20 or leave the selection blank to keep your CURRENT Priiloader.
 echo.
-if /i "%PRIIFOUND%" EQU "YES" support\sfk echo -spat \x20 [%yellowtext%] \x20 \x20  \x20 \x20 To update your Priiloader installation, answer No to remove Priiloader,
-if /i "%PRIIFOUND%" EQU "YES" support\sfk echo -spat \x20 [%yellowtext%] \x20 \x20  \x20 \x20 then repeat this process a second time and answer Yes to add it back.
+if /i "%PRIIFOUND%" EQU "YES" support\sfk echo -spat \x20 [%yellowtext%] \x20 \x20  \x20 \x20 To update your Priiloader installation, answer No to remove it,
+if /i "%PRIIFOUND%" EQU "YES" support\sfk echo -spat \x20 [%yellowtext%] \x20 \x20  \x20 \x20 then repeat this process again and answer Yes to add it back.
 :tinyskip
 
 
@@ -17946,14 +17234,13 @@ echo.
 echo.
 echo.
 echo                B = Back
-echo.
 echo                M = Main Menu
 echo.
 echo.
 echo.
 echo.
 if "%SNKPRI%"=="" set SNKPRI="
-set /p SNKPRI=Enter Selection Here: 
+set /p SNKPRI=Enter Selection Here:
 set "SNKPRI=%SNKPRI:"=%"
 
 if /i "%PRIIFOUND%" NEQ "YES" goto:skip
@@ -17994,7 +17281,7 @@ set SNKFLOW="
 :::tinyskip
 
 cls
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
 echo.
 echo.
@@ -18014,14 +17301,14 @@ echo.
 
 
 
-if /i "%SNKPRI%" EQU "Y" echo         Note: WiiFlow Forwarder dol will also be added as Priiloader's
+if /i "%SNKPRI%" EQU "Y" echo         Note: WiiFlow Forwarder DOL will also be added as Priiloader's
 if /i "%SNKPRI%" EQU "Y" echo               installed file. Priiloader's autoboot settings will still need
-if /i "%SNKPRI%" EQU "Y" echo               to be changed if you would like your emulated nand to autoboot
+if /i "%SNKPRI%" EQU "Y" echo               to be changed if you would like your emulated NAND to autoboot
 if /i "%SNKPRI%" EQU "Y" echo               the installed file.
 if /i "%SNKPRI%" EQU "Y" echo.
 if /i "%SNKPRI%" EQU "Y" echo.
 
-echo         *WiiFlow is USB-Loader NEEK that is a visually appealing alternative
+echo         *WiiFlow is USB Loader NEEK that is a visually appealing alternative
 echo          to loading Wii games\channels via the emulated System Menu
 echo.
 echo.
@@ -18040,13 +17327,10 @@ echo.
 echo.
 echo.
 echo                B = Back
-echo.
 echo                M = Main Menu
 echo.
 echo.
-echo.
-echo.
-set /p SNKFLOW=Enter Selection Here: 
+set /p SNKFLOW=Enter Selection Here:
 set "SNKFLOW=%SNKFLOW:"=%"
 
 if /i "%SNEEKSELECT%" NEQ "5" goto:miniskip
@@ -18092,7 +17376,7 @@ if /i "%SNKVERSION%" EQU "V" (set SNKS2U=N) & (goto:SNKPAGE4e)
 
 
 cls
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
 echo.
 echo.
@@ -18106,7 +17390,7 @@ echo         Switch2Uneek is a utility to help you easily switch between
 echo         your Emulated Uneek Nand and your Real Nand.
 echo.
 echo.
-echo         If you answer "Y", you must access UNEEK by launching switch2uneek 
+echo         If you answer "Y", you must access UNEEK by launching switch2uneek
 echo         from the Homebrew Channel. Alternatively, can use YAWM ModMii Edition
 echo         to install the switch2uneek forwarder channel that will be saved to
 echo         your SD card.
@@ -18125,13 +17409,10 @@ echo.
 echo.
 echo.
 echo                B = Back
-echo.
 echo                M = Main Menu
 echo.
 echo.
-echo.
-echo.
-set /p SNKS2U=Enter Selection Here: 
+set /p SNKS2U=Enter Selection Here:
 set "SNKS2U=%SNKS2U:"=%"
 if "%SNKS2U%"=="" goto:badkey
 
@@ -18160,7 +17441,7 @@ if /i "%nswitchFound%" EQU "Yes" (set nSwitch=) & (set SNKnswitch=N) & (goto:SNK
 
 
 cls
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
 echo.
 echo.
@@ -18185,10 +17466,7 @@ echo         help switch between your Emulated Nand and your Real Nand.
 echo.
 echo.
 echo         If you answer "Y", the WAD will be saved to your SD card so you can
-echo         optionally also install it to your real NAND using YAWM ModMii Edition.
-echo.
-echo.
-echo.
+echo         optionally also install it to real NAND using YAWM ModMii Edition.
 echo.
 echo.
 echo.
@@ -18203,14 +17481,13 @@ echo.
 echo.
 echo.
 echo                B = Back
-echo.
 echo                M = Main Menu
 echo.
 echo.
 echo.
 echo.
 if "%SNKnswitch%"=="" set SNKnswitch="
-set /p SNKnswitch=Enter Selection Here: 
+set /p SNKnswitch=Enter Selection Here:
 set "SNKnswitch=%SNKnswitch:"=%"
 
 if /i "%SNEEKSELECT%" NEQ "5" goto:miniskip
@@ -18277,40 +17554,37 @@ goto:NANDname
 :quickskip
 
 set nandexist=no
-if exist "%nandpath%"\title set nandexist=yes
-if exist "%nandpath%"\ticket set nandexist=yes
-if exist "%nandpath%"\sys set nandexist=yes
-if exist "%nandpath%"\shared1 set nandexist=yes
+if exist "%nandpath%\title" set nandexist=yes
+if exist "%nandpath%\ticket" set nandexist=yes
+if exist "%nandpath%\sys" set nandexist=yes
+if exist "%nandpath%\shared1" set nandexist=yes
 
 :nonandcheck
 if /i "%SNEEKSELECT%" EQU "5" (set settingtxtExist=yes) else (set settingtxtExist=no)
 
 cls
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
 echo.
 echo.
 if /i "%SNEEKSELECT%" EQU "5" (echo                                EMULATED NAND MODIFIER) else (echo                                 EMULATED NAND BUILDER)
 echo.
 echo.
-echo         Enter the 11-12 digit serial number you want to use to create setting.txt?
-echo.
+echo         Enter the 11-12 digit serial number to create setting.txt?
 echo.
 if /i "%settingtxtExist%" EQU "yes" support\sfk echo -spat \x20 [%redtext%] setting.txt already exists in:
 if /i "%settingtxtExist%" EQU "yes" echo    "%nandpath%"
 if /i "%settingtxtExist%" EQU "yes" support\sfk echo -spat \x20 [%redtext%] Leave the selection blank to keep using this setting.txt
-echo.
 echo.
 echo         Enter your serial number now
 echo.
 echo               Example: %defaultserial%
 echo.
 echo.
-echo.
 echo                D = Default Serial %defaultserial%
 echo.
 echo.
-echo         Note: You can change this at any time using ModMii's EmuNAND Modifer
+echo         Note: You can change this at any time using ModMii's EmuNAND Modifier
 echo.
 echo.
 echo         Note: If you want your emulated NAND to have internet access
@@ -18318,17 +17592,12 @@ echo               you should use the serial from your console
 echo               (or use the setting.txt from your NAND Dump)
 echo.
 echo.
-echo.
-echo.
 echo                B = Back
-echo.
 echo                M = Main Menu
 echo.
 echo.
-echo.
-echo.
 if "%SNKSERIAL%"=="" set SNKSERIAL="
-set /p SNKSERIAL=Enter Selection Here: 
+set /p SNKSERIAL=Enter Selection Here:
 set "SNKSERIAL=%SNKSERIAL:"=%"
 
 if /i "%settingtxtExist%" EQU "no" goto:skip
@@ -18381,7 +17650,7 @@ goto:SNKPAGE5
 set SNKNANDCONFIRM="
 
 cls
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
 echo.
 echo.
@@ -18396,10 +17665,10 @@ echo.
 if /i "%SNEEKSELECT%" EQU "5" echo      You are about to make the following changes to your Emulated NAND
 
 if /i "%SNEEKSELECT%" NEQ "3" goto:notalsoinstalling
-if /i "%SNEEKTYPE%" EQU "SD" echo      You are about to install %neekname%: SNEEK+DI Rev%CurrentRev% and build a %SNKVERSION%%SNKREGION% Emulated Nand
-if /i "%SNEEKTYPE%" EQU "UD" echo      You are about to install %neekname%: UNEEK+DI Rev%CurrentRev% and build a %SNKVERSION%%SNKREGION% Emulated Nand
-if /i "%SNEEKTYPE%" EQU "S" echo      You are about to install %neekname%: SNEEK Rev%CurrentRev% and build a %SNKVERSION%%SNKREGION% Emulated Nand
-if /i "%SNEEKTYPE%" EQU "U" echo      You are about to install %neekname%: UNEEK Rev%CurrentRev% and build a %SNKVERSION%%SNKREGION% Emulated Nand
+if /i "%SNEEKTYPE%" EQU "SD" echo      You are about to install %neekname%: SNEEK+DI Rev%CurrentRev% ^& build a %SNKVERSION%%SNKREGION% EmuNand
+if /i "%SNEEKTYPE%" EQU "UD" echo      You are about to install %neekname%: UNEEK+DI Rev%CurrentRev% ^& build a %SNKVERSION%%SNKREGION% EmuNand
+if /i "%SNEEKTYPE%" EQU "S" echo      You are about to install %neekname%: SNEEK Rev%CurrentRev% ^& build a %SNKVERSION%%SNKREGION% EmuNand
+if /i "%SNEEKTYPE%" EQU "U" echo      You are about to install %neekname%: UNEEK Rev%CurrentRev% ^& build a %SNKVERSION%%SNKREGION% EmuNand
 
 echo.
 if /i "%neek2o%" EQU "on" echo      neek2o Enabled (can be changed in options)
@@ -18553,9 +17822,9 @@ if /i "%Speak%" EQU "Y" (echo    * Install Wii Speak Channel) & (SET /a emuitems
 
 
 echo.
-if /i "%nandexist%" EQU "yes" support\sfk echo -spat \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 [%redtext%]WARNING: An emulated nand already exists in:
+if /i "%nandexist%" EQU "yes" support\sfk echo -spat \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 [%redtext%]WARNING: An emulated NAND already exists in:
 if /i "%nandexist%" EQU "yes" echo                   "%nandpath%"
-if /i "%nandexist%" EQU "yes" support\sfk echo -spat \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 [%redtext%]Existing emulated nand will be Deleted\Replaced
+if /i "%nandexist%" EQU "yes" support\sfk echo -spat \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 [%redtext%]Existing emulated NAND will be Deleted\Replaced
 :nonandinstallation
 echo.
 
@@ -18576,11 +17845,10 @@ if /i "%AbstinenceWiz%" EQU "Y" echo                G = Generate Guide Only
 echo.
 echo.
 echo                B = Back
-echo.
 echo                M = Main Menu
 echo.
 echo.
-set /p SNKNANDCONFIRM=Enter Selection Here: 
+set /p SNKNANDCONFIRM=Enter Selection Here:
 set "SNKNANDCONFIRM=%SNKNANDCONFIRM:"=%"
 if "%SNKNANDCONFIRM%"=="" goto:badkey
 
@@ -18626,30 +17894,35 @@ goto:DLSETTINGS
 :addwadfolder
 set addwadfolder="
 cls
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
-echo.
 echo.
 echo.
 echo       Enter the full path\folder of WADs you'd like to install to your emulated NAND
 echo.
 echo.
-if /i "%adminmode%" EQU "N" echo                * You can drag and drop the folder onto this
-if /i "%adminmode%" EQU "N" echo                  window to save yourself having to manually type it
+if defined WINELOADER goto:tinyskip
+if /i "%adminmode%" NEQ "N" goto:tinyskip
+echo                * You can drag and drop the folder onto this
+echo                  window to save yourself having to manually type it
+:tinyskip
 echo.
 echo.
 echo.
 echo.
 echo.
 echo         B = Back
-echo.
 echo         M = Main Menu
 echo.
 echo.
 
-set /p addwadfolder=Enter Selection Here: 
+set /p addwadfolder=Enter Selection Here:
 set "addwadfolder=%addwadfolder:"=%"
+call set "addwadfolder=%addwadfolder%"
 if "%addwadfolder%"=="" (echo You Have Entered an Incorrect Key) & (@ping 127.0.0.1 -n 2 -w 1000> nul) & (goto:addwadfolder)
+if /i "%addwadfolder%" EQU "?" (echo You Have Entered an Incorrect Key) & (@ping 127.0.0.1 -n 2 -w 1000> nul) & (goto:addwadfolder)
+if /i "%addwadfolder%" EQU "<" (echo You Have Entered an Incorrect Key) & (@ping 127.0.0.1 -n 2 -w 1000> nul) & (goto:addwadfolder)
+if /i "%addwadfolder%" EQU ">" (echo You Have Entered an Incorrect Key) & (@ping 127.0.0.1 -n 2 -w 1000> nul) & (goto:addwadfolder)
 
 if /i "%addwadfolder%" EQU "M" (set addwadfolder=) & (goto:MENU)
 
@@ -18663,7 +17936,21 @@ if /i "%fixslash%" EQU "yes" set "addwadfolder=%addwadfolder:~0,-1%"
 if /i "%fixslash%" EQU "yes" goto:doublecheckwad
 
 set "addwadfolder=%addwadfolder:/=\%"
-
+if defined WINELOADER if /i "%addwadfolder:~0,2%" NEQ "\\" if /i "%addwadfolder:~0,1%" EQU "\" set "addwadfolder=Z:%addwadfolder%"
+::block modmii directory
+if /i "%addwadfolder%" EQU "\" set "addwadfolder=\\"
+if /i "%addwadfolder%" EQU "temp" set "addwadfolder=\\"
+if /i "%addwadfolder%" EQU "\temp" set "addwadfolder=\\"
+if /i "%addwadfolder%" EQU "\temp\" set "addwadfolder=\\"
+if /i "%addwadfolder%" EQU "temp\" set "addwadfolder=\\"
+if /i "%addwadfolder%" EQU "%cd%\temp" set "addwadfolder=\\"
+if /i "%addwadfolder%" EQU "%cd%\temp\" set "addwadfolder=\\"
+if /i "%addwadfolder%" EQU "Support" set "addwadfolder=\\"
+if /i "%addwadfolder%" EQU "\Support" set "addwadfolder=\\"
+if /i "%addwadfolder%" EQU "\Support\" set "addwadfolder=\\"
+if /i "%addwadfolder%" EQU "Support\" set "addwadfolder=\\"
+if /i "%addwadfolder%" EQU "%cd%\Support" set "addwadfolder=\\"
+if /i "%addwadfolder%" EQU "%cd%\Support\" set "addwadfolder=\\"
 if not exist "%addwadfolder%" (echo.) & (echo "%addwadfolder%" doesn't exist, please try again...) & (@ping 127.0.0.1 -n 2 -w 1000> nul) & (goto:addwadfolder)
 
 ::make sure second char is ":"
@@ -18697,46 +17984,46 @@ if not exist "%nandpath%" mkdir "%nandpath%"
 if /i "%SNEEKSELECT%" EQU "5" goto:quickskip
 
 ::backup setting.txt if applicable
-if /i "%SNKSERIAL%" EQU "current" move /y "%nandpath%"\title\00000001\00000002\data\setting.txt "%nandpath%"\setting.txt >nul
+if /i "%SNKSERIAL%" EQU "current" move /y "%nandpath%\title\00000001\00000002\data\setting.txt" "%nandpath%\setting.txt" >nul
 
-::delete existing nand if exists
-if exist "%nandpath%"\title echo.
-if exist "%nandpath%"\title echo Deleting existing emulated nand...
-if exist "%nandpath%"\title rd /s /q "%nandpath%"\title
-if exist "%nandpath%"\ticket rd /s /q "%nandpath%"\ticket
-if exist "%nandpath%"\sys rd /s /q "%nandpath%"\sys
-if exist "%nandpath%"\shared1 rd /s /q "%nandpath%"\shared1
+::delete existing NAND if exists
+if exist "%nandpath%\title" echo.
+if exist "%nandpath%\title" echo Deleting existing emulated NAND...
+if exist "%nandpath%\title" rd /s /q "%nandpath%\title"
+if exist "%nandpath%\ticket" rd /s /q "%nandpath%\ticket"
+if exist "%nandpath%\sys" rd /s /q "%nandpath%\sys"
+if exist "%nandpath%\shared1" rd /s /q "%nandpath%\shared1"
 ::import, meta, shared2, tmp are deleted but will not be recreated by NAND Builder
-if exist "%nandpath%"\import rd /s /q "%nandpath%"\import
-if exist "%nandpath%"\meta rd /s /q "%nandpath%"\meta
-if exist "%nandpath%"\shared2 rd /s /q "%nandpath%"\shared2
-if exist "%nandpath%"\tmp rd /s /q "%nandpath%"\tmp
-if exist "%nandpath%"\wfs rd /s /q "%nandpath%"\wfs
+if exist "%nandpath%\import" rd /s /q "%nandpath%\import"
+if exist "%nandpath%\meta" rd /s /q "%nandpath%\meta"
+if exist "%nandpath%\shared2" rd /s /q "%nandpath%\shared2"
+if exist "%nandpath%\tmp" rd /s /q "%nandpath%\tmp"
+if exist "%nandpath%\wfs" rd /s /q "%nandpath%\wfs"
 if exist "%nandpath%\nandinfo.txt" del "%nandpath%\nandinfo.txt">nul
 
 
-::if user selects S2U but has emulated nand on root without nandslot.bin, move existing nand to nands folder
+::if user selects S2U but has emulated NAND on root without NANDslot.bin, move existing NAND to NANDs folder
 if /i "%SNKS2U%" EQU "N" goto:quickskip
-if exist "%DRIVEU%"\nandslot.bin goto:quickskip
+if exist "%DRIVEU%\nandslot.bin" goto:quickskip
 
 SET /a NANDcountPLUS1=%NANDcount%+1
 
-if not exist "%DRIVEU%"\title goto:quickskip
+if not exist "%DRIVEU%\title" goto:quickskip
 echo.
-echo Moving existing emulated nand to \nands\%NANDcountPLUS1% folder...
+echo Moving existing emulated NAND to \nands\%NANDcountPLUS1% folder...
 
 if not exist "%DRIVEU%\nands\nand%NANDcountPLUS1%" mkdir "%DRIVEU%\nands\nand%NANDcountPLUS1%"
 
-if exist "%DRIVEU%"\title move /y "%DRIVEU%"\title "%DRIVEU%\nands\nand%NANDcountPLUS1%\title"
-if exist "%DRIVEU%"\ticket move /y "%DRIVEU%"\ticket "%DRIVEU%\nands\nand%NANDcountPLUS1%\ticket"
-if exist "%DRIVEU%"\sys move /y "%DRIVEU%"\sys "%DRIVEU%\nands\nand%NANDcountPLUS1%\sys"
-if exist "%DRIVEU%"\shared1 move /y "%DRIVEU%"\shared1 "%DRIVEU%\nands\nand%NANDcountPLUS1%\shared1"
+if exist "%DRIVEU%\title" move /y "%DRIVEU%\title" "%DRIVEU%\nands\nand%NANDcountPLUS1%\title"
+if exist "%DRIVEU%\ticket" move /y "%DRIVEU%\ticket" "%DRIVEU%\nands\nand%NANDcountPLUS1%\ticket"
+if exist "%DRIVEU%\sys" move /y "%DRIVEU%\sys" "%DRIVEU%\nands\nand%NANDcountPLUS1%\sys"
+if exist "%DRIVEU%\shared1" move /y "%DRIVEU%\shared1" "%DRIVEU%\nands\nand%NANDcountPLUS1%\shared1"
 ::import, meta, shared2, tmp are deleted but will not be recreated by NAND Builder
-if exist "%DRIVEU%"\import move /y "%DRIVEU%"\import "%DRIVEU%\nands\nand%NANDcountPLUS1%\import"
-if exist "%DRIVEU%"\meta move /y "%DRIVEU%"\meta "%DRIVEU%\nands\nand%NANDcountPLUS1%\meta"
-if exist "%DRIVEU%"\shared2 move /y "%DRIVEU%"\shared2 "%DRIVEU%\nands\nand%NANDcountPLUS1%\shared2"
-if exist "%DRIVEU%"\tmp move /y "%DRIVEU%"\tmp "%DRIVEU%\nands\nand%NANDcountPLUS1%\tmp"
-if exist "%DRIVEU%"\wfs move /y "%DRIVEU%"\wfs "%DRIVEU%\nands\nand%NANDcountPLUS1%\wfs"
+if exist "%DRIVEU%\import" move /y "%DRIVEU%\import" "%DRIVEU%\nands\nand%NANDcountPLUS1%\import"
+if exist "%DRIVEU%\meta" move /y "%DRIVEU%\meta" "%DRIVEU%\nands\nand%NANDcountPLUS1%\meta"
+if exist "%DRIVEU%\shared2" move /y "%DRIVEU%\shared2" "%DRIVEU%\nands\nand%NANDcountPLUS1%\shared2"
+if exist "%DRIVEU%\tmp" move /y "%DRIVEU%\tmp" "%DRIVEU%\nands\nand%NANDcountPLUS1%\tmp"
+if exist "%DRIVEU%\wfs" move /y "%DRIVEU%\wfs" "%DRIVEU%\nands\nand%NANDcountPLUS1%\wfs"
 
 :quickskip
 
@@ -18789,14 +18076,14 @@ if /i "%SNKVERSION%" EQU "V" set darkwii_orange_vWiiU=*
 goto:SKIPSM
 :skip
 
-::download base theme if custom mym provided
+::download base theme if custom MYM provided
 if /i "%ThemeSelection:~-4%" EQU ".mym" goto:continue
 if /i "%ThemeSelection%" NEQ "D" goto:skip
 :continue
-if /i "%SNKVERSION%" EQU "4.3" set A97=*
-if /i "%SNKVERSION%" EQU "4.2" set A87=*
-if /i "%SNKVERSION%" EQU "4.1" set A7b=*
-if /i "%SNKVERSION%" EQU "v" set A1f=*
+if /i "%SNKVERSION%" EQU "4.3" set O_4.3U=*
+if /i "%SNKVERSION%" EQU "4.2" set O_4.2U=*
+if /i "%SNKVERSION%" EQU "4.1" set O_4.1U=*
+if /i "%SNKVERSION%" EQU "v" set O_vWiiU=*
 goto:SKIPSM
 :skip
 
@@ -18855,14 +18142,14 @@ if /i "%SNKVERSION%" EQU "V" set darkwii_orange_vWiiE=*
 goto:SKIPSM
 :skip
 
-::download base theme if custom mym provided
+::download base theme if custom MYM provided
 if /i "%ThemeSelection:~-4%" EQU ".mym" goto:continue
 if /i "%ThemeSelection%" NEQ "D" goto:skip
 :continue
-if /i "%SNKVERSION%" EQU "4.3" set A9a=*
-if /i "%SNKVERSION%" EQU "4.2" set A8a=*
-if /i "%SNKVERSION%" EQU "4.1" set A7e=*
-if /i "%SNKVERSION%" EQU "V" set A22=*
+if /i "%SNKVERSION%" EQU "4.3" set O_4.3E=*
+if /i "%SNKVERSION%" EQU "4.2" set O_4.2E=*
+if /i "%SNKVERSION%" EQU "4.1" set O_4.1E=*
+if /i "%SNKVERSION%" EQU "V" set O_vWiiE=*
 goto:SKIPSM
 :skip
 
@@ -18918,14 +18205,14 @@ if /i "%SNKVERSION%" EQU "V" set darkwii_orange_vWiiJ=*
 goto:SKIPSM
 :skip
 
-::download base theme if custom mym provided
+::download base theme if custom MYM provided
 if /i "%ThemeSelection:~-4%" EQU ".mym" goto:continue
 if /i "%ThemeSelection%" NEQ "D" goto:skip
 :continue
-if /i "%SNKVERSION%" EQU "4.3" set A94=*
-if /i "%SNKVERSION%" EQU "4.2" set A84=*
-if /i "%SNKVERSION%" EQU "4.1" set A78=*
-if /i "%SNKVERSION%" EQU "V" set A1c=*
+if /i "%SNKVERSION%" EQU "4.3" set O_4.3J=*
+if /i "%SNKVERSION%" EQU "4.2" set O_4.2J=*
+if /i "%SNKVERSION%" EQU "4.1" set O_4.1J=*
+if /i "%SNKVERSION%" EQU "V" set O_vWiiJ=*
 goto:SKIPSM
 :skip
 
@@ -18976,13 +18263,13 @@ if /i "%SNKVERSION%" EQU "4.1" set darkwii_orange_4.1K=*
 goto:SKIPSM
 :skip
 
-::download base theme if custom mym provided
+::download base theme if custom MYM provided
 if /i "%ThemeSelection:~-4%" EQU ".mym" goto:continue
 if /i "%ThemeSelection%" NEQ "D" goto:skip
 :continue
-if /i "%SNKVERSION%" EQU "4.3" set A9d=*
-if /i "%SNKVERSION%" EQU "4.2" set A8d=*
-if /i "%SNKVERSION%" EQU "4.1" set A81=*
+if /i "%SNKVERSION%" EQU "4.3" set O_4.3K=*
+if /i "%SNKVERSION%" EQU "4.2" set O_4.2K=*
+if /i "%SNKVERSION%" EQU "4.1" set O_4.1K=*
 goto:SKIPSM
 :skip
 
@@ -19041,8 +18328,7 @@ set vIOS58=*
 set vIOS59=*
 set vIOS61=*
 set vIOS62=*
-::set vIOS80=*
-set vIOS80P=*
+set vIOS80=*
 
 goto:skip1line
 :AfterVWiiIOS
@@ -19050,9 +18336,9 @@ goto:skip1line
 
 if /i "%SNEEKSELECT%" EQU "5" goto:skipthis
 
-if /i "%SNKVERSION%" EQU "4.1" set IOS60P=*
-if /i "%SNKVERSION%" EQU "4.2" set IOS70K=*
-if /i "%SNKVERSION%" EQU "4.3" set IOS80K=*
+if /i "%SNKVERSION%" EQU "4.1" set IOS60=*
+if /i "%SNKVERSION%" EQU "4.2" set IOS70=*
+if /i "%SNKVERSION%" EQU "4.3" set IOS80=*
 
 ::activeios
 set M10=*
@@ -19176,8 +18462,8 @@ if /i "%AbstinenceWiz%" EQU "Y" set nswitch=*
 goto:DLCOUNT
 
 
-::..............................Emulated NAND Modifer - SNK NAND Selector....................
-:SNKNANDSELECTOR
+::..............................Emulated NAND Modifier - SNK NAND Selector....................
+:SNKNANDsELECTOR
 set drivetemp="
 set NANDPATH=
 set SNKREGION=
@@ -19187,7 +18473,7 @@ set SNKVERSION=
 set PRIIFOUND=
 
 cls
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
 echo.
 echo.
@@ -19198,8 +18484,11 @@ echo.
 echo          Enter the Path of your Emulated NAND
 echo.
 echo.
-if /i "%adminmode%" EQU "N" echo          Note: * You can drag and drop the Drive/folder onto this
-if /i "%adminmode%" EQU "N" echo                  window to save yourself having to manually type it
+if defined WINELOADER goto:tinyskip
+if /i "%adminmode%" NEQ "N" goto:tinyskip
+echo          Note: * You can drag and drop the Drive/folder onto this
+echo                  window to save yourself having to manually type it
+:tinyskip
 echo.
 echo                * In the future you can drag your Emulated NAND folder
 echo                  onto ModMii.exe or ModMiiSkin.exe, or a shortcut to either,
@@ -19217,13 +18506,16 @@ echo.
 echo.
 echo.
 echo         B = Back
-echo.
 echo         M = Main Menu
 echo.
 echo.
-set /p Drivetemp=Enter Selection Here: 
+set /p Drivetemp=Enter Selection Here:
 set "Drivetemp=%Drivetemp:"=%"
+call set "Drivetemp=%Drivetemp%"
 if "%Drivetemp%"=="" goto:notexistnand
+if /i "%Drivetemp%" EQU "?" goto:notexistnand
+if /i "%Drivetemp%" EQU "<" goto:notexistnand
+if /i "%Drivetemp%" EQU ">" goto:notexistnand
 
 if /i "%DRIVETEMP%" EQU "B" goto:SNKPAGE1
 if /i "%DRIVETEMP%" EQU "M" goto:MENU
@@ -19240,6 +18532,10 @@ if /i "%DRIVETEMP:~-1%" EQU "\" set fixslash=yes
 if /i "%DRIVETEMP:~-1%" EQU "/" set fixslash=yes
 if /i "%fixslash%" EQU "yes" set "DRIVETEMP=%DRIVETEMP:~0,-1%"
 if /i "%fixslash%" EQU "yes" goto:doublecheckNANDPATH
+
+set "DRIVETEMP=%DRIVETEMP:/=\%"
+if defined WINELOADER if /i "%DRIVETEMP:~0,2%" NEQ "\\" if /i "%DRIVETEMP:~0,1%" EQU "\" set "DRIVETEMP=Z:%DRIVETEMP%"
+if /i "%DRIVETEMP%" EQU "\" set "DRIVETEMP=\\"
 
 if not exist "%DRIVETEMP%" goto:notexist
 
@@ -19258,12 +18554,12 @@ if exist temp\SNKREGION.txt del temp\SNKREGION.txt>nul
 
 
 if not exist "%DRIVETEMP%\title\00000001\00000002\content\title.tmd" goto:notitle
-%WiiPy% emunand info "%DRIVETEMP%">temp\EmunandInfo.txt
+support\rustwii.exe emunand info "%DRIVETEMP%">temp\EmunandInfo.txt
 support\sfk filter -quiet "temp\EmunandInfo.txt" -inc "*" to "Space Used">temp\EmunandInfoSum.txt
 
 ::typical SysMenu versions matched later, but this is to cover all our bases
 support\sfk filter -quiet "temp\EmunandInfoSum.txt" -ls+"  System Menu Version: " -rep _*": "__>temp\SNKREGION.txt
-set /p SNKREGION= <temp\SNKREGION.txt
+set /p SNKREGION=<temp\SNKREGION.txt
 set SNKVERSION=%SNKREGION:~0,-1%
 set SNKREGION=%SNKREGION:~-1%
 if exist temp\SNKREGION.txt del temp\SNKREGION.txt>nul
@@ -19274,14 +18570,8 @@ IF NOT ERRORLEVEL 1 set SNKVERSION=V
 ::echo SNKVERSION %SNKVERSION%
 ::echo SNKREGION %SNKREGION%
 
-
-support\sfk hexdump -pure -nofile "%DRIVETEMP%\title\00000001\00000002\content\title.tmd">temp\hexdump.txt
-FINDSTR /N . temp\hexdump.txt>temp\hexdump2.txt
-del temp\hexdump.txt>nul
-support\sfk filter -quiet "temp\hexdump2.txt" -+"49:" -write -yes
-set /p SMAPP= <temp\hexdump2.txt
-set SMAPP=%SMAPP:~11,8%
-del temp\hexdump2.txt>nul
+support\sfk hexdump -pure -nofile -offlen 0x304 0x04 "%DRIVETEMP%\title\00000001\00000002\content\title.tmd">temp\hexdump.txt
+set /p SMAPP=<temp\hexdump.txt
 :notitle
 
 
@@ -19328,21 +18618,16 @@ if not errorlevel 1 set nSwitchFOUND=YES
 
 
 ::check for BC, NMM or DML
-set BCtype=
-set BCmd5=eb1b69f3d747145651aa834078c2aacd
+set BCtype=BC
+::set BCmd5=eb1b69f3d747145651aa834078c2aacd
 set DMLmd5=88720d0de8c7db7bf00f5053b76ae66b
 set NMMmd5=8663c24ab33540af6a818920a3a47c4a
 ::if exist "temp\DBUPDATE%currentversion%.bat" call "temp\DBUPDATE%currentversion%.bat"
 
 if not exist "%DRIVETEMP%\title\00000001\00000100\content\00000008.app" (set BCtype=None) & (goto:noBCcheck)
 
-
-support\sfk md5 -quiet -verify %BCmd5% "%DRIVETEMP%\title\00000001\00000100\content\00000008.app"
-if not errorlevel 1 set BCtype=BC
-
-
-IF "%BCtype%"=="" set BCtype=DML
-
+support\sfk md5 -quiet -verify %DMLmd5% "%DRIVETEMP%\title\00000001\00000100\content\00000008.app"
+if not errorlevel 1 set BCtype=DML
 
 support\sfk md5 -quiet -verify %NMMmd5% "%DRIVETEMP%\title\00000001\00000100\content\00000008.app"
 if not errorlevel 1 set BCtype=NMM
@@ -19409,20 +18694,20 @@ if "%SNKREGION%"=="" (goto:FOLLOWUPQ) else (goto:SNKPAGE4a)
 :notexist
 echo The folder you selected does not exist
 @ping 127.0.0.1 -n 2 -w 1000> nul
-goto:SNKNANDSELECTOR
+goto:SNKNANDsELECTOR
 
 :notexistnand
 echo The folder you selected does not contain an Emulated NAND
 @ping 127.0.0.1 -n 2 -w 1000> nul
-goto:SNKNANDSELECTOR
+goto:SNKNANDsELECTOR
 
 ::-----Unable to determine region, ask user-----
-::..............................Emulated NAND Modifer - SNK NAND Selector....................
+::..............................Emulated NAND Modifier - SNK NAND Selector....................
 :FOLLOWUPQ
 set SNKREGION="
 
 cls
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
 echo.
 echo.
@@ -19450,11 +18735,10 @@ echo.
 echo.
 echo.
 echo         B = Back
-echo.
 echo         M = Main Menu
 echo.
 echo.
-set /p SNKREGION=Enter Selection Here: 
+set /p SNKREGION=Enter Selection Here:
 set "SNKREGION=%SNKREGION:"=%"
 
 if /i "%SNKREGION%" EQU "U" goto:SNKPAGE4a
@@ -19463,7 +18747,7 @@ if /i "%SNKREGION%" EQU "J" goto:SNKPAGE4a
 if /i "%SNKREGION%" EQU "K" goto:SNKPAGE4a
 
 if /i "%SNKREGION%" EQU "M" goto:MENU
-if /i "%SNKREGION%" EQU "B" goto:SNKNANDSELECTOR
+if /i "%SNKREGION%" EQU "B" goto:SNKNANDsELECTOR
 
 :badkey
 echo You Have Entered an Incorrect Key
@@ -19476,33 +18760,33 @@ goto:FOLLOWUPQ
 
 IF not "%ISOFOLDER%"=="" goto:skip
 
-if exist "A:\WBFS" set ISOFOLDER=A:\WBFS
-if exist "B:\WBFS" set ISOFOLDER=B:\WBFS
-if exist "C:\WBFS" set ISOFOLDER=C:\WBFS
-if exist "D:\WBFS" set ISOFOLDER=D:\WBFS
-if exist "E:\WBFS" set ISOFOLDER=E:\WBFS
-if exist "F:\WBFS" set ISOFOLDER=F:\WBFS
-if exist "G:\WBFS" set ISOFOLDER=G:\WBFS
-if exist "H:\WBFS" set ISOFOLDER=H:\WBFS
-if exist "I:\WBFS" set ISOFOLDER=I:\WBFS
-if exist "J:\WBFS" set ISOFOLDER=J:\WBFS
-if exist "K:\WBFS" set ISOFOLDER=K:\WBFS
-if exist "L:\WBFS" set ISOFOLDER=L:\WBFS
-if exist "M:\WBFS" set ISOFOLDER=M:\WBFS
-if exist "N:\WBFS" set ISOFOLDER=N:\WBFS
-if exist "O:\WBFS" set ISOFOLDER=O:\WBFS
-if exist "P:\WBFS" set ISOFOLDER=P:\WBFS
-if exist "Q:\WBFS" set ISOFOLDER=Q:\WBFS
-if exist "R:\WBFS" set ISOFOLDER=R:\WBFS
-if exist "S:\WBFS" set ISOFOLDER=S:\WBFS
-if exist "T:\WBFS" set ISOFOLDER=T:\WBFS
-if exist "U:\WBFS" set ISOFOLDER=U:\WBFS
-if exist "V:\WBFS" set ISOFOLDER=V:\WBFS
-if exist "W:\WBFS" set ISOFOLDER=W:\WBFS
-if exist "X:\WBFS" set ISOFOLDER=X:\WBFS
-if exist "Y:\WBFS" set ISOFOLDER=Y:\WBFS
-if exist "Z:\WBFS" set ISOFOLDER=Z:\WBFS
-IF "%ISOFOLDER%"=="" set "ISOFOLDER=%DRIVEU%\WBFS"
+if exist "A:\wbfs" set ISOFOLDER=A:\wbfs
+if exist "B:\wbfs" set ISOFOLDER=B:\wbfs
+if exist "C:\wbfs" set ISOFOLDER=C:\wbfs
+if exist "D:\wbfs" set ISOFOLDER=D:\wbfs
+if exist "E:\wbfs" set ISOFOLDER=E:\wbfs
+if exist "F:\wbfs" set ISOFOLDER=F:\wbfs
+if exist "G:\wbfs" set ISOFOLDER=G:\wbfs
+if exist "H:\wbfs" set ISOFOLDER=H:\wbfs
+if exist "I:\wbfs" set ISOFOLDER=I:\wbfs
+if exist "J:\wbfs" set ISOFOLDER=J:\wbfs
+if exist "K:\wbfs" set ISOFOLDER=K:\wbfs
+if exist "L:\wbfs" set ISOFOLDER=L:\wbfs
+if exist "M:\wbfs" set ISOFOLDER=M:\wbfs
+if exist "N:\wbfs" set ISOFOLDER=N:\wbfs
+if exist "O:\wbfs" set ISOFOLDER=O:\wbfs
+if exist "P:\wbfs" set ISOFOLDER=P:\wbfs
+if exist "Q:\wbfs" set ISOFOLDER=Q:\wbfs
+if exist "R:\wbfs" set ISOFOLDER=R:\wbfs
+if exist "S:\wbfs" set ISOFOLDER=S:\wbfs
+if exist "T:\wbfs" set ISOFOLDER=T:\wbfs
+if exist "U:\wbfs" set ISOFOLDER=U:\wbfs
+if exist "V:\wbfs" set ISOFOLDER=V:\wbfs
+if exist "W:\wbfs" set ISOFOLDER=W:\wbfs
+if exist "X:\wbfs" set ISOFOLDER=X:\wbfs
+if exist "Y:\wbfs" set ISOFOLDER=Y:\wbfs
+if exist "Z:\wbfs" set ISOFOLDER=Z:\wbfs
+IF "%ISOFOLDER%"=="" set "ISOFOLDER=%DRIVEU%\wbfs"
 :skip
 
 
@@ -19511,7 +18795,7 @@ set "drivetemp=%ISOFOLDER%"
 if exist temp\gametotal.txt del temp\gametotal.txt>nul
 
 cls
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
 echo.
 echo.
@@ -19519,7 +18803,7 @@ echo                                  GAME BULK EXTRACTOR
 echo                                      (FOR SNEEK)
 echo.
 echo.
-echo         Enter the Path where your Wii or Gamecube Games are saved
+echo         Enter the Path where your Wii or GameCube Games are saved
 echo.
 echo                * Subfolders are also scanned
 echo                * Supported formats include ISO, CISO and WBFS files
@@ -19533,35 +18817,29 @@ echo.
 echo         Notes: * To continue using Current Settings
 echo                  leave the selection blank and hit enter.
 echo.
-if /i "%adminmode%" EQU "N" echo                * You can drag and drop the Drive/folder onto this
-if /i "%adminmode%" EQU "N" echo                  window to save yourself having to manually type it
-echo.
-echo.
+if defined WINELOADER goto:tinyskip
+if /i "%adminmode%" NEQ "N" goto:tinyskip
+echo                * You can drag and drop the Drive/folder onto this
+echo                  window to save yourself having to manually type it
+:tinyskip
 echo.
 echo         EXAMPLES
-echo.
-echo.
-echo            L:
-echo.
-echo            %%userprofile%%\Desktop\WiiGames
-echo.
-echo            WiiGames\ISOs
-echo                  Note: this checks the WiiGames\ISOs folder where ModMii is saved
-echo.
-echo            C:\Users\XFlak\Desktop\New Folder
-echo.
+echo          * L:
+echo          * %%userprofile%%\Desktop\WiiGames
+echo          * C:\Users\XFlak\Desktop\New Folder
+echo          * WiiGames\ISOs
+echo              Note: this checks the WiiGames\ISOs folder where ModMii is saved
 echo.
 echo.
 echo         B = Back
-echo.
 echo         M = Main Menu
-echo.
 echo.
 
 IF "%Drivetemp%"=="" set Drivetemp=?
 
-set /p Drivetemp=Enter Selection Here: 
+set /p Drivetemp=Enter Selection Here:
 set "Drivetemp=%Drivetemp:"=%"
+call set "Drivetemp=%Drivetemp%"
 
 if "%Drivetemp%"=="" goto:notexist
 
@@ -19639,7 +18917,7 @@ set GigaBytesRequired=
 if exist temp\gigabytesrequired.txt del temp\gigabytesrequired.txt>nul
 support\sfk calc %MegaBytesRequired%/1024>temp\gigabytesrequired.txt
 support\sfk filter temp\gigabytesrequired.txt -rep _".*"__ -write -yes>nul
-set /p GigaBytesRequired= <temp\gigabytesrequired.txt
+set /p GigaBytesRequired=<temp\gigabytesrequired.txt
 set /a GigaBytesRequired=%GigaBytesRequired%+1
 if exist temp\gigabytesrequired.txt del temp\gigabytesrequired.txt>nul
 
@@ -19649,7 +18927,7 @@ set freespaceMB=
 if exist temp\freespaceMB.txt del temp\freespaceMB.txt>nul
 support\sfk space "%DRIVEU%">temp\freespaceMB.txt
 support\sfk filter "temp\freespaceMB.txt" -rep _"*freemb="__ -write -yes>nul
-set /p freespaceMB= <temp\freespaceMB.txt
+set /p freespaceMB=<temp\freespaceMB.txt
 if exist temp\freespaceMB.txt del temp\freespaceMB.txt>nul
 
 
@@ -19670,7 +18948,7 @@ set continue="
 ::set gametotal=
 
 
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
 echo.
 echo.
@@ -19709,8 +18987,7 @@ echo.
 echo                M = Main Menu
 echo.
 echo.
-echo.
-set /p continue=Enter Selection Here: 
+set /p continue=Enter Selection Here:
 set "continue=%continue:"=%"
 if /i "%continue%" EQU "M" del temp\gametotal.txt>nul
 if /i "%continue%" EQU "M" goto:MENU
@@ -19731,7 +19008,7 @@ set DISCEXCONFIRM="
 ::set gametotal=
 
 
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
 echo.
 echo.
@@ -19769,8 +19046,7 @@ echo.
 echo                M = Main Menu
 echo.
 echo.
-echo.
-set /p DISCEXCONFIRM=Enter Selection Here: 
+set /p DISCEXCONFIRM=Enter Selection Here:
 set "DISCEXCONFIRM=%DISCEXCONFIRM:"=%"
 
 if /i "%DISCEXCONFIRM%" EQU "M" del temp\gametotal.txt>nul
@@ -19792,7 +19068,7 @@ goto:DISCEXCONFIRM
 ::----------------Start WIT DISCEXTRACTION---------------
 :DISCEXSTART
 cls
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
 echo.
 echo.
@@ -19822,8 +19098,8 @@ support\wget --no-check-certificate -q --show-progress -t 3 -O "Support\titles.t
 :skip
 
 ::rename existing games to new standard
-if not exist "%DRIVEU%"\games goto:nextstep
-dir "%DRIVEU%"\games /A:D /b > GameTitleIDs.txt
+if not exist "%DRIVEU%\games" goto:nextstep
+dir "%DRIVEU%\games" /A:D /b > GameTitleIDs.txt
 for /F "tokens=*" %%A in (GameTitleIDs.txt) do call :processdir %%A
 goto:nextstep
 :processdir
@@ -19860,84 +19136,84 @@ if exist cygdrive rd /s /q cygdrive
 if exist "%DriveU%\sneek\diconfig.bin" del "%DriveU%\sneek\diconfig.bin" >nul
 
 
-::-----create csv list of all games in "%DRIVEU%"\games\ -----
+::-----create csv list of all games in "%DRIVEU%\games\" -----
 
-echo @echo Off>"%DriveU%"\Game-List-Updater[ModMii].bat
-echo if exist TitleID.txt del TitleID.txtredirectnul>>"%DriveU%"\Game-List-Updater[ModMii].bat
-echo if exist GameTitleIDs.txt del GameTitleIDs.txtredirectnul>>"%DriveU%"\Game-List-Updater[ModMii].bat
-echo if exist Gamelist.txt del Gamelist.txtredirectnul>>"%DriveU%"\Game-List-Updater[ModMii].bat
-echo if exist Gamelist2.txt del Gamelist2.txtredirectnul>>"%DriveU%"\Game-List-Updater[ModMii].bat
-echo if exist Gamelist-sorted.txt del Gamelist-sorted.txtredirectnul>>"%DriveU%"\Game-List-Updater[ModMii].bat
-
-
-
-echo dir games /A:D /b redirect GameTitleIDs.txt >>"%DriveU%"\Game-List-Updater[ModMii].bat
+echo @echo Off>"%DriveU%\Game-List-Updater[ModMii].bat"
+echo if exist TitleID.txt del TitleID.txtredirectnul>>"%DriveU%\Game-List-Updater[ModMii].bat"
+echo if exist GameTitleIDs.txt del GameTitleIDs.txtredirectnul>>"%DriveU%\Game-List-Updater[ModMii].bat"
+echo if exist Gamelist.txt del Gamelist.txtredirectnul>>"%DriveU%\Game-List-Updater[ModMii].bat"
+echo if exist Gamelist2.txt del Gamelist2.txtredirectnul>>"%DriveU%\Game-List-Updater[ModMii].bat"
+echo if exist Gamelist-sorted.txt del Gamelist-sorted.txtredirectnul>>"%DriveU%\Game-List-Updater[ModMii].bat"
 
 
 
-echo for /F "tokens=*" @@@@A in (GameTitleIDs.txt) do call :processmii @@@@A>>"%DriveU%"\Game-List-Updater[ModMii].bat
-echo goto:nextstep>>"%DriveU%"\Game-List-Updater[ModMii].bat
+echo dir games /A:D /b redirect GameTitleIDs.txt >>"%DriveU%\Game-List-Updater[ModMii].bat"
 
-echo :processmii>>"%DriveU%"\Game-List-Updater[ModMii].bat
-echo set CurrentTitleID=@@*>>"%DriveU%"\Game-List-Updater[ModMii].bat
 
-echo if /i "@@CurrentTitleID:~-8,1@@" EQU "[" rename "games\@@CurrentTitleID@@" "@@CurrentTitleID:~-7,6@@"redirectnul>>"%DriveU%"\Game-List-Updater[ModMii].bat
 
-echo if /i "@@CurrentTitleID:~-8,1@@" EQU "[" set CurrentTitleID=@@CurrentTitleID:~-7,6@@>>"%DriveU%"\Game-List-Updater[ModMii].bat
+echo for /F "tokens=*" @@@@A in (GameTitleIDs.txt) do call :processmii @@@@A>>"%DriveU%\Game-List-Updater[ModMii].bat"
+echo goto:nextstep>>"%DriveU%\Game-List-Updater[ModMii].bat"
 
-echo FINDSTR /B /C:"@@CurrentTitleID:~0,6@@" titles.txtredirectTitleID.txt>>"%DriveU%"\Game-List-Updater[ModMii].bat
+echo :processmii>>"%DriveU%\Game-List-Updater[ModMii].bat"
+echo set CurrentTitleID=@@*>>"%DriveU%\Game-List-Updater[ModMii].bat"
+
+echo if /i "@@CurrentTitleID:~-8,1@@" EQU "[" rename "games\@@CurrentTitleID@@" "@@CurrentTitleID:~-7,6@@"redirectnul>>"%DriveU%\Game-List-Updater[ModMii].bat"
+
+echo if /i "@@CurrentTitleID:~-8,1@@" EQU "[" set CurrentTitleID=@@CurrentTitleID:~-7,6@@>>"%DriveU%\Game-List-Updater[ModMii].bat"
+
+echo FINDSTR /R /C:"^@@CurrentTitleID:~0,6@@" titles.txtredirectTitleID.txt>>"%DriveU%\Game-List-Updater[ModMii].bat"
 
 ::if title ID not in titles.txt just add title ID only
-echo for /F @@@@A in ("TitleID.txt") do If @@@@~zA equ 0 (echo @@CurrentTitleID:~0,6@@redirectredirectGamelist.txt) else (FINDSTR /B /C:"@@CurrentTitleID:~0,6@@" titles.txtredirectredirectGamelist.txt)>>"%DriveU%"\Game-List-Updater[ModMii].bat
+echo for /F @@@@A in ("TitleID.txt") do If @@@@~zA equ 0 (echo @@CurrentTitleID:~0,6@@redirectredirectGamelist.txt) else (FINDSTR /R /C:"^@@CurrentTitleID:~0,6@@" titles.txtredirectredirectGamelist.txt)>>"%DriveU%\Game-List-Updater[ModMii].bat"
 
-echo goto:EOF>>"%DriveU%"\Game-List-Updater[ModMii].bat
-echo :nextstep>>"%DriveU%"\Game-List-Updater[ModMii].bat
-
-
-echo if exist TitleID.txt del TitleID.txtredirectnul>>"%DriveU%"\Game-List-Updater[ModMii].bat
-echo if exist GameTitleIDs.txt del GameTitleIDs.txtredirectnul>>"%DriveU%"\Game-List-Updater[ModMii].bat
+echo goto:EOF>>"%DriveU%\Game-List-Updater[ModMii].bat"
+echo :nextstep>>"%DriveU%\Game-List-Updater[ModMii].bat"
 
 
-
-echo for /F "tokens=*" @@@@A in (Gamelist.txt) do call :processmii2 @@@@A>>"%DriveU%"\Game-List-Updater[ModMii].bat
-echo goto:nextstep>>"%DriveU%"\Game-List-Updater[ModMii].bat
-
-echo :processmii2>>"%DriveU%"\Game-List-Updater[ModMii].bat
-echo set Line=@@*>>"%DriveU%"\Game-List-Updater[ModMii].bat
-echo echo @@Line:~9@@,@@Line:~0,6@@redirectredirectgamelist2.txt>>"%DriveU%"\Game-List-Updater[ModMii].bat
-
-echo goto:EOF>>"%DriveU%"\Game-List-Updater[ModMii].bat
-echo :nextstep>>"%DriveU%"\Game-List-Updater[ModMii].bat
-
-
-echo if exist Gamelist.txt del Gamelist.txtredirectnul>>"%DriveU%"\Game-List-Updater[ModMii].bat
-echo sort "Gamelist2.txt" redirect "Gamelist-sorted.txt">>"%DriveU%"\Game-List-Updater[ModMii].bat
-echo if exist Gamelist2.txt del Gamelist2.txtredirectnul>>"%DriveU%"\Game-List-Updater[ModMii].bat
-
-
-echo echo Number,Title,Title IDredirectGame-List[ModMii].csv>>"%DriveU%"\Game-List-Updater[ModMii].bat
-echo echo ,,redirectredirectGame-List[ModMii].csv>>"%DriveU%"\Game-List-Updater[ModMii].bat
-echo set countline=0 >>"%DriveU%"\Game-List-Updater[ModMii].bat
-
-echo for /F "tokens=*" @@@@A in (Gamelist-sorted.txt) do call :processmii3 @@@@A>>"%DriveU%"\Game-List-Updater[ModMii].bat
-echo goto:nextstep>>"%DriveU%"\Game-List-Updater[ModMii].bat
-
-echo :processmii3>>"%DriveU%"\Game-List-Updater[ModMii].bat
-echo set Line=@@*>>"%DriveU%"\Game-List-Updater[ModMii].bat
-echo SET /a countline=@@countline@@+1>>"%DriveU%"\Game-List-Updater[ModMii].bat
+echo if exist TitleID.txt del TitleID.txtredirectnul>>"%DriveU%\Game-List-Updater[ModMii].bat"
+echo if exist GameTitleIDs.txt del GameTitleIDs.txtredirectnul>>"%DriveU%\Game-List-Updater[ModMii].bat"
 
 
 
-echo echo @@countline@@,@@line@@redirectredirectGame-List[ModMii].csv>>"%DriveU%"\Game-List-Updater[ModMii].bat
+echo for /F "tokens=*" @@@@A in (Gamelist.txt) do call :processmii2 @@@@A>>"%DriveU%\Game-List-Updater[ModMii].bat"
+echo goto:nextstep>>"%DriveU%\Game-List-Updater[ModMii].bat"
 
-echo goto:EOF>>"%DriveU%"\Game-List-Updater[ModMii].bat
-echo :nextstep>>"%DriveU%"\Game-List-Updater[ModMii].bat
+echo :processmii2>>"%DriveU%\Game-List-Updater[ModMii].bat"
+echo set Line=@@*>>"%DriveU%\Game-List-Updater[ModMii].bat"
+echo echo @@Line:~9@@,@@Line:~0,6@@redirectredirectgamelist2.txt>>"%DriveU%\Game-List-Updater[ModMii].bat"
 
-echo if exist Gamelist-sorted.txt del Gamelist-sorted.txtredirectnul>>"%DriveU%"\Game-List-Updater[ModMii].bat
+echo goto:EOF>>"%DriveU%\Game-List-Updater[ModMii].bat"
+echo :nextstep>>"%DriveU%\Game-List-Updater[ModMii].bat"
+
+
+echo if exist Gamelist.txt del Gamelist.txtredirectnul>>"%DriveU%\Game-List-Updater[ModMii].bat"
+echo sort "Gamelist2.txt" redirect "Gamelist-sorted.txt">>"%DriveU%\Game-List-Updater[ModMii].bat"
+echo if exist Gamelist2.txt del Gamelist2.txtredirectnul>>"%DriveU%\Game-List-Updater[ModMii].bat"
+
+
+echo echo Number,Title,Title IDredirectGame-List[ModMii].csv>>"%DriveU%\Game-List-Updater[ModMii].bat"
+echo echo ,,redirectredirectGame-List[ModMii].csv>>"%DriveU%\Game-List-Updater[ModMii].bat"
+echo set countline=0 >>"%DriveU%\Game-List-Updater[ModMii].bat"
+
+echo for /F "tokens=*" @@@@A in (Gamelist-sorted.txt) do call :processmii3 @@@@A>>"%DriveU%\Game-List-Updater[ModMii].bat"
+echo goto:nextstep>>"%DriveU%\Game-List-Updater[ModMii].bat"
+
+echo :processmii3>>"%DriveU%\Game-List-Updater[ModMii].bat"
+echo set Line=@@*>>"%DriveU%\Game-List-Updater[ModMii].bat"
+echo SET /a countline=@@countline@@+1>>"%DriveU%\Game-List-Updater[ModMii].bat"
 
 
 
-support\sfk filter "%DriveU%"\Game-List-Updater[ModMii].bat -spat -rep _@@_%%_ -rep _"redirect"_">"_ -write -yes>nul
+echo echo @@countline@@,@@line@@redirectredirectGame-List[ModMii].csv>>"%DriveU%\Game-List-Updater[ModMii].bat"
+
+echo goto:EOF>>"%DriveU%\Game-List-Updater[ModMii].bat"
+echo :nextstep>>"%DriveU%\Game-List-Updater[ModMii].bat"
+
+echo if exist Gamelist-sorted.txt del Gamelist-sorted.txtredirectnul>>"%DriveU%\Game-List-Updater[ModMii].bat"
+
+
+
+support\sfk filter "%DriveU%\Game-List-Updater[ModMii].bat" -spat -rep _@@_%%_ -rep _"redirect"_">"_ -write -yes>nul
 support\sfk filter -quiet support\titles.txt -spat -rep _,_;_ -rep _"  "_" "_ >"%DriveU%\titles.txt"
 
 start /wait /min /D "%DriveU%" Game-List-Updater[ModMii].bat
@@ -19974,22 +19250,22 @@ set ADVTYPE=
 
 Set ADVLIST="
 cls
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 support\sfk echo -spat \x20 \x20 \x20 \x20 \x20[%redtext%]ADVANCED DOWNLOADS[def]\x20 \x20 \x20 \x20 \x20 \x20by XFlak
 echo.
-echo       D = Download Selected Files    1/2/3/4/5 = Page 1/2/3/4/5    M = Main Menu
-echo       C = Clear Download Queue                                    DR = Drive Menu
+echo      D = Download Selected Files    1/2/3/4/5 = Page 1/2/3/4/5    M = Main Menu
+echo      C = Clear Download Queue                                    DR = Drive Menu
 echo.
-echo       Note: You can always return to this page to add more Advanced Downloads to a
-echo             queue by entering "ADV" instead of "A" when asked to begin downloading
+echo     Note: You can always return to this page to add more Advanced Downloads to a
+echo           queue by entering "ADV" instead of "A" when asked to begin downloading
 echo.
 if "%AdvNumber%" NEQ "0" support\sfk echo -spat \x20 \x20R = Remove Last Advanced Download\x20^| Advanced Downloads in Queue: [%cyantext%]%AdvNumber%
 if "%AdvNumber%" EQU "0" support\sfk echo -spat \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20Advanced Downloads in Queue: [%cyantext%]0
 support\sfk echo -spat \x20 s# = Change cIOS Slot # \x20 \x20(where # is 200-253): Current Setting: [%cyantext%]s%ADVSLOT2%
 support\sfk echo -spat \x20 v# = Change cIOS Version # (where # is 1-65535): Current Setting: [%cyantext%]v%ADVVERSION2%
 support\sfk echo -spat \x20d2x = Change d2x cIOS Version: \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20d2x Current Setting: [%cyantext%]%d2x-beta-rev%
-echo.
-support\sfk echo -spat \x20 \x20 \x20 \x20 \x20 \x20[%redtext%] d2x cIOSs \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 Hermes v4 cIOSs
+
+support\sfk echo -spat \x20 \x20 \x20 \x20 \x20 \x20[%redtext%] d2x cIOS \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 Hermes v4 cIOS
 
 ::check ciosmaps for 'base ios="XX"'
 
@@ -20006,62 +19282,64 @@ findStr /I /C:"base ios=\"38\"" "%xml%" >nul
 IF ERRORLEVEL 1 (echo      N/A: d2x cIOS%ADVSLOT2%[38]                    438 = Hermes v4 cIOS%ADVSLOT2%[38]) else (echo      38 = d2x cIOS%ADVSLOT2%[38]                    438 = Hermes v4 cIOS%ADVSLOT2%[38])
 
 findStr /I /C:"base ios=\"53\"" "%xml%" >nul
-IF ERRORLEVEL 1 (echo      N/A: d2x cIOS%ADVSLOT2%[53]) else (echo      53 = d2x cIOS%ADVSLOT2%[53])
+IF ERRORLEVEL 1 (support\sfk echo -spat \x20 \x20 \x20N/A: d2x cIOS%ADVSLOT2%[53]\x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 [%redtext%]Waninkoko v21 cIOS) else (support\sfk echo -spat \x20 \x20 \x2053 = d2x cIOS%ADVSLOT2%[53]\x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 [%redtext%]Waninkoko v21 cIOS)
 
 findStr /I /C:"base ios=\"55\"" "%xml%" >nul
-IF ERRORLEVEL 1 (support\sfk echo -spat \x20 \x20 \x20N/A: d2x cIOS%ADVSLOT2%[55]\x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 [%redtext%]Waninkoko v21 cIOSs) else (support\sfk echo -spat \x20 \x20 \x2055 = d2x cIOS%ADVSLOT2%[55]\x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 [%redtext%]Waninkoko v21 cIOSs)
+IF ERRORLEVEL 1 (support\sfk echo -spat \x20 \x20 \x20N/A: d2x cIOS%ADVSLOT2%[55]\x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 W37 = Waninkoko v21 cIOS%ADVSLOT2%[37]) else (support\sfk echo -spat \x20 \x20 \x2055 = d2x cIOS%ADVSLOT2%[55]\x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 W37 = Waninkoko v21 cIOS%ADVSLOT2%[37])
 
 findStr /I /C:"base ios=\"56\"" "%xml%" >nul
-IF ERRORLEVEL 1 (echo      N/A: d2x cIOS%ADVSLOT2%[56]                    W37 = Waninkoko v21 cIOS%ADVSLOT2%[37]) else (echo      56 = d2x cIOS%ADVSLOT2%[56]                    W37 = Waninkoko v21 cIOS%ADVSLOT2%[37])
+IF ERRORLEVEL 1 (echo      N/A: d2x cIOS%ADVSLOT2%[56]                    W38 = Waninkoko v21 cIOS%ADVSLOT2%[38]) else (echo      56 = d2x cIOS%ADVSLOT2%[56]                    W38 = Waninkoko v21 cIOS%ADVSLOT2%[38])
 
 findStr /I /C:"base ios=\"57\"" "%xml%" >nul
-IF ERRORLEVEL 1 (echo      N/A: d2x cIOS%ADVSLOT2%[57]                    W38 = Waninkoko v21 cIOS%ADVSLOT2%[38]) else (echo      57 = d2x cIOS%ADVSLOT2%[57]                    W38 = Waninkoko v21 cIOS%ADVSLOT2%[38])
+IF ERRORLEVEL 1 (echo      N/A: d2x cIOS%ADVSLOT2%[57]                    W53 = Waninkoko v21 cIOS%ADVSLOT2%[53]) else (echo      57 = d2x cIOS%ADVSLOT2%[57]                    W53 = Waninkoko v21 cIOS%ADVSLOT2%[53])
 
 findStr /I /C:"base ios=\"58\"" "%xml%" >nul
-IF ERRORLEVEL 1 (echo      N/A: d2x cIOS%ADVSLOT2%[58]                    W53 = Waninkoko v21 cIOS%ADVSLOT2%[53]) else (echo      58 = d2x cIOS%ADVSLOT2%[58]                    W53 = Waninkoko v21 cIOS%ADVSLOT2%[53])
+IF ERRORLEVEL 1 (echo      N/A: d2x cIOS%ADVSLOT2%[58]                    W55 = Waninkoko v21 cIOS%ADVSLOT2%[55]) else (echo      58 = d2x cIOS%ADVSLOT2%[58]                    W55 = Waninkoko v21 cIOS%ADVSLOT2%[55])
 
 findStr /I /C:"base ios=\"60\"" "%xml%" >nul
-IF ERRORLEVEL 1 (echo      N/A: d2x cIOS%ADVSLOT2%[60]                    W55 = Waninkoko v21 cIOS%ADVSLOT2%[55]) else (echo      60 = d2x cIOS%ADVSLOT2%[60]                    W55 = Waninkoko v21 cIOS%ADVSLOT2%[55])
+IF ERRORLEVEL 1 (echo      N/A: d2x cIOS%ADVSLOT2%[60]                    W56 = Waninkoko v21 cIOS%ADVSLOT2%[56]) else (echo      60 = d2x cIOS%ADVSLOT2%[60]                    W56 = Waninkoko v21 cIOS%ADVSLOT2%[56])
 
 findStr /I /C:"base ios=\"70\"" "%xml%" >nul
-IF ERRORLEVEL 1 (echo      N/A: d2x cIOS%ADVSLOT2%[70]                    W56 = Waninkoko v21 cIOS%ADVSLOT2%[56]) else (echo      70 = d2x cIOS%ADVSLOT2%[70]                    W56 = Waninkoko v21 cIOS%ADVSLOT2%[56])
+IF ERRORLEVEL 1 (echo      N/A: d2x cIOS%ADVSLOT2%[70]                    W57 = Waninkoko v21 cIOS%ADVSLOT2%[57]) else (echo      70 = d2x cIOS%ADVSLOT2%[70]                    W57 = Waninkoko v21 cIOS%ADVSLOT2%[57])
 
 findStr /I /C:"base ios=\"80\"" "%xml%" >nul
-IF ERRORLEVEL 1 (echo      N/A: d2x cIOS%ADVSLOT2%[80]                    W57 = Waninkoko v21 cIOS%ADVSLOT2%[57]) else (echo      80 = d2x cIOS%ADVSLOT2%[80]                    W57 = Waninkoko v21 cIOS%ADVSLOT2%[57])
+IF ERRORLEVEL 1 (echo      N/A: d2x cIOS%ADVSLOT2%[80]                    W58 = Waninkoko v21 cIOS%ADVSLOT2%[58]) else (echo      80 = d2x cIOS%ADVSLOT2%[80]                    W58 = Waninkoko v21 cIOS%ADVSLOT2%[58])
 
 
 findStr /I /C:"base ios=\"38\"" "%vxml%" >nul
-IF ERRORLEVEL 1 (echo      N/A: d2x cIOS%ADVSLOT2%[38]-vWii               W58 = Waninkoko v21 cIOS%ADVSLOT2%[58]) else (echo     38v = d2x cIOS%ADVSLOT2%[38]-vWii               W58 = Waninkoko v21 cIOS%ADVSLOT2%[58])
+IF ERRORLEVEL 1 (support\sfk echo -spat \x20 \x20 \x20N/A: d2x cIOS%ADVSLOT2%[38]-vWii\x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20[%redtext%]Waninkoko v20 cIOS) else (support\sfk echo -spat \x20 \x20 38v = d2x cIOS%ADVSLOT2%[38]-vWii\x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20[%redtext%]Waninkoko v20 cIOS)
 
 findStr /I /C:"base ios=\"56\"" "%vxml%" >nul
-IF ERRORLEVEL 1 (echo      N/A: d2x cIOS%ADVSLOT2%[56]-vWii) else (echo     56v = d2x cIOS%ADVSLOT2%[56]-vWii)
+IF ERRORLEVEL 1 (echo      N/A: d2x cIOS%ADVSLOT2%[56]-vWii             W2038 = Waninkoko v20 cIOS%ADVSLOT2%[38]) else (echo     56v = d2x cIOS%ADVSLOT2%[56]-vWii             W2038 = Waninkoko v20 cIOS%ADVSLOT2%[38])
 
 findStr /I /C:"base ios=\"57\"" "%vxml%" >nul
-IF ERRORLEVEL 1 (support\sfk echo -spat \x20 \x20 \x20N/A: d2x cIOS%ADVSLOT2%[57]-vWii\x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20[%redtext%]Waninkoko v20 cIOSs) else (support\sfk echo -spat \x20 \x20 57v = d2x cIOS%ADVSLOT2%[57]-vWii\x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20[%redtext%]Waninkoko v20 cIOSs)
+IF ERRORLEVEL 1 (echo      N/A: d2x cIOS%ADVSLOT2%[57]-vWii             W2056 = Waninkoko v20 cIOS%ADVSLOT2%[56]) else (echo     57v = d2x cIOS%ADVSLOT2%[57]-vWii             W2056 = Waninkoko v20 cIOS%ADVSLOT2%[56])
+
 
 findStr /I /C:"base ios=\"58\"" "%vxml%" >nul
-IF ERRORLEVEL 1 (echo      N/A: d2x cIOS%ADVSLOT2%[58]-vWii             W2038 = Waninkoko v20 cIOS%ADVSLOT2%[38]) else (echo     58v = d2x cIOS%ADVSLOT2%[58]-vWii             W2038 = Waninkoko v20 cIOS%ADVSLOT2%[38])
+IF ERRORLEVEL 1 (echo      N/A: d2x cIOS%ADVSLOT2%[58]-vWii             W2057 = Waninkoko v20 cIOS%ADVSLOT2%[57]) else (echo     58v = d2x cIOS%ADVSLOT2%[58]-vWii             W2057 = Waninkoko v20 cIOS%ADVSLOT2%[57])
 
+support\sfk echo -spat \x20 \x20 \x20[%redtext%] Rodries\Hermes v5.1 cIOS \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 Waninkoko v19 cIOS
+echo     R37 = Rodries v5.1 cIOS%ADVSLOT2%[37]         W1937 = Waninkoko v19 cIOS%ADVSLOT2%[37]
+echo     R38 = Rodries v5.1 cIOS%ADVSLOT2%[38]         W1938 = Waninkoko v19 cIOS%ADVSLOT2%[38]
+echo     R57 = Rodries v5.1 cIOS%ADVSLOT2%[57]         W1957 = Waninkoko v19 cIOS%ADVSLOT2%[57]
 
-echo                                            W2056 = Waninkoko v20 cIOS%ADVSLOT2%[56]
-support\sfk echo -spat \x20 \x20 \x20[%redtext%] Rodries\Hermes v5.1 cIOSs[def] \x20 \x20 \x20 \x20 \x20 \x20W2057 = Waninkoko v20 cIOS%ADVSLOT2%[57]
-echo     R37 = Rodries v5.1 cIOS%ADVSLOT2%[37]
-support\sfk echo -spat \x20 \x20 R38 = Rodries v5.1 cIOS%ADVSLOT2%[38]\x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20[%redtext%]Waninkoko v19 cIOSs
-echo     R57 = Rodries v5.1 cIOS%ADVSLOT2%[57]         W1937 = Waninkoko v19 cIOS%ADVSLOT2%[37]
-echo     R60 = Rodries v5.1 cIOS%ADVSLOT2%[60]         W1938 = Waninkoko v19 cIOS%ADVSLOT2%[38]
-echo                                            W1957 = Waninkoko v19 cIOS%ADVSLOT2%[57]
-support\sfk echo -spat \x20 \x20 \x20 \x20 \x20[%redtext%] Hermes v5 cIOSs
-support\sfk echo -spat \x20 \x20 H37 = Hermes v5 cIOS%ADVSLOT2%[37]\x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20[%redtext%]Waninkoko other cIOSs
-echo     H38 = Hermes v5 cIOS%ADVSLOT2%[38]              W17 = Waninkoko v17b cIOS%ADVSLOT2%
-echo     H57 = Hermes v5 cIOS%ADVSLOT2%[57]              W14 = Waninkoko v14 cIOS%ADVSLOT2%
-echo.
+support\sfk echo -spat \x20 \x20 R60 = Rodries v5.1 cIOS%ADVSLOT2%[60]\x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 [%redtext%]Waninkoko Other cIOS
+
+support\sfk echo -spat \x20 \x20 \x20 \x20 \x20[%redtext%] Hermes v5 cIOS[def] \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20W17 = Waninkoko v17b cIOS%ADVSLOT2%
+
+echo     H37 = Hermes v5 cIOS%ADVSLOT2%[37]              W14 = Waninkoko v14 cIOS%ADVSLOT2%
+
+echo     H38 = Hermes v5 cIOS%ADVSLOT2%[38]
+echo     H57 = Hermes v5 cIOS%ADVSLOT2%[57]
+support\sfk echo -spat \x20 \x20 \x20[%redtext%] Other Advanced Downloads
 echo       U = User-Defined Custom Download: Get any IOS, MIOS or System Menu Version
 echo       F = Forwarder Builder
 echo.
 
 
 
-set /p ADVLIST=Enter Selection Here: 
+set /p ADVLIST=Enter Selection Here:
 set "ADVLIST=%ADVLIST:"=%"
 
 IF "%ADVLIST%"=="" goto:badkey
@@ -20073,11 +19351,12 @@ if /i "%ADVLIST%" EQU "DR" goto:DRIVECHANGE
 
 if /i "%ADVLIST%" EQU "U" goto:Custom
 
-if /i "%ADVLIST%" EQU "1" (set "nextpage=DLPAGE%ADVLIST%.hta") & (goto:DLPAGES)
-if /i "%ADVLIST%" EQU "2" (set "nextpage=DLPAGE%ADVLIST%.hta") & (goto:DLPAGES)
-if /i "%ADVLIST%" EQU "3" (set "nextpage=DLPAGE%ADVLIST%.hta") & (goto:DLPAGES)
-if /i "%ADVLIST%" EQU "4" (set "nextpage=DLPAGE%ADVLIST%.hta") & (goto:DLPAGES)
-if /i "%ADVLIST%" EQU "5" (set "nextpage=DLPAGE%ADVLIST%.hta") & (goto:DLPAGES)
+if /i "%ADVLIST%" EQU "1" (set "nextpage=%ADVLIST%") & (goto:DLPAGES)
+if /i "%ADVLIST%" EQU "2" (set "nextpage=%ADVLIST%") & (goto:DLPAGES)
+if /i "%ADVLIST%" EQU "3" (set "nextpage=%ADVLIST%") & (goto:DLPAGES)
+if /i "%ADVLIST%" EQU "4" (set "nextpage=%ADVLIST%") & (goto:DLPAGES)
+if /i "%ADVLIST%" EQU "5" (set "nextpage=%ADVLIST%") & (goto:DLPAGES)
+
 
 if /i "%ADVLIST%" EQU "F" goto:FORWARDERDOLorISO
 
@@ -20210,7 +19489,7 @@ set "versionname=-[v%ADVVERSION2%]"
 
 ::check if this is already in queue
 if "%AdvNumber%" EQU "0" goto:continue
-findStr /X /C:"Advanced Download: cIOS%ADVSLOT2%%wadname:~7%%versionname%" "temp\DLnamesADV.txt" >nul
+findStr /R /C:"^Advanced Download: cIOS%ADVSLOT2%%wadname:~7%%versionname%$" "temp\DLnamesADV.txt" >nul
 IF ERRORLEVEL 1 goto:continue
 echo Skipping... this is already in the Queue
 support\sfk -spat echo \x20 cIOS[%redtext%]%ADVSLOT2%[def]%wadname:~7%[%redtext%]%versionname%
@@ -20222,7 +19501,7 @@ goto:ADVANCED
 echo Press any key to add this cIOS to your download queue, or enter "C" to Cancel.
 support\sfk -spat echo \x20 cIOS[%redtext%]%ADVSLOT2%[def]%wadname:~7%[%redtext%]%versionname%
 set ADVCONFIRM="
-set /p ADVCONFIRM=Enter Selection Here: 
+set /p ADVCONFIRM=Enter Selection Here:
 set "ADVCONFIRM=%ADVCONFIRM:"=%"
 if /i "%ADVCONFIRM%" EQU "C" goto:ADVANCED
 
@@ -20281,8 +19560,8 @@ goto:ADVANCED
 ::------------------------
 :betaswitch
 
-if exist temp\list.txt del temp\list.txt>nul
-if exist temp\list2.txt del temp\list2.txt>nul
+if exist temp\list.txt del temp\list.txt>nul 2>&1
+if exist temp\list2.txt del temp\list2.txt>nul 2>&1
 
 ::only do d2x version checks once per day to keep things snappy, especially for advanced downloads
 FOR /F "tokens=*" %%g IN ('support\sfk date') do (SET CurDate=%%g)
@@ -20329,19 +19608,19 @@ for /f %%a in (temp\list.txt) do set /a d2xTOTAL+=1
 
 Set betacios="
 cls
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
 echo.
 echo                    Select the d2x cIOS version you would like to build:
 echo.
 echo            Current Setting: v%d2x-beta-rev%
 echo.
-echo      Notes: * v10-beta53-alt isn't recommended unless needed for HDD compatibility
-echo             * Versions older than v8 beta42 do not support bases 60/70/80
-echo             * Versions older than v10 are not supported by vWii
-echo             * Versions older than v11-beta2 do not support vWii base 38
-echo             * "FM" stands for Fakemote; which adds DS3 ^& DS4 controller support
-echo             * v8-final is nearly identical to v10-beta52 and v11-beta1
+echo  Notes: * v10-beta53-alt isn't recommended unless needed for HDD compatibility
+echo         * Versions older than v8 beta42 do not support bases 60/70/80
+echo         * Versions older than v10 are not supported by vWii
+echo         * Versions older than v11-beta2 do not support vWii base 38
+echo         * "FM" stands for Fakemote; which adds DS3 ^& DS4 controller support
+echo         * v8-final is nearly identical to v10-beta52 and v11-beta1
 echo.
 
 if /i "%d2xTOTAL%" EQU "0" (echo       No alternate d2x versions were found online or in the support\More-cIOSs Folder) & (goto:quickskip)
@@ -20369,13 +19648,13 @@ goto:EOF
 
 echo.
 echo      WWW = More Information Available at https://github.com/wiidev/d2x-cios
-echo            ( or for older versions visit https://github.com/davebaol/d2x-cios )
+echo            ( older versions at https://github.com/davebaol/d2x-cios )
 
 echo.
 echo        B = Back
 echo        M = Main Menu
 echo.
-set /p betacios=Enter Selection Here: 
+set /p betacios=Enter Selection Here:
 set "betacios=%betacios:"=%"
 if /i "%betacios%" EQU "M" goto:MENU
 if /i "%betacios%" EQU "B" goto:%backbeforebetaswitch%
@@ -20440,7 +19719,7 @@ goto:EOF
 
 support\sfk filter "temp\list2.txt" -le+"%CurrentcIOS%" -write -yes>nul
 set DLcIOS=
-set /p DLcIOS= <"temp\list2.txt"
+set /p DLcIOS=<"temp\list2.txt"
 
 ::if "%DLcIOS%"=="" echo "%CurrentcIOS%" is not available online
 
@@ -20450,8 +19729,8 @@ set /p DLcIOS= <"temp\list2.txt"
 
 if not exist "support\More-cIOSs\%CurrentcIOS%\d2x-beta.bat" goto:yesdownload
 
-::check for legacy d2x-beta.bat's, if "magicword2" found no need for further checks (incl vWii)
-findStr "magicword2" "support\More-cIOSs\%CurrentcIOS%\d2x-beta.bat" >nul
+::check for legacy d2x-beta.bat's, if "magicword3" found no need for further checks (incl vWii)
+findStr "magicword3" "support\More-cIOSs\%CurrentcIOS%\d2x-beta.bat" >nul
 IF ERRORLEVEL 1 goto:LegacySupport
 if /i "%LegacyCIOS%" NEQ "Y" goto:nodownload
 echo Disabling legacy cIOS building method...
@@ -20570,7 +19849,7 @@ if /i "%ADVLIST%" EQU "U" goto:skip
 set wadnameless=%wadname%
 echo BLAH%wadname%>wadnametemp.bat
 support\sfk filter wadnametemp.bat -rep _BLAH_"set wadnameless="_ -rep _RVL-__ -rep _.wad__ -write -yes>nul
-::-rep _-64-__ 
+::-rep _-64-__
 call wadnametemp.bat
 del wadnametemp.bat>nul
 
@@ -20579,7 +19858,7 @@ if /i "%ADVTYPE%" EQU "CIOS" goto:ADVANCEDpickUP
 :skip
 
 cls
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
 echo.
 echo.
@@ -20613,12 +19892,10 @@ echo.
 echo.
 echo.
 echo                B = Back
-echo.
 echo                M = Main Menu
 echo.
 echo.
-echo.
-set /p ADVPATCH=Enter Selection Here: 
+set /p ADVPATCH=Enter Selection Here:
 set "ADVPATCH=%ADVPATCH:"=%"
 if "%ADVPATCH%"=="" goto:badkey
 if "%ADVLIST%"=="" goto:badkey
@@ -20708,7 +19985,7 @@ set patchcode= %ADVPATCH%
 ::remove leading dash and space for patchname
 echo [%ADVPATCH:~1%]>temp\temp.txt
 support\sfk filter -quiet temp\temp.txt -rep _" "__ -write -yes
-set /p patchname= <temp\temp.txt
+set /p patchname=<temp\temp.txt
 del temp\temp.txt>nul
 
 
@@ -20791,7 +20068,7 @@ set SLOTCODE=
 set SLOTNAME=
 
 cls
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
 echo.
 echo.
@@ -20802,7 +20079,7 @@ echo.
 echo.
 echo.
 echo.
-support\sfk echo -spat \x20 [%redtext%] WARNING: Be careful what IOS slot # you choose, if it overwrites a crucial IOS 
+support\sfk echo -spat \x20 [%redtext%] WARNING: Be careful what IOS slot # you choose, if it overwrites a crucial IOS
 support\sfk echo -spat \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 [%redtext%] YOU MAY BRICK
 echo.
 echo.
@@ -20819,12 +20096,10 @@ echo.
 echo.
 echo.
 echo                B = Back
-echo.
 echo                M = Main Menu
 echo.
 echo.
-echo.
-set /p ADVSLOT=Enter Selection Here: 
+set /p ADVSLOT=Enter Selection Here:
 set "ADVSLOT=%ADVSLOT:"=%"
 
 ::"B" will actually take u to the menu only to clear the download_queue, then it will return to advanced page1
@@ -20885,9 +20160,8 @@ set versionreal=%version%
 set /a versionplus1=%versionreal%+1
 
 cls
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
-echo.
 echo.
 echo.
 echo       Would you like to change the version # of this WAD?
@@ -20910,12 +20184,10 @@ echo.
 echo.
 echo.
 echo                B = Back
-echo.
 echo                M = Main Menu
 echo.
 echo.
-echo.
-set /p ADVVERSION=Enter Selection Here: 
+set /p ADVVERSION=Enter Selection Here:
 set "ADVVERSION=%ADVVERSION:"=%"
 
 if "%ADVVERSION%"=="" goto:badkey
@@ -20984,7 +20256,7 @@ if /i "%wadname:~0,-4%" EQU "%wadnameless%%patchname%%slotname%%versionname%" se
 
 
 cls
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
 echo.
 echo.
@@ -21033,12 +20305,10 @@ echo.
 echo.
 echo.
 echo                B = Back
-echo.
 echo                M = Main Menu
 echo.
 echo.
-echo.
-set /p ADVCONFIRM=Enter Selection Here: 
+set /p ADVCONFIRM=Enter Selection Here:
 set "ADVCONFIRM=%ADVCONFIRM:"=%"
 
 ::"B" will actually take u to the menu only to clear the download_queue, then it will return to advanced page1
@@ -21128,7 +20398,7 @@ set slotcode=
 set versioncode=
 
 cls
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
 echo.
 echo.
@@ -21157,13 +20427,10 @@ echo.
 echo.
 echo.
 echo                B = Back
-echo.
 echo                M = Main Menu
 echo.
 echo.
-echo.
-echo.
-set /p DEC=Enter Selection Here: 
+set /p DEC=Enter Selection Here:
 set "DEC=%DEC:"=%"
 if "%DEC%"=="" goto:badkey
 
@@ -21208,7 +20475,7 @@ set patchcode=
 set patchname=
 
 cls
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
 echo.
 echo.
@@ -21236,13 +20503,10 @@ if /i "%DEC%" EQU "SM" echo                * = Download the most recent Korean S
 echo.
 echo.
 echo                B = Back
-echo.
 echo                M = Main Menu
 echo.
 echo.
-echo.
-echo.
-set /p VER=Enter Selection Here: 
+set /p VER=Enter Selection Here:
 set "VER=%VER:"=%"
 if /i "%VER%" EQU "M" goto:MENU
 if /i "%VER%" EQU "B" goto:CUSTOM
@@ -21303,9 +20567,8 @@ if /i "%VER%" EQU "*" set VERFINAL=NEW
 
 
 cls
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
-echo.
 echo.
 echo.
 
@@ -21337,13 +20600,12 @@ echo.
 echo.
 echo.
 echo                B = Back
-echo.
 echo                M = Main Menu
 echo.
 echo.
 echo.
 set CONFIRM="
-set /p CONFIRM=Enter Selection Here: 
+set /p CONFIRM=Enter Selection Here:
 set "CONFIRM=%CONFIRM:"=%"
 
 if /i "%CONFIRM%" EQU "M" goto:MENU
@@ -21409,7 +20671,7 @@ goto:Advanced
 set FORWARDERDOLorISO="
 
 cls
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
 echo.
 echo.
@@ -21437,12 +20699,10 @@ echo                     had success with custom Forwarder ISOs, results may var
 echo.
 echo.
 echo                B = Back
-echo.
 echo                M = Main Menu
 echo.
 echo.
-echo.
-set /p FORWARDERDOLorISO=Enter Selection Here: 
+set /p FORWARDERDOLorISO=Enter Selection Here:
 set "FORWARDERDOLorISO=%FORWARDERDOLorISO:"=%"
 if /i "%FORWARDERDOLorISO%" EQU "M" goto:MENU
 if /i "%FORWARDERDOLorISO%" EQU "B" goto:ADVANCED
@@ -21478,8 +20738,15 @@ set FORWARDERTITLEID=
 set DISCID=
 
 cls
-echo                                        ModMii                                v%currentversion%
-echo                                       by XFlak
+if "%WADdol%"=="" echo                                        ModMii                             v%currentversion%
+if "%WADdol%"=="" (echo                                       by XFlak) & (goto:skipWADdol)
+support\sfk echo [%redtext%]ModMii v%currentversion% WAD tools
+echo.
+support\sfk echo Modify Channel WAD: %TITtext%Title ID, IOS, [%cyantext%]DOL[def], AHB^|DVD, %NLtext%Fakesign, %DFtext%Visibility
+echo.
+support\sfk echo Input : [%bluetext%]"%cmdinput%"
+support\sfk echo Output: [%bluetext%]"%cmdinput:~0,-4%[%redtext%]-Mod%RandomNum%[%bluetext%].wad"
+:skipWADdol
 echo.
 echo.
 echo            What type of Forwarder would you like to build?
@@ -21499,14 +20766,13 @@ echo.
 echo.
 echo.
 echo                B = Back
-echo.
-echo                M = Main Menu
-echo.
+if "%WADdol%"=="" echo                M = Main Menu
 echo.
 echo.
-set /p FORWARDERTYPE=Enter Selection Here: 
+set /p FORWARDERTYPE=Enter Selection Here:
 set "FORWARDERTYPE=%FORWARDERTYPE:"=%"
-if /i "%FORWARDERTYPE%" EQU "M" goto:MENU
+if "%WADdol%"=="" if /i "%FORWARDERTYPE%" EQU "M" goto:MENU
+if not "%WADdol%"=="" if /i "%FORWARDERTYPE%" EQU "B" goto:modifyDOL
 if /i "%FORWARDERTYPE%" EQU "B" goto:FORWARDERDOLorISO
 if /i "%FORWARDERTYPE%" EQU "1" goto:v10FORWARDERDOL
 if /i "%FORWARDERTYPE%" EQU "1B" goto:v10FORWARDERDOL
@@ -21526,8 +20792,16 @@ set path-0="
 set bigt=
 
 cls
-echo                                        ModMii                                v%currentversion%
-echo                                       by XFlak
+if "%WADdol%"=="" echo                                        ModMii                             v%currentversion%
+if "%WADdol%"=="" (echo                                       by XFlak) & (goto:skipWADdol)
+support\sfk echo [%redtext%]ModMii v%currentversion% WAD tools
+echo.
+support\sfk echo Modify Channel WAD: %TITtext%Title ID, IOS, [%cyantext%]DOL[def], AHB^|DVD, %NLtext%Fakesign, %DFtext%Visibility
+echo.
+support\sfk echo Input : [%bluetext%]"%cmdinput%"
+support\sfk echo Output: [%bluetext%]"%cmdinput:~0,-4%[%redtext%]-Mod%RandomNum%[%bluetext%].wad"
+:skipWADdol
+
 echo.
 echo.
 if "%path-10%"=="" echo            Input forwarder path #%NumberOfPaths%:
@@ -21559,20 +20833,19 @@ if not "%path-9%"=="" echo     Path #9: %path-9%
 if not "%path-10%"=="" echo     Path #10: %path-10%
 echo.
 echo.
-if "%path-1%"=="" (echo.) else (echo                A = Add forwarder with the above paths to download queue)
+if "%WADdol%"=="" if not "%path-1%"=="" echo                A = Add forwarder with the above paths to download queue
+if not "%WADdol%"=="" if not "%path-1%"=="" echo                A = Add forwarder DOL with the above paths to your WAD now
 echo.
 echo.
 echo                B = Back
-echo.
-echo                M = Main Menu
-echo.
+if "%WADdol%"=="" echo                M = Main Menu
 echo.
 echo.
-set /p path-0=Enter Selection Here: 
+set /p path-0=Enter Selection Here:
 set "path-0=%path-0:"=%"
 if "%path-0%"=="" goto:badkey
 
-if /i "%path-0%" EQU "M" goto:MENU
+if "%WADdol%"=="" if /i "%path-0%" EQU "M" goto:MENU
 
 if /i "%path-0%" NEQ "B" goto:notback
 if /i "%NumberOfPaths%" EQU "1" goto:FORWARDERDOLBUILDER
@@ -21591,9 +20864,11 @@ goto:v10FORWARDERDOL
 :notback
 
 if "%path-1%"=="" goto:none
-if /i "%path-0%" EQU "A" set beforeAddforwardertoQueue=HiddenChannelBuilder
-if /i "%path-0%" EQU "A" set beforeHiddenChannelBuilder=v10FORWARDERDOL
-if /i "%path-0%" EQU "A" goto:HiddenChannelBuilder
+if /i "%path-0%" NEQ "A" goto:none
+set beforeAddforwardertoQueue=HiddenChannelBuilder
+set beforeHiddenChannelBuilder=v10FORWARDERDOL
+if not "%WADdol%"=="" goto:SaveADVdlSettingsFORWARDER
+goto:HiddenChannelBuilder
 :none
 
 if /i "%NumberOfPaths%" EQU "11" goto:badkey
@@ -21644,7 +20919,7 @@ goto:v10FORWARDERDOL
 :HiddenChannelBuilder
 set FORWARDERTITLEID="
 cls
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
 echo.
 echo.
@@ -21668,8 +20943,7 @@ echo          B = Back
 echo          M = Main Menu
 echo.
 echo.
-echo.
-set /p FORWARDERTITLEID=Enter Selection Here: 
+set /p FORWARDERTITLEID=Enter Selection Here:
 set "FORWARDERTITLEID=%FORWARDERTITLEID:"=%"
 if /i "%FORWARDERTITLEID%" EQU "M" goto:MENU
 if /i "%FORWARDERTITLEID%" EQU "B" goto:%beforeHiddenChannelBuilder%
@@ -21693,23 +20967,12 @@ goto:HiddenChannelBuilder
 
 
 
-
-
-
-
-
-
-
-
-
-
-
 ::------------------------------------ADVANCED - FORWARDER NAME--------------------------------
 :FORWARDERNAME
 set FORWARDERNAME="
 
 cls
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
 echo.
 echo.
@@ -21755,12 +21018,10 @@ echo.
 echo.
 echo.
 echo                B = Back
-echo.
 echo                M = Main Menu
 echo.
 echo.
-echo.
-set /p FORWARDERNAME=Enter Selection Here: 
+set /p FORWARDERNAME=Enter Selection Here:
 set "FORWARDERNAME=%FORWARDERNAME:"=%"
 if "%FORWARDERNAME%"=="" goto:badkey
 
@@ -21829,7 +21090,7 @@ echo "temp\AdvDL%AdvNumber%.bat">>temp\DLgotosADV.txt
 support\sfk -spat filter -quiet "temp\AdvDL%AdvNumber%.bat" -rep _\x22__ -write -yes
 support\sfk -spat filter -quiet "temp\DLnamesADV.txt" -rep _\x22__ -write -yes
 support\sfk -spat filter -quiet "temp\DLgotosADV.txt" -rep _\x22__ -write -yes
-
+if not "%WADdol%"=="" goto:processDLnext
 goto:Advanced
 
 
@@ -21840,8 +21101,15 @@ set URLpath="
 set bigt=
 
 cls
-echo                                        ModMii                                v%currentversion%
-echo                                       by XFlak
+if "%WADdol%"=="" echo                                        ModMii                             v%currentversion%
+if "%WADdol%"=="" (echo                                       by XFlak) & (goto:skipWADdol)
+support\sfk echo [%redtext%]ModMii v%currentversion% WAD tools
+echo.
+support\sfk echo Modify Channel WAD: %TITtext%Title ID, IOS, [%cyantext%]DOL[def], AHB^|DVD, %NLtext%Fakesign, %DFtext%Visibility
+echo.
+support\sfk echo Input : [%bluetext%]"%cmdinput%"
+support\sfk echo Output: [%bluetext%]"%cmdinput:~0,-4%[%redtext%]-Mod%RandomNum%[%bluetext%].wad"
+:skipWADdol
 echo.
 echo.
 echo            Input website URL
@@ -21855,14 +21123,12 @@ echo.
 echo.
 echo.
 echo                B = Back
-echo.
-echo                M = Main Menu
-echo.
+if "%WADdol%"=="" echo                M = Main Menu
 echo.
 echo.
-set /p URLpath=Enter Selection Here: 
+set /p URLpath=Enter Selection Here:
 set "URLpath=%URLpath:"=%"
-if /i "%URLpath%" EQU "M" goto:MENU
+if "%WADdol%"=="" if /i "%URLpath%" EQU "M" goto:MENU
 if /i "%URLpath%" EQU "B" goto:FORWARDERDOLBUILDER
 if "%URLpath%"=="" goto:badkey
 
@@ -21879,6 +21145,7 @@ set URLPATH=%URLPATH:~0,-1%
 
 set beforeAddforwardertoQueue=HiddenChannelBuilder
 set beforeHiddenChannelBuilder=INTERNETFORWARDERDOL
+if not "%WADdol%"=="" goto:SaveADVdlSettingsFORWARDER
 goto:HiddenChannelBuilder
 
 :badkey
@@ -21894,8 +21161,15 @@ set FORWARDERTITLEID="
 
 
 cls
-echo                                        ModMii                                v%currentversion%
-echo                                       by XFlak
+if "%WADdol%"=="" echo                                        ModMii                             v%currentversion%
+if "%WADdol%"=="" (echo                                       by XFlak) & (goto:skipWADdol)
+support\sfk echo [%redtext%]ModMii v%currentversion% WAD tools
+echo.
+support\sfk echo Modify Channel WAD: %TITtext%Title ID, IOS, [%cyantext%]DOL[def], AHB^|DVD, %NLtext%Fakesign, %DFtext%Visibility
+echo.
+support\sfk echo Input : [%bluetext%]"%cmdinput%"
+support\sfk echo Output: [%bluetext%]"%cmdinput:~0,-4%[%redtext%]-Mod%RandomNum%[%bluetext%].wad"
+:skipWADdol
 echo.
 echo.
 echo            Enter the 4 character title ID for the channel that you want to load
@@ -21920,14 +21194,12 @@ echo            To avoid this without needing Priiloader hacks use a Title ID th
 echo            not begin any of these letters: C,D,E,F,H,J,L,M,N,P,Q,R,S,T,W,X
 echo.
 echo                B = Back
-echo.
-echo                M = Main Menu
-echo.
+if "%WADdol%"=="" echo                M = Main Menu
 echo.
 echo.
-set /p FORWARDERTITLEID=Enter Selection Here: 
+set /p FORWARDERTITLEID=Enter Selection Here:
 set "FORWARDERTITLEID=%FORWARDERTITLEID:"=%"
-if /i "%FORWARDERTITLEID%" EQU "M" goto:MENU
+if "%WADdol%"=="" if /i "%FORWARDERTITLEID%" EQU "M" goto:MENU
 if /i "%FORWARDERTITLEID%" EQU "B" goto:FORWARDERDOLBUILDER
 if "%FORWARDERTITLEID%"=="" goto:badkey
 
@@ -21950,6 +21222,7 @@ if /i "%FORWARDERTITLEID:~8,1%" NEQ "," goto:badkey
 :nocheckhex
 
 set beforeAddforwardertoQueue=CHANNELFORWARDERDOL
+if not "%WADdol%"=="" goto:SaveADVdlSettingsFORWARDER
 goto:FORWARDERNAME
 
 :badkey
@@ -21964,7 +21237,7 @@ set DISCID="
 
 
 cls
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
 echo.
 echo.
@@ -21976,12 +21249,10 @@ echo                  For best results use this format: D**A00
 echo.
 echo.
 echo                B = Back
-echo.
 echo                M = Main Menu
 echo.
 echo.
-echo.
-set /p DISCID=Enter Selection Here: 
+set /p DISCID=Enter Selection Here:
 set "DISCID=%DISCID:"=%"
 if /i "%DISCID%" EQU "M" goto:MENU
 if /i "%DISCID%" EQU "B" goto:FORWARDERNAME
@@ -22004,9 +21275,8 @@ goto:DISCID
 set configfile="
 
 cls
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
-echo.
 echo.
 echo.
 echo          Which App would you like to configure?
@@ -22023,13 +21293,10 @@ echo.
 echo.
 echo.
 echo           B = Back
-echo.
 echo           M = Main Menu
 echo.
 echo.
-echo.
-echo.
-set /p configfile=Enter Selection Here: 
+set /p configfile=Enter Selection Here:
 set "configfile=%configfile:"=%"
 if /i "%configfile%" EQU "M" goto:MENU
 if /i "%configfile%" EQU "B" goto:MENU
@@ -22084,7 +21351,7 @@ set BM10=def
 
 if not exist "%bootmiiINI%" goto:skip
 support\sfk filter "%bootmiiINI%" -ls+"VIDEO=" -rep _"VIDEO="__ >"temp\bootmii.ini"
-set /p BMVIDEO= <temp\bootmii.ini
+set /p BMVIDEO=<temp\bootmii.ini
 ::echo BMVIDEO:%BMVIDEO%
 if /i "%BMVIDEO%" EQU "NTSC" (set NTSC=%cyantext%) else (set NTSC=def)
 if /i "%BMVIDEO%" EQU "PAL50" (set PAL50=%cyantext%) else (set PAL50=def)
@@ -22094,17 +21361,17 @@ IF "%BMVIDEO%"=="" (set NONE=%cyantext%) else (set NONE=def)
 
 if not exist "%bootmiiINI%" goto:skip
 support\sfk filter "%bootmiiINI%" -ls+"AUTOBOOT1=" -rep _"AUTOBOOT1="__ >"temp\bootmii.ini"
-set /p AUTOBOOT1= <temp\bootmii.ini
+set /p AUTOBOOT1=<temp\bootmii.ini
 ::echo AUTOBOOT1:%AUTOBOOT1%
 
 if not exist "%bootmiiINI%" goto:skip
 support\sfk filter "%bootmiiINI%" -ls+"AUTOBOOT2=" -rep _"AUTOBOOT2="__ >"temp\bootmii.ini"
-set /p AUTOBOOT2= <temp\bootmii.ini
+set /p AUTOBOOT2=<temp\bootmii.ini
 ::echo AUTOBOOT2:%AUTOBOOT2%
 
 
 support\sfk filter "%bootmiiINI%" -ls+"AUTOBOOT=" -rep _"AUTOBOOT="__ >"temp\bootmii.ini"
-set /p BMBOOT= <temp\bootmii.ini
+set /p BMBOOT=<temp\bootmii.ini
 ::echo BMBOOT:%BMBOOT%
 if /i "%BMBOOT%" EQU "SYSMENU" (set SYSMENU=%cyantext%) else (set SYSMENU=def)
 if /i "%BMBOOT%" EQU "HBC" (set HBC=%cyantext%) else (set HBC=def)
@@ -22118,7 +21385,7 @@ IF "%BMBOOT%"=="" (set BMBOOT=OFF) & (set OFF=%cyantext%)
 
 
 support\sfk filter "%bootmiiINI%" -ls+"BOOTDELAY=" -rep _"BOOTDELAY="__ >"temp\bootmii.ini"
-set /p BMDELAY= <temp\bootmii.ini
+set /p BMDELAY=<temp\bootmii.ini
 ::echo BMDELAY:%BMDELAY%
 if /i "%BMDELAY%" EQU "0" (set BM0=%cyantext%) else (set BM0=def)
 if /i "%BMDELAY%" EQU "1" (set BM1=%cyantext%) else (set BM1=def)
@@ -22140,18 +21407,23 @@ if /i "%BMDELAY%" EQU "10" (set BM10=%cyantext%) else (set BM10=def)
 
 set BMCONFIG="
 cls
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
-echo.
 echo.
 echo.
 echo  Bootmii launch settings will be saved to "%bootmiiINI%"
 echo.
 echo.
-if /i "%adminmode%" EQU "N" echo  To load a different bootmii.ini file, drag it here and press enter
-if /i "%adminmode%" EQU "Y" echo  To load a different bootmii.ini file, enter its path now
-echo  Cycle through settings with A, V or D, or enter settings directly; e.g. HBC,NTSC,5
-echo  Current settings are highlighted in a different colour; changes applied immediately
+echo  To load a different bootmii.ini file, enter its path now
+
+if defined WINELOADER goto:tinyskip
+if /i "%adminmode%" NEQ "N" goto:tinyskip
+echo  or drag it onto this window to save yourself having to manually type it.
+:tinyskip
+echo.
+echo  Cycle through settings with A, V or D, or enter directly; e.g. HBC, NTSC, 5
+echo  Current settings are highlighted in a different colour;
+echo  Changes are applied immediately.
 echo.
 echo.
 IF "%AUTOBOOT2%"=="" support\sfk echo -spat \x20 A = change Autoboot: \x20 [%OFF%]OFF [def] \x7c [%SYSMENU%]SYSMENU [def]\x7c [%HBC%] HBC [def] \x7c [def]4 Digit Title ID
@@ -22162,29 +21434,29 @@ echo.
 support\sfk echo -spat \x20 D = boot Delay (seconds): [%BM0%]0 [def]\x7c [%BM1%]1 [def]\x7c [%BM2%]2 [def]\x7c [%BM3%]3 [def]\x7c [%BM4%]4 [def]\x7c [%BM5%]5 [def]\x7c [%BM6%]6 [def]\x7c [%BM7%]7 [def]\x7c [%BM8%]8 [def]\x7c [%BM9%]9 [def]\x7c [%BM10%]10
 echo.
 echo.
-echo.
-echo   * If Autoboot=OFF Bootmii will launch (or neek if SD:\bootmii folder is neek's)
+
+echo   * Note that Autoboot will be ignored if bootmii is not installed as boot2
+echo   * If Autoboot=OFF Bootmii will launch (or neek if set up)
 echo   * To Autoboot a specific channel enter it's 4 Digit Title ID; e.g. IDCL
-IF not "%AUTOBOOT2%"=="" echo   * Enter 01, 02, 04, or 08 to change the channel type; 01 works for most visible channels
-IF not "%AUTOBOOT2%"=="" echo     and 08 works for hidden channels, more info here https://wiibrew.org/wiki//title
-echo.
+IF not "%AUTOBOOT2%"=="" echo   * Enter 01, 02, 04, or 08 to change channel type; 01 works for most
+IF not "%AUTOBOOT2%"=="" echo     visible channels and 08 works for hidden channels, more info here:
+IF not "%AUTOBOOT2%"=="" echo     https://wiibrew.org/wiki//title
 echo.
 echo.
 echo   SD = download Bootmii SD Files required to launch Bootmii;
-echo        * Bootmii SD files are the same files generated by the HackMii Installer
+echo        * Bootmii SD files are the same as generated by the HackMii Installer
 echo          when installing Bootmii or Preparing an SD Card
 echo.
 
 echo    R = Restore Defaults
 echo.
 echo    B = Back
-echo.
 echo    M = Main Menu
 echo.
 echo.
-echo.
-set /p BMCONFIG=Enter Selection Here: 
+set /p BMCONFIG=Enter Selection Here:
 set "BMCONFIG=%BMCONFIG:"=%"
+call set "BMCONFIG=%BMCONFIG%"
 IF "%BMCONFIG%"=="" goto:badkey
 
 if /i "%BMCONFIG%" EQU "M" goto:MENU
@@ -22206,7 +21478,7 @@ set "bootmiiINI=%BMCONFIG%"
 
 ::add prompt asking if they would like to change Drive setting as well, but only if in bootmii subfolder
 If /i "%BMCONFIG:~-20%" NEQ "\bootmii\bootmii.ini" goto:BMCONFIG2nd
-if not exist "%BMCONFIG:~0,-20%\" goto:BMCONFIG2nd
+for /f %%A in ('powershell -NoProfile -Command "if (Test-Path -LiteralPath '%BMCONFIG:~0,-20%' -PathType Container) {'folder'} else {'notfolder'}"') do if "%%A"=="notfolder" goto:BMCONFIG2nd
 
 :drivechangeprompt
 
@@ -22354,9 +21626,8 @@ goto:BMCONFIG2nd
 :WMCONFIG
 set WMCIOS="
 cls
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
-echo.
 echo.
 echo.
 echo      This will create an optional wm_config.txt file in "%DRIVE%\WAD\"
@@ -22380,13 +21651,10 @@ echo.
 echo.
 echo.
 echo      B = Back
-echo.
 echo      M = Main Menu
 echo.
 echo.
-echo.
-echo.
-set /p WMCIOS=Enter Selection Here: 
+set /p WMCIOS=Enter Selection Here:
 set "WMCIOS=%WMCIOS:"=%"
 
 if /i "%WMCIOS%" EQU "M" goto:MENU
@@ -22419,17 +21687,12 @@ goto:WMCONFIG
 :WMCONFIG2
 set WMDEVICE="
 cls
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
-echo.
-echo.
 echo.
 echo              Enter the FAT device you would like to load automatically.
 echo.
 echo              Note: you can enter either the number or the word
-echo.
-echo.
-echo.
 echo.
 echo      1 = SD
 echo      2 = USB
@@ -22439,17 +21702,10 @@ echo      5 = GCSDA
 echo.
 echo      N = None (Wad Manager will prompt you for selection)
 echo.
-echo.
-echo.
-echo.
 echo      B = Back
-echo.
 echo      M = Main Menu
 echo.
-echo.
-echo.
-echo.
-set /p WMDEVICE=Enter Selection Here: 
+set /p WMDEVICE=Enter Selection Here:
 set "WMDEVICE=%WMDEVICE:"=%"
 
 if /i "%WMDEVICE%" EQU "1" SET WMDEVICE=sd
@@ -22488,7 +21744,7 @@ goto:WMCONFIG4
 
 set WMNAND="
 cls
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
 echo.
 echo.
@@ -22498,7 +21754,7 @@ echo      Enter the NAND device you would like to select automatically.
 echo.
 echo.
 echo          Note: PC tools like ShowMiiWads are better at installing wads to
-echo                emulated nand. So I recommend leaving NAND Emulation Disabled
+echo                emulated NAND. So I recommend leaving NAND Emulation Disabled
 echo.
 echo          Note: you can enter either the number or the word
 echo.
@@ -22514,26 +21770,23 @@ echo.
 echo.
 echo.
 echo      B = Back
-echo.
 echo      M = Main Menu
 echo.
 echo.
-echo.
-echo.
-set /p WMNAND=Enter Selection Here: 
+set /p WMNAND=Enter Selection Here:
 set "WMNAND=%WMNAND:"=%"
 
-if /i "%WMNAND%" EQU "3" SET WMNAND=SD
-if /i "%WMNAND%" EQU "2" SET WMNAND=USB
-if /i "%WMNAND%" EQU "1" SET WMNAND=Disable
+if /i "%WMnand%" EQU "3" SET WMNAND=SD
+if /i "%WMnand%" EQU "2" SET WMNAND=USB
+if /i "%WMnand%" EQU "1" SET WMNAND=Disable
 
 
-if /i "%WMNAND%" EQU "SD" goto:WMCONFIG4
-if /i "%WMNAND%" EQU "USB" goto:WMCONFIG4
-if /i "%WMNAND%" EQU "Disable" goto:WMCONFIG4
-if /i "%WMNAND%" EQU "N" goto:WMCONFIG4
-if /i "%WMNAND%" EQU "M" goto:MENU
-if /i "%WMNAND%" EQU "B" goto:WMCONFIG2
+if /i "%WMnand%" EQU "SD" goto:WMCONFIG4
+if /i "%WMnand%" EQU "USB" goto:WMCONFIG4
+if /i "%WMnand%" EQU "Disable" goto:WMCONFIG4
+if /i "%WMnand%" EQU "N" goto:WMCONFIG4
+if /i "%WMnand%" EQU "M" goto:MENU
+if /i "%WMnand%" EQU "B" goto:WMCONFIG2
 
 
 echo You Have Entered an Incorrect Key
@@ -22544,9 +21797,8 @@ goto:WMCONFIG3
 :WMCONFIG4
 set WMPATH="
 cls
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
-echo.
 echo.
 echo.
 echo      Enter the Start-up Path you would like to load initially.
@@ -22571,13 +21823,10 @@ echo.
 echo.
 echo.
 echo      B = Back
-echo.
 echo      M = Main Menu
 echo.
 echo.
-echo.
-echo.
-set /p WMPATH=Enter Selection Here: 
+set /p WMPATH=Enter Selection Here:
 set "WMPATH=%WMPATH:"=%"
 
 if /i "%WMPATH%" EQU "N" SET WMPATH=/WAD
@@ -22602,9 +21851,8 @@ goto:WMCONFIG2
 :WMCONFIG5
 set WMPASS="
 cls
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
-echo.
 echo.
 echo.
 echo      Enter a Password to access Wad Manager ONLY using LRUD; where
@@ -22634,13 +21882,10 @@ echo.
 echo.
 echo.
 echo      B = Back
-echo.
 echo      M = Main Menu
 echo.
 echo.
-echo.
-echo.
-set /p WMPASS=Enter Selection Here: 
+set /p WMPASS=Enter Selection Here:
 set "WMPASS=%WMPASS:"=%"
 if /i "%WMPASS%" EQU "B" goto:WMCONFIG4
 if /i "%WMPASS%" EQU "M" goto:MENU
@@ -22663,9 +21908,8 @@ if not "%WMPASS:~10%"=="" (
 :WMCONFIG6
 set WMCONFIRM="
 cls
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
-echo.
 echo.
 echo.
 echo                              Are these settings correct?
@@ -22682,8 +21926,8 @@ if /i "%WMCIOS%" EQU "250" goto:nanddevice
 goto:skipnanddevice
 
 :nanddevice
-if /i "%WMNAND%" EQU "N" echo      Prompt NAND Device Selection
-if /i "%WMNAND%" NEQ "N" echo      NANDDevice=%WMNAND%
+if /i "%WMnand%" EQU "N" echo      Prompt NAND Device Selection
+if /i "%WMnand%" NEQ "N" echo      NANDDevice=%WMnand%
 echo.
 :skipnanddevice
 
@@ -22696,20 +21940,17 @@ echo.
 echo.
 echo.
 echo      Y = Yes, Create wm_config.txt with these settings
-if exist "%Drive%"\WAD\wm_config.txt echo           Note: existing wm_config.txt will be overwritten
+if exist "%Drive%\WAD\wm_config.txt" echo           Note: existing wm_config.txt will be overwritten
 echo.
 echo      N = No, take me back to the main menu
 echo.
 echo.
 echo.
 echo      B = Back
-echo.
 echo      M = Main Menu
 echo.
 echo.
-echo.
-echo.
-set /p WMCONFIRM=Enter Selection Here: 
+set /p WMCONFIRM=Enter Selection Here:
 set "WMCONFIRM=%WMCONFIRM:"=%"
 if /i "%WMCONFIRM%" EQU "B" goto:WMCONFIG5
 if /i "%WMCONFIRM%" EQU "M" goto:MENU
@@ -22722,14 +21963,15 @@ goto:WMCONFIG6
 
 
 :BUILDWMCONFIG
-if not exist "%Drive%"\WAD mkdir "%Drive%"\WAD
-echo ;wm_config.txt made by ModMii> "%Drive%"\WAD\wm_config.txt
-if /i "%WMCIOS%" NEQ "N" echo cIOSVersion=%WMCIOS%>> "%Drive%"\WAD\wm_config.txt
-if /i "%WMDEVICE%" NEQ "N" echo FatDevice=%WMDEVICE%>> "%Drive%"\WAD\wm_config.txt
-if /i "%WMNAND%" NEQ "N" echo NANDDevice=%WMNAND%>> "%Drive%"\WAD\wm_config.txt
-echo StartupPath=%WMPATH%>> "%Drive%"\WAD\wm_config.txt
-if /i "%WMPASS%" NEQ "N" echo Password=%WMPASS%>> "%Drive%"\WAD\wm_config.txt
-explorer "%Drive%\WAD"
+if not exist "%Drive%\WAD" mkdir "%Drive%\WAD"
+echo ;wm_config.txt made by ModMii> "%Drive%\WAD\wm_config.txt"
+if /i "%WMCIOS%" NEQ "N" echo cIOSVersion=%WMCIOS%>> "%Drive%\WAD\wm_config.txt"
+if /i "%WMDEVICE%" NEQ "N" echo FatDevice=%WMDEVICE%>> "%Drive%\WAD\wm_config.txt"
+if /i "%WMnand%" NEQ "N" echo NANDDevice=%WMnand%>> "%Drive%\WAD\wm_config.txt"
+echo StartupPath=%WMPATH%>> "%Drive%\WAD\wm_config.txt"
+if /i "%WMPASS%" NEQ "N" echo Password=%WMPASS%>> "%Drive%\WAD\wm_config.txt"
+if not defined WINELOADER start explorer "%Drive%\WAD"
+if defined WINELOADER start "" "%WINDIR%\system32\winebrowser.exe" -nohome "%Drive%\WAD"
 ::start notepad "%Drive%\WAD\wm_config.txt"
 goto:MENU
 
@@ -22744,9 +21986,8 @@ goto:MENU
 :MMMCONFIG
 set WMCIOS="
 cls
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
-echo.
 echo.
 echo.
 echo      This will create an optional mmmconfig.txt file in "%DRIVE%\"
@@ -22754,7 +21995,7 @@ echo.
 echo.
 echo.
 echo.
-echo      Enter the IOS # you would like Multi-Mod Manager (MMM) to load automatically
+echo      Enter the IOS # you would like Multi-Mod Manager (MMM) to auto-load
 echo.
 echo              Note: Max is 254
 echo                    Common choices are 36, 249, 250, etc.
@@ -22766,13 +22007,10 @@ echo.
 echo.
 echo.
 echo      B = Back
-echo.
 echo      M = Main Menu
 echo.
 echo.
-echo.
-echo.
-set /p WMCIOS=Enter Selection Here: 
+set /p WMCIOS=Enter Selection Here:
 set "WMCIOS=%WMCIOS:"=%"
 if /i "%WMCIOS%" EQU "M" goto:MENU
 if /i "%WMCIOS%" EQU "B" goto:CONFIGFILEMENU
@@ -22804,9 +22042,8 @@ goto:MMMCONFIG
 :MMMCONFIG2
 set WMDEVICE="
 cls
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
-echo.
 echo.
 echo.
 echo      Enter the FAT device you would like to load automatically.
@@ -22826,13 +22063,10 @@ echo.
 echo.
 echo.
 echo      B = Back
-echo.
 echo      M = Main Menu
 echo.
 echo.
-echo.
-echo.
-set /p WMDEVICE=Enter Selection Here: 
+set /p WMDEVICE=Enter Selection Here:
 set "WMDEVICE=%WMDEVICE:"=%"
 
 if /i "%WMDEVICE%" EQU "1" SET WMDEVICE=sd
@@ -22860,9 +22094,8 @@ goto:MMMCONFIG2
 :MMMCONFIG3
 set WMPATH="
 cls
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
-echo.
 echo.
 echo.
 echo      Enter the Start-up Path you would like to load initially.
@@ -22886,13 +22119,10 @@ echo.
 echo.
 echo.
 echo      B = Back
-echo.
 echo      M = Main Menu
 echo.
 echo.
-echo.
-echo.
-set /p WMPATH=Enter Selection Here: 
+set /p WMPATH=Enter Selection Here:
 set "WMPATH=%WMPATH:"=%"
 
 if /i "%WMPATH%" EQU "N" SET WMPATH=/WAD
@@ -22907,9 +22137,8 @@ IF "%WMPATH%"=="" goto:MMMCONFIG3
 :MMMCONFIG4
 set WMCONFIRM="
 cls
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
-echo.
 echo.
 echo.
 echo                              Are these settings correct?
@@ -22928,19 +22157,16 @@ echo.
 echo.
 echo.
 echo      Y = Yes, Create mmmconfig.txt with these settings
-if exist "%Drive%"\mmmconfig.txt echo           Note: existing mmmconfig.txt will be overwritten
+if exist "%Drive%\mmmconfig.txt" echo           Note: existing mmmconfig.txt will be overwritten
 echo.
 echo      N = No, take me back to the main menu
 echo.
 echo.
 echo      B = Back
-echo.
 echo      M = Main Menu
 echo.
 echo.
-echo.
-echo.
-set /p WMCONFIRM=Enter Selection Here: 
+set /p WMCONFIRM=Enter Selection Here:
 set "WMCONFIRM=%WMCONFIRM:"=%"
 if /i "%WMCONFIRM%" EQU "B" goto:MMMCONFIG3
 if /i "%WMCONFIRM%" EQU "M" goto:MENU
@@ -22954,14 +22180,15 @@ goto:MMMCONFIG4
 
 :BUILDMMMCONFIG
 if not exist "%Drive%" mkdir "%Drive%"
-echo ;mmmconfig.txt made by ModMii> "%Drive%"\mmmconfig.txt
-if /i "%WMCIOS%" NEQ "N" echo AutoLoadIOS=%WMCIOS%>> "%Drive%"\mmmconfig.txt
-if /i "%WMDEVICE%" NEQ "N" echo FatDevice=%WMDEVICE%>> "%Drive%"\mmmconfig.txt
-if /i "%WMDEVICE%" EQU "N" echo FatDevice=>> "%Drive%"\mmmconfig.txt
+echo ;mmmconfig.txt made by ModMii> "%Drive%\mmmconfig.txt"
+if /i "%WMCIOS%" NEQ "N" echo AutoLoadIOS=%WMCIOS%>> "%Drive%\mmmconfig.txt"
+if /i "%WMDEVICE%" NEQ "N" echo FatDevice=%WMDEVICE%>> "%Drive%\mmmconfig.txt"
+if /i "%WMDEVICE%" EQU "N" echo FatDevice=>> "%Drive%\mmmconfig.txt"
 
-echo StartupPath=%WMPATH%>> "%Drive%"\mmmconfig.txt
+echo StartupPath=%WMPATH%>> "%Drive%\mmmconfig.txt"
 
-explorer "%Drive%"
+if not defined WINELOADER start explorer "%Drive%"
+if defined WINELOADER start "" "%WINDIR%\system32\winebrowser.exe" -nohome "%Drive%"
 ::start notepad "%Drive%\mmmconfig.txt"
 goto:MENU
 
@@ -22976,63 +22203,65 @@ set cmdlinemode=
 
 set sysCheckName="
 cls
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
 echo.
 echo                    SysCheck Updater: update only your outdated softmods
 echo.
 echo      Enter the path\name of your SysCheck.csv log that you want to analyze.
 echo.
-if /i "%adminmode%" EQU "N" echo      You can do this by dragging and dropping your SysCheck.csv log onto
-if /i "%adminmode%" EQU "N" echo      this window then hitting Enter.
-if /i "%adminmode%" EQU "N" echo.
-
+if defined WINELOADER goto:tinyskip
+if /i "%adminmode%" NEQ "N" goto:tinyskip
+echo      You can do this by dragging and dropping your SysCheck.csv log onto
+echo      this window then hitting Enter.
+echo.
+:tinyskip
 echo      -OR- If you uploaded your SysCheck log to https://syscheck.crafterpika.cc
 echo      enter its 6 digit case-sensitive ID for ModMii to download and analyze it
 echo.
 echo      Notes:
+echo         * In the future you can drag and drop your SysCheck.csv
+echo           onto ModMii.exe or ModMiiSkin.exe, or a shortcut to either,
+echo           to quickly start analyzing your SysCheck.
 echo.
-echo             * In the future you can drag and drop your SysCheck.csv 
-echo               onto ModMii.exe or ModMiiSkin.exe, or a shortcut to either,
-echo               to quickly start analyzing your SysCheck.
+echo         * Download SysCheck ModMii Edition from ModMii's Download Page 2.
+echo           Save it to an SD card or USB and run it from the Homebrew Channel.
+echo           It will then save a SysCheck.csv log to the root of your device.
 echo.
-echo             * Download SysCheck ModMii Edition from ModMii's Download Page 2.
-echo               Save it to an SD card or USB and run it from the Homebrew Channel.
-echo               It will then save a SysCheck.csv log to the root of your device.
+echo         * If you do not have a Hard Drive or SD Card, open SysCheck's boot.dol
+echo           using ModMii to launch it on your Wii or vWii via the internet.
+echo           After SysCheck is finished ignore the error and press A to view the
+echo           report, then A again to upload it. Access your SysCheck using the
+echo           onscreen link, select all (Ctrl^+A), copy (Ctrl^+C) then paste
+echo           (Ctrl^+V) into a new text document, then rename the file extension
+echo           from txt to csv. This csv file can now be analyzed by ModMii.
 echo.
-echo             * If you do not have a Hard Drive or SD Card, open SysCheck's boot.dol
-echo               using ModMii to launch it on your Wii or vWii via the internet.
-echo               After SysCheck is finished ignore the error and press A to view the
-echo               report, then A again to upload it. Access your SysCheck using the
-echo               onscreen link, select all (Ctrl^+A), copy (Ctrl^+C) then paste
-echo               (Ctrl^+V) into a new text document, then rename the file extension
-echo               from txt to csv. This csv file can now be analyzed by ModMii.
+echo         * SysCheck HacksDen Edition (HDE) logs are also supported.
 echo.
-echo             * SysCheck HacksDen Edition (HDE) logs are also supported.
+echo         * If SysCheck ME or HDE don't work for you try v2.1.0.b19
+echo           which can downloaded from https://tiny.cc/syscheckb19
 echo.
-echo             * If SysCheck ME or HDE don't work for you try v2.1.0.b19
-echo               which can downloaded from https://tiny.cc/syscheckb19
-echo.
-echo.
-echo                B = Back
-echo.
-echo                M = Main Menu
-echo.
-echo.
+echo            B = Back
+echo            M = Main Menu
 echo.
 
 set sysCheckName="
-set /p sysCheckName=Enter Selection Here: 
+set /p sysCheckName=Enter Selection Here:
 set "sysCheckName=%sysCheckName:"=%"
+call set "sysCheckName=%sysCheckName%"
 
 if "%sysCheckName%"=="" goto:badkey
-
+if /i "%sysCheckName%" EQU "?" goto:badkey
+if /i "%sysCheckName%" EQU "<" goto:badkey
+if /i "%sysCheckName%" EQU ">" goto:badkey
 
 if /i "%sysCheckName%" EQU "M" goto:MENU
 if /i "%sysCheckName%" EQU "B" goto:MENU
 
 if /i "%sysCheckName:~-4%" NEQ ".csv" goto:notcsv
 set "sysCheckName=%sysCheckName:/=\%"
+if defined WINELOADER if /i "%sysCheckName:~0,2%" NEQ "\\" if /i "%sysCheckName:~0,1%" EQU "\" set "sysCheckName=Z:%sysCheckName%"
+if /i "%sysCheckName%" EQU "\" set "sysCheckName=\\"
 if not exist "%sysCheckName%" goto:notcsv
 findStr /I /C:"syscheck" "%sysCheckName%" >nul
 IF ERRORLEVEL 1 (echo This is not a valid SysCheck report) & (@ping 127.0.0.1 -n 2 -w 1000> nul) & (goto:sysCheckName)
@@ -23064,7 +22293,7 @@ goto:sysCheckName
 ::----------------------------------------sysCheck Analyzer-------------------------------------
 :sysCheckAnalyzer
 cls
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
 echo.
 echo Analyzing SysCheck: "%sysCheckName%"
@@ -23094,6 +22323,7 @@ support\sfk filter "%sysCheckCopy%" -rep _"Type de Console"_"Console Type"_ -rep
 
 support\sfk filter "%sysCheckCopy%" -rep _"Regione"_"Region"_ -write -yes>nul
 
+support\sfk filter "%sysCheckCopy%" -rep _"Funktionslos (Stub)"_"Stub"_ -write -yes>nul
 
 ::adjust "original region" to ignore it when parsing region later
 support\sfk filter "%sysCheckCopy%" -rep _"original region"_"originally"_ -rep _"region d'origine"_"originally"_ -rep _"regione originale"_"originally"_ -rep _"region de origen"_"originally"_ -write -yes>nul
@@ -23114,13 +22344,13 @@ if /i "%d2x-beta-rev%" EQU "8-final" support\sfk filter "%sysCheckCopy%" -rep _d
 ::if /i "%d2x-beta-rev%" EQU "11-beta1" support\sfk filter "%sysCheckCopy%" -rep _d2x-v10beta52_d2x-v11beta1_ -write -yes>nul
 
 ::confirm SysCheck ME or SysCheck HDE
-findStr /I /B /C:"SysCheck HDE" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^SysCheck HDE" "%sysCheckCopy%" >nul
 IF NOT ERRORLEVEL 1 goto:allgood
 
-findStr /I /B /C:"SysCheck ME" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^SysCheck ME" "%sysCheckCopy%" >nul
 IF NOT ERRORLEVEL 1 goto:allgood
 
-findStr /I /B /C:"sysCheck v2.1.0b" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^sysCheck v2.1.0b" "%sysCheckCopy%" >nul
 IF NOT ERRORLEVEL 1 goto:syscheckwarning
 echo.
 echo.
@@ -23139,15 +22369,15 @@ echo Please use SysCheck ModMii Edition (ME) or Hacksden Edition (HDE) ^& try ag
 echo.
 echo If SysCheck ME or HDE don't work for you try v2.1.0.b19 https://tiny.cc/syscheckb19
 echo.
-support\sfk.exe echo [%cyantext%]Would you like ModMii to try and analyze this SysCheck anyway? (Y/N)
+support\sfk echo [%cyantext%]Would you like ModMii to try and analyze this SysCheck anyway? (Y/N)
 echo.
-support\sfk.exe echo [%redtext%]Warning![def] Analysis of older SysCheck logs may recommend redundant updates that are
+support\sfk echo [%redtext%]Warning![def] Analysis of older SysCheck logs may recommend redundant updates that are
 echo not necessary, but the guide should still be safe.
 echo.
 
 :SysCheckPrompt
 set SysCheckPrompt="
-set /p SysCheckPrompt=Enter Selection Here: 
+set /p SysCheckPrompt=Enter Selection Here:
 set "SysCheckPrompt=%SysCheckPrompt:"=%"
 
 if /i "%SysCheckPrompt%" EQU "N" goto:sysCheckName
@@ -23165,7 +22395,7 @@ goto:SysCheckPrompt
 ::check Console Type for vWii & Wii
 copy /y "%sysCheckCopy%" temp\syscheck.txt>nul
 support\sfk filter -quiet temp\syscheck.txt -ls+"Console Type: " -rep _"Console Type: "__ -write -yes
-set /p consoletype= <temp\syscheck.txt
+set /p consoletype=<temp\syscheck.txt
 del temp\syscheck.txt>nul
 
 if /i "%consoletype%" EQU "vWii" goto:miniskip
@@ -23202,22 +22432,27 @@ call support\subscripts\defaultd2x.bat
 
 
 ::-When prompting users for a syscheck, and when starting to analyze a syscheck FOR Wii\vWii display ACTIVEIOS setting, for Wii-Only also display hermes and cmios settings and info (and any other applicable settings)
-support\sfk echo -spat \x20 \x20 \x20 \x20 \x20[%cyantext%]The following ModMii settings will impact how your SysCheck is analyzed:
+support\sfk echo -spat \x20 \x20 \x20[%cyantext%]The following ModMii settings will impact how your SysCheck is analyzed:
 echo.
-if /i "%ACTIVEIOS%" EQU "OFF" support\sfk echo -spat \x20 \x20 \x20 \x20 \x20 - Update Active IOSs [%redtext%](Disabled)
-if /i "%ACTIVEIOS%" EQU "ON" support\sfk echo -spat \x20 \x20 \x20 \x20 \x20 - Update Active IOSs [%greentext%](Enabled)
+if /i "%ACTIVEIOS%" EQU "OFF" support\sfk echo -spat \x20 \x20 \x20 - Update Active IOSs [%redtext%](Disabled)
+if /i "%ACTIVEIOS%" EQU "ON" support\sfk echo -spat \x20 \x20 \x20 - Update Active IOSs [%greentext%](Enabled)
 
+if /i "%consoletype%" NEQ "vWii" goto:skip
+echo.
+if /i "%ExtraProtectionOPTION%" EQU "OFF" support\sfk echo -spat \x20 \x20 \x20 - Extra Brick Protection [%redtext%](Disabled)
+if /i "%ExtraProtectionOPTION%" EQU "ON" support\sfk echo -spat \x20 \x20 \x20 - Extra Brick Protection [%greentext%](Enabled)
+echo           * vWii: When enabled a patched vIOS80 is installed
+:skip
 
-
-findStr /I /B /C:"Region: NTSC-U" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^Region: NTSC-U" "%sysCheckCopy%" >nul
 IF NOT ERRORLEVEL 1 set Region=U
-findStr /I /B /C:"Region: PAL" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^Region: PAL" "%sysCheckCopy%" >nul
 IF NOT ERRORLEVEL 1 set Region=E
-findStr /I /B /C:"Region: JAP" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^Region: JAP" "%sysCheckCopy%" >nul
 IF NOT ERRORLEVEL 1 set Region=J
-findStr /I /B /C:"Region: NTSC-J" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^Region: NTSC-J" "%sysCheckCopy%" >nul
 IF NOT ERRORLEVEL 1 set Region=J
-findStr /I /B /C:"Region: KOR" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^Region: KOR" "%sysCheckCopy%" >nul
 IF NOT ERRORLEVEL 1 set Region=K
 
 
@@ -23226,12 +22461,13 @@ if /i "%consoletype%" NEQ "vWii" goto:NOTvWii
 
 set FIRMSTART=v
 
-::Check for OHBC v1.1.3 or higher
-findStr /I /B /R /C:"Homebrew Channel 1.1.[3-9] running on IOS58" "%sysCheckCopy%" >nul
-IF ERRORLEVEL 1 (set OHBC113=*) else (set OHBC113=)
+::Check for OHBC v1.1.2 or higher. HBC 1.1.5 (actually 1.1.3 with LULZ id) seen as 1.1.2 in syschecks.
+::small chance someone could truly have 1.1.2 and wizard won't suggest updating, but benefits of 1.1.3+ are minor aspect ratio stuff anyway
+findStr /I /R /C:"^Homebrew Channel 1.1.[2-9] running on IOS58" "%sysCheckCopy%" >nul
+IF ERRORLEVEL 1 (set OHBC=*) else (set OHBC=)
 
 ::check if Priiloader is installed (disabled for now as "Priiloader" not present in vWii syschecks)
-::findStr /I /B /C:"Priiloader" "%sysCheckCopy%" >nul
+::findStr /I /R /C:"^Priiloader" "%sysCheckCopy%" >nul
 ::IF ERRORLEVEL 1 (set pri=*) else (set pri=)
 
 ::if /i "%pri%" EQU "*" goto:skip
@@ -23241,7 +22477,7 @@ echo Would you like to install the latest version of Priiloader now? (Y/N)
 echo.
 :UpdatePri2
 set UpdatePri="
-set /p UpdatePri=Enter Selection Here: 
+set /p UpdatePri=Enter Selection Here:
 set "UpdatePri=%UpdatePri:"=%"
 
 if /i "%UpdatePri%" EQU "N" goto:skip
@@ -23254,9 +22490,12 @@ goto:UpdatePri2
 :skip
 
 
-::Check for patched vIOS80
-findStr /I /B /R /C:"vIOS80 (rev [0-9]*):.*NAND Access" "%sysCheckCopy%" >nul
-IF ERRORLEVEL 1 (set vIOS80P=*) else (set vIOS80P=)
+::4.3 vWii SM IOS
+if /i "%ExtraProtectionOPTION%" EQU "on" (set vIOS80P=*) else (set vIOS80=*)
+findStr /I /R /C:"^vIOS80 (rev [0-9]*):.*NAND Access" "%sysCheckCopy%" >nul
+IF NOT ERRORLEVEL 1 set vIOS80P=
+findStr /I /R /C:"^vIOS80 (rev 7200): No Patches$" "%sysCheckCopy%" >nul
+IF NOT ERRORLEVEL 1 set vIOS80=
 
 
 ::d2x cios
@@ -23284,16 +22523,16 @@ support\sfk filter temp\cIOSsubversion.bat -spat -rep _@_%%_ -write -yes>nul
 call temp\cIOSsubversion.bat
 del temp\cIOSsubversion.bat>nul
 
-findStr /I /B /R /C:"vIOS248\[38\] (rev [0-9]*, Info: d2x-v%cIOSversionNum%%cIOSsubversion%" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^vIOS248\[38\] (rev [0-9]*, Info: d2x-v%cIOSversionNum%%cIOSsubversion%" "%sysCheckCopy%" >nul
 IF ERRORLEVEL 1 (set cIOS248[38]-d2x-vWii=*) else (set cIOS248[38]-d2x-vWii=)
 
-findStr /I /B /R /C:"vIOS249\[56\] (rev [0-9]*, Info: d2x-v%cIOSversionNum%%cIOSsubversion%" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^vIOS249\[56\] (rev [0-9]*, Info: d2x-v%cIOSversionNum%%cIOSsubversion%" "%sysCheckCopy%" >nul
 IF ERRORLEVEL 1 (set cIOS249[56]-d2x-vWii=*) else (set cIOS249[56]-d2x-vWii=)
 
-findStr /I /B /R /C:"vIOS250\[57\] (rev [0-9]*, Info: d2x-v%cIOSversionNum%%cIOSsubversion%" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^vIOS250\[57\] (rev [0-9]*, Info: d2x-v%cIOSversionNum%%cIOSsubversion%" "%sysCheckCopy%" >nul
 IF ERRORLEVEL 1 (set cIOS250[57]-d2x-vWii=*) else (set cIOS250[57]-d2x-vWii=)
 
-findStr /I /B /R /C:"vIOS251\[58\] (rev [0-9]*, Info: d2x-v%cIOSversionNum%%cIOSsubversion%" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^vIOS251\[58\] (rev [0-9]*, Info: d2x-v%cIOSversionNum%%cIOSsubversion%" "%sysCheckCopy%" >nul
 IF ERRORLEVEL 1 (set cIOS251[58]-d2x-vWii=*) else (set cIOS251[58]-d2x-vWii=)
 
 
@@ -23303,7 +22542,7 @@ IF ERRORLEVEL 1 (set cIOS251[58]-d2x-vWii=*) else (set cIOS251[58]-d2x-vWii=)
 copy /y "%sysCheckCopy%" temp\syscheck.txt>nul
 support\sfk filter -quiet temp\syscheck.txt -ls+"System Menu " -rep _"*(v"__ -rep _" *"__ -rep _",*"__ -rep _")*"__ -write -yes
 set firmversion=
-set /p firmversion= <temp\syscheck.txt
+set /p firmversion=<temp\syscheck.txt
 del temp\syscheck.txt>nul
 
 if /i "%firmversion%" EQU "4609" goto:wiimini
@@ -23330,103 +22569,103 @@ if /i "%REGION%" EQU "J" set vSM4.3J=*
 ::check for missing active IOSs
 if /i "%ACTIVEIOS%" EQU "OFF" goto:skipactivecheck
 
-findStr /I /B /C:"vIOS9 (rev 1290): No Patches" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^vIOS9 (rev 1290): No Patches" "%sysCheckCopy%" >nul
 IF ERRORLEVEL 1 (set vIOS9=*) else (set vIOS9=)
 
-findStr /I /B /C:"vIOS12 (rev 782): No Patches" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^vIOS12 (rev 782): No Patches" "%sysCheckCopy%" >nul
 IF ERRORLEVEL 1 (set vIOS12=*) else (set vIOS12=)
 
-findStr /I /B /C:"vIOS13 (rev 1288): No Patches" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^vIOS13 (rev 1288): No Patches" "%sysCheckCopy%" >nul
 IF ERRORLEVEL 1 (set vIOS13=*) else (set vIOS13=)
 
-findStr /I /B /C:"vIOS14 (rev 1288): No Patches" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^vIOS14 (rev 1288): No Patches" "%sysCheckCopy%" >nul
 IF ERRORLEVEL 1 (set vIOS14=*) else (set vIOS14=)
 
-findStr /I /B /C:"vIOS15 (rev 1288): No Patches" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^vIOS15 (rev 1288): No Patches" "%sysCheckCopy%" >nul
 IF ERRORLEVEL 1 (set vIOS15=*) else (set vIOS15=)
 
-findStr /I /B /C:"vIOS17 (rev 1288): No Patches" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^vIOS17 (rev 1288): No Patches" "%sysCheckCopy%" >nul
 IF ERRORLEVEL 1 (set vIOS17=*) else (set vIOS17=)
 
-findStr /I /B /C:"vIOS21 (rev 1295): No Patches" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^vIOS21 (rev 1295): No Patches" "%sysCheckCopy%" >nul
 IF ERRORLEVEL 1 (set vIOS21=*) else (set vIOS21=)
 
-findStr /I /B /C:"vIOS22 (rev 1550): No Patches" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^vIOS22 (rev 1550): No Patches" "%sysCheckCopy%" >nul
 IF ERRORLEVEL 1 (set vIOS22=*) else (set vIOS22=)
 
-findStr /I /B /C:"vIOS28 (rev 2063): No Patches" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^vIOS28 (rev 2063): No Patches" "%sysCheckCopy%" >nul
 IF ERRORLEVEL 1 (set vIOS28=*) else (set vIOS28=)
 
-findStr /I /B /C:"vIOS31 (rev 3864): No Patches" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^vIOS31 (rev 3864): No Patches" "%sysCheckCopy%" >nul
 IF ERRORLEVEL 1 (set vIOS31=*) else (set vIOS31=)
 
-findStr /I /B /C:"vIOS33 (rev 3864): No Patches" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^vIOS33 (rev 3864): No Patches" "%sysCheckCopy%" >nul
 IF ERRORLEVEL 1 (set vIOS33=*) else (set vIOS33=)
 
-findStr /I /B /C:"vIOS34 (rev 3864): No Patches" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^vIOS34 (rev 3864): No Patches" "%sysCheckCopy%" >nul
 IF ERRORLEVEL 1 (set vIOS34=*) else (set vIOS34=)
 
-findStr /I /B /C:"vIOS35 (rev 3864): No Patches" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^vIOS35 (rev 3864): No Patches" "%sysCheckCopy%" >nul
 IF ERRORLEVEL 1 (set vIOS35=*) else (set vIOS35=)
 
-findStr /I /B /C:"vIOS36 (rev 3864): No Patches" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^vIOS36 (rev 3864): No Patches" "%sysCheckCopy%" >nul
 IF ERRORLEVEL 1 (set vIOS36=*) else (set vIOS36=)
 
-findStr /I /B /C:"vIOS37 (rev 5919): No Patches" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^vIOS37 (rev 5919): No Patches" "%sysCheckCopy%" >nul
 IF ERRORLEVEL 1 (set vIOS37=*) else (set vIOS37=)
 
-findStr /I /B /C:"vIOS38 (rev 4380): No Patches" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^vIOS38 (rev 4380): No Patches" "%sysCheckCopy%" >nul
 IF ERRORLEVEL 1 (set vIOS38=*) else (set vIOS38=)
 
-findStr /I /B /C:"vIOS41 (rev 3863): No Patches" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^vIOS41 (rev 3863): No Patches" "%sysCheckCopy%" >nul
 IF ERRORLEVEL 1 (set vIOS41=*) else (set vIOS41=)
 
-findStr /I /B /C:"vIOS43 (rev 3863): No Patches" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^vIOS43 (rev 3863): No Patches" "%sysCheckCopy%" >nul
 IF ERRORLEVEL 1 (set vIOS43=*) else (set vIOS43=)
 
-findStr /I /B /C:"vIOS45 (rev 3863): No Patches" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^vIOS45 (rev 3863): No Patches" "%sysCheckCopy%" >nul
 IF ERRORLEVEL 1 (set vIOS45=*) else (set vIOS45=)
 
-findStr /I /B /C:"vIOS46 (rev 3863): No Patches" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^vIOS46 (rev 3863): No Patches" "%sysCheckCopy%" >nul
 IF ERRORLEVEL 1 (set vIOS46=*) else (set vIOS46=)
 
-findStr /I /B /C:"vIOS48 (rev 4380): No Patches" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^vIOS48 (rev 4380): No Patches" "%sysCheckCopy%" >nul
 IF ERRORLEVEL 1 (set vIOS48=*) else (set vIOS48=)
 
-findStr /I /B /C:"vIOS53 (rev 5919): No Patches" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^vIOS53 (rev 5919): No Patches" "%sysCheckCopy%" >nul
 IF ERRORLEVEL 1 (set vIOS53=*) else (set vIOS53=)
 
-findStr /I /B /C:"vIOS55 (rev 5919): No Patches" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^vIOS55 (rev 5919): No Patches" "%sysCheckCopy%" >nul
 IF ERRORLEVEL 1 (set vIOS55=*) else (set vIOS55=)
 
-findStr /I /B /C:"vIOS56 (rev 5918): No Patches" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^vIOS56 (rev 5918): No Patches" "%sysCheckCopy%" >nul
 IF ERRORLEVEL 1 (set vIOS56=*) else (set vIOS56=)
 
-findStr /I /B /C:"vIOS57 (rev 6175): No Patches" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^vIOS57 (rev 6175): No Patches" "%sysCheckCopy%" >nul
 IF ERRORLEVEL 1 (set vIOS57=*) else (set vIOS57=)
 
 set vIOS58=*
-findStr /I /B /C:"vIOS58 (rev 6432): No Patches" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^vIOS58 (rev 6432): No Patches" "%sysCheckCopy%" >nul
 IF not ERRORLEVEL 1 set vIOS58=
-findStr /I /B /C:"vIOS58 (rev 6432): USB 2.0" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^vIOS58 (rev 6432): USB 2.0" "%sysCheckCopy%" >nul
 IF not ERRORLEVEL 1 set vIOS58=
 
 ::::IOS59 is a J exclusive, but doesn't seem to be the case for vWii
 ::if /i "%REGION%" NEQ "J" goto:skipvIOS59
-findStr /I /B /C:"vIOS59 (rev 9249): No Patches" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^vIOS59 (rev 9249): No Patches" "%sysCheckCopy%" >nul
 IF ERRORLEVEL 1 (set vIOS59=*) else (set vIOS59=)
 :::skipvIOS59
 
-findStr /I /B /C:"vIOS61 (rev 5918)" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^vIOS61 (rev 5918)" "%sysCheckCopy%" >nul
 IF ERRORLEVEL 1 (set vIOS61=*) else (set vIOS61=)
 
-findStr /I /B /C:"vIOS62 (rev 6942): No Patches" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^vIOS62 (rev 6942): No Patches" "%sysCheckCopy%" >nul
 IF ERRORLEVEL 1 (set vIOS62=*) else (set vIOS62=)
 
-findStr /I /B /C:"vIOS512 (rev 7): No Patches" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^vIOS512 (rev 7): No Patches" "%sysCheckCopy%" >nul
 IF ERRORLEVEL 1 (set BCnand=*) else (set BCnand=)
 
-findStr /I /B /C:"vIOS513 (rev 1): No Patches" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^vIOS513 (rev 1): No Patches" "%sysCheckCopy%" >nul
 IF ERRORLEVEL 1 (set BCwfs=*) else (set BCwfs=)
 
 :skipactivecheck
@@ -23468,7 +22707,7 @@ if /i "%vIOS58%" EQU "*" set yawm=*
 if /i "%vIOS59%" EQU "*" set yawm=*
 if /i "%vIOS61%" EQU "*" set yawm=*
 if /i "%vIOS62%" EQU "*" set yawm=*
-::if /i "%vIOS80%" EQU "*" set yawm=*
+if /i "%vIOS80%" EQU "*" set yawm=*
 if /i "%vIOS80P%" EQU "*" set yawm=*
 if /i "%BCnand%" EQU "*" set yawm=*
 if /i "%BCwfs%" EQU "*" set yawm=*
@@ -23489,18 +22728,18 @@ goto:STUBScheck
 
 ::Continued from above-When prompting users for a syscheck, and when starting to analyze a syscheck FOR Wii\vWii display ACTIVEIOS setting, for Wii-Only also display hermes and cmios settings and info (and any other applicable settings)
 echo.
-if /i "%ExtraProtectionOPTION%" EQU "OFF" support\sfk echo -spat \x20 \x20 \x20 \x20 \x20            - Extra Brick Protection [%redtext%](Disabled)
-if /i "%ExtraProtectionOPTION%" EQU "ON" support\sfk echo -spat \x20 \x20 \x20 \x20 \x20            - Extra Brick Protection [%greentext%](Enabled)
-echo               * When enabled, a patched IOS60 will be installed to other system menu
-echo                 IOS slots to prevent bricks from users manually up\downgrading Wii's
+if /i "%ExtraProtectionOPTION%" EQU "OFF" support\sfk echo -spat \x20 \x20 \x20 - Extra Brick Protection [%redtext%](Disabled)
+if /i "%ExtraProtectionOPTION%" EQU "ON" support\sfk echo -spat \x20 \x20 \x20 - Extra Brick Protection [%greentext%](Enabled)
+echo           * Wii: When enabled a patched IOS60 is installed to system menu IOS
+echo             slots to prevent bricks from users manually up\downgrading
 echo.
-if /i "%hermesOPTION%" EQU "OFF" support\sfk echo -spat \x20 \x20 \x20 \x20 \x20 - Hermes cIOSs (202 ^& 222-224) [%redtext%](Disabled)
-if /i "%hermesOPTION%" EQU "ON" support\sfk echo -spat \x20 \x20 \x20 \x20 \x20 - Hermes cIOSs (202 ^& 222-224) [%greentext%](Enabled)
-echo               * Generally no longer necessary but may still be useful in some cases
+if /i "%hermesOPTION%" EQU "OFF" support\sfk echo -spat \x20 \x20 \x20 - Hermes cIOSs (202 ^& 222-224) [%redtext%](Disabled)
+if /i "%hermesOPTION%" EQU "ON" support\sfk echo -spat \x20 \x20 \x20 - Hermes cIOSs (202 ^& 222-224) [%greentext%](Enabled)
+echo           * Generally no longer necessary but may still be useful in some cases
 echo.
-if /i "%CMIOSOPTION%" EQU "OFF" support\sfk echo -spat \x20 \x20 \x20 \x20 \x20 - cMIOS [%redtext%](Disabled)
-if /i "%CMIOSOPTION%" EQU "ON" support\sfk echo -spat \x20 \x20 \x20 \x20 \x20 - cMIOS [%greentext%](Enabled)
-echo               * A cMIOS allows older non-chipped Wii's to play GameCube backup discs
+if /i "%CMIOSOPTION%" EQU "OFF" support\sfk echo -spat \x20 \x20 \x20 - cMIOS [%redtext%](Disabled)
+if /i "%CMIOSOPTION%" EQU "ON" support\sfk echo -spat \x20 \x20 \x20 - cMIOS [%greentext%](Enabled)
+echo           * A cMIOS allows older non-chipped Wii's to play GameCube backup discs
 
 
 
@@ -23514,13 +22753,13 @@ echo               * A cMIOS allows older non-chipped Wii's to play GameCube bac
 set HBCversion=0.0.1
 copy /y "%sysCheckCopy%" temp\syscheck.txt>nul
 support\sfk filter -quiet temp\syscheck.txt -ls+"Homebrew Channel " -rep _"Homebrew Channel "__ -rep _" *"__ -write -yes
-set /p HBCversion= <temp\syscheck.txt
+set /p HBCversion=<temp\syscheck.txt
 
 
 ::get System Menu info (ie. "System Menu 4.3E")
 copy /y "%sysCheckCopy%" temp\syscheck.txt>nul
 support\sfk filter -quiet temp\syscheck.txt -ls+"System Menu " -rep _"*System Menu "__ -rep _" *"__ -rep _",*"__ -write -yes
-set /p firmstart= <temp\syscheck.txt
+set /p firmstart=<temp\syscheck.txt
 del temp\syscheck.txt>nul
 
 
@@ -23538,7 +22777,7 @@ set firm=%firmstart%
 
 if /i "%SMregion%" EQU "%Region%" goto:NoMismatch
 cls
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
 echo.
 echo     WARNING! Incomplete region change detected!
@@ -23562,7 +22801,7 @@ goto:MENU
 copy /y "%sysCheckCopy%" temp\syscheck.txt>nul
 support\sfk filter -quiet temp\syscheck.txt -ls+"System Menu " -rep _"*(v"__ -rep _" *"__ -rep _",*"__ -rep _")*"__ -write -yes
 set firmversion=
-set /p firmversion= <temp\syscheck.txt
+set /p firmversion=<temp\syscheck.txt
 del temp\syscheck.txt>nul
 
 
@@ -23626,7 +22865,7 @@ set UpdatePri=
 ::since yawmME can retain priloader, no need to reinstall even if a new SM is installed
 ::if /i "%firmwarechange%" EQU "yes" (set pri=*) & (goto:skipprianalysis)
 
-findStr /I /B /C:"Priiloader" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^Priiloader" "%sysCheckCopy%" >nul
 IF not ERRORLEVEL 1 set pri=
 :::skipprianalysis
 
@@ -23638,7 +22877,7 @@ echo Would you like to install the latest version of Priiloader now? (Y/N)
 echo.
 :UpdatePri
 set UpdatePri="
-set /p UpdatePri=Enter Selection Here: 
+set /p UpdatePri=Enter Selection Here:
 set "UpdatePri=%UpdatePri:"=%"
 
 if /i "%UpdatePri%" EQU "N" goto:skip
@@ -23683,69 +22922,71 @@ del temp\cIOSsubversion.bat>nul
 ::check for recommended cIOSs and HBC
 
 set HM=*
-findStr /I /B /R /C:"Homebrew Channel 1.1.[2-9] running on IOS58" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^Homebrew Channel 1.1.[2-9] running on IOS58" "%sysCheckCopy%" >nul
 IF not ERRORLEVEL 1 (set HM=) & (goto:no58check)
 if /i %HBCversion% GEQ 1.1.0 (set OHBC=*) & (set HM=)
 
 ::check for any version of IOS58
-if /i "%HM%" NEQ "*" goto:no58check
-findStr /I /B /C:"IOS58 " "%sysCheckCopy%" >nul
+if /i "%HM%" EQU "*" goto:do58check
+if /i "%OHBC%" NEQ "*" goto:no58check
+:do58check
+findStr /I /R /C:"^IOS58 " "%sysCheckCopy%" >nul
 IF ERRORLEVEL 1 (set IOS58=*) else (set IOS58=)
 :no58check
 
 
 if /i "%hermesOPTION%" EQU "OFF" goto:skipHERMEScheck
-findStr /I /B /R /C:"IOS202\[60\] (rev [0-9]*, Info: hermesrodries-v6" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^IOS202\[60\] (rev [0-9]*, Info: hermesrodries-v6" "%sysCheckCopy%" >nul
 IF ERRORLEVEL 1 (set cIOS202[60]-v5.1R=*) else (set cIOS202[60]-v5.1R=)
-findStr /I /B /R /C:"IOS202\[60\] (rev [0-9]*, Info: hermesrodries-v5.1" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^IOS202\[60\] (rev [0-9]*, Info: hermesrodries-v5.1" "%sysCheckCopy%" >nul
 IF NOT ERRORLEVEL 1 set cIOS202[60]-v5.1R=
-findStr /I /B /R /C:"IOS202\[60\] (rev [0-9]*, Info: hermesrodries-5.1" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^IOS202\[60\] (rev [0-9]*, Info: hermesrodries-5.1" "%sysCheckCopy%" >nul
 IF NOT ERRORLEVEL 1 set cIOS202[60]-v5.1R=
-findStr /I /B /R /C:"IOS202\[60\] (rev [0-9]*, Info: hermes-v5.1" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^IOS202\[60\] (rev [0-9]*, Info: hermes-v5.1" "%sysCheckCopy%" >nul
 IF NOT ERRORLEVEL 1 set cIOS202[60]-v5.1R=
 
-findStr /I /B /R /C:"IOS222\[38\] (rev [0-9]*, Info: hermes-v4" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^IOS222\[38\] (rev [0-9]*, Info: hermes-v4" "%sysCheckCopy%" >nul
 IF ERRORLEVEL 1 (set cIOS222[38]-v4=*) else (set cIOS222[38]-v4=)
 
 set cIOS223[37-38]-v4=*
-findStr /I /B /R /C:"IOS223\[38+37\] (rev [0-9]*, Info: hermes-v4" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^IOS223\[38+37\] (rev [0-9]*, Info: hermes-v4" "%sysCheckCopy%" >nul
 IF not ERRORLEVEL 1 set cIOS223[37-38]-v4=
 
-findStr /I /B /R /C:"IOS224\[57\] (rev [0-9]*, Info: hermesrodries-v6" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^IOS224\[57\] (rev [0-9]*, Info: hermesrodries-v6" "%sysCheckCopy%" >nul
 IF ERRORLEVEL 1 (set cIOS224[57]-v5.1R=*) else (set cIOS224[57]-v5.1R=)
-findStr /I /B /R /C:"IOS224\[57\] (rev [0-9]*, Info: hermesrodries-v5.1" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^IOS224\[57\] (rev [0-9]*, Info: hermesrodries-v5.1" "%sysCheckCopy%" >nul
 IF NOT ERRORLEVEL 1 set cIOS224[57]-v5.1R=
-findStr /I /B /R /C:"IOS224\[57\] (rev [0-9]*, Info: hermesrodries-5.1" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^IOS224\[57\] (rev [0-9]*, Info: hermesrodries-5.1" "%sysCheckCopy%" >nul
 IF NOT ERRORLEVEL 1 set cIOS224[57]-v5.1R=
-findStr /I /B /R /C:"IOS224\[57\] (rev [0-9]*, Info: hermes-v5.1" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^IOS224\[57\] (rev [0-9]*, Info: hermes-v5.1" "%sysCheckCopy%" >nul
 IF NOT ERRORLEVEL 1 set cIOS224[57]-v5.1R=
 :skipHERMEScheck
 
 
 ::set IOS236=*
-::findStr /I /B /R /C:"IOS236\[36\] (rev [0-9]*, Info: rev 3351" "%sysCheckCopy%" >nul
+::findStr /I /R /C:"^IOS236\[36\] (rev [0-9]*, Info: rev 3351" "%sysCheckCopy%" >nul
 ::IF NOT ERRORLEVEL 1 set IOS236=
-::findStr /I /B /R /C:"IOS236 (rev [0-9]*): Trucha Bug, ES Identify, NAND Access" "%sysCheckCopy%" >nul
+::findStr /I /R /C:"^IOS236 (rev [0-9]*): Trucha Bug, ES Identify, NAND Access" "%sysCheckCopy%" >nul
 ::IF NOT ERRORLEVEL 1 set IOS236=
 
 
-findStr /I /B /R /C:"IOS248\[38\] (rev [0-9]*, Info: d2x-v%cIOSversionNum%%cIOSsubversion%" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^IOS248\[38\] (rev [0-9]*, Info: d2x-v%cIOSversionNum%%cIOSsubversion%" "%sysCheckCopy%" >nul
 IF ERRORLEVEL 1 (set cIOS248[38]-d2x-v10-beta52=*) else (set cIOS248[38]-d2x-v10-beta52=)
 
-findStr /I /B /R /C:"IOS249\[56\] (rev [0-9]*, Info: d2x-v%cIOSversionNum%%cIOSsubversion%" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^IOS249\[56\] (rev [0-9]*, Info: d2x-v%cIOSversionNum%%cIOSsubversion%" "%sysCheckCopy%" >nul
 IF ERRORLEVEL 1 (set cIOS249[56]-d2x-v10-beta52=*) else (set cIOS249[56]-d2x-v10-beta52=)
 
-findStr /I /B /R /C:"IOS250\[57\] (rev [0-9]*, Info: d2x-v%cIOSversionNum%%cIOSsubversion%" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^IOS250\[57\] (rev [0-9]*, Info: d2x-v%cIOSversionNum%%cIOSsubversion%" "%sysCheckCopy%" >nul
 IF ERRORLEVEL 1 (set cIOS250[57]-d2x-v10-beta52=*) else (set cIOS250[57]-d2x-v10-beta52=)
 
-findStr /I /B /R /C:"IOS251\[58\] (rev [0-9]*, Info: d2x-v%cIOSversionNum%%cIOSsubversion%" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^IOS251\[58\] (rev [0-9]*, Info: d2x-v%cIOSversionNum%%cIOSsubversion%" "%sysCheckCopy%" >nul
 IF ERRORLEVEL 1 (set cIOS251[58]-d2x-v10-beta52=*) else (set cIOS251[58]-d2x-v10-beta52=)
 
 ::also accept 249/250 reversed - DISABLED
 
-::findStr /I /B /R /C:"IOS250\[56\] (rev [0-9]*, Info: d2x-v%cIOSversionNum%%cIOSsubversion%" "%sysCheckCopy%" >nul
+::findStr /I /R /C:"^IOS250\[56\] (rev [0-9]*, Info: d2x-v%cIOSversionNum%%cIOSsubversion%" "%sysCheckCopy%" >nul
 ::IF ERRORLEVEL 1 goto:skip
-::findStr /I /B /R /C:"IOS249\[57\] (rev [0-9]*, Info: d2x-v%cIOSversionNum%%cIOSsubversion%" "%sysCheckCopy%" >nul
+::findStr /I /R /C:"^IOS249\[57\] (rev [0-9]*, Info: d2x-v%cIOSversionNum%%cIOSsubversion%" "%sysCheckCopy%" >nul
 ::IF ERRORLEVEL 1 goto:skip
 ::::found both 249[56] and 250[57]
 ::set cIOS249[56]-d2x-v10-beta52=
@@ -23758,7 +22999,7 @@ IF ERRORLEVEL 1 (set cIOS251[58]-d2x-v10-beta52=*) else (set cIOS251[58]-d2x-v10
 ::bootmii check
 set bootmii_missing=
 ::findStr /I /C:"bootmii" "%sysCheckCopy%" >nul
-findStr /I /B /R /C:"IOS254 (rev [0-9]*): BootMii" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^IOS254 (rev [0-9]*): BootMii" "%sysCheckCopy%" >nul
 IF ERRORLEVEL 1 set bootmii_missing=Y
 ::IF ERRORLEVEL 1 (set HM=*) & (set bootmiisd=*)
 if /i "%bootmii_missing%" EQU "Y" set HM=*
@@ -23767,100 +23008,100 @@ if /i "%bootmii_missing%" EQU "Y" set HM=*
 ::check for missing active IOSs
 if /i "%ACTIVEIOS%" EQU "OFF" goto:skipactivecheck
 
-findStr /I /B /C:"IOS9 (rev 1034): No Patches" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^IOS9 (rev 1034): No Patches" "%sysCheckCopy%" >nul
 IF ERRORLEVEL 1 (set IOS9=*) else (set IOS9=)
 
-findStr /I /B /C:"IOS12 (rev 526): No Patches" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^IOS12 (rev 526): No Patches" "%sysCheckCopy%" >nul
 IF ERRORLEVEL 1 (set IOS12=*) else (set IOS12=)
 
-findStr /I /B /C:"IOS13 (rev 1032): No Patches" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^IOS13 (rev 1032): No Patches" "%sysCheckCopy%" >nul
 IF ERRORLEVEL 1 (set IOS13=*) else (set IOS13=)
 
-findStr /I /B /C:"IOS14 (rev 1032): No Patches" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^IOS14 (rev 1032): No Patches" "%sysCheckCopy%" >nul
 IF ERRORLEVEL 1 (set IOS14=*) else (set IOS14=)
 
-findStr /I /B /C:"IOS15 (rev 1032): No Patches" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^IOS15 (rev 1032): No Patches" "%sysCheckCopy%" >nul
 IF ERRORLEVEL 1 (set IOS15=*) else (set IOS15=)
 
-findStr /I /B /C:"IOS17 (rev 1032): No Patches" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^IOS17 (rev 1032): No Patches" "%sysCheckCopy%" >nul
 IF ERRORLEVEL 1 (set IOS17=*) else (set IOS17=)
 
-findStr /I /B /C:"IOS21 (rev 1039): No Patches" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^IOS21 (rev 1039): No Patches" "%sysCheckCopy%" >nul
 IF ERRORLEVEL 1 (set IOS21=*) else (set IOS21=)
 
-findStr /I /B /C:"IOS22 (rev 1294): No Patches" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^IOS22 (rev 1294): No Patches" "%sysCheckCopy%" >nul
 IF ERRORLEVEL 1 (set IOS22=*) else (set IOS22=)
 
-findStr /I /B /C:"IOS28 (rev 1807): No Patches" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^IOS28 (rev 1807): No Patches" "%sysCheckCopy%" >nul
 IF ERRORLEVEL 1 (set IOS28=*) else (set IOS28=)
 
-findStr /I /B /C:"IOS31 (rev 3608): No Patches" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^IOS31 (rev 3608): No Patches" "%sysCheckCopy%" >nul
 IF ERRORLEVEL 1 (set IOS31=*) else (set IOS31=)
 
-findStr /I /B /C:"IOS33 (rev 3608): No Patches" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^IOS33 (rev 3608): No Patches" "%sysCheckCopy%" >nul
 IF ERRORLEVEL 1 (set IOS33=*) else (set IOS33=)
 
-findStr /I /B /C:"IOS34 (rev 3608): No Patches" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^IOS34 (rev 3608): No Patches" "%sysCheckCopy%" >nul
 IF ERRORLEVEL 1 (set IOS34=*) else (set IOS34=)
 
-findStr /I /B /C:"IOS35 (rev 3608): No Patches" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^IOS35 (rev 3608): No Patches" "%sysCheckCopy%" >nul
 IF ERRORLEVEL 1 (set IOS35=*) else (set IOS35=)
 
-findStr /I /B /C:"IOS36 (rev 3608): No Patches" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^IOS36 (rev 3608): No Patches" "%sysCheckCopy%" >nul
 IF ERRORLEVEL 1 (set IOS36v3608=*) else (set IOS36v3608=)
 
-findStr /I /B /C:"IOS37 (rev 5663): No Patches" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^IOS37 (rev 5663): No Patches" "%sysCheckCopy%" >nul
 IF ERRORLEVEL 1 (set IOS37=*) else (set IOS37=)
 
-findStr /I /B /C:"IOS38 (rev 4124): No Patches" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^IOS38 (rev 4124): No Patches" "%sysCheckCopy%" >nul
 IF ERRORLEVEL 1 (set IOS38=*) else (set IOS38=)
 
-findStr /I /B /C:"IOS41 (rev 3607): No Patches" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^IOS41 (rev 3607): No Patches" "%sysCheckCopy%" >nul
 IF ERRORLEVEL 1 (set IOS41=*) else (set IOS41=)
 
-findStr /I /B /C:"IOS43 (rev 3607): No Patches" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^IOS43 (rev 3607): No Patches" "%sysCheckCopy%" >nul
 IF ERRORLEVEL 1 (set IOS43=*) else (set IOS43=)
 
-findStr /I /B /C:"IOS45 (rev 3607): No Patches" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^IOS45 (rev 3607): No Patches" "%sysCheckCopy%" >nul
 IF ERRORLEVEL 1 (set IOS45=*) else (set IOS45=)
 
-findStr /I /B /C:"IOS46 (rev 3607): No Patches" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^IOS46 (rev 3607): No Patches" "%sysCheckCopy%" >nul
 IF ERRORLEVEL 1 (set IOS46=*) else (set IOS46=)
 
-findStr /I /B /C:"IOS48 (rev 4124): No Patches" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^IOS48 (rev 4124): No Patches" "%sysCheckCopy%" >nul
 IF ERRORLEVEL 1 (set IOS48v4124=*) else (set IOS48v4124=)
 
-findStr /I /B /C:"IOS53 (rev 5663): No Patches" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^IOS53 (rev 5663): No Patches" "%sysCheckCopy%" >nul
 IF ERRORLEVEL 1 (set IOS53=*) else (set IOS53=)
 
-findStr /I /B /C:"IOS55 (rev 5663): No Patches" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^IOS55 (rev 5663): No Patches" "%sysCheckCopy%" >nul
 IF ERRORLEVEL 1 (set IOS55=*) else (set IOS55=)
 
-findStr /I /B /C:"IOS56 (rev 5662): No Patches" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^IOS56 (rev 5662): No Patches" "%sysCheckCopy%" >nul
 IF ERRORLEVEL 1 (set IOS56=*) else (set IOS56=)
 
-findStr /I /B /C:"IOS57 (rev 5919): No Patches" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^IOS57 (rev 5919): No Patches" "%sysCheckCopy%" >nul
 IF ERRORLEVEL 1 (set IOS57=*) else (set IOS57=)
 
 set IOS58=*
-findStr /I /B /C:"IOS58 (rev 6176): No Patches" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^IOS58 (rev 6176): No Patches" "%sysCheckCopy%" >nul
 IF not ERRORLEVEL 1 set IOS58=
-findStr /I /B /C:"IOS58 (rev 6176): USB 2.0" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^IOS58 (rev 6176): USB 2.0" "%sysCheckCopy%" >nul
 IF not ERRORLEVEL 1 set IOS58=
 
 ::IOS59 is a J exclusive
 if /i "%REGION%" NEQ "J" goto:skipIOS59
-findStr /I /B /C:"IOS59 (rev 9249): No Patches" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^IOS59 (rev 9249): No Patches" "%sysCheckCopy%" >nul
 IF ERRORLEVEL 1 (set IOS59=*) else (set IOS59=)
 :skipIOS59
 
-findStr /I /B /C:"IOS61 (rev 5662): No Patches" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^IOS61 (rev 5662): No Patches" "%sysCheckCopy%" >nul
 IF ERRORLEVEL 1 (set IOS61=*) else (set IOS61=)
 
-findStr /I /B /C:"IOS62 (rev 6430): No Patches" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^IOS62 (rev 6430): No Patches" "%sysCheckCopy%" >nul
 IF ERRORLEVEL 1 (set IOS62=*) else (set IOS62=)
 
-findStr /I /B /C:"BC v6" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^BC v6" "%sysCheckCopy%" >nul
 IF ERRORLEVEL 1 (set BC=*) else (set BC=)
 
 :skipactivecheck
@@ -23879,43 +23120,41 @@ if "%IOS58%"=="" (set OHBC=) & (set HM=*)
 
 
 
-::patched IOS check
-if /i "%FIRM%" EQU "4.1" goto:forcecheck
-if /i "%ExtraProtectionOPTION%" EQU "off" goto:smallskip
-:forcecheck
-set IOS60P=*
-findStr /I /B /C:"IOS60 (rev 16174): Trucha Bug, NAND Access" "%sysCheckCopy%" >nul
+::4.1 SM IOS
+if /i "%ExtraProtectionOPTION%" EQU "on" set IOS60P=*
+if /i "%ExtraProtectionOPTION%" EQU "off" if /i "%FIRM%" EQU "4.1" set IOS60=*
+findStr /I /R /C:"^IOS60 (rev 16174): Trucha Bug, NAND Access" "%sysCheckCopy%" >nul
 IF NOT ERRORLEVEL 1 set IOS60P=
-findStr /I /B /C:"IOS60 (rev 65535): Trucha Bug, NAND Access" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^IOS60 (rev 65535): Trucha Bug, NAND Access" "%sysCheckCopy%" >nul
 IF NOT ERRORLEVEL 1 set IOS60P=
-findStr /I /B /R /C:"IOS60 (rev [0-9]*, Info: ModMii-IOS60-v6174)" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^IOS60 (rev [0-9]*, Info: ModMii-IOS60-v6174)" "%sysCheckCopy%" >nul
 IF NOT ERRORLEVEL 1 set IOS60P=
-:smallskip
+findStr /I /R /C:"^IOS60 (rev 6174): No Patches$" "%sysCheckCopy%" >nul
+IF NOT ERRORLEVEL 1 set IOS60=
 
+::4.2 SM IOS
+if /i "%ExtraProtectionOPTION%" EQU "on" set IOS70K=*
+if /i "%ExtraProtectionOPTION%" EQU "off" if /i "%FIRM%" EQU "4.2" set IOS70=*
+findStr /I /R /C:"^IOS70 (rev 16174): Trucha Bug, NAND Access" "%sysCheckCopy%" >nul
+IF NOT ERRORLEVEL 1 set IOS70K=
+findStr /I /R /C:"^IOS70 (rev 65535): Trucha Bug, NAND Access" "%sysCheckCopy%" >nul
+IF NOT ERRORLEVEL 1 set IOS70K=
+findStr /I /R /C:"^IOS70\[60\] (rev [0-9]*, Info: ModMii-IOS60-v6174)" "%sysCheckCopy%" >nul
+IF NOT ERRORLEVEL 1 set IOS70K=
+findStr /I /R /C:"^IOS70 (rev 6687): No Patches$" "%sysCheckCopy%" >nul
+IF NOT ERRORLEVEL 1 set IOS70=
 
-if /i "%FIRM%" EQU "4.2" goto:forcecheck
-if /i "%ExtraProtectionOPTION%" EQU "off" goto:smallskip
-:forcecheck
-set IOS70K=*
-findStr /I /B /C:"IOS70 (rev 16174): Trucha Bug, NAND Access" "%sysCheckCopy%" >nul
-IF NOT ERRORLEVEL 1 set IOS70K=
-findStr /I /B /C:"IOS70 (rev 65535): Trucha Bug, NAND Access" "%sysCheckCopy%" >nul
-IF NOT ERRORLEVEL 1 set IOS70K=
-findStr /I /B /R /C:"IOS70\[60\] (rev [0-9]*, Info: ModMii-IOS60-v6174)" "%sysCheckCopy%" >nul
-IF NOT ERRORLEVEL 1 set IOS70K=
-:smallskip
-
-if /i "%FIRM%" EQU "4.3" goto:forcecheck
-if /i "%ExtraProtectionOPTION%" EQU "off" goto:smallskip
-:forcecheck
-set IOS80K=*
-findStr /I /B /C:"IOS80 (rev 16174): Trucha Bug, NAND Access" "%sysCheckCopy%" >nul
+::4.3 SM IOS
+if /i "%ExtraProtectionOPTION%" EQU "on" set IOS80K=*
+if /i "%ExtraProtectionOPTION%" EQU "off" if /i "%FIRM%" EQU "4.3" set IOS80=*
+findStr /I /R /C:"^IOS80 (rev 16174): Trucha Bug, NAND Access" "%sysCheckCopy%" >nul
 IF NOT ERRORLEVEL 1 set IOS80K=
-findStr /I /B /C:"IOS80 (rev 65535): Trucha Bug, NAND Access" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^IOS80 (rev 65535): Trucha Bug, NAND Access" "%sysCheckCopy%" >nul
 IF NOT ERRORLEVEL 1 set IOS80K=
-findStr /I /B /R /C:"IOS80\[60\] (rev [0-9]*, Info: ModMii-IOS60-v6174)" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^IOS80\[60\] (rev [0-9]*, Info: ModMii-IOS60-v6174)" "%sysCheckCopy%" >nul
 IF NOT ERRORLEVEL 1 set IOS80K=
-:smallskip
+findStr /I /R /C:"^IOS80 (rev 6944): No Patches$" "%sysCheckCopy%" >nul
+IF NOT ERRORLEVEL 1 set IOS80=
 
 
 if /i "%ExtraProtectionOPTION%" EQU "off" goto:smallskip
@@ -23926,46 +23165,46 @@ set IOS40P60=*
 set IOS50P=*
 set IOS52P=*
 
-findStr /I /B /C:"IOS11 (rev 16174): Trucha Bug, NAND Access" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^IOS11 (rev 16174): Trucha Bug, NAND Access" "%sysCheckCopy%" >nul
 IF NOT ERRORLEVEL 1 set IOS11P60=
-findStr /I /B /C:"IOS11 (rev 65535): Trucha Bug, NAND Access" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^IOS11 (rev 65535): Trucha Bug, NAND Access" "%sysCheckCopy%" >nul
 IF NOT ERRORLEVEL 1 set IOS11P60=
-findStr /I /B /R /C:"IOS11\[60\] (rev [0-9]*, Info: ModMii-IOS60-v6174)" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^IOS11\[60\] (rev [0-9]*, Info: ModMii-IOS60-v6174)" "%sysCheckCopy%" >nul
 IF NOT ERRORLEVEL 1 set IOS11P60=
 
-findStr /I /B /C:"IOS20 (rev 16174): Trucha Bug, NAND Access" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^IOS20 (rev 16174): Trucha Bug, NAND Access" "%sysCheckCopy%" >nul
 IF NOT ERRORLEVEL 1 set IOS20P60=
-findStr /I /B /C:"IOS20 (rev 65535): Trucha Bug, NAND Access" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^IOS20 (rev 65535): Trucha Bug, NAND Access" "%sysCheckCopy%" >nul
 IF NOT ERRORLEVEL 1 set IOS20P60=
-findStr /I /B /R /C:"IOS20\[60\] (rev [0-9]*, Info: ModMii-IOS60-v6174)" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^IOS20\[60\] (rev [0-9]*, Info: ModMii-IOS60-v6174)" "%sysCheckCopy%" >nul
 IF NOT ERRORLEVEL 1 set IOS20P60=
 
-findStr /I /B /C:"IOS30 (rev 16174): Trucha Bug, NAND Access" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^IOS30 (rev 16174): Trucha Bug, NAND Access" "%sysCheckCopy%" >nul
 IF NOT ERRORLEVEL 1 set IOS30P60=
-findStr /I /B /C:"IOS30 (rev 65535): Trucha Bug, NAND Access" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^IOS30 (rev 65535): Trucha Bug, NAND Access" "%sysCheckCopy%" >nul
 IF NOT ERRORLEVEL 1 set IOS30P60=
-findStr /I /B /R /C:"IOS30\[60\] (rev [0-9]*, Info: ModMii-IOS60-v6174)" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^IOS30\[60\] (rev [0-9]*, Info: ModMii-IOS60-v6174)" "%sysCheckCopy%" >nul
 IF NOT ERRORLEVEL 1 set IOS30P60=
 
-findStr /I /B /C:"IOS40 (rev 16174): Trucha Bug, NAND Access" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^IOS40 (rev 16174): Trucha Bug, NAND Access" "%sysCheckCopy%" >nul
 IF NOT ERRORLEVEL 1 set IOS40P60=
-findStr /I /B /C:"IOS40 (rev 65535): Trucha Bug, NAND Access" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^IOS40 (rev 65535): Trucha Bug, NAND Access" "%sysCheckCopy%" >nul
 IF NOT ERRORLEVEL 1 set IOS40P60=
-findStr /I /B /R /C:"IOS40\[60\] (rev [0-9]*, Info: ModMii-IOS60-v6174)" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^IOS40\[60\] (rev [0-9]*, Info: ModMii-IOS60-v6174)" "%sysCheckCopy%" >nul
 IF NOT ERRORLEVEL 1 set IOS40P60=
 
-findStr /I /B /C:"IOS50 (rev 16174): Trucha Bug, NAND Access" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^IOS50 (rev 16174): Trucha Bug, NAND Access" "%sysCheckCopy%" >nul
 IF NOT ERRORLEVEL 1 set IOS50P=
-findStr /I /B /C:"IOS50 (rev 65535): Trucha Bug, NAND Access" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^IOS50 (rev 65535): Trucha Bug, NAND Access" "%sysCheckCopy%" >nul
 IF NOT ERRORLEVEL 1 set IOS50P=
-findStr /I /B /R /C:"IOS50\[60\] (rev [0-9]*, Info: ModMii-IOS60-v6174)" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^IOS50\[60\] (rev [0-9]*, Info: ModMii-IOS60-v6174)" "%sysCheckCopy%" >nul
 IF NOT ERRORLEVEL 1 set IOS50P=
 
-findStr /I /B /C:"IOS52 (rev 16174): Trucha Bug, NAND Access" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^IOS52 (rev 16174): Trucha Bug, NAND Access" "%sysCheckCopy%" >nul
 IF NOT ERRORLEVEL 1 set IOS52P=
-findStr /I /B /C:"IOS52 (rev 65535): Trucha Bug, NAND Access" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^IOS52 (rev 65535): Trucha Bug, NAND Access" "%sysCheckCopy%" >nul
 IF NOT ERRORLEVEL 1 set IOS52P=
-findStr /I /B /R /C:"IOS52\[60\] (rev [0-9]*, Info: ModMii-IOS60-v6174)" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^IOS52\[60\] (rev [0-9]*, Info: ModMii-IOS60-v6174)" "%sysCheckCopy%" >nul
 IF NOT ERRORLEVEL 1 set IOS52P=
 :smallskip
 
@@ -23973,23 +23212,23 @@ IF NOT ERRORLEVEL 1 set IOS52P=
 ::cMIOS
 if /i "%CMIOSOPTION%" EQU "OFF" goto:skipcMIOScheck
 ::set RVL-cMIOS-v65535(v10)_WiiGator_WiiPower_v0.2=
-::findStr /I /B /E /C:"MIOS v65535" "%sysCheckCopy%" >nul
+::findStr /I /R /C:"^MIOS v65535$" "%sysCheckCopy%" >nul
 ::IF ERRORLEVEL 1 set RVL-cMIOS-v65535(v10)_WiiGator_WiiPower_v0.2=*
 
 set Swiss_cMIOS=
-findStr /I /B /E /C:"MIOS v1788" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^MIOS v1788$" "%sysCheckCopy%" >nul
 IF ERRORLEVEL 1 set Swiss_cMIOS=*
 :skipcMIOScheck
 
 ::MIOSv10
 if /i "%CMIOSOPTION%" EQU "ON" goto:skipMIOScheck
-findStr /I /B /E /C:"MIOS v10" "%sysCheckCopy%" >nul
+findStr /I /R /C:"^MIOS v10$" "%sysCheckCopy%" >nul
 IF ERRORLEVEL 1 (set M10=*) else (set M10=)
 :skipMIOScheck
 
 ::removed IOS236 effective 6.5.2
 ::::IOS236
-::findStr /I /B /C:"IOS236" "%sysCheckCopy%" >nul
+::findStr /I /R /C:"^IOS236" "%sysCheckCopy%" >nul
 ::IF ERRORLEVEL 1 (set IOS236Installer=*) else (set IOS236Installer=)
 ::if /i "%IOS236Installer%" EQU "*" (set SIP=*) else (set SIP=)
 ::if /i "%IOS236Installer%" EQU "*" (set IOS36=*) else (set IOS36=)
@@ -24000,30 +23239,76 @@ IF ERRORLEVEL 1 (set M10=*) else (set M10=)
 :STUBScheck
 set STUBS=
 copy /y "%sysCheckCopy%" temp\stubs.txt>nul
+::ModMii stubs set to v404, except for where official stubs exist
 support\sfk filter -quiet temp\stubs.txt -!"(rev 404): Stub" -write -yes
 support\sfk filter -quiet temp\stubs.txt -ls+IOS -ls+vIOS -rep _vIOS_a_ -rep _IOS_a_ -rep _"["*_z_ -rep _" "*_z_ -rep _:__ -write -yes
-::filter out good stuff, intentionally skipping stubbed SM IOSs, etc.
-support\sfk filter -quiet temp\stubs.txt -!a0z -!a1z -!a2z -!a9z -!a11z -!a12z -!a13z -!a14z -!a15z -!a17z -!a20z -!a21z -!a22z -!a28z -!a30z -!a31z -!a33z -!a34z -!a35z -!a36z -!a37z -!a38z -!a40z -!a41z -!a43z -!a45z -!a46z -!a48z -!a50z -!a52z -!a53z -!a55z -!a56z -!a57z -!a58z -!a60z -!a61z -!a62z -!a70z -!a80z -!a248z -!a249z -!a250z -!a251z -!a512z -!a513z -write -yes
 
-::removed the following whitelisted slots from suggesting they optionally be stubbed in the syscheck updater wizard
-::-!a236z -!a240z -!a241z -!a242z -!a243z -!a244z -!a245z -!a246z -!a247z 
+::filter out good stuff, including official stubs
+support\sfk filter -quiet temp\stubs.txt -!a0z -!a1z -!a2z -!a9z -!a12z -!a13z -!a14z -!a15z -!a17z -!a21z -!a22z -!a28z -!a31z -!a33z -!a34z -!a35z -!a36z -!a37z -!a38z -!a41z -!a43z -!a45z -!a46z -!a48z -!a53z -!a55z -!a56z -!a57z -!a58z -!a61z -!a62z -!a80z -!a248z -!a249z -!a250z -!a251z -!a512z -!a513z -write -yes
+::for vWii don't filter out official wii stubs
+if /i "%FIRMSTART%" NEQ "v" support\sfk filter -quiet temp\stubs.txt -!a3z -!a4z -!a10z -!a11z -!a16z -!a20z -!a30z -!a40z -!a50z -!a51z -!a52z -!a60z -!a70z -!a222z -!a223z -write -yes
 
-::for vWii don't filter out hermes or bootmii ios254
-if /i "%FIRMSTART%" EQU "v" goto:skip
-if /i "%hermesOPTION%" EQU "on" support\sfk filter -quiet temp\stubs.txt -!a202z -!a222z -!a223z -!a224z -write -yes
-support\sfk filter -quiet temp\stubs.txt -!a254z -write -yes
-:skip
-
-::filter out IOS59 only for J region (and vWii just in case)
+::filter out IOS59 only for J region and vWii
 if /i "%REGION%" EQU "J" support\sfk filter -quiet temp\stubs.txt -!a59z -write -yes
 if /i "%FIRMSTART%" EQU "v" support\sfk filter -quiet temp\stubs.txt -!a59z -write -yes
 
-support\sfk filter -quiet temp\stubs.txt -rep _a__ -rep _z__ -write -yes
+::for vWii don't filter out hermes or bootmii ios254
+if /i "%FIRMSTART%" EQU "v" goto:skipSTUBver
+support\sfk filter -quiet temp\stubs.txt -!a222z -!a223z -write -yes
+if /i "%hermesOPTION%" EQU "on" support\sfk filter -quiet temp\stubs.txt -!a202z -!a224z -write -yes
+support\sfk filter -quiet temp\stubs.txt -!a254z -write -yes
+if /i "%hermesOPTION%" EQU "on" goto:skip
+::add hermes stubs 222/223 to list only if hermesOPTION is disabled
+findStr /I /R /C:"^IOS222 (rev 65280): Stub$" "%sysCheckCopy%" >nul
+IF ERRORLEVEL 1 echo a222z>>temp\stubs.txt
+findStr /I /R /C:"^IOS223 (rev 65280): Stub$" "%sysCheckCopy%" >nul
+IF ERRORLEVEL 1 echo a223z>>temp\stubs.txt
+:skip
+
+::add back official Wii stubs to list if missing
+if /i "%ExtraProtectionOPTION%" EQU "on" goto:skipBuggedSMIOS
+findStr /I /R /C:"^IOS11 (rev 256): Stub$" "%sysCheckCopy%" >nul
+IF ERRORLEVEL 1 echo a11z>>temp\stubs.txt
+findStr /I /R /C:"^IOS20 (rev 256): Stub$" "%sysCheckCopy%" >nul
+IF ERRORLEVEL 1 echo a20z>>temp\stubs.txt
+findStr /I /R /C:"^IOS30 (rev 2816): Stub$" "%sysCheckCopy%" >nul
+IF ERRORLEVEL 1 echo a30z>>temp\stubs.txt
+findStr /I /R /C:"^IOS40 (rev 3072): Stub$" "%sysCheckCopy%" >nul
+IF ERRORLEVEL 1 echo a40z>>temp\stubs.txt
+findStr /I /R /C:"^IOS50 (rev 5120): Stub$" "%sysCheckCopy%" >nul
+IF ERRORLEVEL 1 echo a50z>>temp\stubs.txt
+findStr /I /R /C:"^IOS52 (rev 5888): Stub$" "%sysCheckCopy%" >nul
+IF ERRORLEVEL 1 echo a52z>>temp\stubs.txt
+::careful not to stub SM IOS!
+findStr /I /R /C:"^IOS60 (rev 6400): Stub$" "%sysCheckCopy%" >nul
+IF ERRORLEVEL 1 if /i "%FIRM%" NEQ "4.1" echo a60z>>temp\stubs.txt
+findStr /I /R /C:"^IOS70 (rev 6912): Stub$" "%sysCheckCopy%" >nul
+IF ERRORLEVEL 1 if /i "%FIRM%" NEQ "4.2" echo a70z>>temp\stubs.txt
+:skipBuggedSMIOS
+
+::non-SM IOS stubs
+findStr /I /R /C:"^IOS3 (rev 65280): Stub$" "%sysCheckCopy%" >nul
+IF ERRORLEVEL 1 echo a3z>>temp\stubs.txt
+findStr /I /R /C:"^IOS4 (rev 65280): Stub$" "%sysCheckCopy%" >nul
+IF ERRORLEVEL 1 echo a4z>>temp\stubs.txt
+findStr /I /R /C:"^IOS10 (rev 768): Stub$" "%sysCheckCopy%" >nul
+IF ERRORLEVEL 1 echo a10z>>temp\stubs.txt
+findStr /I /R /C:"^IOS16 (rev 512): Stub$" "%sysCheckCopy%" >nul
+IF ERRORLEVEL 1 echo a16z>>temp\stubs.txt
+findStr /I /R /C:"^IOS51 (rev 4864): Stub$" "%sysCheckCopy%" >nul
+IF ERRORLEVEL 1 echo a51z>>temp\stubs.txt
+:skipSTUBver
 
 ::delete temp stubs if file is empty
 >nul findstr "^" "temp\stubs.txt" || del "temp\stubs.txt"
 
 if not exist temp\stubs.txt goto:nostubs
+
+support\sfk filter -quiet temp\stubs.txt -rep _a__ -rep _z__ -write -yes
+support\sfk filter -quiet temp\stubs.txt -unique -write -yes
+::sort temp\stubs.txt /o temp\stubs.txt
+powershell -nologo -noprofile -Command "Get-Content temp\stubs.txt | Sort-Object {[int]$_} | Set-Content temp\stubs_sorted.txt; Move-Item -Force temp\stubs_sorted.txt temp\stubs.txt"
+
 set STUBS=*
 set yawm=*
 set STUBSlist=
@@ -24041,58 +23326,6 @@ set "STUBSlist=%STUBSlist:~0,-1%"
 
 :nostubs
 if /i "%FIRMSTART%" EQU "v" goto:DOWNLOADQUEUE
-
-::disable RiiConnect24 check as it no longer requires a patched IOS31 or system menu IOS
-goto:NoRiiConnect24Check
-
-::check for RiiConnect24 IOS31 and IOS80
-set RiiConnect24Detected=
-if /i "%IOS31%" EQU "*" goto:RiiConnect24Check
-if /i "%IOS80K%" EQU "*" goto:RiiConnect24Check
-goto:NoRiiConnect24Check
-
-:RiiConnect24Check
-cls
-findStr /I /B /C:"IOS31 (rev 3608): Trucha Bug, ES Identify, NAND Access" "%sysCheckCopy%" >nul
-IF NOT ERRORLEVEL 1 set RiiConnect24Detected=Y
-
-::ModMii's IOS80 is compatible with RiiConnect24, so only check for RC24's IOS31
-::findStr /I /B /C:"IOS80 (rev 6944): Trucha Bug, NAND Access" "%sysCheckCopy%" >nul
-::IF NOT ERRORLEVEL 1 set RiiConnect24Detected=Y
-
-if /i "%RiiConnect24Detected%" NEQ "Y" goto:NoRiiConnect24Check
-
-cls
-echo                                        ModMii                                v%currentversion%
-echo                                       by XFlak
-echo.
-echo     ModMii's SysCheck Updater has detected RiiConnect24 in IOS31.
-echo     Would you like to remove\overwrite it?
-echo.
-echo     Y = Yes, remove\overwrite RiiConnect24
-echo     N = No, keep RiiConnect24
-echo.
-set RiiConnect24Check="
-set /p RiiConnect24Check=Enter Selection Here: 
-set "RiiConnect24Check=%RiiConnect24Check:"=%"
-
-if "%RiiConnect24Check%"=="" goto:badkey
-if /i "%RiiConnect24Check%" EQU "Y" goto:NoRiiConnect24Check
-if /i "%RiiConnect24Check%" EQU "N" goto:KeepRiiConnect24
-
-:badkey
-echo You Have Entered an Incorrect Key
-@ping 127.0.0.1 -n 2 -w 1000> nul
-goto:RiiConnect24Check
-
-:KeepRiiConnect24
-findStr /I /B /C:"IOS31 (rev 3608): Trucha Bug, ES Identify, NAND Access" "%sysCheckCopy%" >nul
-IF NOT ERRORLEVEL 1 set IOS31=
-::findStr /I /B /C:"IOS80 (rev 6944): Trucha Bug, NAND Access" "%sysCheckCopy%" >nul
-::IF NOT ERRORLEVEL 1 set IOS80K=
-:NoRiiConnect24Check
-
-
 
 set yawm=
 set RECCIOS=
@@ -24133,8 +23366,11 @@ if /i "%IOS58%" EQU "*" set yawm=*
 if /i "%IOS59%" EQU "*" set yawm=*
 if /i "%IOS61%" EQU "*" set yawm=*
 if /i "%IOS62%" EQU "*" set yawm=*
+if /i "%IOS60%" EQU "*" set yawm=*
 if /i "%IOS60P%" EQU "*" set yawm=*
+if /i "%IOS70%" EQU "*" set yawm=*
 if /i "%IOS70K%" EQU "*" set yawm=*
+if /i "%IOS80%" EQU "*" set yawm=*
 if /i "%IOS80K%" EQU "*" set yawm=*
 if /i "%IOS236%" EQU "*" set yawm=*
 ::if /i "%RVL-cMIOS-v65535(v10)_WiiGator_WiiPower_v0.2%" EQU "*" set yawm=*
@@ -24177,6 +23413,7 @@ set SETTINGSHM=
 
 set BB1=
 set BB2=
+set Contentbomb=
 set SMASH=
 set PWNS=
 set Bathaxx=
@@ -24194,46 +23431,13 @@ set IOS35=*
 set IOS36v3608=*
 set IOS58=*
 
-set F32=*
+if not defined WINELOADER set F32=*
 set HMold=*
 set HM=*
 set bootmiisd=*
 set yawm=*
-if /i "%FIRMSTART%" EQU "4.1" set BB1=*
-if /i "%FIRMSTART%" EQU "4.0" set BB1=*
-if /i "%FIRMSTART%" EQU "3.x" set BB1=*
-if /i "%FIRMSTART%" EQU "4.2" set BB2=*
+set Contentbomb=*
 
-
-if /i "%macaddress%" EQU "S" goto:skip
-if /i "%EXPLOIT%" EQU "W" set Wilbrand=*
-:skip
-
-if /i "%EXPLOIT%" EQU "S" set SMASH=*
-if /i "%EXPLOIT%" EQU "L" set PWNS=*
-if /i "%EXPLOIT%" EQU "LB" set Bathaxx=*
-if /i "%EXPLOIT%" EQU "LS" set ROTJ=*
-if /i "%EXPLOIT%" EQU "TOS" set TOS=*
-if /i "%EXPLOIT%" EQU "T" set TWI=*
-if /i "%EXPLOIT%" EQU "Y" set YUGI=*
-if /i "%EXPLOIT%" EQU "LB" set Bathaxx=*
-
-if /i "%EXPLOIT%" NEQ "?" goto:notallexploits2
-if /i "%FIRMSTART%" EQU "o" set Twi=*
-
-if /i "%macaddress%" EQU "S" goto:skip
-if /i "%FIRMSTART%" EQU "4.3" set Wilbrand=*
-:skip
-
-set SMASH=*
-if /i "%REGION%" NEQ "K" set PWNS=*
-if /i "%REGION%" NEQ "K" set YUGI=*
-if /i "%REGION%" NEQ "K" set Bathaxx=*
-if /i "%REGION%" NEQ "K" set ROTJ=*
-if /i "%REGION%" NEQ "K" set TOS=*
-:notallexploits2
-
-set BACKB4QUEUE=%backb4HACKMIISOLUTION%
 goto:DOWNLOADQUEUE
 
 
@@ -24253,7 +23457,7 @@ set cleardownloadsettings=
 if /i "%FIRMSTART%" EQU "U" goto:WiiULogic
 if /i "%FIRMSTART%" NEQ "U2" goto:NotWiiULogic
 :WiiULogic
-set f32=*
+if not defined WINELOADER set f32=*
 SET Aroma=*
 SET EnvironmentLoader=*
 SET Nanddumper=*
@@ -24271,7 +23475,7 @@ SET WiiVCLaunch=*
 SET wudd=*
 SET GiveMiiYouTube=*
 SET wup_installer_gx2_wuhb=*
-
+if /i "%FIRMSTART%" EQU "U2" SET CompatTitleInstaller=*
 
 
 if /i "%FIRMSTART%" EQU "U2" goto:vWiiULogic
@@ -24282,9 +23486,9 @@ goto:DOWNLOADQUEUE
 if /i "%FIRMSTART%" NEQ "v" goto:NotvWiiULogic
 :vWiiULogic
 
-set f32=*
-::always download CompatTitleInstaller as a secondary option for vWii Only guides even if BE (Browser Exploit) is not selected
-set vIOS80P=*
+if not defined WINELOADER set f32=*
+::ExtraProtectionOPTION is off then no need to install stock vIOS80
+if /i "%ExtraProtectionOPTION%" EQU "on" set vIOS80P=*
 
 set yawm=*
 set cIOS248[38]-d2x-vWii=*
@@ -24311,54 +23515,22 @@ if /i "%ThemeSelection%" EQU "R" set DarkWii_Red_vWiiU=*
 if /i "%ThemeSelection%" EQU "G" set DarkWii_Green_vWiiU=*
 if /i "%ThemeSelection%" EQU "Bl" set DarkWii_Blue_vWiiU=*
 if /i "%ThemeSelection%" EQU "O" set darkwii_orange_vWiiU=*
-if /i "%ThemeSelection%" EQU "D" set A1f=*
+if /i "%ThemeSelection%" EQU "D" set O_vWiiU=*
 :notU
 if /i "%REGION%" NEQ "E" goto:notE
 if /i "%ThemeSelection%" EQU "R" set DarkWii_Red_vWiiE=*
 if /i "%ThemeSelection%" EQU "G" set DarkWii_Green_vWiiE=*
 if /i "%ThemeSelection%" EQU "Bl" set DarkWii_Blue_vWiiE=*
 if /i "%ThemeSelection%" EQU "O" set darkwii_orange_vWiiE=*
-if /i "%ThemeSelection%" EQU "D" set A22=*
+if /i "%ThemeSelection%" EQU "D" set O_vWiiE=*
 :notE
 if /i "%REGION%" NEQ "J" goto:notJ
 if /i "%ThemeSelection%" EQU "R" set DarkWii_Red_vWiiJ=*
 if /i "%ThemeSelection%" EQU "G" set DarkWii_Green_vWiiJ=*
 if /i "%ThemeSelection%" EQU "Bl" set DarkWii_Blue_vWiiJ=*
 if /i "%ThemeSelection%" EQU "O" set darkwii_orange_vWiiJ=*
-if /i "%ThemeSelection%" EQU "D" set A1c=*
+if /i "%ThemeSelection%" EQU "D" set O_vWiiJ=*
 :notJ
-
-
-if /i "%EXPLOIT%" EQU "BE" (SET Aroma=*) & (SET EnvironmentLoader=*) & (SET Nanddumper=*) & (SET CompatTitleInstaller=*)
-if /i "%EXPLOIT%" EQU "default" (SET Aroma=*) & (SET EnvironmentLoader=*) & (SET Nanddumper=*) & (SET CompatTitleInstaller=*)
-
-if /i "%EXPLOIT%" EQU "S" (set SMASH=*) & (set HM=*)
-if /i "%EXPLOIT%" EQU "L" (set PWNS=*) & (set HM=*)
-if /i "%EXPLOIT%" EQU "Y" (set YUGI=*) & (set HM=*)
-if /i "%EXPLOIT%" EQU "LB" (set Bathaxx=*) & (set HM=*)
-if /i "%EXPLOIT%" EQU "LS" (set ROTJ=*) & (set HM=*)
-if /i "%EXPLOIT%" EQU "TOS" (set TOS=*) & (set HM=*)
-
-
-
-
-if /i "%EXPLOIT%" NEQ "?" goto:notallexploits
-SET Aroma=*
-SET EnvironmentLoader=*
-SET Nanddumper=*
-SET CompatTitleInstaller=*
-
-set HM=*
-set SMASH=*
-set PWNS=*
-set Bathaxx=*
-set ROTJ=*
-set YUGI=*
-set TOS=*
-:notallexploits
-
-::if hackmii installer downloaded, also download OHBC113 to update it, and LULZ hbc WAD to be able to uninstall leftover lulz version from hackmii
-if /i "%HM%" EQU "*" (set DumpMii=*) & (set OHBC113=*) & (set OHBC=*)
 
 if /i "%FWDOPTION%" EQU "on" set usbx=*
 
@@ -24371,10 +23543,17 @@ if /i "%LOADER%" EQU "GX" set usbgx=*
 if /i "%LOADER%" EQU "ALL" set usbgx=*
 set nintendont=*
 set CleanRip=*
-set wbm=*
-set GCBM=*
-set Nkit=*
+if not defined WINELOADER (set TWBM=*) & (set NKit=*)
 :NoUSBSETUP
+
+if /i "%FIRMSTART%" EQU "U2" goto:DOWNLOADQUEUE
+
+::vWii only, not for WiiU+vWii
+set Contentbomb=*
+set HM=*
+::grab OHBC v1.1.5 WAD to update from HackMii's v1.1.2 
+set OHBC=*
+set DumpMii=*
 
 goto:DOWNLOADQUEUE
 :notvWiiULogic
@@ -24389,37 +23568,7 @@ set casper=*
 if /i "%SNKFLOW%" EQU "Y" set FLOW=*
 if /i "%SNKPLC%" EQU "Y" set PL=*
 
-if /i "%FIRMSTART%" EQU "4.1" set BB1=*
-if /i "%FIRMSTART%" EQU "4.0" set BB1=*
-if /i "%FIRMSTART%" EQU "3.2" set BB1=*
-if /i "%FIRMSTART%" EQU "3.x" set BB1=*
-if /i "%FIRMSTART%" EQU "4.2" set BB2=*
-
-if /i "%macaddress%" EQU "S" goto:skip
-if /i "%EXPLOIT%" EQU "W" set Wilbrand=*
-:skip
-
-if /i "%EXPLOIT%" EQU "S" set SMASH=*
-if /i "%EXPLOIT%" EQU "L" set PWNS=*
-if /i "%EXPLOIT%" EQU "T" set Twi=*
-if /i "%EXPLOIT%" EQU "Y" set YUGI=*
-if /i "%EXPLOIT%" EQU "LB" set Bathaxx=*
-if /i "%EXPLOIT%" EQU "LS" set ROTJ=*
-if /i "%EXPLOIT%" EQU "TOS" set TOS=*
-if /i "%EXPLOIT%" NEQ "?" goto:notallexploits
-if /i "%FIRMSTART%" EQU "o" set Twi=*
-set SMASH=*
-
-if /i "%macaddress%" EQU "S" goto:skip
-if /i "%FIRMSTART%" EQU "4.3" set Wilbrand=*
-:skip
-
-if /i "%REGION%" NEQ "K" set PWNS=*
-if /i "%REGION%" NEQ "K" set YUGI=*
-if /i "%REGION%" NEQ "K" set Bathaxx=*
-if /i "%REGION%" NEQ "K" set ROTJ=*
-if /i "%REGION%" NEQ "K" set TOS=*
-:notallexploits
+set Contentbomb=*
 
 ::IOS53 and mmm
 if /i "%FIRMSTART%" EQU "4.3" goto:smallskip
@@ -24429,7 +23578,7 @@ set IOS53=*
 set yawm=*
 :smallskip
 
-set f32=*
+if not defined WINELOADER set f32=*
 
 if /i "%secondrun%" EQU "Y" goto:DLCOUNT
 set secondrun=Y
@@ -24459,30 +23608,30 @@ if /i "%FIRM%" EQU "4.1" set SM4.1U=*
 :skip
 
 if /i "%ThemeSelection%" NEQ "R" goto:SKIPredSM
-if /i "%FIRM%" EQU "4.3" set SM4.3U-DWR=*
-if /i "%FIRM%" EQU "4.2" set SM4.2U-DWR=*
-if /i "%FIRM%" EQU "4.1" set SM4.1U-DWR=*
+if /i "%FIRM%" EQU "4.3" set DarkWii_Red_4.3U_W=*
+if /i "%FIRM%" EQU "4.2" set DarkWii_Red_4.2U_W=*
+if /i "%FIRM%" EQU "4.1" set DarkWii_Red_4.1U_W=*
 goto:SKIPSM
 :SKIPredSM
 
 if /i "%ThemeSelection%" NEQ "G" goto:SKIPgreenSM
-if /i "%FIRM%" EQU "4.3" set SM4.3U-DWG=*
-if /i "%FIRM%" EQU "4.2" set SM4.2U-DWG=*
-if /i "%FIRM%" EQU "4.1" set SM4.1U-DWG=*
+if /i "%FIRM%" EQU "4.3" set DarkWii_Green_4.3U_W=*
+if /i "%FIRM%" EQU "4.2" set DarkWii_Green_4.2U_W=*
+if /i "%FIRM%" EQU "4.1" set DarkWii_Green_4.1U_W=*
 goto:SKIPSM
 :SKIPgreenSM
 
 if /i "%ThemeSelection%" NEQ "BL" goto:SKIPblueSM
-if /i "%FIRM%" EQU "4.3" set SM4.3U-DWB=*
-if /i "%FIRM%" EQU "4.2" set SM4.2U-DWB=*
-if /i "%FIRM%" EQU "4.1" set SM4.1U-DWB=*
+if /i "%FIRM%" EQU "4.3" set DarkWii_Blue_4.3U_W=*
+if /i "%FIRM%" EQU "4.2" set DarkWii_Blue_4.2U_W=*
+if /i "%FIRM%" EQU "4.1" set DarkWii_Blue_4.1U_W=*
 goto:SKIPSM
 :SKIPblueSM
 
 if /i "%ThemeSelection%" NEQ "O" goto:SKIPorangeSM
-if /i "%FIRM%" EQU "4.3" set SM4.3U-DWO=*
-if /i "%FIRM%" EQU "4.2" set SM4.2U-DWO=*
-if /i "%FIRM%" EQU "4.1" set SM4.1U-DWO=*
+if /i "%FIRM%" EQU "4.3" set DarkWii_Orange_4.3U_W=*
+if /i "%FIRM%" EQU "4.2" set DarkWii_Orange_4.2U_W=*
+if /i "%FIRM%" EQU "4.1" set DarkWii_Orange_4.1U_W=*
 goto:SKIPSM
 :SKIPorangeSM
 
@@ -24518,9 +23667,9 @@ if /i "%FIRM%" EQU "4.1" set darkwii_orange_4.1U=*
 if /i "%firmwarechange%" EQU "yes" goto:SKIPDefSM
 if /i "%ThemeSelection%" NEQ "D" goto:SKIPDefSM
 set csminstaller=*
-if /i "%FIRM%" EQU "4.3" set A97=*
-if /i "%FIRM%" EQU "4.2" set A87=*
-if /i "%FIRM%" EQU "4.1" set A7b=*
+if /i "%FIRM%" EQU "4.3" set O_4.3U=*
+if /i "%FIRM%" EQU "4.2" set O_4.2U=*
+if /i "%FIRM%" EQU "4.1" set O_4.1U=*
 :SKIPDefSM
 
 :SKIPSM
@@ -24547,30 +23696,30 @@ if /i "%FIRM%" EQU "4.1" set SM4.1E=*
 :skip
 
 if /i "%ThemeSelection%" NEQ "R" goto:SKIPredSM
-if /i "%FIRM%" EQU "4.3" set SM4.3E-DWR=*
-if /i "%FIRM%" EQU "4.2" set SM4.2E-DWR=*
-if /i "%FIRM%" EQU "4.1" set SM4.1E-DWR=*
+if /i "%FIRM%" EQU "4.3" set DarkWii_Red_4.3E_W=*
+if /i "%FIRM%" EQU "4.2" set DarkWii_Red_4.2E_W=*
+if /i "%FIRM%" EQU "4.1" set DarkWii_Red_4.1E_W=*
 goto:SKIPSM
 :SKIPredSM
 
 if /i "%ThemeSelection%" NEQ "G" goto:SKIPgreenSM
-if /i "%FIRM%" EQU "4.3" set SM4.3E-DWG=*
-if /i "%FIRM%" EQU "4.2" set SM4.2E-DWG=*
-if /i "%FIRM%" EQU "4.1" set SM4.1E-DWG=*
+if /i "%FIRM%" EQU "4.3" set DarkWii_Green_4.3E_W=*
+if /i "%FIRM%" EQU "4.2" set DarkWii_Green_4.2E_W=*
+if /i "%FIRM%" EQU "4.1" set DarkWii_Green_4.1E_W=*
 goto:SKIPSM
 :SKIPgreenSM
 
 if /i "%ThemeSelection%" NEQ "BL" goto:SKIPblueSM
-if /i "%FIRM%" EQU "4.3" set SM4.3E-DWB=*
-if /i "%FIRM%" EQU "4.2" set SM4.2E-DWB=*
-if /i "%FIRM%" EQU "4.1" set SM4.1E-DWB=*
+if /i "%FIRM%" EQU "4.3" set DarkWii_Blue_4.3E_W=*
+if /i "%FIRM%" EQU "4.2" set DarkWii_Blue_4.2E_W=*
+if /i "%FIRM%" EQU "4.1" set DarkWii_Blue_4.1E_W=*
 goto:SKIPSM
 :SKIPblueSM
 
 if /i "%ThemeSelection%" NEQ "O" goto:SKIPorangeSM
-if /i "%FIRM%" EQU "4.3" set SM4.3E-DWO=*
-if /i "%FIRM%" EQU "4.2" set SM4.2E-DWO=*
-if /i "%FIRM%" EQU "4.1" set SM4.1E-DWO=*
+if /i "%FIRM%" EQU "4.3" set DarkWii_Orange_4.3E_W=*
+if /i "%FIRM%" EQU "4.2" set DarkWii_Orange_4.2E_W=*
+if /i "%FIRM%" EQU "4.1" set DarkWii_Orange_4.1E_W=*
 goto:SKIPSM
 :SKIPorangeSM
 
@@ -24606,9 +23755,9 @@ if /i "%FIRM%" EQU "4.1" set darkwii_orange_4.1E=*
 if /i "%firmwarechange%" EQU "yes" goto:SKIPDefSM
 if /i "%ThemeSelection%" NEQ "D" goto:SKIPDefSM
 set csminstaller=*
-if /i "%FIRM%" EQU "4.3" set A9a=*
-if /i "%FIRM%" EQU "4.2" set A8a=*
-if /i "%FIRM%" EQU "4.1" set A7e=*
+if /i "%FIRM%" EQU "4.3" set O_4.3E=*
+if /i "%FIRM%" EQU "4.2" set O_4.2E=*
+if /i "%FIRM%" EQU "4.1" set O_4.1E=*
 :SKIPDefSM
 
 :SKIPSM
@@ -24635,30 +23784,30 @@ if /i "%FIRM%" EQU "4.1" set SM4.1J=*
 :skip
 
 if /i "%ThemeSelection%" NEQ "R" goto:SKIPredSM
-if /i "%FIRM%" EQU "4.3" set SM4.3J-DWR=*
-if /i "%FIRM%" EQU "4.2" set SM4.2J-DWR=*
-if /i "%FIRM%" EQU "4.1" set SM4.1J-DWR=*
+if /i "%FIRM%" EQU "4.3" set DarkWii_Red_4.3J_W=*
+if /i "%FIRM%" EQU "4.2" set DarkWii_Red_4.2J_W=*
+if /i "%FIRM%" EQU "4.1" set DarkWii_Red_4.1J_W=*
 goto:SKIPSM
 :SKIPredSM
 
 if /i "%ThemeSelection%" NEQ "G" goto:SKIPgreenSM
-if /i "%FIRM%" EQU "4.3" set SM4.3J-DWG=*
-if /i "%FIRM%" EQU "4.2" set SM4.2J-DWG=*
-if /i "%FIRM%" EQU "4.1" set SM4.1J-DWG=*
+if /i "%FIRM%" EQU "4.3" set DarkWii_Green_4.3J_W=*
+if /i "%FIRM%" EQU "4.2" set DarkWii_Green_4.2J_W=*
+if /i "%FIRM%" EQU "4.1" set DarkWii_Green_4.1J_W=*
 goto:SKIPSM
 :SKIPgreenSM
 
 if /i "%ThemeSelection%" NEQ "BL" goto:SKIPblueSM
-if /i "%FIRM%" EQU "4.3" set SM4.3J-DWB=*
-if /i "%FIRM%" EQU "4.2" set SM4.2J-DWB=*
-if /i "%FIRM%" EQU "4.1" set SM4.1J-DWB=*
+if /i "%FIRM%" EQU "4.3" set DarkWii_Blue_4.3J_W=*
+if /i "%FIRM%" EQU "4.2" set DarkWii_Blue_4.2J_W=*
+if /i "%FIRM%" EQU "4.1" set DarkWii_Blue_4.1J_W=*
 goto:SKIPSM
 :SKIPblueSM
 
 if /i "%ThemeSelection%" NEQ "O" goto:SKIPorangeSM
-if /i "%FIRM%" EQU "4.3" set SM4.3J-DWO=*
-if /i "%FIRM%" EQU "4.2" set SM4.2J-DWO=*
-if /i "%FIRM%" EQU "4.1" set SM4.1J-DWO=*
+if /i "%FIRM%" EQU "4.3" set DarkWii_Orange_4.3J_W=*
+if /i "%FIRM%" EQU "4.2" set DarkWii_Orange_4.2J_W=*
+if /i "%FIRM%" EQU "4.1" set DarkWii_Orange_4.1J_W=*
 goto:SKIPSM
 :SKIPorangeSM
 
@@ -24694,9 +23843,9 @@ if /i "%FIRM%" EQU "4.1" set darkwii_orange_4.1J=*
 if /i "%firmwarechange%" EQU "yes" goto:SKIPDefSM
 if /i "%ThemeSelection%" NEQ "D" goto:SKIPDefSM
 set csminstaller=*
-if /i "%FIRM%" EQU "4.3" set A94=*
-if /i "%FIRM%" EQU "4.2" set A84=*
-if /i "%FIRM%" EQU "4.1" set A78=*
+if /i "%FIRM%" EQU "4.3" set O_4.3J=*
+if /i "%FIRM%" EQU "4.2" set O_4.2J=*
+if /i "%FIRM%" EQU "4.1" set O_4.1J=*
 :SKIPDefSM
 
 :SKIPSM
@@ -24723,30 +23872,30 @@ if /i "%FIRM%" EQU "4.1" set SM4.1K=*
 :skip
 
 if /i "%ThemeSelection%" NEQ "R" goto:SKIPredSM
-if /i "%FIRM%" EQU "4.3" set SM4.3K-DWR=*
-if /i "%FIRM%" EQU "4.2" set SM4.2K-DWR=*
-if /i "%FIRM%" EQU "4.1" set SM4.1K-DWR=*
+if /i "%FIRM%" EQU "4.3" set DarkWii_Red_4.3K_W=*
+if /i "%FIRM%" EQU "4.2" set DarkWii_Red_4.2K_W=*
+if /i "%FIRM%" EQU "4.1" set DarkWii_Red_4.1K_W=*
 goto:SKIPSM
 :SKIPredSM
 
 if /i "%ThemeSelection%" NEQ "G" goto:SKIPgreenSM
-if /i "%FIRM%" EQU "4.3" set SM4.3K-DWG=*
-if /i "%FIRM%" EQU "4.2" set SM4.2K-DWG=*
-if /i "%FIRM%" EQU "4.1" set SM4.1K-DWG=*
+if /i "%FIRM%" EQU "4.3" set DarkWii_Green_4.3K_W=*
+if /i "%FIRM%" EQU "4.2" set DarkWii_Green_4.2K_W=*
+if /i "%FIRM%" EQU "4.1" set DarkWii_Green_4.1K_W=*
 goto:SKIPSM
 :SKIPgreenSM
 
 if /i "%ThemeSelection%" NEQ "BL" goto:SKIPblueSM
-if /i "%FIRM%" EQU "4.3" set SM4.3K-DWB=*
-if /i "%FIRM%" EQU "4.2" set SM4.2K-DWB=*
-if /i "%FIRM%" EQU "4.1" set SM4.1K-DWB=*
+if /i "%FIRM%" EQU "4.3" set DarkWii_Blue_4.3K_W=*
+if /i "%FIRM%" EQU "4.2" set DarkWii_Blue_4.2K_W=*
+if /i "%FIRM%" EQU "4.1" set DarkWii_Blue_4.1K_W=*
 goto:SKIPSM
 :SKIPblueSM
 
 if /i "%ThemeSelection%" NEQ "O" goto:SKIPorangeSM
-if /i "%FIRM%" EQU "4.3" set SM4.3K-DWO=*
-if /i "%FIRM%" EQU "4.2" set SM4.2K-DWO=*
-if /i "%FIRM%" EQU "4.1" set SM4.1K-DWO=*
+if /i "%FIRM%" EQU "4.3" set DarkWii_Orange_4.3K_W=*
+if /i "%FIRM%" EQU "4.2" set DarkWii_Orange_4.2K_W=*
+if /i "%FIRM%" EQU "4.1" set DarkWii_Orange_4.1K_W=*
 goto:SKIPSM
 :SKIPorangeSM
 
@@ -24782,9 +23931,9 @@ if /i "%FIRM%" EQU "4.1" set darkwii_orange_4.1K=*
 if /i "%firmwarechange%" EQU "yes" goto:SKIPDefSM
 if /i "%ThemeSelection%" NEQ "D" goto:SKIPDefSM
 set csminstaller=*
-if /i "%FIRM%" EQU "4.3" set A9d=*
-if /i "%FIRM%" EQU "4.2" set A8d=*
-if /i "%FIRM%" EQU "4.1" set A81=*
+if /i "%FIRM%" EQU "4.3" set O_4.3K=*
+if /i "%FIRM%" EQU "4.2" set O_4.2K=*
+if /i "%FIRM%" EQU "4.1" set O_4.1K=*
 :SKIPDefSM
 
 :SKIPSM
@@ -24798,14 +23947,18 @@ if /i "%SPEAK%" EQU "Y" set WSK=*
 
 :BUGGEDSMIOS
 if /i "%FIRM%" EQU "%Firmstart%" goto:miniskip
-if /i "%FIRM%" EQU "4.1" set IOS60P=*
-if /i "%FIRM%" EQU "4.2" set IOS70K=*
-if /i "%FIRM%" EQU "4.3" set IOS80K=*
+if /i "%FIRM%" EQU "4.1" if /i "%ExtraProtectionOPTION%" EQU "on" (set IOS60P=*) else (set IOS60=*)
+if /i "%FIRM%" EQU "4.2" if /i "%ExtraProtectionOPTION%" EQU "on" (set IOS70K=*) else (set IOS70=*)
+if /i "%FIRM%" EQU "4.3" if /i "%ExtraProtectionOPTION%" EQU "on" (set IOS80K=*) else (set IOS80=*)
+
 :miniskip
 
-if /i "%UpdatesIOSQ%" EQU "Y" goto:forceSMIOSs
+if /i "%UpdatesIOSQ%" EQU "Y" if /i "%ExtraProtectionOPTION%" EQU "on" goto:forceSMIOSs
+::if /i "%UpdatesIOSQ%" EQU "Y" if /i "%Firmstart%" NEQ "4.3" (set IOS80=*) & (goto:skipBuggedSMIOS)
+if /i "%UpdatesIOSQ%" EQU "Y" (set IOS80=*) & (goto:skipBuggedSMIOS)
+
 if /i "%ExtraProtectionOPTION%" EQU "OFF" goto:skipBuggedSMIOS
-if /i "%VIRGIN%" EQU "Y" goto:forceSMIOSs
+::if /i "%VIRGIN%" EQU "Y" goto:forceSMIOSs
 
 :forceSMIOSs
 set IOS11P60=*
@@ -24851,6 +24004,7 @@ if /i "%UpdatesIOSQ%" EQU "N" goto:skipactiveios
 :ACTIVEIOS
 set yawm=*
 set M10=*
+set BC=*
 set IOS9=*
 set IOS12=*
 set IOS13=*
@@ -24900,60 +24054,19 @@ if /i "%LOADER%" EQU "GX" set usbgx=*
 if /i "%LOADER%" EQU "ALL" set usbgx=*
 set nintendont=*
 set CleanRip=*
-set wbm=*
-set GCBM=*
-set Nkit=*
-set f32=*
+if not defined WINELOADER (set f32=*) & (set TWBM=*) & (set NKit=*)
 :NoUSBSETUP
 
 
 
 if /i "%VIRGIN%" NEQ "Y" goto:notvirgin
 :virgin
-set F32=*
+if not defined WINELOADER set F32=*
 set HM=*
 set OHBC=*
 set bootmiisd=*
 set IOS58=*
-if /i "%FIRMSTART%" EQU "4.1" set BB1=*
-if /i "%FIRMSTART%" EQU "4.0" set BB1=*
-if /i "%FIRMSTART%" EQU "3.2" set BB1=*
-if /i "%FIRMSTART%" EQU "3.x" set BB1=*
-if /i "%FIRMSTART%" EQU "4.2" set BB2=*
-
-if /i "%macaddress%" EQU "S" goto:skip
-if /i "%EXPLOIT%" EQU "W" set Wilbrand=*
-:skip
-
-if /i "%EXPLOIT%" EQU "S" set SMASH=*
-if /i "%EXPLOIT%" EQU "L" set PWNS=*
-if /i "%EXPLOIT%" EQU "T" set Twi=*
-if /i "%EXPLOIT%" EQU "Y" set YUGI=*
-if /i "%EXPLOIT%" EQU "LB" set Bathaxx=*
-if /i "%EXPLOIT%" EQU "LS" set ROTJ=*
-if /i "%EXPLOIT%" EQU "TOS" set TOS=*
-
-if /i "%EXPLOIT%" NEQ "?" goto:notallexploits
-if /i "%FIRMSTART%" EQU "o" set Twi=*
-
-if /i "%macaddress%" EQU "S" goto:skip
-if /i "%FIRMSTART%" EQU "4.3" set Wilbrand=*
-:skip
-
-set SMASH=*
-if /i "%REGION%" NEQ "K" set PWNS=*
-if /i "%REGION%" NEQ "K" set YUGI=*
-if /i "%REGION%" NEQ "K" set Bathaxx=*
-if /i "%REGION%" NEQ "K" set ROTJ=*
-if /i "%REGION%" NEQ "K" set TOS=*
-:notallexploits
-
-
-::removed IOS236 Installer and 236 all together effective 6.5.2
-::set IOS236=*
-::set IOS236Installer=*
-::set SIP=*
-::set IOS36=*
+set Contentbomb=*
 
 if /i "%hermesOPTION%" EQU "on" set cIOS202[60]-v5.1R=*
 if /i "%hermesOPTION%" EQU "on" set cIOS222[38]-v4=*
@@ -24996,31 +24109,12 @@ if /i "%SHOP%" EQU "Y" set yawm=*
 if /i "%SPEAK%" EQU "Y" set yawm=*
 
 if /i "%HMInstaller%" NEQ "Y" goto:noHMInstallerforNonVirgin
-set F32=*
+if not defined WINELOADER set F32=*
 set HM=*
 set bootmiisd=*
 set IOS58=*
 set yawm=*
-if /i "%FIRMSTART%" EQU "4.1" set BB1=*
-if /i "%FIRMSTART%" EQU "4.0" set BB1=*
-if /i "%FIRMSTART%" EQU "3.x" set BB1=*
-if /i "%FIRMSTART%" EQU "3.2" set BB1=*
-if /i "%FIRMSTART%" EQU "4.2" set BB2=*
-
-if /i "%FIRMSTART%" EQU "o" goto:gonow
-if /i "%FIRMSTART%" EQU "4.3" goto:gonow
-goto:skipextra2
-
-:gonow
-::if /i "%FIRMSTART%" EQU "o" set TWI=*
-::set SMASH=*
-::if /i "%REGION%" NEQ "K" set PWNS=*
-::if /i "%REGION%" NEQ "K" set YUGI=*
-::if /i "%REGION%" NEQ "K" set Bathaxx=*
-::if /i "%REGION%" NEQ "K" set ROTJ=*
-::if /i "%REGION%" NEQ "K" set TOS=*
-:skipextra2
-
+set Contentbomb=*
 :noHMInstallerforNonVirgin
 
 if /i "%FIRM%" NEQ "%FIRMSTART%" set yawm=*
@@ -25070,7 +24164,7 @@ for /f %%a in (temp\list.txt) do set /a DLQUEUEnum+=1
 
 set DLQUEUE="
 cls
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
 echo.
 echo                    Select the Download Queue you would like to load:
@@ -25103,8 +24197,16 @@ goto:MENU
 
 
 ::list files (numbered)
-FINDSTR /N . temp\list.txt>temp\list2.txt
-support\sfk filter -quiet "temp\list2.txt" -rep _":"_" = "_ -lerep _.bat__ -write -yes
+if exist temp\list2.txt del temp\list2.txt>nul
+setlocal EnableDelayedExpansion
+set linecount=0
+for /f "tokens=*" %%a in (temp\list.txt) do (
+    set /a linecount+=1
+    echo !linecount! = %%a>> temp\list2.txt
+)
+setlocal DisableDelayedExpansion
+
+support\sfk filter -quiet "temp\list2.txt" -lerep _.bat__ -write -yes
 type temp\list2.txt
 
 
@@ -25114,7 +24216,7 @@ echo                and can be shared amongst different ModMii users.
 echo.
 echo                You can drag and drop a download queue onto ModMii.exe
 echo                to load it and save a copy to "temp\DownloadQueues"
-echo                for future use. 
+echo                for future use.
 echo.
 echo                To delete a queue enter - before its number (e.g. -1)
 echo                or manually delete the file from "temp\DownloadQueues"
@@ -25122,10 +24224,10 @@ echo.
 echo                B = Back
 echo                M = Main Menu
 echo.
-set /p DLQUEUE=Enter Selection Here: 
+set /p DLQUEUE=Enter Selection Here:
 set "DLQUEUE=%DLQUEUE:"=%"
-if /i "%DLQUEUE%" EQU "M" goto:MENU
-if /i "%DLQUEUE%" EQU "B" goto:MENU
+if /i "%DLQUEUE%" EQU "M" (set MENU1=) & (goto:MENU)
+if /i "%DLQUEUE%" EQU "B" (set MENU1=) & (goto:MENU)
 
 if "%DLQUEUE%"=="" goto:badkey
 
@@ -25139,7 +24241,7 @@ if /i %DLQUEUE% GTR %DLQUEUEnum% goto:badkey
 
 
 support\sfk filter -quiet "temp\list2.txt" -ls+"%DLQUEUE% = " -lsrep _"%DLQUEUE% = "__ -write -yes
-set /p CurrentQueue= <temp\list2.txt
+set /p CurrentQueue=<temp\list2.txt
 set "CurrentQueue=%CurrentQueue%.bat"
 
 del temp\list.txt>nul
@@ -25148,14 +24250,147 @@ del temp\list2.txt>nul
 if /i "%delqueue%" EQU "y" del "temp\DownloadQueues\%CurrentQueue%"
 if /i "%delqueue%" EQU "y" goto:PICKDOWNLOADQUEUE
 
-findStr /I /B /C:":endofqueue" "temp\DownloadQueues\%CurrentQueue%" >nul
+findStr /I /R /C:"^:endofqueue" "temp\DownloadQueues\%CurrentQueue%" >nul
 IF ERRORLEVEL 1 (echo Not a valid download queue...) & (goto:badkey)
 
 :forcmdlineL
 
-::fix for old modmii queues using old version of sfk.exe
+::fix for old modmii queues using old version of sfk
 support\sfk filter -spat "temp\DownloadQueues\%CurrentQueue%" -rep _"sfk filter"_"sfk -spat filter"_ -rep _\x22\x22\x22_\x5cx22_ -write -yes>nul
+
+::clear legacy variable names for backwards compatibility before calling
+set SM4.1E-DWB=
+set SM4.1E-DWG=
+set SM4.1E-DWO=
+set SM4.1E-DWR=
+set SM4.1J-DWB=
+set SM4.1J-DWG=
+set SM4.1J-DWO=
+set SM4.1J-DWR=
+set SM4.1K-DWB=
+set SM4.1K-DWG=
+set SM4.1K-DWO=
+set SM4.1K-DWR=
+set SM4.1U-DWB=
+set SM4.1U-DWG=
+set SM4.1U-DWO=
+set SM4.1U-DWR=
+set SM4.2E-DWB=
+set SM4.2E-DWG=
+set SM4.2E-DWO=
+set SM4.2E-DWR=
+set SM4.2J-DWB=
+set SM4.2J-DWG=
+set SM4.2J-DWO=
+set SM4.2J-DWR=
+set SM4.2K-DWB=
+set SM4.2K-DWG=
+set SM4.2K-DWO=
+set SM4.2K-DWR=
+set SM4.2U-DWB=
+set SM4.2U-DWG=
+set SM4.2U-DWO=
+set SM4.2U-DWR=
+set SM4.3E-DWB=
+set SM4.3E-DWG=
+set SM4.3E-DWO=
+set SM4.3E-DWR=
+set SM4.3J-DWB=
+set SM4.3J-DWG=
+set SM4.3J-DWO=
+set SM4.3J-DWR=
+set SM4.3K-DWB=
+set SM4.3K-DWG=
+set SM4.3K-DWO=
+set SM4.3K-DWR=
+set SM4.3U-DWB=
+set SM4.3U-DWG=
+set SM4.3U-DWO=
+set SM4.3U-DWR=
+set A78=
+set A7b=
+set A7e=
+set A81=
+set A84=
+set A87=
+set A8a=
+set A8d=
+set A94=
+set A97=
+set A9a=
+set A9d=
+set A1c=
+set A1f=
+set A22=
+
 call "temp\DownloadQueues\%CurrentQueue%"
+
+::convert legacy variable names for backwards compatibility
+if /i "%SM4.1E-DWB%" EQU "*" set DarkWii_Blue_4.1E_W=*
+if /i "%SM4.1E-DWG%" EQU "*" set DarkWii_Green_4.1E_W=*
+if /i "%SM4.1E-DWO%" EQU "*" set DarkWii_Orange_4.1E_W=*
+if /i "%SM4.1E-DWR%" EQU "*" set DarkWii_Red_4.1E_W=*
+if /i "%SM4.1J-DWB%" EQU "*" set DarkWii_Blue_4.1J_W=*
+if /i "%SM4.1J-DWG%" EQU "*" set DarkWii_Green_4.1J_W=*
+if /i "%SM4.1J-DWO%" EQU "*" set DarkWii_Orange_4.1J_W=*
+if /i "%SM4.1J-DWR%" EQU "*" set DarkWii_Red_4.1J_W=*
+if /i "%SM4.1K-DWB%" EQU "*" set DarkWii_Blue_4.1K_W=*
+if /i "%SM4.1K-DWG%" EQU "*" set DarkWii_Green_4.1K_W=*
+if /i "%SM4.1K-DWO%" EQU "*" set DarkWii_Orange_4.1K_W=*
+if /i "%SM4.1K-DWR%" EQU "*" set DarkWii_Red_4.1K_W=*
+if /i "%SM4.1U-DWB%" EQU "*" set DarkWii_Blue_4.1U_W=*
+if /i "%SM4.1U-DWG%" EQU "*" set DarkWii_Green_4.1U_W=*
+if /i "%SM4.1U-DWO%" EQU "*" set DarkWii_Orange_4.1U_W=*
+if /i "%SM4.1U-DWR%" EQU "*" set DarkWii_Red_4.1U_W=*
+if /i "%SM4.2E-DWB%" EQU "*" set DarkWii_Blue_4.2E_W=*
+if /i "%SM4.2E-DWG%" EQU "*" set DarkWii_Green_4.2E_W=*
+if /i "%SM4.2E-DWO%" EQU "*" set DarkWii_Orange_4.2E_W=*
+if /i "%SM4.2E-DWR%" EQU "*" set DarkWii_Red_4.2E_W=*
+if /i "%SM4.2J-DWB%" EQU "*" set DarkWii_Blue_4.2J_W=*
+if /i "%SM4.2J-DWG%" EQU "*" set DarkWii_Green_4.2J_W=*
+if /i "%SM4.2J-DWO%" EQU "*" set DarkWii_Orange_4.2J_W=*
+if /i "%SM4.2J-DWR%" EQU "*" set DarkWii_Red_4.2J_W=*
+if /i "%SM4.2K-DWB%" EQU "*" set DarkWii_Blue_4.2K_W=*
+if /i "%SM4.2K-DWG%" EQU "*" set DarkWii_Green_4.2K_W=*
+if /i "%SM4.2K-DWO%" EQU "*" set DarkWii_Orange_4.2K_W=*
+if /i "%SM4.2K-DWR%" EQU "*" set DarkWii_Red_4.2K_W=*
+if /i "%SM4.2U-DWB%" EQU "*" set DarkWii_Blue_4.2U_W=*
+if /i "%SM4.2U-DWG%" EQU "*" set DarkWii_Green_4.2U_W=*
+if /i "%SM4.2U-DWO%" EQU "*" set DarkWii_Orange_4.2U_W=*
+if /i "%SM4.2U-DWR%" EQU "*" set DarkWii_Red_4.2U_W=*
+if /i "%SM4.3E-DWB%" EQU "*" set DarkWii_Blue_4.3E_W=*
+if /i "%SM4.3E-DWG%" EQU "*" set DarkWii_Green_4.3E_W=*
+if /i "%SM4.3E-DWO%" EQU "*" set DarkWii_Orange_4.3E_W=*
+if /i "%SM4.3E-DWR%" EQU "*" set DarkWii_Red_4.3E_W=*
+if /i "%SM4.3J-DWB%" EQU "*" set DarkWii_Blue_4.3J_W=*
+if /i "%SM4.3J-DWG%" EQU "*" set DarkWii_Green_4.3J_W=*
+if /i "%SM4.3J-DWO%" EQU "*" set DarkWii_Orange_4.3J_W=*
+if /i "%SM4.3J-DWR%" EQU "*" set DarkWii_Red_4.3J_W=*
+if /i "%SM4.3K-DWB%" EQU "*" set DarkWii_Blue_4.3K_W=*
+if /i "%SM4.3K-DWG%" EQU "*" set DarkWii_Green_4.3K_W=*
+if /i "%SM4.3K-DWO%" EQU "*" set DarkWii_Orange_4.3K_W=*
+if /i "%SM4.3K-DWR%" EQU "*" set DarkWii_Red_4.3K_W=*
+if /i "%SM4.3U-DWB%" EQU "*" set DarkWii_Blue_4.3U_W=*
+if /i "%SM4.3U-DWG%" EQU "*" set DarkWii_Green_4.3U_W=*
+if /i "%SM4.3U-DWO%" EQU "*" set DarkWii_Orange_4.3U_W=*
+if /i "%SM4.3U-DWR%" EQU "*" set DarkWii_Red_4.3U_W=*
+if /i "%A78%" EQU "*" set O_4.1J=*
+if /i "%A7b%" EQU "*" set O_4.1U=*
+if /i "%A7e%" EQU "*" set O_4.1E=*
+if /i "%A81%" EQU "*" set O_4.1K=*
+if /i "%A84%" EQU "*" set O_4.2J=*
+if /i "%A87%" EQU "*" set O_4.2U=*
+if /i "%A8a%" EQU "*" set O_4.2E=*
+if /i "%A8d%" EQU "*" set O_4.2K=*
+if /i "%A94%" EQU "*" set O_4.3J=*
+if /i "%A97%" EQU "*" set O_4.3U=*
+if /i "%A9a%" EQU "*" set O_4.3E=*
+if /i "%A9d%" EQU "*" set O_4.3K=*
+if /i "%A1c%" EQU "*" set O_vWiiJ=*
+if /i "%A1f%" EQU "*" set O_vWiiU=*
+if /i "%A22%" EQU "*" set O_vWiiE=*
+
+
 set BACKB4QUEUE=CLEAR
 goto:DownloadQueue
 
@@ -25175,7 +24410,7 @@ goto:PICKDOWNLOADQUEUE
 ::auto-toggle "CheatCodes" if AccioHacks and CheatZip are both toggled
 if /i "%AccioHacks%" EQU "*" if /i "%CheatZip%" EQU "*" set CheatCodes=*
 ::disable CheatCodes if no txtcodes queued or already exist
-if /i "%CheatZip%" NEQ "*" if not exist "%DRIVE%"\txtcodes\*.txt set CheatCodes=
+if /i "%CheatZip%" NEQ "*" if not exist "%DRIVE%\txtcodes\*.txt" set CheatCodes=
 
 set settings="
 if /i "%cmdlinemode%" EQU "Y" set settings=Y
@@ -25243,7 +24478,7 @@ IF ERRORLEVEL 1 goto:DLCOUNT
 
 ::get queue version, if built using 8.0.1 or higher skip all these old fixes (which may not even be needed)
 support\sfk filter -spat "temp\DownloadQueues\%CurrentQueue%" -ls+"\x3A\x3AModMii v" -rep _"\x3A\x3AModMii v"__ -rep _\x20*__ >temp\QueueVersion.txt
-set /p QueueVersion= <temp\QueueVersion.txt
+set /p QueueVersion=<temp\QueueVersion.txt
 ::echo %QueueVersion%
 if "%QueueVersion%"=="" set QueueVersion=0.0.1
 
@@ -25258,8 +24493,14 @@ support\sfk filter -spat "temp\DownloadQueues\%CurrentQueue%" -ls+"SET cIOS" -le
 support\sfk filter -spat temp\temp.bat -and+"-d2x-v" -rep _"-d2x-"*_"-d2x-v10-beta52\x3d\x2a"_ -write -yes>nul
 call temp\temp.bat
 
+::FINDSTR /N . temp\DLnamesADV.txt>temp\DLnamesADVcheck.txt
+::FINDSTR /N doesn't work in wine
+set /a n=0
+(for /f "usebackq delims=" %%A in ("temp\DLnamesADV.txt") do (
+    set /a n+=1
+    call echo %%n%%:%%A
+)) > temp\DLnamesADVcheck.txt
 
-FINDSTR /N . temp\DLnamesADV.txt>temp\DLnamesADVcheck.txt
 support\sfk filter -quiet temp\DLnamesADVcheck.txt -+d2x -rep _cIOS*[_cIOS249[_ -rep _"Advanced Download: "__ -write -yes
 
 set loadorgo=load4queue
@@ -25349,17 +24590,14 @@ if /i "%LOADER%" EQU "GX" set usbgx=*
 if /i "%LOADER%" EQU "ALL" set usbgx=*
 set nintendont=*
 set CleanRip=*
-set wbm=*
-set GCBM=*
-set Nkit=*
-set f32=*
+if not defined WINELOADER (set f32=*) & (set TWBM=*) & (set NKit=*)
 :nocmdlineusbloadersettings
 
 ::get PCconfig for PC Apps
 set PCconfig=(Portable installation)
 if /i "%PCSAVE%" EQU "Local" set PCconfig=(Local installation with shortcuts)
 if /i "%PCSAVE%" NEQ "Auto" goto:skip
-if /i "%Homedrive%" EQU "%ModMiiDrive%" set PCconfig=(Local installation with shortcuts)
+if /i "%systemdrive%" EQU "%ModMiiDrive%" set PCconfig=(Local installation with shortcuts)
 :skip
 
 if /i "%A01_60%" EQU "*" (echo "00000001.app from IOS60 v6174 (SNEEK)">>temp\DLnames.txt) & (echo "NUSGRABBER01_60">>temp\DLgotos.txt)
@@ -25386,6 +24624,7 @@ if /i "%cBC%" EQU "*" (echo "cBC-NMMv0.2a">>temp\DLnames.txt) & (echo "NMM">>tem
 if /i "%Cemu%" EQU "*" (echo "Cemu %PCconfig%">>temp\DLnames.txt) & (echo "Cemu">>temp\DLgotos.txt)
 if /i "%CheatZip%" EQU "*" (echo "Cheat Codes (txtcodes)">>temp\DLnames.txt) & (echo "CheatZip">>temp\DLgotos.txt)
 if /i "%CheatCodes%" EQU "*" (echo "Copy of Cheat Codes for AccioHacks">>temp\DLnames.txt) & (echo "CheatCodes">>temp\DLgotos.txt)
+if /i "%Contentbomb%" EQU "*" (echo "Contentbomb">>temp\DLnames.txt) & (echo "Contentbomb">>temp\DLgotos.txt)
 if /i "%cIOS202[60]-v5.1R%" EQU "*" (echo "cIOS202[60]-v5.1R">>temp\DLnames.txt) & (echo "cIOS202[60]-v5.1R">>temp\DLgotos.txt)
 if /i "%cIOS222[38]-v4%" EQU "*" (echo "cIOS222[38]-v4">>temp\DLnames.txt) & (echo "cIOS222[38]-v4">>temp\DLgotos.txt)
 if /i "%cIOS222[38]-v5%" EQU "*" (echo "cIOS222[38]-v5">>temp\DLnames.txt) & (echo "cIOS222[38]-v5">>temp\DLgotos.txt)
@@ -25460,7 +24699,7 @@ if /i "%CompatTitleInstaller%" EQU "*" (echo "Compat Title Installer">>temp\DLna
 
 if /i "%RVL-cmios-v4_Waninkoko_rev5%" EQU "*" (echo "cMIOS-v4 Waninkoko rev5">>temp\DLnames.txt) & (echo "RVL-cmios-v4_Waninkoko_rev5">>temp\DLgotos.txt)
 if /i "%RVL-cmios-v4_WiiGator_GCBL_v0.2%" EQU "*" (echo "cMIOS-v4 WiiGator GCBL v0.2">>temp\DLnames.txt) & (echo "RVL-cmios-v4_WiiGator_GCBL_v0.2">>temp\DLgotos.txt)
-if /i "%usbfolder%" EQU "*" (echo "Configurable USB-Loader">>temp\DLnames.txt) & (echo "usbfolder">>temp\DLgotos.txt)
+if /i "%usbfolder%" EQU "*" (echo "Configurable USB Loader">>temp\DLnames.txt) & (echo "usbfolder">>temp\DLgotos.txt)
 if /i "%csminstaller%" EQU "*" (echo "csm-installer">>temp\DLnames.txt) & (echo "csminstaller">>temp\DLgotos.txt)
 if /i "%CM%" EQU "*" (echo "Customize Mii %PCconfig%">>temp\DLnames.txt) & (echo "CustomizeMii">>temp\DLgotos.txt)
 if /i "%DarkWii_Blue_4.1E%" EQU "*" (echo "DarkWii Blue Theme (4.1E) - %effect%">>temp\DLnames.txt) & (echo "DarkWii_Blue_4.1E">>temp\DLgotos.txt)
@@ -25531,7 +24770,6 @@ if /i "%DarkWii_Red_vWiiE%" EQU "*" (echo "DarkWii Red Theme (vWiiE) - %effect%"
 if /i "%DarkWii_Red_vWiiJ%" EQU "*" (echo "DarkWii Red Theme (vWiiJ) - %effect%">>temp\DLnames.txt) & (echo "DarkWii_Red_vWiiJ">>temp\DLgotos.txt)
 if /i "%DarkWii_Red_vWiiU%" EQU "*" (echo "DarkWii Red Theme (vWiiU) - %effect%">>temp\DLnames.txt) & (echo "DarkWii_Red_vWiiU">>temp\DLgotos.txt)
 if /i "%DiosMios%" EQU "*" (echo "DIOS MIOS">>temp\DLnames.txt) & (echo "DiosMios">>temp\DLgotos.txt)
-if /i "%Diskitude%" EQU "*" (echo "Diskitude %PCconfig%">>temp\DLnames.txt) & (echo "Diskitude">>temp\DLgotos.txt)
 if /i "%DML%" EQU "*" (echo "DML">>temp\DLnames.txt) & (echo "DML">>temp\DLgotos.txt)
 
 if /i "%Dolphin%" EQU "*" (echo "Dolphin (Wii Emulator) %PCconfig%">>temp\DLnames.txt) & (echo "Dolphin">>temp\DLgotos.txt)
@@ -25620,7 +24858,7 @@ if /i "%KK%" EQU "*" (echo "KoreanKii">>temp\DLnames.txt) & (echo "KK">>temp\DLg
 ::One option "Pri" for both Priiloader and LoadPriiloader
 if /i "%Pri%" EQU "*" (echo "Load Priiloader">>temp\DLnames.txt) & (echo "LoadPriiloader">>temp\DLgotos.txt)
 if /i "%locked%" EQU "*" (echo "Locked Apps Folder for HBC (PASS=UDLRAB)">>temp\DLnames.txt) & (echo "locked">>temp\DLgotos.txt)
-if /i "%MII%" EQU "*" (echo "MII Channel">>temp\DLnames.txt) & (echo "MII">>temp\DLgotos.txt)
+if /i "%MII%" EQU "*" (echo "Mii Channel">>temp\DLnames.txt) & (echo "MII">>temp\DLgotos.txt)
 if /i "%M10%" EQU "*" (echo "MIOS v10">>temp\DLnames.txt) & (echo "M10">>temp\DLgotos.txt)
 if /i "%mmm%" EQU "*" (echo "Multi-Mod Manager (MMM) v13.4">>temp\DLnames.txt) & (echo "mmm">>temp\DLgotos.txt)
 if /i "%MyM%" EQU "*" (echo "MyMenuifyMod">>temp\DLnames.txt) & (echo "Mym">>temp\DLgotos.txt)
@@ -25628,7 +24866,7 @@ if /i "%Nanddumper%" EQU "*" (echo "Nanddumper">>temp\DLnames.txt) & (echo "Nand
 if /i "%neogamma%" EQU "*" (echo "Neogamma Backup Disc Loader">>temp\DLnames.txt) & (echo "neogamma">>temp\DLgotos.txt)
 
 if /i "%nintendont%" EQU "*" (echo "Nintendont">>temp\DLnames.txt) & (echo "Nintendont">>temp\DLgotos.txt)
-if /i "%Nkit%" EQU "*" (echo "NKit Processing App %PCconfig%">>temp\DLnames.txt) & (echo "Nkit">>temp\DLgotos.txt)
+if /i "%NKit%" EQU "*" (echo "NKit Processing App %PCconfig%">>temp\DLnames.txt) & (echo "NKit">>temp\DLgotos.txt)
 if /i "%Not64%" EQU "*" (echo "Not64 (N64 Emulator)">>temp\DLnames.txt) & (echo "Not64">>temp\DLgotos.txt)
 if /i "%nSwitch%" EQU "*" (echo "nSwitch">>temp\DLnames.txt) & (echo "nSwitch">>temp\DLgotos.txt)
 if /i "%NUSGet%" EQU "*" (echo "NUSGet %PCconfig%">>temp\DLnames.txt) & (echo "NUSGet">>temp\DLgotos.txt)
@@ -25659,7 +24897,7 @@ if /i "%RSE%" EQU "*" (echo "Region Select v2 (PAL)">>temp\DLnames.txt) & (echo 
 if /i "%RSU%" EQU "*" (echo "Region Select v2 (USA)">>temp\DLnames.txt) & (echo "RSU">>temp\DLgotos.txt)
 if /i "%ROTJ%" EQU "*" (echo "Return of the Jodi (USA, PAL and JPN)">>temp\DLnames.txt) & (echo "ROTJ">>temp\DLgotos.txt)
 if /i "%RC24%" EQU "*" (echo "RiiConnect24 Patcher %PCconfig%">>temp\DLnames.txt) & (echo "RC24">>temp\DLgotos.txt)
-if /i "%SaveMiiModWUTPort%" EQU "*" (echo "SaveMii Mod WUT Port">>temp\DLnames.txt) & (echo "SaveMiiModWUTPort">>temp\DLgotos.txt)
+if /i "%SaveMiiModWUTPort%" EQU "*" (echo "SaveMii ProcessMod">>temp\DLnames.txt) & (echo "SaveMiiModWUTPort">>temp\DLgotos.txt)
 if /i "%SGM%" EQU "*" (echo "SaveGame Manager GX">>temp\DLnames.txt) & (echo "SGM">>temp\DLgotos.txt)
 if /i "%Screenshot_WUPS%" EQU "*" (echo "Screenshot Plugin">>temp\DLnames.txt) & (echo "Screenshot_WUPS">>temp\DLgotos.txt)
 if /i "%SK%" EQU "*" (echo "Shopping Channel (KOR)">>temp\DLnames.txt) & (echo "SHOP_K">>temp\DLgotos.txt)
@@ -25669,7 +24907,6 @@ if /i "%SMW%" EQU "*" (echo "ShowMiiWads %PCconfig%">>temp\DLnames.txt) & (echo 
 if /i "%SIP%" EQU "*" (echo "Simple IOS Patcher">>temp\DLnames.txt) & (echo "SIP">>temp\DLgotos.txt)
 if /i "%smash%" EQU "*" (echo "Smash Stack (USA, PAL, JPN and KOR)">>temp\DLnames.txt) & (echo "smash">>temp\DLgotos.txt)
 if /i "%snes9xgx%" EQU "*" (echo "SNES9xGX (SNES Emulator)">>temp\DLnames.txt) & (echo "snes9xgx">>temp\DLgotos.txt)
-if /i "%STUBS%" EQU "*" (echo "Some Stub IOSs (%STUBSlist%) - Optional">>temp\DLnames.txt) & (echo "SomeStubIOSs">>temp\DLgotos.txt)
 
 if /i "%Swiss_cMIOS%" EQU "*" (echo "Swiss cMIOS r1788">>temp\DLnames.txt) & (echo "Swiss_cMIOS">>temp\DLgotos.txt)
 
@@ -25678,84 +24915,84 @@ if /i "%syscheck%" EQU "*" (echo "SysCheck ModMii Edition">>temp\DLnames.txt) & 
 
 if /i "%SCR%" EQU "*" (echo "System Channel Restorer">>temp\DLnames.txt) & (echo "SCR">>temp\DLgotos.txt)
 if /i "%SM4.1E%" EQU "*" (echo "System Menu 4.1E">>temp\DLnames.txt) & (echo "SM4.1E">>temp\DLgotos.txt)
-if /i "%SM4.1E-DWB%" EQU "*" (echo "System Menu 4.1E with Dark Wii Blue Theme - %effect%">>temp\DLnames.txt) & (echo "SM4.1E-DWB">>temp\DLgotos.txt)
-if /i "%SM4.1E-DWG%" EQU "*" (echo "System Menu 4.1E with Dark Wii Green Theme - %effect%">>temp\DLnames.txt) & (echo "SM4.1E-DWG">>temp\DLgotos.txt)
-if /i "%SM4.1E-DWO%" EQU "*" (echo "System Menu 4.1E with Dark Wii Orange Theme - %effect%">>temp\DLnames.txt) & (echo "SM4.1E-DWO">>temp\DLgotos.txt)
-if /i "%SM4.1E-DWR%" EQU "*" (echo "System Menu 4.1E with Dark Wii Red Theme - %effect%">>temp\DLnames.txt) & (echo "SM4.1E-DWR">>temp\DLgotos.txt)
+if /i "%DarkWii_Blue_4.1E_W%" EQU "*" (echo "System Menu 4.1E with Dark Wii Blue Theme - %effect%">>temp\DLnames.txt) & (echo "DarkWii_Blue_4.1E_W">>temp\DLgotos.txt)
+if /i "%DarkWii_Green_4.1E_W%" EQU "*" (echo "System Menu 4.1E with Dark Wii Green Theme - %effect%">>temp\DLnames.txt) & (echo "DarkWii_Green_4.1E_W">>temp\DLgotos.txt)
+if /i "%DarkWii_Orange_4.1E_W%" EQU "*" (echo "System Menu 4.1E with Dark Wii Orange Theme - %effect%">>temp\DLnames.txt) & (echo "DarkWii_Orange_4.1E_W">>temp\DLgotos.txt)
+if /i "%DarkWii_Red_4.1E_W%" EQU "*" (echo "System Menu 4.1E with Dark Wii Red Theme - %effect%">>temp\DLnames.txt) & (echo "DarkWii_Red_4.1E_W">>temp\DLgotos.txt)
 if /i "%SM4.1J%" EQU "*" (echo "System Menu 4.1J">>temp\DLnames.txt) & (echo "SM4.1J">>temp\DLgotos.txt)
-if /i "%SM4.1J-DWB%" EQU "*" (echo "System Menu 4.1J with Dark Wii Blue Theme - %effect%">>temp\DLnames.txt) & (echo "SM4.1J-DWB">>temp\DLgotos.txt)
-if /i "%SM4.1J-DWG%" EQU "*" (echo "System Menu 4.1J with Dark Wii Green Theme - %effect%">>temp\DLnames.txt) & (echo "SM4.1J-DWG">>temp\DLgotos.txt)
-if /i "%SM4.1J-DWO%" EQU "*" (echo "System Menu 4.1J with Dark Wii Orange Theme - %effect%">>temp\DLnames.txt) & (echo "SM4.1J-DWO">>temp\DLgotos.txt)
-if /i "%SM4.1J-DWR%" EQU "*" (echo "System Menu 4.1J with Dark Wii Red Theme - %effect%">>temp\DLnames.txt) & (echo "SM4.1J-DWR">>temp\DLgotos.txt)
+if /i "%DarkWii_Blue_4.1J_W%" EQU "*" (echo "System Menu 4.1J with Dark Wii Blue Theme - %effect%">>temp\DLnames.txt) & (echo "DarkWii_Blue_4.1J_W">>temp\DLgotos.txt)
+if /i "%DarkWii_Green_4.1J_W%" EQU "*" (echo "System Menu 4.1J with Dark Wii Green Theme - %effect%">>temp\DLnames.txt) & (echo "DarkWii_Green_4.1J_W">>temp\DLgotos.txt)
+if /i "%DarkWii_Orange_4.1J_W%" EQU "*" (echo "System Menu 4.1J with Dark Wii Orange Theme - %effect%">>temp\DLnames.txt) & (echo "DarkWii_Orange_4.1J_W">>temp\DLgotos.txt)
+if /i "%DarkWii_Red_4.1J_W%" EQU "*" (echo "System Menu 4.1J with Dark Wii Red Theme - %effect%">>temp\DLnames.txt) & (echo "DarkWii_Red_4.1J_W">>temp\DLgotos.txt)
 if /i "%SM4.1K%" EQU "*" (echo "System Menu 4.1K">>temp\DLnames.txt) & (echo "SM4.1K">>temp\DLgotos.txt)
-if /i "%SM4.1K-DWB%" EQU "*" (echo "System Menu 4.1K with Dark Wii Blue Theme - %effect%">>temp\DLnames.txt) & (echo "SM4.1K-DWB">>temp\DLgotos.txt)
-if /i "%SM4.1K-DWG%" EQU "*" (echo "System Menu 4.1K with Dark Wii Green Theme - %effect%">>temp\DLnames.txt) & (echo "SM4.1K-DWG">>temp\DLgotos.txt)
-if /i "%SM4.1K-DWO%" EQU "*" (echo "System Menu 4.1K with Dark Wii Orange Theme - %effect%">>temp\DLnames.txt) & (echo "SM4.1K-DWO">>temp\DLgotos.txt)
-if /i "%SM4.1K-DWR%" EQU "*" (echo "System Menu 4.1K with Dark Wii Red Theme - %effect%">>temp\DLnames.txt) & (echo "SM4.1K-DWR">>temp\DLgotos.txt)
+if /i "%DarkWii_Blue_4.1K_W%" EQU "*" (echo "System Menu 4.1K with Dark Wii Blue Theme - %effect%">>temp\DLnames.txt) & (echo "DarkWii_Blue_4.1K_W">>temp\DLgotos.txt)
+if /i "%DarkWii_Green_4.1K_W%" EQU "*" (echo "System Menu 4.1K with Dark Wii Green Theme - %effect%">>temp\DLnames.txt) & (echo "DarkWii_Green_4.1K_W">>temp\DLgotos.txt)
+if /i "%DarkWii_Orange_4.1K_W%" EQU "*" (echo "System Menu 4.1K with Dark Wii Orange Theme - %effect%">>temp\DLnames.txt) & (echo "DarkWii_Orange_4.1K_W">>temp\DLgotos.txt)
+if /i "%DarkWii_Red_4.1K_W%" EQU "*" (echo "System Menu 4.1K with Dark Wii Red Theme - %effect%">>temp\DLnames.txt) & (echo "DarkWii_Red_4.1K_W">>temp\DLgotos.txt)
 if /i "%SM4.1U%" EQU "*" (echo "System Menu 4.1U">>temp\DLnames.txt) & (echo "SM4.1U">>temp\DLgotos.txt)
-if /i "%SM4.1U-DWB%" EQU "*" (echo "System Menu 4.1U with Dark Wii Blue Theme - %effect%">>temp\DLnames.txt) & (echo "SM4.1U-DWB">>temp\DLgotos.txt)
-if /i "%SM4.1U-DWG%" EQU "*" (echo "System Menu 4.1U with Dark Wii Green Theme - %effect%">>temp\DLnames.txt) & (echo "SM4.1U-DWG">>temp\DLgotos.txt)
-if /i "%SM4.1U-DWO%" EQU "*" (echo "System Menu 4.1U with Dark Wii Orange Theme - %effect%">>temp\DLnames.txt) & (echo "SM4.1U-DWO">>temp\DLgotos.txt)
-if /i "%SM4.1U-DWR%" EQU "*" (echo "System Menu 4.1U with Dark Wii Red Theme - %effect%">>temp\DLnames.txt) & (echo "SM4.1U-DWR">>temp\DLgotos.txt)
+if /i "%DarkWii_Blue_4.1U_W%" EQU "*" (echo "System Menu 4.1U with Dark Wii Blue Theme - %effect%">>temp\DLnames.txt) & (echo "DarkWii_Blue_4.1U_W">>temp\DLgotos.txt)
+if /i "%DarkWii_Green_4.1U_W%" EQU "*" (echo "System Menu 4.1U with Dark Wii Green Theme - %effect%">>temp\DLnames.txt) & (echo "DarkWii_Green_4.1U_W">>temp\DLgotos.txt)
+if /i "%DarkWii_Orange_4.1U_W%" EQU "*" (echo "System Menu 4.1U with Dark Wii Orange Theme - %effect%">>temp\DLnames.txt) & (echo "DarkWii_Orange_4.1U_W">>temp\DLgotos.txt)
+if /i "%DarkWii_Red_4.1U_W%" EQU "*" (echo "System Menu 4.1U with Dark Wii Red Theme - %effect%">>temp\DLnames.txt) & (echo "DarkWii_Red_4.1U_W">>temp\DLgotos.txt)
 if /i "%SM4.2E%" EQU "*" (echo "System Menu 4.2E">>temp\DLnames.txt) & (echo "SM4.2E">>temp\DLgotos.txt)
-if /i "%SM4.2E-DWB%" EQU "*" (echo "System Menu 4.2E with Dark Wii Blue Theme - %effect%">>temp\DLnames.txt) & (echo "SM4.2E-DWB">>temp\DLgotos.txt)
-if /i "%SM4.2E-DWG%" EQU "*" (echo "System Menu 4.2E with Dark Wii Green Theme - %effect%">>temp\DLnames.txt) & (echo "SM4.2E-DWG">>temp\DLgotos.txt)
-if /i "%SM4.2E-DWO%" EQU "*" (echo "System Menu 4.2E with Dark Wii Orange Theme - %effect%">>temp\DLnames.txt) & (echo "SM4.2E-DWO">>temp\DLgotos.txt)
-if /i "%SM4.2E-DWR%" EQU "*" (echo "System Menu 4.2E with Dark Wii Red Theme - %effect%">>temp\DLnames.txt) & (echo "SM4.2E-DWR">>temp\DLgotos.txt)
+if /i "%DarkWii_Blue_4.2E_W%" EQU "*" (echo "System Menu 4.2E with Dark Wii Blue Theme - %effect%">>temp\DLnames.txt) & (echo "DarkWii_Blue_4.2E_W">>temp\DLgotos.txt)
+if /i "%DarkWii_Green_4.2E_W%" EQU "*" (echo "System Menu 4.2E with Dark Wii Green Theme - %effect%">>temp\DLnames.txt) & (echo "DarkWii_Green_4.2E_W">>temp\DLgotos.txt)
+if /i "%DarkWii_Orange_4.2E_W%" EQU "*" (echo "System Menu 4.2E with Dark Wii Orange Theme - %effect%">>temp\DLnames.txt) & (echo "DarkWii_Orange_4.2E_W">>temp\DLgotos.txt)
+if /i "%DarkWii_Red_4.2E_W%" EQU "*" (echo "System Menu 4.2E with Dark Wii Red Theme - %effect%">>temp\DLnames.txt) & (echo "DarkWii_Red_4.2E_W">>temp\DLgotos.txt)
 if /i "%SM4.2J%" EQU "*" (echo "System Menu 4.2J">>temp\DLnames.txt) & (echo "SM4.2J">>temp\DLgotos.txt)
-if /i "%SM4.2J-DWB%" EQU "*" (echo "System Menu 4.2J with Dark Wii Blue Theme - %effect%">>temp\DLnames.txt) & (echo "SM4.2J-DWB">>temp\DLgotos.txt)
-if /i "%SM4.2J-DWG%" EQU "*" (echo "System Menu 4.2J with Dark Wii Green Theme - %effect%">>temp\DLnames.txt) & (echo "SM4.2J-DWG">>temp\DLgotos.txt)
-if /i "%SM4.2J-DWO%" EQU "*" (echo "System Menu 4.2J with Dark Wii Orange Theme - %effect%">>temp\DLnames.txt) & (echo "SM4.2J-DWO">>temp\DLgotos.txt)
-if /i "%SM4.2J-DWR%" EQU "*" (echo "System Menu 4.2J with Dark Wii Red Theme - %effect%">>temp\DLnames.txt) & (echo "SM4.2J-DWR">>temp\DLgotos.txt)
+if /i "%DarkWii_Blue_4.2J_W%" EQU "*" (echo "System Menu 4.2J with Dark Wii Blue Theme - %effect%">>temp\DLnames.txt) & (echo "DarkWii_Blue_4.2J_W">>temp\DLgotos.txt)
+if /i "%DarkWii_Green_4.2J_W%" EQU "*" (echo "System Menu 4.2J with Dark Wii Green Theme - %effect%">>temp\DLnames.txt) & (echo "DarkWii_Green_4.2J_W">>temp\DLgotos.txt)
+if /i "%DarkWii_Orange_4.2J_W%" EQU "*" (echo "System Menu 4.2J with Dark Wii Orange Theme - %effect%">>temp\DLnames.txt) & (echo "DarkWii_Orange_4.2J_W">>temp\DLgotos.txt)
+if /i "%DarkWii_Red_4.2J_W%" EQU "*" (echo "System Menu 4.2J with Dark Wii Red Theme - %effect%">>temp\DLnames.txt) & (echo "DarkWii_Red_4.2J_W">>temp\DLgotos.txt)
 if /i "%SM4.2K%" EQU "*" (echo "System Menu 4.2K">>temp\DLnames.txt) & (echo "SM4.2K">>temp\DLgotos.txt)
-if /i "%SM4.2K-DWB%" EQU "*" (echo "System Menu 4.2K with Dark Wii Blue Theme - %effect%">>temp\DLnames.txt) & (echo "SM4.2K-DWB">>temp\DLgotos.txt)
-if /i "%SM4.2K-DWG%" EQU "*" (echo "System Menu 4.2K with Dark Wii Green Theme - %effect%">>temp\DLnames.txt) & (echo "SM4.2K-DWG">>temp\DLgotos.txt)
-if /i "%SM4.2K-DWO%" EQU "*" (echo "System Menu 4.2K with Dark Wii Orange Theme - %effect%">>temp\DLnames.txt) & (echo "SM4.2K-DWO">>temp\DLgotos.txt)
-if /i "%SM4.2K-DWR%" EQU "*" (echo "System Menu 4.2K with Dark Wii Red Theme - %effect%">>temp\DLnames.txt) & (echo "SM4.2K-DWR">>temp\DLgotos.txt)
+if /i "%DarkWii_Blue_4.2K_W%" EQU "*" (echo "System Menu 4.2K with Dark Wii Blue Theme - %effect%">>temp\DLnames.txt) & (echo "DarkWii_Blue_4.2K_W">>temp\DLgotos.txt)
+if /i "%DarkWii_Green_4.2K_W%" EQU "*" (echo "System Menu 4.2K with Dark Wii Green Theme - %effect%">>temp\DLnames.txt) & (echo "DarkWii_Green_4.2K_W">>temp\DLgotos.txt)
+if /i "%DarkWii_Orange_4.2K_W%" EQU "*" (echo "System Menu 4.2K with Dark Wii Orange Theme - %effect%">>temp\DLnames.txt) & (echo "DarkWii_Orange_4.2K_W">>temp\DLgotos.txt)
+if /i "%DarkWii_Red_4.2K_W%" EQU "*" (echo "System Menu 4.2K with Dark Wii Red Theme - %effect%">>temp\DLnames.txt) & (echo "DarkWii_Red_4.2K_W">>temp\DLgotos.txt)
 if /i "%SM4.2U%" EQU "*" (echo "System Menu 4.2U">>temp\DLnames.txt) & (echo "SM4.2U">>temp\DLgotos.txt)
-if /i "%SM4.2U-DWB%" EQU "*" (echo "System Menu 4.2U with Dark Wii Blue Theme - %effect%">>temp\DLnames.txt) & (echo "SM4.2U-DWB">>temp\DLgotos.txt)
-if /i "%SM4.2U-DWG%" EQU "*" (echo "System Menu 4.2U with Dark Wii Green Theme - %effect%">>temp\DLnames.txt) & (echo "SM4.2U-DWG">>temp\DLgotos.txt)
-if /i "%SM4.2U-DWO%" EQU "*" (echo "System Menu 4.2U with Dark Wii Orange Theme - %effect%">>temp\DLnames.txt) & (echo "SM4.2U-DWO">>temp\DLgotos.txt)
-if /i "%SM4.2U-DWR%" EQU "*" (echo "System Menu 4.2U with Dark Wii Red Theme - %effect%">>temp\DLnames.txt) & (echo "SM4.2U-DWR">>temp\DLgotos.txt)
+if /i "%DarkWii_Blue_4.2U_W%" EQU "*" (echo "System Menu 4.2U with Dark Wii Blue Theme - %effect%">>temp\DLnames.txt) & (echo "DarkWii_Blue_4.2U_W">>temp\DLgotos.txt)
+if /i "%DarkWii_Green_4.2U_W%" EQU "*" (echo "System Menu 4.2U with Dark Wii Green Theme - %effect%">>temp\DLnames.txt) & (echo "DarkWii_Green_4.2U_W">>temp\DLgotos.txt)
+if /i "%DarkWii_Orange_4.2U_W%" EQU "*" (echo "System Menu 4.2U with Dark Wii Orange Theme - %effect%">>temp\DLnames.txt) & (echo "DarkWii_Orange_4.2U_W">>temp\DLgotos.txt)
+if /i "%DarkWii_Red_4.2U_W%" EQU "*" (echo "System Menu 4.2U with Dark Wii Red Theme - %effect%">>temp\DLnames.txt) & (echo "DarkWii_Red_4.2U_W">>temp\DLgotos.txt)
 if /i "%SM4.3E%" EQU "*" (echo "System Menu 4.3E">>temp\DLnames.txt) & (echo "SM4.3E">>temp\DLgotos.txt)
-if /i "%SM4.3E-DWB%" EQU "*" (echo "System Menu 4.3E with Dark Wii Blue Theme - %effect%">>temp\DLnames.txt) & (echo "SM4.3E-DWB">>temp\DLgotos.txt)
-if /i "%SM4.3E-DWG%" EQU "*" (echo "System Menu 4.3E with Dark Wii Green Theme - %effect%">>temp\DLnames.txt) & (echo "SM4.3E-DWG">>temp\DLgotos.txt)
-if /i "%SM4.3E-DWO%" EQU "*" (echo "System Menu 4.3E with Dark Wii Orange Theme - %effect%">>temp\DLnames.txt) & (echo "SM4.3E-DWO">>temp\DLgotos.txt)
-if /i "%SM4.3E-DWR%" EQU "*" (echo "System Menu 4.3E with Dark Wii Red Theme - %effect%">>temp\DLnames.txt) & (echo "SM4.3E-DWR">>temp\DLgotos.txt)
+if /i "%DarkWii_Blue_4.3E_W%" EQU "*" (echo "System Menu 4.3E with Dark Wii Blue Theme - %effect%">>temp\DLnames.txt) & (echo "DarkWii_Blue_4.3E_W">>temp\DLgotos.txt)
+if /i "%DarkWii_Green_4.3E_W%" EQU "*" (echo "System Menu 4.3E with Dark Wii Green Theme - %effect%">>temp\DLnames.txt) & (echo "DarkWii_Green_4.3E_W">>temp\DLgotos.txt)
+if /i "%DarkWii_Orange_4.3E_W%" EQU "*" (echo "System Menu 4.3E with Dark Wii Orange Theme - %effect%">>temp\DLnames.txt) & (echo "DarkWii_Orange_4.3E_W">>temp\DLgotos.txt)
+if /i "%DarkWii_Red_4.3E_W%" EQU "*" (echo "System Menu 4.3E with Dark Wii Red Theme - %effect%">>temp\DLnames.txt) & (echo "DarkWii_Red_4.3E_W">>temp\DLgotos.txt)
 if /i "%vSM4.3E%" EQU "*" (echo "System Menu 4.3E vWii (5.2.0)">>temp\DLnames.txt) & (echo "vSM4.3E">>temp\DLgotos.txt)
 if /i "%SM4.3J%" EQU "*" (echo "System Menu 4.3J">>temp\DLnames.txt) & (echo "SM4.3J">>temp\DLgotos.txt)
-if /i "%SM4.3J-DWB%" EQU "*" (echo "System Menu 4.3J with Dark Wii Blue Theme - %effect%">>temp\DLnames.txt) & (echo "SM4.3J-DWB">>temp\DLgotos.txt)
-if /i "%SM4.3J-DWG%" EQU "*" (echo "System Menu 4.3J with Dark Wii Green Theme - %effect%">>temp\DLnames.txt) & (echo "SM4.3J-DWG">>temp\DLgotos.txt)
-if /i "%SM4.3J-DWO%" EQU "*" (echo "System Menu 4.3J with Dark Wii Orange Theme - %effect%">>temp\DLnames.txt) & (echo "SM4.3J-DWO">>temp\DLgotos.txt)
-if /i "%SM4.3J-DWR%" EQU "*" (echo "System Menu 4.3J with Dark Wii Red Theme - %effect%">>temp\DLnames.txt) & (echo "SM4.3J-DWR">>temp\DLgotos.txt)
+if /i "%DarkWii_Blue_4.3J_W%" EQU "*" (echo "System Menu 4.3J with Dark Wii Blue Theme - %effect%">>temp\DLnames.txt) & (echo "DarkWii_Blue_4.3J_W">>temp\DLgotos.txt)
+if /i "%DarkWii_Green_4.3J_W%" EQU "*" (echo "System Menu 4.3J with Dark Wii Green Theme - %effect%">>temp\DLnames.txt) & (echo "DarkWii_Green_4.3J_W">>temp\DLgotos.txt)
+if /i "%DarkWii_Orange_4.3J_W%" EQU "*" (echo "System Menu 4.3J with Dark Wii Orange Theme - %effect%">>temp\DLnames.txt) & (echo "DarkWii_Orange_4.3J_W">>temp\DLgotos.txt)
+if /i "%DarkWii_Red_4.3J_W%" EQU "*" (echo "System Menu 4.3J with Dark Wii Red Theme - %effect%">>temp\DLnames.txt) & (echo "DarkWii_Red_4.3J_W">>temp\DLgotos.txt)
 if /i "%vSM4.3J%" EQU "*" (echo "System Menu 4.3J vWii (5.2.0)">>temp\DLnames.txt) & (echo "vSM4.3J">>temp\DLgotos.txt)
 if /i "%SM4.3K%" EQU "*" (echo "System Menu 4.3K">>temp\DLnames.txt) & (echo "SM4.3K">>temp\DLgotos.txt)
-if /i "%SM4.3K-DWB%" EQU "*" (echo "System Menu 4.3K with Dark Wii Blue Theme - %effect%">>temp\DLnames.txt) & (echo "SM4.3K-DWB">>temp\DLgotos.txt)
-if /i "%SM4.3K-DWG%" EQU "*" (echo "System Menu 4.3K with Dark Wii Green Theme - %effect%">>temp\DLnames.txt) & (echo "SM4.3K-DWG">>temp\DLgotos.txt)
-if /i "%SM4.3K-DWO%" EQU "*" (echo "System Menu 4.3K with Dark Wii Orange Theme - %effect%">>temp\DLnames.txt) & (echo "SM4.3K-DWO">>temp\DLgotos.txt)
-if /i "%SM4.3K-DWR%" EQU "*" (echo "System Menu 4.3K with Dark Wii Red Theme - %effect%">>temp\DLnames.txt) & (echo "SM4.3K-DWR">>temp\DLgotos.txt)
+if /i "%DarkWii_Blue_4.3K_W%" EQU "*" (echo "System Menu 4.3K with Dark Wii Blue Theme - %effect%">>temp\DLnames.txt) & (echo "DarkWii_Blue_4.3K_W">>temp\DLgotos.txt)
+if /i "%DarkWii_Green_4.3K_W%" EQU "*" (echo "System Menu 4.3K with Dark Wii Green Theme - %effect%">>temp\DLnames.txt) & (echo "DarkWii_Green_4.3K_W">>temp\DLgotos.txt)
+if /i "%DarkWii_Orange_4.3K_W%" EQU "*" (echo "System Menu 4.3K with Dark Wii Orange Theme - %effect%">>temp\DLnames.txt) & (echo "DarkWii_Orange_4.3K_W">>temp\DLgotos.txt)
+if /i "%DarkWii_Red_4.3K_W%" EQU "*" (echo "System Menu 4.3K with Dark Wii Red Theme - %effect%">>temp\DLnames.txt) & (echo "DarkWii_Red_4.3K_W">>temp\DLgotos.txt)
 if /i "%SM4.3U%" EQU "*" (echo "System Menu 4.3U">>temp\DLnames.txt) & (echo "SM4.3U">>temp\DLgotos.txt)
-if /i "%SM4.3U-DWB%" EQU "*" (echo "System Menu 4.3U with Dark Wii Blue Theme - %effect%">>temp\DLnames.txt) & (echo "SM4.3U-DWB">>temp\DLgotos.txt)
-if /i "%SM4.3U-DWG%" EQU "*" (echo "System Menu 4.3U with Dark Wii Green Theme - %effect%">>temp\DLnames.txt) & (echo "SM4.3U-DWG">>temp\DLgotos.txt)
-if /i "%SM4.3U-DWO%" EQU "*" (echo "System Menu 4.3U with Dark Wii Orange Theme - %effect%">>temp\DLnames.txt) & (echo "SM4.3U-DWO">>temp\DLgotos.txt)
-if /i "%SM4.3U-DWR%" EQU "*" (echo "System Menu 4.3U with Dark Wii Red Theme - %effect%">>temp\DLnames.txt) & (echo "SM4.3U-DWR">>temp\DLgotos.txt)
+if /i "%DarkWii_Blue_4.3U_W%" EQU "*" (echo "System Menu 4.3U with Dark Wii Blue Theme - %effect%">>temp\DLnames.txt) & (echo "DarkWii_Blue_4.3U_W">>temp\DLgotos.txt)
+if /i "%DarkWii_Green_4.3U_W%" EQU "*" (echo "System Menu 4.3U with Dark Wii Green Theme - %effect%">>temp\DLnames.txt) & (echo "DarkWii_Green_4.3U_W">>temp\DLgotos.txt)
+if /i "%DarkWii_Orange_4.3U_W%" EQU "*" (echo "System Menu 4.3U with Dark Wii Orange Theme - %effect%">>temp\DLnames.txt) & (echo "DarkWii_Orange_4.3U_W">>temp\DLgotos.txt)
+if /i "%DarkWii_Red_4.3U_W%" EQU "*" (echo "System Menu 4.3U with Dark Wii Red Theme - %effect%">>temp\DLnames.txt) & (echo "DarkWii_Red_4.3U_W">>temp\DLgotos.txt)
 if /i "%vSM4.3U%" EQU "*" (echo "System Menu 4.3U vWii (5.2.0)">>temp\DLnames.txt) & (echo "vSM4.3U">>temp\DLgotos.txt)
 
-if /i "%A78%" EQU "*" (echo "Theme content from System Menu 4.1J (00000078.app)">>temp\DLnames.txt) & (echo "NUSGRABBER78">>temp\DLgotos.txt)
-if /i "%A7b%" EQU "*" (echo "Theme content from System Menu 4.1U (0000007b.app)">>temp\DLnames.txt) & (echo "NUSGRABBER7b">>temp\DLgotos.txt)
-if /i "%A7e%" EQU "*" (echo "Theme content from System Menu 4.1E (0000007e.app)">>temp\DLnames.txt) & (echo "NUSGRABBER7e">>temp\DLgotos.txt)
-if /i "%A81%" EQU "*" (echo "Theme content from System Menu 4.1K (00000081.app)">>temp\DLnames.txt) & (echo "NUSGRABBER81">>temp\DLgotos.txt)
-if /i "%A84%" EQU "*" (echo "Theme content from System Menu 4.2J (00000084.app)">>temp\DLnames.txt) & (echo "NUSGRABBER84">>temp\DLgotos.txt)
-if /i "%A87%" EQU "*" (echo "Theme content from System Menu 4.2U (00000087.app)">>temp\DLnames.txt) & (echo "NUSGRABBER87">>temp\DLgotos.txt)
-if /i "%A8a%" EQU "*" (echo "Theme content from System Menu 4.2E (0000008a.app)">>temp\DLnames.txt) & (echo "NUSGRABBER8a">>temp\DLgotos.txt)
-if /i "%A8d%" EQU "*" (echo "Theme content from System Menu 4.2K (0000008d.app)">>temp\DLnames.txt) & (echo "NUSGRABBER8d">>temp\DLgotos.txt)
-if /i "%A94%" EQU "*" (echo "Theme content from System Menu 4.3J (00000094.app)">>temp\DLnames.txt) & (echo "NUSGRABBER94">>temp\DLgotos.txt)
-if /i "%A97%" EQU "*" (echo "Theme content from System Menu 4.3U (00000097.app)">>temp\DLnames.txt) & (echo "NUSGRABBER97">>temp\DLgotos.txt)
-if /i "%A9a%" EQU "*" (echo "Theme content from System Menu 4.3E (0000009a.app)">>temp\DLnames.txt) & (echo "NUSGRABBER9a">>temp\DLgotos.txt)
-if /i "%A9d%" EQU "*" (echo "Theme content from System Menu 4.3K (0000009d.app)">>temp\DLnames.txt) & (echo "NUSGRABBER9d">>temp\DLgotos.txt)
-if /i "%A1c%" EQU "*" (echo "Theme content from vWii System Menu 4.3J (0000001c.app)">>temp\DLnames.txt) & (echo "A1c">>temp\DLgotos.txt)
-if /i "%A1f%" EQU "*" (echo "Theme content from vWii System Menu 4.3U (0000001f.app)">>temp\DLnames.txt) & (echo "A1f">>temp\DLgotos.txt)
-if /i "%A22%" EQU "*" (echo "Theme content from vWii System Menu 4.3E (00000022.app)">>temp\DLnames.txt) & (echo "A22">>temp\DLgotos.txt)
+if /i "%O_4.1J%" EQU "*" (echo "Theme content from System Menu 4.1J (00000078.app)">>temp\DLnames.txt) & (echo "O_4.1J">>temp\DLgotos.txt)
+if /i "%O_4.1U%" EQU "*" (echo "Theme content from System Menu 4.1U (0000007b.app)">>temp\DLnames.txt) & (echo "O_4.1U">>temp\DLgotos.txt)
+if /i "%O_4.1E%" EQU "*" (echo "Theme content from System Menu 4.1E (0000007e.app)">>temp\DLnames.txt) & (echo "O_4.1E">>temp\DLgotos.txt)
+if /i "%O_4.1K%" EQU "*" (echo "Theme content from System Menu 4.1K (00000081.app)">>temp\DLnames.txt) & (echo "O_4.1K">>temp\DLgotos.txt)
+if /i "%O_4.2J%" EQU "*" (echo "Theme content from System Menu 4.2J (00000084.app)">>temp\DLnames.txt) & (echo "O_4.2J">>temp\DLgotos.txt)
+if /i "%O_4.2U%" EQU "*" (echo "Theme content from System Menu 4.2U (00000087.app)">>temp\DLnames.txt) & (echo "O_4.2U">>temp\DLgotos.txt)
+if /i "%O_4.2E%" EQU "*" (echo "Theme content from System Menu 4.2E (0000008a.app)">>temp\DLnames.txt) & (echo "O_4.2E">>temp\DLgotos.txt)
+if /i "%O_4.2K%" EQU "*" (echo "Theme content from System Menu 4.2K (0000008d.app)">>temp\DLnames.txt) & (echo "O_4.2K">>temp\DLgotos.txt)
+if /i "%O_4.3J%" EQU "*" (echo "Theme content from System Menu 4.3J (00000094.app)">>temp\DLnames.txt) & (echo "O_4.3J">>temp\DLgotos.txt)
+if /i "%O_4.3U%" EQU "*" (echo "Theme content from System Menu 4.3U (00000097.app)">>temp\DLnames.txt) & (echo "O_4.3U">>temp\DLgotos.txt)
+if /i "%O_4.3E%" EQU "*" (echo "Theme content from System Menu 4.3E (0000009a.app)">>temp\DLnames.txt) & (echo "O_4.3E">>temp\DLgotos.txt)
+if /i "%O_4.3K%" EQU "*" (echo "Theme content from System Menu 4.3K (0000009d.app)">>temp\DLnames.txt) & (echo "O_4.3K">>temp\DLgotos.txt)
+if /i "%O_vWiiJ%" EQU "*" (echo "Theme content from vWii System Menu 4.3J (0000001c.app)">>temp\DLnames.txt) & (echo "O_vWiiJ">>temp\DLgotos.txt)
+if /i "%O_vWiiU%" EQU "*" (echo "Theme content from vWii System Menu 4.3U (0000001f.app)">>temp\DLnames.txt) & (echo "O_vWiiU">>temp\DLgotos.txt)
+if /i "%O_vWiiE%" EQU "*" (echo "Theme content from vWii System Menu 4.3E (00000022.app)">>temp\DLnames.txt) & (echo "O_vWiiE">>temp\DLgotos.txt)
 
 if /i "%ThemeMiiMod%" EQU "*" (echo "ThemeMii Mod %PCconfig%">>temp\DLnames.txt) & (echo "ThemeMiiMod">>temp\DLgotos.txt)
 if /i "%TWBM%" EQU "*" (echo "TinyWiiBackupManager %PCconfig%">>temp\DLnames.txt) & (echo "TWBM">>temp\DLgotos.txt)
@@ -25768,7 +25005,7 @@ if /i "%NU%" EQU "*" (echo "USA NEWS Channel">>temp\DLnames.txt) & (echo "NEWS_U
 if /i "%WU%" EQU "*" (echo "USA Weather Channel">>temp\DLnames.txt) & (echo "WEATHER_U">>temp\DLgotos.txt)
 if /i "%WSU%" EQU "*" (echo "USA Wii Speak Channel">>temp\DLnames.txt) & (echo "SPEAK_U">>temp\DLgotos.txt)
 if /i "%usbgx%" EQU "*" (echo "USB Loader GX">>temp\DLnames.txt) & (echo "usbgx">>temp\DLgotos.txt)
-if /i "%USBX%" EQU "*" (echo "USB-Loader Forwarder Channel\dol">>temp\DLnames.txt) & (echo "USBX">>temp\DLgotos.txt)
+if /i "%USBX%" EQU "*" (echo "USB Loader Forwarder Channel\DOL">>temp\DLnames.txt) & (echo "USBX">>temp\DLgotos.txt)
 if /i "%UStealth%" EQU "*" (echo "UStealth %PCconfig%">>temp\DLnames.txt) & (echo "UStealth">>temp\DLgotos.txt)
 if /i "%UWUVCI%" EQU "*" (echo "Ultimate Wii U VC Injectors (UWUVCI) %PCconfig%">>temp\DLnames.txt) & (echo "UWUVCI">>temp\DLgotos.txt)
 if /i "%vIOS9%" EQU "*" (echo "vIOS9 v1290 vWii">>temp\DLnames.txt) & (echo "vIOS9">>temp\DLgotos.txt)
@@ -25813,10 +25050,10 @@ if /i "%wbm%" EQU "*" (echo "Wii Backup Manager %PCconfig%">>temp\DLnames.txt) &
 if /i "%WiiGSC%" EQU "*" (echo "Wii Game Shortcut Creator %PCconfig%">>temp\DLnames.txt) & (echo "WiiGSC">>temp\DLgotos.txt)
 if /i "%WII64%" EQU "*" (echo "Wii64 (N64 Emulator)">>temp\DLnames.txt) & (echo "WII64">>temp\DLgotos.txt)
 if /i "%FLOW%" EQU "*" (echo "WiiFlow">>temp\DLnames.txt) & (echo "FLOW">>temp\DLgotos.txt)
-if /i "%FLOWF%" EQU "*" (echo "WiiFlow Forwarder Channel\dol">>temp\DLnames.txt) & (echo "FLOWF">>temp\DLgotos.txt)
+if /i "%FLOWF%" EQU "*" (echo "WiiFlow Forwarder Channel\DOL">>temp\DLnames.txt) & (echo "FLOWF">>temp\DLgotos.txt)
 if /i "%RVL-cMIOS-v65535(v10)_WiiGator_WiiPower_v0.2%" EQU "*" (echo "WiiGator+WiiPower cMIOS-v65535(v10)">>temp\DLnames.txt) & (echo "RVL-cMIOS-v65535(v10)_WiiGator_WiiPower_v0.2">>temp\DLgotos.txt)
 
-if /i "%WiiLink%" EQU "*" (echo "WiiLink Patcher %PCconfig%">>temp\DLnames.txt) & (echo "WiiLink">>temp\DLgotos.txt)
+if /i "%WiiLink%" EQU "*" (echo "WiiLink Patcher GUI %PCconfig%">>temp\DLnames.txt) & (echo "WiiLink">>temp\DLgotos.txt)
 
 if /i "%Wiiload Plugin%" EQU "*" (echo "Wiiload Plugin">>temp\DLnames.txt) & (echo "Wiiload Plugin">>temp\DLgotos.txt)
 
@@ -25830,13 +25067,15 @@ if /i "%appstore%" EQU "*" (echo "WiiU Homebrew App Store">>temp\DLnames.txt) & 
 if /i "%WiiUIdent%" EQU "*" (echo "WiiUIdent">>temp\DLnames.txt) & (echo "WiiUIdent">>temp\DLgotos.txt)
 if /i "%WiiVCLaunch%" EQU "*" (echo "WiiVCLaunch">>temp\DLnames.txt) & (echo "WiiVCLaunch">>temp\DLgotos.txt)
 if /i "%WIIX%" EQU "*" (echo "WiiXplorer">>temp\DLnames.txt) & (echo "WIIX">>temp\DLgotos.txt)
-if /i "%Wilbrand%" EQU "*" (echo "Wilbrand - 4.3%REGION% - MAC:%macaddress%">>temp\DLnames.txt) & (echo "Wilbrand">>temp\DLgotos.txt)
+if /i "%Wilbrand%" EQU "*" (echo "Wilbrand - %FIRMSTART%%REGION% - MAC:%macaddress%">>temp\DLnames.txt) & (echo "Wilbrand">>temp\DLgotos.txt)
+if /i "%WinDirStat%" EQU "*" (echo "WinDirStat %PCconfig%">>temp\DLnames.txt) & (echo "WinDirStat">>temp\DLgotos.txt)
 if /i "%wup_installer_gx2_wuhb%" EQU "*" (echo "WUP Installer GX2">>temp\DLnames.txt) & (echo "wup_installer_gx2_wuhb">>temp\DLgotos.txt)
 
 if /i "%v43DB%" EQU "*" (echo "ww-43db-patcher">>temp\DLnames.txt) & (echo "v43DB">>temp\DLgotos.txt)
 
 if /i "%yawm%" EQU "*" (echo "Yet Another Wad Manager ModMii Edition">>temp\DLnames.txt) & (echo "yawm">>temp\DLgotos.txt)
 if /i "%YUGI%" EQU "*" (echo "YU-GI-OWNED (USA, PAL and JPN)">>temp\DLnames.txt) & (echo "YUGI">>temp\DLgotos.txt)
+if /i "%STUBS%" EQU "*" (echo "Some Stub IOSs (%STUBSlist%) - Optional">>temp\DLnames.txt) & (echo "SomeStubIOSs">>temp\DLgotos.txt)
 if /i "%OSClib%" EQU "*" (echo "OSC Complete Wii App Library">>temp\DLnames.txt) & (echo "OSClib">>temp\DLgotos.txt)
 if /i "%HBASlib%" EQU "*" (echo "HBAS Complete WiiU App Library">>temp\DLnames.txt) & (echo "HBASlib">>temp\DLgotos.txt)
 
@@ -25889,7 +25128,7 @@ if /i "%cmdlinemodeswitchoff%" EQU "Y" (set cmdlinemode=) & (set one=) & (set tw
 if /i "%cmdlinemode%" EQU "Y" goto:DLSettings
 
 if /i "%MENU1%" NEQ "SU" cls
-if /i "%MENU1%" NEQ "SU" echo                                        ModMii                                v%currentversion%
+if /i "%MENU1%" NEQ "SU" echo                                        ModMii                             v%currentversion%
 if /i "%MENU1%" NEQ "SU" echo                                       by XFlak
 
 echo.
@@ -25914,6 +25153,13 @@ echo                                 Download Queue Loaded:
 echo.
 echo                                 %CurrentQueue:~0,-4%
 echo.
+
+findstr /i /c:"md5=" "temp\DownloadQueues\%CurrentQueue%" >nul && (
+    powershell -NoProfile -Command "if ((Get-Content -Raw 'temp\DownloadQueues\%CurrentQueue%') -match 'ModMii v(\d+\.\d+\.\d+)' -and [version]$Matches[1] -le [version]'8.0.6') { exit 0 } else { exit 1 }"
+    if not errorlevel 1 support\sfk echo -spat [%yellowtext%]WARNING:[def] Queue contains advanced items from an older version of ModMii.
+	if not errorlevel 1 echo Errors are likely invalid and can probably be ignored, but consider updating your queue.
+)
+
 echo.
 support\sfk echo -spat \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 Queue Options appear [%redtext%]Red [def]when they differ from
 support\sfk echo -spat \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 \x20 your saved settings and [%greentext%]Green [def]if they match
@@ -26027,7 +25273,7 @@ echo           B = Back
 echo           M = Main Menu
 echo.
 set settings="
-set /p SETTINGS=Enter Selection Here: 
+set /p SETTINGS=Enter Selection Here:
 set "SETTINGS=%SETTINGS:"=%"
 
 if /i "%SETTINGS%" EQU "ADV" goto:ADVANCED
@@ -26044,7 +25290,8 @@ if /i "%SETTINGS%" EQU "S" if /i "%DLTOTAL%" NEQ "0" (set beforesave=DOWNLOADQUE
 if /i "%MENU1%" NEQ "L" goto:notbatch
 if /i "%SETTINGS%" EQU "D" del "temp\DownloadQueues\%CurrentQueue%">nul
 if /i "%SETTINGS%" EQU "D" goto:MENU
-if /i "%SETTINGS%" EQU "A" (set "nextpage=DLPAGE1.hta") & (goto:DLPAGES)
+if /i "%SETTINGS%" EQU "A" (set "nextpage=1") & (goto:DLPAGES)
+
 if /i "%DLTOTAL%" EQU "0" goto:badkey
 if /i "%SETTINGS%" EQU "Y" goto:creditcheck
 :notbatch
@@ -26109,7 +25356,7 @@ echo You Have Entered an Incorrect Key
 @ping 127.0.0.1 -n 2 -w 1000> nul
 
 if /i "%MENU1%" EQU "SU" cls
-if /i "%MENU1%" EQU "SU" echo                                        ModMii                                v%currentversion%
+if /i "%MENU1%" EQU "SU" echo                                        ModMii                             v%currentversion%
 if /i "%MENU1%" EQU "SU" echo                                       by XFlak
 
 goto:DOWNLOADQUEUE
@@ -26119,7 +25366,7 @@ goto:DOWNLOADQUEUE
 :SaveDownloadQueue
 set DLQUEUENAME="
 cls
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
 echo.
 echo                     Please enter a name for your Download Queue
@@ -26134,12 +25381,10 @@ echo.
 echo.
 echo.
 echo                B = Back
-echo.
 echo                M = Main Menu
 echo.
 echo.
-echo.
-set /p DLQUEUENAME=Enter Selection Here: 
+set /p DLQUEUENAME=Enter Selection Here:
 set "DLQUEUENAME=%DLQUEUENAME:"=%"
 if "%DLQUEUENAME%"=="" goto:badkey
 
@@ -26160,7 +25405,7 @@ echo.
 echo A Download Queue with this name already exists, overwrite it? (Y/N)
 echo.
 set overwritequeue="
-set /p overwritequeue=Enter Selection Here: 
+set /p overwritequeue=Enter Selection Here:
 set "overwritequeue=%overwritequeue:"=%"
 
 if /i "%overwritequeue%" EQU "Y" (goto:SaveDownloadQueue2) else (goto:SaveDownloadQueue)
@@ -26173,7 +25418,7 @@ goto:SaveDownloadQueue
 
 :SaveDownloadQueue2
 cls
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
 echo.
 echo                                  Saving Download Queue
@@ -26246,57 +25491,57 @@ if /i "%vSM4.3E%" EQU "*" echo SET vSM4.3E=*>> "temp\DownloadQueues\%DLQUEUENAME
 if /i "%vSM4.3J%" EQU "*" echo SET vSM4.3J=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
 if /i "%BCnand%" EQU "*" echo SET BCnand=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
 if /i "%BCwfs%" EQU "*" echo SET BCwfs=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
-if /i "%SM4.3U-DWR%" EQU "*" echo SET SM4.3U-DWR=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
-if /i "%SM4.2U-DWR%" EQU "*" echo SET SM4.2U-DWR=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
-if /i "%SM4.1U-DWR%" EQU "*" echo SET SM4.1U-DWR=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
-if /i "%SM4.3E-DWR%" EQU "*" echo SET SM4.3E-DWR=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
-if /i "%SM4.2E-DWR%" EQU "*" echo SET SM4.2E-DWR=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
-if /i "%SM4.1E-DWR%" EQU "*" echo SET SM4.1E-DWR=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
-if /i "%SM4.3J-DWR%" EQU "*" echo SET SM4.3J-DWR=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
-if /i "%SM4.2J-DWR%" EQU "*" echo SET SM4.2J-DWR=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
-if /i "%SM4.1J-DWR%" EQU "*" echo SET SM4.1J-DWR=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
-if /i "%SM4.3K-DWR%" EQU "*" echo SET SM4.3K-DWR=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
-if /i "%SM4.2K-DWR%" EQU "*" echo SET SM4.2K-DWR=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
-if /i "%SM4.1K-DWR%" EQU "*" echo SET SM4.1K-DWR=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
+if /i "%DarkWii_Red_4.3U_W%" EQU "*" echo SET DarkWii_Red_4.3U_W=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
+if /i "%DarkWii_Red_4.2U_W%" EQU "*" echo SET DarkWii_Red_4.2U_W=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
+if /i "%DarkWii_Red_4.1U_W%" EQU "*" echo SET DarkWii_Red_4.1U_W=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
+if /i "%DarkWii_Red_4.3E_W%" EQU "*" echo SET DarkWii_Red_4.3E_W=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
+if /i "%DarkWii_Red_4.2E_W%" EQU "*" echo SET DarkWii_Red_4.2E_W=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
+if /i "%DarkWii_Red_4.1E_W%" EQU "*" echo SET DarkWii_Red_4.1E_W=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
+if /i "%DarkWii_Red_4.3J_W%" EQU "*" echo SET DarkWii_Red_4.3J_W=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
+if /i "%DarkWii_Red_4.2J_W%" EQU "*" echo SET DarkWii_Red_4.2J_W=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
+if /i "%DarkWii_Red_4.1J_W%" EQU "*" echo SET DarkWii_Red_4.1J_W=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
+if /i "%DarkWii_Red_4.3K_W%" EQU "*" echo SET DarkWii_Red_4.3K_W=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
+if /i "%DarkWii_Red_4.2K_W%" EQU "*" echo SET DarkWii_Red_4.2K_W=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
+if /i "%DarkWii_Red_4.1K_W%" EQU "*" echo SET DarkWii_Red_4.1K_W=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
 
-if /i "%SM4.3U-DWG%" EQU "*" echo SET SM4.3U-DWG=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
-if /i "%SM4.2U-DWG%" EQU "*" echo SET SM4.2U-DWG=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
-if /i "%SM4.1U-DWG%" EQU "*" echo SET SM4.1U-DWG=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
-if /i "%SM4.3E-DWG%" EQU "*" echo SET SM4.3E-DWG=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
-if /i "%SM4.2E-DWG%" EQU "*" echo SET SM4.2E-DWG=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
-if /i "%SM4.1E-DWG%" EQU "*" echo SET SM4.1E-DWG=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
-if /i "%SM4.3J-DWG%" EQU "*" echo SET SM4.3J-DWG=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
-if /i "%SM4.2J-DWG%" EQU "*" echo SET SM4.2J-DWG=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
-if /i "%SM4.1J-DWG%" EQU "*" echo SET SM4.1J-DWG=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
-if /i "%SM4.3K-DWG%" EQU "*" echo SET SM4.3K-DWG=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
-if /i "%SM4.2K-DWG%" EQU "*" echo SET SM4.2K-DWG=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
-if /i "%SM4.1K-DWG%" EQU "*" echo SET SM4.1K-DWG=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
+if /i "%DarkWii_Green_4.3U_W%" EQU "*" echo SET DarkWii_Green_4.3U_W=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
+if /i "%DarkWii_Green_4.2U_W%" EQU "*" echo SET DarkWii_Green_4.2U_W=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
+if /i "%DarkWii_Green_4.1U_W%" EQU "*" echo SET DarkWii_Green_4.1U_W=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
+if /i "%DarkWii_Green_4.3E_W%" EQU "*" echo SET DarkWii_Green_4.3E_W=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
+if /i "%DarkWii_Green_4.2E_W%" EQU "*" echo SET DarkWii_Green_4.2E_W=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
+if /i "%DarkWii_Green_4.1E_W%" EQU "*" echo SET DarkWii_Green_4.1E_W=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
+if /i "%DarkWii_Green_4.3J_W%" EQU "*" echo SET DarkWii_Green_4.3J_W=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
+if /i "%DarkWii_Green_4.2J_W%" EQU "*" echo SET DarkWii_Green_4.2J_W=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
+if /i "%DarkWii_Green_4.1J_W%" EQU "*" echo SET DarkWii_Green_4.1J_W=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
+if /i "%DarkWii_Green_4.3K_W%" EQU "*" echo SET DarkWii_Green_4.3K_W=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
+if /i "%DarkWii_Green_4.2K_W%" EQU "*" echo SET DarkWii_Green_4.2K_W=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
+if /i "%DarkWii_Green_4.1K_W%" EQU "*" echo SET DarkWii_Green_4.1K_W=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
 
-if /i "%SM4.3U-DWB%" EQU "*" echo SET SM4.3U-DWB=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
-if /i "%SM4.2U-DWB%" EQU "*" echo SET SM4.2U-DWB=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
-if /i "%SM4.1U-DWB%" EQU "*" echo SET SM4.1U-DWB=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
-if /i "%SM4.3E-DWB%" EQU "*" echo SET SM4.3E-DWB=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
-if /i "%SM4.2E-DWB%" EQU "*" echo SET SM4.2E-DWB=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
-if /i "%SM4.1E-DWB%" EQU "*" echo SET SM4.1E-DWB=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
-if /i "%SM4.3J-DWB%" EQU "*" echo SET SM4.3J-DWB=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
-if /i "%SM4.2J-DWB%" EQU "*" echo SET SM4.2J-DWB=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
-if /i "%SM4.1J-DWB%" EQU "*" echo SET SM4.1J-DWB=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
-if /i "%SM4.3K-DWB%" EQU "*" echo SET SM4.3K-DWB=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
-if /i "%SM4.2K-DWB%" EQU "*" echo SET SM4.2K-DWB=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
-if /i "%SM4.1K-DWB%" EQU "*" echo SET SM4.1K-DWB=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
+if /i "%DarkWii_Blue_4.3U_W%" EQU "*" echo SET DarkWii_Blue_4.3U_W=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
+if /i "%DarkWii_Blue_4.2U_W%" EQU "*" echo SET DarkWii_Blue_4.2U_W=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
+if /i "%DarkWii_Blue_4.1U_W%" EQU "*" echo SET DarkWii_Blue_4.1U_W=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
+if /i "%DarkWii_Blue_4.3E_W%" EQU "*" echo SET DarkWii_Blue_4.3E_W=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
+if /i "%DarkWii_Blue_4.2E_W%" EQU "*" echo SET DarkWii_Blue_4.2E_W=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
+if /i "%DarkWii_Blue_4.1E_W%" EQU "*" echo SET DarkWii_Blue_4.1E_W=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
+if /i "%DarkWii_Blue_4.3J_W%" EQU "*" echo SET DarkWii_Blue_4.3J_W=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
+if /i "%DarkWii_Blue_4.2J_W%" EQU "*" echo SET DarkWii_Blue_4.2J_W=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
+if /i "%DarkWii_Blue_4.1J_W%" EQU "*" echo SET DarkWii_Blue_4.1J_W=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
+if /i "%DarkWii_Blue_4.3K_W%" EQU "*" echo SET DarkWii_Blue_4.3K_W=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
+if /i "%DarkWii_Blue_4.2K_W%" EQU "*" echo SET DarkWii_Blue_4.2K_W=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
+if /i "%DarkWii_Blue_4.1K_W%" EQU "*" echo SET DarkWii_Blue_4.1K_W=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
 
-if /i "%SM4.3U-DWO%" EQU "*" echo SET SM4.3U-DWO=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
-if /i "%SM4.2U-DWO%" EQU "*" echo SET SM4.2U-DWO=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
-if /i "%SM4.1U-DWO%" EQU "*" echo SET SM4.1U-DWO=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
-if /i "%SM4.3E-DWO%" EQU "*" echo SET SM4.3E-DWO=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
-if /i "%SM4.2E-DWO%" EQU "*" echo SET SM4.2E-DWO=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
-if /i "%SM4.1E-DWO%" EQU "*" echo SET SM4.1E-DWO=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
-if /i "%SM4.3J-DWO%" EQU "*" echo SET SM4.3J-DWO=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
-if /i "%SM4.2J-DWO%" EQU "*" echo SET SM4.2J-DWO=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
-if /i "%SM4.1J-DWO%" EQU "*" echo SET SM4.1J-DWO=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
-if /i "%SM4.3K-DWO%" EQU "*" echo SET SM4.3K-DWO=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
-if /i "%SM4.2K-DWO%" EQU "*" echo SET SM4.2K-DWO=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
-if /i "%SM4.1K-DWO%" EQU "*" echo SET SM4.1K-DWO=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
+if /i "%DarkWii_Orange_4.3U_W%" EQU "*" echo SET DarkWii_Orange_4.3U_W=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
+if /i "%DarkWii_Orange_4.2U_W%" EQU "*" echo SET DarkWii_Orange_4.2U_W=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
+if /i "%DarkWii_Orange_4.1U_W%" EQU "*" echo SET DarkWii_Orange_4.1U_W=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
+if /i "%DarkWii_Orange_4.3E_W%" EQU "*" echo SET DarkWii_Orange_4.3E_W=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
+if /i "%DarkWii_Orange_4.2E_W%" EQU "*" echo SET DarkWii_Orange_4.2E_W=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
+if /i "%DarkWii_Orange_4.1E_W%" EQU "*" echo SET DarkWii_Orange_4.1E_W=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
+if /i "%DarkWii_Orange_4.3J_W%" EQU "*" echo SET DarkWii_Orange_4.3J_W=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
+if /i "%DarkWii_Orange_4.2J_W%" EQU "*" echo SET DarkWii_Orange_4.2J_W=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
+if /i "%DarkWii_Orange_4.1J_W%" EQU "*" echo SET DarkWii_Orange_4.1J_W=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
+if /i "%DarkWii_Orange_4.3K_W%" EQU "*" echo SET DarkWii_Orange_4.3K_W=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
+if /i "%DarkWii_Orange_4.2K_W%" EQU "*" echo SET DarkWii_Orange_4.2K_W=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
+if /i "%DarkWii_Orange_4.1K_W%" EQU "*" echo SET DarkWii_Orange_4.1K_W=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
 
 if /i "%IOS30%" EQU "*" echo SET IOS30=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
 if /i "%IOS30P60%" EQU "*" echo SET IOS30P60=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
@@ -26316,6 +25561,7 @@ if /i "%IOS80K%" EQU "*" echo SET IOS80K=*>> "temp\DownloadQueues\%DLQUEUENAME%.
 if /i "%IOS236%" EQU "*" echo SET IOS236=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
 if /i "%BB1%" EQU "*" echo SET BB1=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
 if /i "%BB2%" EQU "*" echo SET BB2=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
+if /i "%Contentbomb%" EQU "*" echo SET Contentbomb=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
 if /i "%HMold%" EQU "*" echo SET HMold=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
 if /i "%HM%" EQU "*" echo SET HM=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
 if /i "%IOS236Installer%" EQU "*" echo SET IOS236Installer=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
@@ -26335,8 +25581,8 @@ if /i "%Dolphin%" EQU "*" echo SET Dolphin=*>> "temp\DownloadQueues\%DLQUEUENAME
 
 if /i "%FILEZILLA%" EQU "*" echo SET FILEZILLA=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
 if /i "%hxd%" EQU "*" echo SET hxd=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
-if /i "%Diskitude%" EQU "*" echo SET Diskitude=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
-if /i "%Nkit%" EQU "*" echo SET Nkit=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
+if /i "%WinDirStat%" EQU "*" echo SET WinDirStat=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
+if /i "%NKit%" EQU "*" echo SET NKit=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
 if /i "%RC24%" EQU "*" echo SET RC24=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
 if /i "%SDTEST%" EQU "*" echo SET SDTEST=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
 if /i "%HashMF%" EQU "*" echo SET HashMF=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
@@ -26359,7 +25605,8 @@ if /i "%TWBM%" EQU "*" echo SET TWBM=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
 if /i "%Casper%" EQU "*" echo SET Casper=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
 
 if /i "%Wilbrand%" EQU "*" echo SET Wilbrand=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
-if /i "%Wilbrand%" EQU "*" echo SET REGION=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
+if /i "%Wilbrand%" EQU "*" echo SET REGION=%REGION%>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
+if /i "%Wilbrand%" EQU "*" echo SET FIRMSTART=%FIRMSTART%>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
 if /i "%Wilbrand%" EQU "*" echo SET macaddress=%macaddress% >> "temp\DownloadQueues\%DLQUEUENAME%.bat"
 
 if /i "%WIISX%" EQU "*" echo SET WIISX=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
@@ -26522,26 +25769,26 @@ if /i "%A0e%" EQU "*" echo SET A0e=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
 if /i "%A01_60%" EQU "*" echo SET A01_60=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
 ::if /i "%A0e_60%" EQU "*" echo SET A0e_60=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
 ::if /i "%A01_70%" EQU "*" echo SET A01_70=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
-if /i "%A1c%" EQU "*" echo SET A1c=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
-if /i "%A1f%" EQU "*" echo SET A1f=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
-if /i "%A22%" EQU "*" echo SET A22=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
+if /i "%O_vWiiJ%" EQU "*" echo SET O_vWiiJ=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
+if /i "%O_vWiiU%" EQU "*" echo SET O_vWiiU=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
+if /i "%O_vWiiE%" EQU "*" echo SET O_vWiiE=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
 if /i "%A0d%" EQU "*" echo SET A0d=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
 if /i "%A0c%" EQU "*" echo SET A0c=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
 
-if /i "%A78%" EQU "*" echo SET A78=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
-if /i "%A7b%" EQU "*" echo SET A7b=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
-if /i "%A7e%" EQU "*" echo SET A7e=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
-if /i "%A84%" EQU "*" echo SET A84=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
-if /i "%A87%" EQU "*" echo SET A87=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
-if /i "%A8a%" EQU "*" echo SET A8a=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
+if /i "%O_4.1J%" EQU "*" echo SET O_4.1J=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
+if /i "%O_4.1U%" EQU "*" echo SET O_4.1U=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
+if /i "%O_4.1E%" EQU "*" echo SET O_4.1E=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
+if /i "%O_4.2J%" EQU "*" echo SET O_4.2J=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
+if /i "%O_4.2U%" EQU "*" echo SET O_4.2U=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
+if /i "%O_4.2E%" EQU "*" echo SET O_4.2E=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
 
-if /i "%A81%" EQU "*" echo SET A81=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
-if /i "%A8d%" EQU "*" echo SET A8d=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
-if /i "%A9d%" EQU "*" echo SET A9d=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
+if /i "%O_4.1K%" EQU "*" echo SET O_4.1K=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
+if /i "%O_4.2K%" EQU "*" echo SET O_4.2K=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
+if /i "%O_4.3K%" EQU "*" echo SET O_4.3K=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
 
-if /i "%A94%" EQU "*" echo SET A94=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
-if /i "%A97%" EQU "*" echo SET A97=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
-if /i "%A9a%" EQU "*" echo SET A9a=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
+if /i "%O_4.3J%" EQU "*" echo SET O_4.3J=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
+if /i "%O_4.3U%" EQU "*" echo SET O_4.3U=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
+if /i "%O_4.3E%" EQU "*" echo SET O_4.3E=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
 if /i "%cIOS202[37]-v5%" EQU "*" echo SET cIOS202[37]-v5=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
 if /i "%cIOS202[38]-v5%" EQU "*" echo SET cIOS202[38]-v5=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
 if /i "%cIOS222[38]-v4%" EQU "*" echo SET cIOS222[38]-v4=*>> "temp\DownloadQueues\%DLQUEUENAME%.bat"
@@ -26775,7 +26022,7 @@ if /i "%FINISH%" EQU "S" goto:FINISH
 
 ::...................................Copy (rename %Drive%\wad if applicable)...............................
 :COPY
-if not exist "%Drive%"\WAD goto:creditcheck
+if not exist "%Drive%\WAD" goto:creditcheck
 if /i "%USBCONFIG%" EQU "USB" goto:creditcheck
 if /i "%MENU1%" EQU "U" goto:creditcheck
 if /i "%MENU1%" EQU "AW" goto:creditcheck
@@ -26784,7 +26031,7 @@ if /i "%MENU1%" EQU "AW" goto:creditcheck
 Set COPY="
 
 cls
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
 echo.
 echo      "%Drive%\WAD" Folder already exists, what would you like to do?
@@ -26799,7 +26046,7 @@ echo           C = Cancel/Main Menu
 echo.
 echo           E = Exit
 echo.
-set /p COPY=Enter Selection Here: 
+set /p COPY=Enter Selection Here:
 set "COPY=%COPY:"=%"
 
 if /i "%COPY%" EQU "M" goto:creditcheck
@@ -26811,10 +26058,14 @@ if /i "%COPY%" NEQ "R" @ping 127.0.0.1 -n 2 -w 1000> nul
 if /i "%COPY%" NEQ "R" goto:COPY
 
 :COPY2
+
 SET /a COUNT=%COUNT%+1
-if exist "%Drive%"\WAD%COUNT% goto:COPY2
-::move "%Drive%"\WAD "%Drive%"\WAD%COUNT%>nul
-rename "%Drive%"\WAD WAD%COUNT%
+
+if exist "%Drive%\WAD%COUNT%" goto:COPY2
+::move "%Drive%\WAD" "%Drive%\WAD%COUNT%">nul
+
+rename "%Drive%\WAD" WAD%COUNT%
+
 
 goto:creditcheck
 
@@ -26845,7 +26096,7 @@ if /i "%USBCONFIG%" NEQ "USB" goto:skipchange
 if /i "%WADNAME%" EQU "WiiBackupManager.zip" set "DRIVE=%DRIVEU%"
 
 if /i "%name%" EQU "USB Loader GX" set "DRIVE=%DRIVEU%"
-if /i "%name%" EQU "Configurable USB-Loader" set "DRIVE=%DRIVEU%"
+if /i "%name%" EQU "Configurable USB Loader" set "DRIVE=%DRIVEU%"
 if /i "%name%" EQU "WiiFlow" set "DRIVE=%DRIVEU%"
 if /i "%name%" EQU "CleanRip" set "DRIVE=%DRIVEU%"
 if /i "%name%" EQU "Nintendont" set "DRIVE=%DRIVEU%"
@@ -26870,8 +26121,8 @@ if /i "%MENU1%" EQU "U" goto:makewbfsfolder
 if /i "%MENU1%" NEQ "W" goto:skip
 if /i "%USBGUIDE%" NEQ "Y" goto:skip
 :makewbfsfolder
-set "wbfsdir=%Drive%\WBFS"
-if /i "%USBCONFIG%" EQU "USB" set "wbfsdir=%DriveU%\WBFS"
+set "wbfsdir=%Drive%\wbfs"
+if /i "%USBCONFIG%" EQU "USB" set "wbfsdir=%DriveU%\wbfs"
 if not exist "%wbfsdir%" mkdir "%wbfsdir%"
 :skip
 
@@ -26881,8 +26132,10 @@ if /i "%retry%" EQU "1" SET /a CURRENTDL=%CURRENTDL%+1
 
 
 if /i "%CURRENTDL%" NEQ "1" echo.
+if not "%WADdol%"=="" goto:smalljump
 if /i "%retry%" EQU "1" support\sfk echo [%redtext%]Downloading %CURRENTDL% of %DLTOTAL%: %name%
 if /i "%retry%" NEQ "1" support\sfk echo [%yellowtext%]Re-Downloading %CURRENTDL% of %DLTOTAL%: %name%
+:smalljump
 echo.
 
 ::---------------SKIN MODE-------------
@@ -26918,22 +26171,13 @@ if /i "%code1%" EQU "URL" goto:DownloadURL
 
 ::--------------------------NUSD.EXE Downloader---------------
 :nusd
-if not exist "%Drive%"\WAD mkdir "%Drive%"\WAD
+if not exist "%Drive%\WAD" mkdir "%Drive%\WAD"
 
 ::----if exist and fails md5 check, delete and redownload----
 :checkifwadexist
-if not exist "%Drive%"\WAD\%wadname% goto:nocheckexisting
-set md5check=
-set md5altcheck=
-support\sfk md5 -quiet -verify %md5% "%Drive%"\WAD\%wadname%
-if errorlevel 1 set md5check=fail
-IF "%md5check%"=="" set md5check=pass
-if /i "%md5check%" NEQ "fail" goto:pass
-
-support\sfk md5 -quiet -verify %md5alt% "%Drive%"\WAD\%wadname%
-if errorlevel 1 set md5altcheck=fail
-IF "%md5altcheck%"=="" set md5altcheck=pass
-if /i "%md5altcheck%" NEQ "fail" goto:pass
+if not exist "%Drive%\WAD\%wadname%" goto:nocheckexisting
+echo ,%md5%,%md5alt%,>temp\md5.txt
+for /f "tokens=1" %%A in ('support\sfk md5 "%DRIVE%\WAD\%wadname%"') do findstr /i ",%%A,"  "temp\md5.txt" >nul && goto:pass
 
 :fail
 echo.
@@ -26942,7 +26186,7 @@ support\sfk echo [%yellowtext%] The current version of the file will be deleted 
 echo.
 SET /a retry=%retry%+1
 SET /a attempt=%attempt%+1
-del "%Drive%"\WAD\%wadname%>nul
+del "%Drive%\WAD\%wadname%">nul
 if exist temp\%wadname% del temp\%wadname%>nul
 ::if exist temp\titles rd /s /q temp\titles
 goto:DOWNLOADSTART2
@@ -26956,15 +26200,15 @@ if not exist temp\%code1%\%code2%\v%version% goto:nocheckexisting
 if /i "%OPTION1%" EQU "ON" goto:option1on
 if /i "%OPTION1%" EQU "ALL" (goto:option1on) else (goto:option1noton)
 :option1on
-if not exist "%Drive%"\%code1%\%code2%\v%version% mkdir "%Drive%"\%code1%\%code2%\v%version%
-copy /y temp\%code1%\%code2%\v%version% "%Drive%"\%code1%\%code2%\v%version% >nul
+if not exist "%Drive%\%code1%\%code2%\v%version%" mkdir "%Drive%\%code1%\%code2%\v%version%"
+copy /y temp\%code1%\%code2%\v%version% "%Drive%\%code1%\%code2%\v%version%" >nul
 :option1noton
 
 if /i "%OPTION1%" EQU "NUS" goto:option1NUS
 if /i "%OPTION1%" EQU "ALL" (goto:option1NUS) else (goto:no01check)
 :option1NUS
-if not exist "%Drive%"\NUS\%code1%%code2%v%version% mkdir "%Drive%"\NUS\%code1%%code2%v%version%
-copy /y temp\%code1%\%code2%\v%version% "%Drive%"\NUS\%code1%%code2%v%version% >nul
+if not exist "%Drive%\NUS\%code1%%code2%v%version%" mkdir "%Drive%\NUS\%code1%%code2%v%version%"
+copy /y temp\%code1%\%code2%\v%version% "%Drive%\NUS\%code1%%code2%v%version%" >nul
 :no01check
 
 support\sfk echo [%greentext%]This file already exists and has been verified, Skipping download
@@ -26978,7 +26222,7 @@ goto:NEXT
 
 ::SAVE TO WAD FOLDER ONLY
 
-if not exist "%Drive%"\WAD mkdir "%Drive%"\WAD
+if not exist "%Drive%\WAD" mkdir "%Drive%\WAD"
 
 if exist temp\%wadname% goto:AlreadyinTemp
 ::echo     If you encounter long periods of inactivity, type "C" while holding "Ctrl",
@@ -26990,9 +26234,9 @@ if exist temp\%wadname% goto:AlreadyinTemp
 ::cd..
 ::if exist temp\titles\%code1%%code2%\%version%\%code1%%code2%-NUS-v%version%.wad move /y temp\titles\%code1%%code2%\%version%\%code1%%code2%-NUS-v%version%.wad temp\%wadname%>nul
 
-%WiiPy% nus title %code1%%code2% -v %version% --wad "temp\%wadname%"
-if /i "%code1%" EQU "00000007" %WiiPy% wad convert -r -o "temp\%wadname%" "temp\%wadname%"
-if /i "%code1%" EQU "00070008" %WiiPy% wad convert -r -o "temp\%wadname%" "temp\%wadname%"
+support\rustwii.exe nus title %code1%%code2% -v %version% --wad "temp\%wadname%"
+if /i "%code1%" EQU "00000007" support\rustwii.exe wad convert --retail -o "temp\%wadname%" "temp\%wadname%"
+if /i "%code1%" EQU "00070008" support\rustwii.exe wad convert --retail -o "temp\%wadname%" "temp\%wadname%"
 
 ::vIOS61 custom stuff
 if not exist "temp\%wadname%" goto:skipVIOS61
@@ -27003,7 +26247,7 @@ if /i "%wadname%" NEQ "vIOS56-64-v5918-vWii.wad" goto:skipVIOS61
 if not exist "temp\vIOS56-64-v5918-vWii.wad" move /y "temp\%wadname%" "temp\vIOS56-64-v5918-vWii.wad">nul
 echo.
 echo Duplicating vIOS56 to create cIOS61 for vWii...
-%WiiPy% iospatch -s 61 -o "temp\cIOS61[56]-v5918-vWii.wad" "temp\vIOS56-64-v5918-vWii.wad"
+support\rustwii.exe ios patch -s 61 -o "temp\cIOS61[56]-v5918-vWii.wad" "temp\vIOS56-64-v5918-vWii.wad"
 :skipVIOS61
 
 
@@ -27034,14 +26278,14 @@ support\sfk setbytes "temp\Photo-Channel-1.1-dummy-HAZA.wad" 0xEE0 0x0000 -yes>n
 ::support\sfk setbytes "temp\Photo-Channel-1.1-dummy-HAZA.wad" 0xE8B 0x3D -yes>nul
 
 ::Also remove all of the contents except content 0 (the banner)
-%WiiPy% wad remove -i 3 "temp\Photo-Channel-1.1-dummy-HAZA.wad"
-%WiiPy% wad remove -i 2 "temp\Photo-Channel-1.1-dummy-HAZA.wad"
-%WiiPy% wad remove -i 1 "temp\Photo-Channel-1.1-dummy-HAZA.wad"
+support\rustwii.exe wad remove -i 3 "temp\Photo-Channel-1.1-dummy-HAZA.wad"
+support\rustwii.exe wad remove -i 2 "temp\Photo-Channel-1.1-dummy-HAZA.wad"
+support\rustwii.exe wad remove -i 1 "temp\Photo-Channel-1.1-dummy-HAZA.wad"
 
 ::later if\when wiipy is updated to properly handle tmd edits during remove operations the below unpack\repack commands can be removed
 if exist "temp\__channel" rd /s /q "temp\__channel"> nul
 mkdir "temp\__channel"
-%WiiPy% wad unpack --skip-hash "temp\Photo-Channel-1.1-dummy-HAZA.wad" "temp\__channel">nul
+support\rustwii.exe wad unpack --skip-hash "temp\Photo-Channel-1.1-dummy-HAZA.wad" "temp\__channel">nul
 
 move /y "temp\__channel\0001000248414141.cert" "temp\__channel\0001000048415A41.cert">nul
 move /y "temp\__channel\0001000248414141.footer" "temp\__channel\0001000048415A41.footer">nul
@@ -27055,7 +26299,7 @@ support\sfk replace "temp\__channel\0001000048415A41.tmd" -binary /0001000248414
 
 del "temp\Photo-Channel-1.1-dummy-HAZA.wad">nul
 
-%WiiPy% wad pack --fakesign "temp\__channel" "temp\Photo-Channel-1.1-dummy-HAZA.wad"
+support\rustwii.exe wad pack --fakesign "temp\__channel" "temp\Photo-Channel-1.1-dummy-HAZA.wad"
 
 if exist "temp\__channel" rd /s /q "temp\__channel"> nul
 
@@ -27070,33 +26314,33 @@ if exist "temp\__channel" rd /s /q "temp\__channel"> nul
 
 
 :AlreadyinTemp
-if /i "%MENU1%" NEQ "S" copy /y temp\%wadname% "%Drive%"\WAD\%wadname% >nul
-if /i "%MENU1%" EQU "S" move /y temp\%wadname% "%Drive%"\WAD\%wadname% >nul
+if /i "%MENU1%" NEQ "S" copy /y temp\%wadname% "%Drive%\WAD\%wadname%" >nul
+if /i "%MENU1%" EQU "S" move /y temp\%wadname% "%Drive%\WAD\%wadname%" >nul
 
 ::option1 disabled
 goto:option1notNUS
 if /i "%OPTION1%" EQU "ON" goto:option1on
 if /i "%OPTION1%" EQU "ALL" (goto:option1on) else (goto:option1noton)
 :option1on
-if not exist "%Drive%"\%code1%\%code2%\v%version% mkdir "%Drive%"\%code1%\%code2%\v%version%
-copy /y temp\%code1%\%code2%\v%version% "%Drive%"\%code1%\%code2%\v%version% >nul
+if not exist "%Drive%\%code1%\%code2%\v%version%" mkdir "%Drive%\%code1%\%code2%\v%version%"
+copy /y temp\%code1%\%code2%\v%version% "%Drive%\%code1%\%code2%\v%version%" >nul
 :option1noton
 
 if /i "%OPTION1%" EQU "NUS" goto:option1NUS
 if /i "%OPTION1%" EQU "ALL" (goto:option1NUS) else (goto:option1notNUS)
 :option1NUS
-if not exist "%Drive%"\NUS\%code1%%code2%v%version% mkdir "%Drive%"\NUS\%code1%%code2%v%version%
-copy /y temp\%code1%\%code2%\v%version% "%Drive%"\NUS\%code1%%code2%v%version% >nul
+if not exist "%Drive%\NUS\%code1%%code2%v%version%" mkdir "%Drive%\NUS\%code1%%code2%v%version%"
+copy /y temp\%code1%\%code2%\v%version% "%Drive%\NUS\%code1%%code2%v%version%" >nul
 :option1notNUS
 
 :wadverifyretry
 
 
 ::----check after downloading - if md5 check fails, delete and redownload----
-if exist "%Drive%"\WAD\%wadname% goto:checkexisting
+if exist "%Drive%\WAD\%wadname%" goto:checkexisting
 
 :missing
-if /i "%attempt%" EQU "1" goto:missingretry
+if /i "%attempt%" LSS "%MaxAttempts%" goto:missingretry
 echo.
 support\sfk echo [%magentatext%] This file has failed to download properly multiple times, Skipping download.
 if /i "%AdvancedDownload%" NEQ "Y" echo "support\sfk echo %wadname%: [%redtext%]Missing">>temp\ModMii_Log.bat
@@ -27112,26 +26356,17 @@ SET /a attempt=%attempt%+1
 goto:DOWNLOADSTART2
 
 :checkexisting
-set md5check=
-set md5altcheck=
-
-support\sfk md5 -quiet -verify %md5% "%Drive%"\WAD\%wadname%
-if errorlevel 1 set md5check=fail
-IF "%md5check%"=="" set md5check=pass
-if /i "%md5check%" NEQ "fail" goto:pass
-support\sfk md5 -quiet -verify %md5alt% "%Drive%"\WAD\%wadname%
-if errorlevel 1 set md5altcheck=fail
-IF "%md5altcheck%"=="" set md5altcheck=pass
-if /i "%md5altcheck%" NEQ "fail" goto:pass
+echo ,%md5%,%md5alt%,>temp\md5.txt
+for /f "tokens=1" %%A in ('support\sfk md5 "%DRIVE%\WAD\%wadname%"') do findstr /i ",%%A,"  "temp\md5.txt" >nul && goto:pass
 
 :fail
 
 echo.
-if /i "%attempt%" NEQ "1" goto:multiplefail
+if /i "%attempt%" GEQ "%MaxAttempts%" goto:multiplefail
 support\sfk echo [%yellowtext%] This file already exists but it failed MD5 verification.
 support\sfk echo [%yellowtext%] The current version of the file will be deleted and the file will be re-downloaded.
 echo.
-del "%Drive%"\WAD\%wadname%>nul
+del "%Drive%\WAD\%wadname%">nul
 if exist temp\%wadname% del temp\%wadname%>nul
 ::if exist temp\titles rd /s /q temp\titles
 SET /a retry=%retry%+1
@@ -27168,11 +26403,8 @@ goto:NEXT
 ::----if exist and fails md5 check, delete and redownload----
 :checkifwadexist
 if not exist "temp\%wadname%" goto:nocheckexisting
-set md5check=
-support\sfk md5 -quiet -verify %md5% "temp\%wadname%"
-if not errorlevel 1 (set md5check=pass) & (goto:STUBSTUFF)
-set md5check=fail
-
+echo ,%md5%,%md5alt%,>temp\md5.txt
+for /f "tokens=1" %%A in ('support\sfk md5 "temp\%wadname%"') do findstr /i ",%%A,"  "temp\md5.txt" >nul && goto:STUBSTUFF
 
 :fail
 echo.
@@ -27198,9 +26430,9 @@ goto:DOWNLOADSTART2
 ::cd..
 ::if exist temp\titles\%code1%%code2%\%version%\%code1%%code2%-NUS-v%version%.wad move /y temp\titles\%code1%%code2%\%version%\%code1%%code2%-NUS-v%version%.wad temp\%wadname%>nul
 
-%WiiPy% nus title %code1%%code2% -v %version% --wad "temp\%wadname%"
-if /i "%code1%" EQU "00000007" %WiiPy% wad convert -r -o "temp\%wadname%" "temp\%wadname%"
-if /i "%code1%" EQU "00070008" %WiiPy% wad convert -r -o "temp\%wadname%" "temp\%wadname%"
+support\rustwii.exe nus title %code1%%code2% -v %version% --wad "temp\%wadname%"
+if /i "%code1%" EQU "00000007" support\rustwii.exe wad convert --retail -o "temp\%wadname%" "temp\%wadname%"
+if /i "%code1%" EQU "00070008" support\rustwii.exe wad convert --retail -o "temp\%wadname%" "temp\%wadname%"
 
 ::option1 disabled
 
@@ -27214,7 +26446,7 @@ if /i "%code1%" EQU "00070008" %WiiPy% wad convert -r -o "temp\%wadname%" "temp\
 if exist "temp\%wadname%" goto:checkexisting
 
 :missing
-if /i "%attempt%" EQU "1" goto:missingretry
+if /i "%attempt%" LSS "%MaxAttempts%" goto:missingretry
 echo.
 support\sfk echo [%magentatext%] This file has failed to download properly multiple times, Skipping download.
 if /i "%AdvancedDownload%" NEQ "Y" echo "support\sfk echo %name%: [%redtext%]Missing">>temp\ModMii_Log.bat
@@ -27230,14 +26462,12 @@ SET /a attempt=%attempt%+1
 goto:DOWNLOADSTART2
 
 :checkexisting
-set md5check=
-support\sfk md5 -quiet -verify %md5% "temp\%wadname%"
-if not errorlevel 1 (set md5check=pass) & (goto:STUBSTUFF)
-set md5check=fail
+echo ,%md5%,%md5alt%,>temp\md5.txt
+for /f "tokens=1" %%A in ('support\sfk md5 "temp\%wadname%"') do findstr /i ",%%A,"  "temp\md5.txt" >nul && goto:STUBSTUFF
 
 :fail
 echo.
-if /i "%attempt%" NEQ "1" goto:multiplefail
+if /i "%attempt%" GEQ "%MaxAttempts%" goto:multiplefail
 support\sfk echo [%yellowtext%] This file already exists but it failed MD5 verification.
 support\sfk echo [%yellowtext%] The current version of the file will be deleted and the file will be re-downloaded.
 echo.
@@ -27260,7 +26490,7 @@ goto:NEXT
 
 :STUBSTUFF
 
-::COPY TO WAD\STUBS FOLDER and change slot and version number (v404 not found, lol)
+::COPY TO WAD\STUBS FOLDER and change slot and version number [v404 not found, lol]
 if not exist "%Drive%\WAD\STUBS" mkdir "%Drive%\WAD\STUBS"
 
 ::if /i "%DRIVE:~1,1%" EQU ":" (set "DRIVEadj=%DRIVE%") else (set "DRIVEadj=..\%DRIVE%")
@@ -27275,16 +26505,33 @@ goto:quickskip
 ::if /i "%FIRMSTART%" EQU "v" set vWiitag=-vWii
 
 set stubnum=%*
-set wadname2=STUB-IOS%stubnum%-64-v404%vWiitag%.wad
+set stubver=404
+if /i "%stubnum%" EQU "3" set stubver=65280
+if /i "%stubnum%" EQU "4" set stubver=65280
+if /i "%stubnum%" EQU "10" set stubver=768
+if /i "%stubnum%" EQU "11" set stubver=256
+if /i "%stubnum%" EQU "16" set stubver=512
+if /i "%stubnum%" EQU "20" set stubver=256
+if /i "%stubnum%" EQU "30" set stubver=2816
+if /i "%stubnum%" EQU "40" set stubver=3072
+if /i "%stubnum%" EQU "50" set stubver=5120
+if /i "%stubnum%" EQU "51" set stubver=4864
+if /i "%stubnum%" EQU "52" set stubver=5888
+if /i "%stubnum%" EQU "60" set stubver=6400
+if /i "%stubnum%" EQU "70" set stubver=6912
+if /i "%stubnum%" EQU "222" set stubver=65280
+if /i "%stubnum%" EQU "223" set stubver=65280
+if /i "%FIRMSTART%" EQU "v" set stubver=404
+set wadname2=STUB-IOS%stubnum%-64-v%stubver%%vWiitag%.wad
 echo Creating %wadname2%...
 
 ::cd support
-::patchios "..\temp\%wadname%" -slot %stubnum% -v 404 -O "%DRIVEadj%\WAD\STUBS\%wadname2%">nul
+::patchios "..\temp\%wadname%" -slot %stubnum% -v %stubver% -O "%DRIVEadj%\WAD\STUBS\%wadname2%">nul
 ::cd..
 ::::fakesign!
-::%WiiPy% fakesign "%DRIVE%\WAD\STUBS\%wadname2%">nul
-
-%WiiPy% iospatch -s %stubnum% -v 404 -o "%DRIVE%\WAD\STUBS\%wadname2%" "temp\%wadname%"
+::support\rustwii.exe fakesign "%DRIVE%\WAD\STUBS\%wadname2%">nul
+if /i "%wadname%" EQU "%wadname2%" copy /y "temp\%wadname%" "%DRIVE%\WAD\STUBS\%wadname2%">nul
+if /i "%wadname%" NEQ "%wadname2%" support\rustwii.exe ios patch -s %stubnum% -v %stubver% -o "%DRIVE%\WAD\STUBS\%wadname2%" "temp\%wadname%"
 
 ::Change 00 to 01 at offset 0x183 of tmd (0xE83 of wad) to indicate its vWii
 if /i "%FIRMSTART%" EQU "v" support\hexalter.exe "%DRIVE%\WAD\STUBS\%wadname2%" 0xE83=0x01>nul
@@ -27314,19 +26561,10 @@ if "%wadname:~-4%" EQU ".wad" set wadname=%wadname:~0,-4%
 if /i "%wadname:~0,3%" EQU "DML" goto:nocheckexisting
 
 ::----if exist and fails md5 check, delete and redownload----
-if exist "%Drive%"\WAD\%wadname%.wad (goto:checkexisting) else (goto:nocheckexisting)
+if exist "%Drive%\WAD\%wadname%.wad" (goto:checkexisting) else (goto:nocheckexisting)
 :checkexisting
-set md5check=
-set md5altcheck=
-support\sfk md5 -quiet -verify %md5% "%Drive%"\WAD\%wadname%.wad
-if errorlevel 1 set md5check=fail
-IF "%md5check%"=="" set md5check=pass
-if /i "%md5check%" NEQ "fail" goto:pass
-
-support\sfk md5 -quiet -verify %md5alt% "%Drive%"\WAD\%wadname%.wad
-if errorlevel 1 set md5altcheck=fail
-IF "%md5altcheck%"=="" set md5altcheck=pass
-if /i "%md5altcheck%" NEQ "fail" goto:pass
+echo ,%md5%,%md5alt%,>temp\md5.txt
+for /f "tokens=1" %%A in ('support\sfk md5 "%DRIVE%\WAD\%wadname%.wad"') do findstr /i ",%%A,"  "temp\md5.txt" >nul && goto:pass
 
 :fail
 echo.
@@ -27335,7 +26573,7 @@ support\sfk echo [%yellowtext%] The current version of the file will be deleted 
 echo.
 SET /a retry=%retry%+1
 SET /a attempt=%attempt%+1
-del "%Drive%"\WAD\%wadname%.wad>nul
+del "%Drive%\WAD\%wadname%.wad">nul
 goto:DOWNLOADSTART2
 
 :pass
@@ -27356,7 +26594,7 @@ if not exist Support @ping 127.0.0.1 -n 5 -w 1000> nul
 if not exist Support goto:NEXT
 
 
-if not exist "%Drive%"\WAD mkdir "%Drive%"\WAD
+if not exist "%Drive%\WAD" mkdir "%Drive%\WAD"
 
 
 :downloadbasewad
@@ -27372,14 +26610,8 @@ echo.
 ::----if exist and fails md5 check, delete and redownload----
 if exist temp\%basewad%.wad (goto:checkexisting) else (goto:nocheckexisting)
 :checkexisting
-set md5basecheck=
-support\sfk md5 -quiet -verify %md5base% temp\%basewad%.wad
-if errorlevel 1 (set md5basecheck=fail) else (set md5basecheck=pass)
-if /i "%md5basecheck%" NEQ "fail" goto:pass
-
-support\sfk md5 -quiet -verify %md5basealt% temp\%basewad%.wad
-if errorlevel 1 (set md5basecheck=fail) else (set md5basecheck=pass)
-if /i "%md5basecheck%" NEQ "fail" goto:pass
+echo ,%md5base%,%md5basealt%,>temp\md5.txt
+for /f "tokens=1" %%A in ('support\sfk md5 "temp\%basewad%.wad"') do findstr /i ",%%A,"  "temp\md5.txt" >nul && goto:pass
 
 :fail
 echo.
@@ -27401,7 +26633,7 @@ goto:basealreadythere
 ::echo     then type "N", then "Enter" (i.e. Ctrl+C, N, Enter)
 ::echo.
 
-if not exist "%Drive%"\WAD mkdir "%Drive%"\WAD
+if not exist "%Drive%\WAD" mkdir "%Drive%\WAD"
 
 ::cd temp
 ::..\support\nusd.exe %code1%%code2% %version%
@@ -27409,9 +26641,9 @@ if not exist "%Drive%"\WAD mkdir "%Drive%"\WAD
 
 ::if exist temp\titles\%code1%%code2%\%version%\%code1%%code2%-NUS-v%version%.wad move /y temp\titles\%code1%%code2%\%version%\%code1%%code2%-NUS-v%version%.wad temp\%basewad%.wad>nul
 
-%WiiPy% nus title %code1%%code2% -v %version% --wad "temp\%basewad%.wad"
-if /i "%code1%" EQU "00000007" %WiiPy% wad convert -r -o "temp\%basewad%.wad" "temp\%basewad%.wad"
-if /i "%code1%" EQU "00070008" %WiiPy% wad convert -r -o "temp\%basewad%.wad" "temp\%basewad%.wad"
+support\rustwii.exe nus title %code1%%code2% -v %version% --wad "temp\%basewad%.wad"
+if /i "%code1%" EQU "00000007" support\rustwii.exe wad convert --retail -o "temp\%basewad%.wad" "temp\%basewad%.wad"
+if /i "%code1%" EQU "00070008" support\rustwii.exe wad convert --retail -o "temp\%basewad%.wad" "temp\%basewad%.wad"
 
 ::option1 disabled
 ::if not exist temp\%code1%\%code2%\v%version% mkdir temp\%code1%\%code2%\v%version%
@@ -27424,7 +26656,7 @@ if /i "%code1%" EQU "00070008" %WiiPy% wad convert -r -o "temp\%basewad%.wad" "t
 if exist temp\%basewad%.wad goto:checkexisting
 
 :missing
-if /i "%attempt%" EQU "1" goto:missingretry
+if /i "%attempt%" LSS "%MaxAttempts%" goto:missingretry
 echo.
 support\sfk echo [%magentatext%] This file has failed to download properly multiple times, Skipping download.
 if /i "%AdvancedDownload%" NEQ "Y" echo "support\sfk echo %wadname%.wad: [%redtext%]Missing">>temp\ModMii_Log.bat
@@ -27440,17 +26672,11 @@ SET /a attempt=%attempt%+1
 goto:downloadbasewad
 
 :checkexisting
-set md5basecheck=
-support\sfk md5 -quiet -verify %md5base% temp\%basewad%.wad
-if errorlevel 1 (set md5basecheck=fail) else (set md5basecheck=pass)
-if /i "%md5basecheck%" NEQ "fail" goto:pass
-
-support\sfk md5 -quiet -verify %md5basealt% temp\%basewad%.wad
-if errorlevel 1 (set md5basecheck=fail) else (set md5basecheck=pass)
-if /i "%md5basecheck%" NEQ "fail" goto:pass
+echo ,%md5base%,%md5basealt%,>temp\md5.txt
+for /f "tokens=1" %%A in ('support\sfk md5 "temp\%basewad%.wad"') do findstr /i ",%%A,"  "temp\md5.txt" >nul && goto:pass
 
 :fail
-if /i "%attempt%" NEQ "1" goto:multiplefail
+if /i "%attempt%" GEQ "%MaxAttempts%" goto:multiplefail
 echo.
 support\sfk echo [%yellowtext%] This file already exists but it failed MD5 verification.
 support\sfk echo [%yellowtext%] The current version of the file will be deleted and the file will be re-downloaded.
@@ -27479,19 +26705,19 @@ echo.
 ::----------PATCHIOS Category-------------
 if /i "%category%" NEQ "patchios" goto:notpatchios
 if not "%lastbasemodule%"=="" goto:notpatchios
-copy /y temp\%basewad%.wad "%Drive%"\WAD\%wadname%.wad>nul
+copy /y temp\%basewad%.wad "%Drive%\WAD\%wadname%.wad">nul
 
 
 ::cd support
 ::if /i "%DRIVE:~1,1%" EQU ":" (set "DRIVEadj=%DRIVE%") else (set "DRIVEadj=..\%DRIVE%")
-::if "%lastbasemodule%"=="" patchios "%DRIVEadj%"\WAD\%wadname%.wad -FS -ES -NP -VP -slot %ciosslot% -v %ciosversion%
-::if not "%lastbasemodule%"=="" patchios "%DRIVEadj%"\WAD\%wadname%.wad -FS -ES -NP -VP
+::if "%lastbasemodule%"=="" patchios "%DRIVEadj%\WAD\%wadname%.wad" -FS -ES -NP -VP -slot %ciosslot% -v %ciosversion%
+::if not "%lastbasemodule%"=="" patchios "%DRIVEadj%\WAD\%wadname%.wad" -FS -ES -NP -VP
 ::cd..
 ::::fakesign!
-::%WiiPy% fakesign "%DRIVE%\WAD\%wadname%.wad">nul
+::support\rustwii.exe fakesign "%DRIVE%\WAD\%wadname%.wad">nul
 
-if "%lastbasemodule%"=="" %WiiPy% iospatch -fs -ei -na -vd -s %ciosslot% -v %ciosversion% "%DRIVE%\WAD\%wadname%.wad"
-if not "%lastbasemodule%"=="" %WiiPy% iospatch -fs -ei -na -vd "%DRIVE%\WAD\%wadname%.wad"
+if "%lastbasemodule%"=="" support\rustwii.exe ios patch --sig-checks --es-identify --dev-flash --allow-downgrade -s %ciosslot% -v %ciosversion% "%DRIVE%\WAD\%wadname%.wad"
+if not "%lastbasemodule%"=="" support\rustwii.exe ios patch --sig-checks --es-identify --dev-flash --allow-downgrade "%DRIVE%\WAD\%wadname%.wad"
 
 
 
@@ -27564,8 +26790,8 @@ if not "%LegacyCIOS%"=="" goto:SkipWiiPYcIOS
 
 
 ::limit cios-ver to 24 characters just in case (e.g. "d2x-v10-b52-ST-FM050-vWii" tag shortened to "d2x-v10-b52-ST-FM050-vWi" in ciosmaps.xml but not in ModMii's filename)
-%WiiPy% cios "temp\%basewad%.wad" "%xml%" "%Drive%\WAD\%wadname%.wad" --cios-ver %cios-ver:~0,24% --modules %d2xFolder% -s %ciosslot% -v %ciosversion%
-
+::%WiiPy% cios "temp\%basewad%.wad" "%xml%" "%Drive%\WAD\%wadname%.wad" --cios-ver %cios-ver:~0,24% --modules %d2xFolder% -s %ciosslot% -v %ciosversion%
+support\rustwii.exe ios cios "temp\%basewad%.wad" "%xml%" %cios-ver:~0,24% "%Drive%\WAD\%wadname%.wad" --modules %d2xFolder% -s %ciosslot% -v %ciosversion%
 
 if "%wadname:~-4%" NEQ ".wad" set wadname=%wadname%.wad
 goto:wadverifyretry
@@ -27580,7 +26806,7 @@ echo.
 if exist temp\%basecios% rd /s /q temp\%basecios%
 mkdir temp\%basecios%
 
-if /i "%LegacyCIOS%" NEQ "Y" %WiiPy% wad unpack --skip-hash "temp\%basewad%.wad" "temp\%basecios%">nul
+if /i "%LegacyCIOS%" NEQ "Y" support\rustwii.exe wad unpack --skip-hash "temp\%basewad%.wad" "temp\%basecios%">nul
 if /i "%LegacyCIOS%" EQU "Y" support\wadmii -in temp\%basewad%.wad -out temp\%basecios%
 
 
@@ -27666,17 +26892,8 @@ echo.
 ::----if exist and fails md5 check, delete and redownload----
 if exist temp\%basewadb%.wad (goto:checkexisting) else (goto:nocheckexisting)
 :checkexisting
-set md5basebcheck=
-set md5basebaltcheck=
-support\sfk md5 -quiet -verify %md5baseb% temp\%basewadb%.wad
-if errorlevel 1 set md5basebcheck=fail
-IF "%md5basebcheck%"=="" set md5basebcheck=pass
-if /i "%md5basebcheck%" NEQ "fail" goto:pass
-
-support\sfk md5 -quiet -verify %md5basebalt% temp\%basewadb%.wad
-if errorlevel 1 set md5basebaltcheck=fail
-IF "%md5basebaltcheck%"=="" set md5basebaltcheck=pass
-if /i "%md5basebaltcheck%" NEQ "fail" goto:pass
+echo ,%md5baseb%,%md5basebalt%,>temp\md5.txt
+for /f "tokens=1" %%A in ('support\sfk md5 "temp\%basewadb%.wad"') do findstr /i ",%%A,"  "temp\md5.txt" >nul && goto:pass
 
 :fail
 echo.
@@ -27703,9 +26920,9 @@ goto:baseBalreadythere
 ::cd..
 ::if exist temp\titles\%code1b%%code2b%\%versionb%\%code1b%%code2b%-NUS-v%versionb%.wad move /y temp\titles\%code1b%%code2b%\%versionb%\%code1b%%code2b%-NUS-v%versionb%.wad temp\%basewadb%.wad>nul
 
-%WiiPy% nus title %code1b%%code2b% -v %versionb% --wad "temp\%basewadb%.wad"
-if /i "%code1b%" EQU "00000007" %WiiPy% wad convert -r -o "temp\%basewadb%.wad" "temp\%basewadb%.wad"
-if /i "%code1b%" EQU "00070008" %WiiPy% wad convert -r -o "temp\%basewadb%.wad" "temp\%basewadb%.wad"
+support\rustwii.exe nus title %code1b%%code2b% -v %versionb% --wad "temp\%basewadb%.wad"
+if /i "%code1b%" EQU "00000007" support\rustwii.exe wad convert --retail -o "temp\%basewadb%.wad" "temp\%basewadb%.wad"
+if /i "%code1b%" EQU "00070008" support\rustwii.exe wad convert --retail -o "temp\%basewadb%.wad" "temp\%basewadb%.wad"
 
 ::option1 disabled
 ::if not exist temp\%code1b%\%code2b%\v%versionb% mkdir temp\%code1b%\%code2b%\v%versionb%
@@ -27718,7 +26935,7 @@ if /i "%code1b%" EQU "00070008" %WiiPy% wad convert -r -o "temp\%basewadb%.wad" 
 if exist temp\%basewadb%.wad goto:checkexisting
 
 :missing
-if /i "%attempt%" EQU "1" goto:missingretry
+if /i "%attempt%" LSS "%MaxAttempts%" goto:missingretry
 echo.
 support\sfk echo [%magentatext%] This file has failed to download properly multiple times, Skipping download.
 if /i "%AdvancedDownload%" NEQ "Y" echo "support\sfk echo %wadname%.wad: [%redtext%]Missing">>temp\ModMii_Log.bat
@@ -27734,20 +26951,11 @@ SET /a attempt=%attempt%+1
 goto:downloadbasewadb
 
 :checkexisting
-set md5basebcheck=
-set md5basebaltcheck=
-support\sfk md5 -quiet -verify %md5baseb% temp\%basewadb%.wad
-if errorlevel 1 set md5basebcheck=fail
-IF "%md5basebcheck%"=="" set md5basebcheck=pass
-if /i "%md5basebcheck%" NEQ "fail" goto:pass
-
-support\sfk md5 -quiet -verify %md5basebalt% temp\%basewadb%.wad
-if errorlevel 1 set md5basebaltcheck=fail
-IF "%md5basebaltcheck%"=="" set md5basebaltcheck=pass
-if /i "%md5basebaltcheck%" NEQ "fail" goto:pass
+echo ,%md5baseb%,%md5basebalt%,>temp\md5.txt
+for /f "tokens=1" %%A in ('support\sfk md5 "temp\%basewadb%.wad"') do findstr /i ",%%A,"  "temp\md5.txt" >nul && goto:pass
 
 :fail
-if /i "%attempt%" NEQ "1" goto:multiplefail
+if /i "%attempt%" GEQ "%MaxAttempts%" goto:multiplefail
 echo.
 support\sfk echo [%yellowtext%] This file already exists but it failed MD5 verification.
 support\sfk echo [%yellowtext%] The current version of the file will be deleted and the file will be re-downloaded.
@@ -27780,7 +26988,7 @@ echo.
 if exist temp\%basewadb% rd /s /q temp\%basewadb%
 mkdir temp\%basewadb%
 
-if /i "%LegacyCIOS%" NEQ "Y" %WiiPy% wad unpack --skip-hash "temp\%basewadb%.wad" "temp\%basewadb%">nul
+if /i "%LegacyCIOS%" NEQ "Y" support\rustwii.exe wad unpack --skip-hash "temp\%basewadb%.wad" "temp\%basewadb%">nul
 if /i "%LegacyCIOS%" EQU "Y" support\wadmii -in temp\%basewadb%.wad -out temp\%basewadb%
 
 if /i "%wadname:~0,3%" EQU "cBC" goto:cbc-stuff
@@ -27854,20 +27062,8 @@ echo.
 echo Patching System Theme, please wait...
 echo.
 
-if exist "temp\temp.csm" del "temp\temp.csm">nul
-if exist "temp\temp2.csm" del "temp\temp2.csm">nul
-
-cd /d temp\themewii
-themewii.exe "..\%mym1%" "..\%basecios%\00000001.app" "..\temp.csm">nul
-themewii.exe "..\%mym2%" "..\temp.csm" "..\temp2.csm">nul
-cd ..\..
-
-if exist "temp\temp2.csm" move /y "temp\temp2.csm" "temp\%basecios%\00000001.app">nul
-if exist "temp\temp.csm" del "temp\temp.csm">nul
-
-
-::%WiiPy% theme mym "temp\%mym1%" "temp\%basecios%\00000001.app" "temp\%basecios%\00000001.app"
-::%WiiPy% theme mym "temp\%mym2%" "temp\%basecios%\00000001.app" "temp\%basecios%\00000001.app"
+support\rustwii.exe theme apply-mym "temp\%mym1%" "temp\%basecios%\00000001.app" "temp\%basecios%\00000001.app"
+support\rustwii.exe theme apply-mym "temp\%mym2%" "temp\%basecios%\00000001.app" "temp\%basecios%\00000001.app"
 
 goto:repackwad
 :skip
@@ -27956,8 +27152,7 @@ if exist support\Diffs\%diffpath%\%diffpath%_tmd.diff support\jptch temp\%baseci
 :NotRenamedOriginal2
 ::hardcoded 00000001 as "code1" is 00000007 for vWii bases, but not cIOSs
 if not exist "support\Diffs\%diffpath%\%diffpath%_tik.diff" goto:notik
-if /i "%md5basecheck%" EQU "pass" support\jptch temp\%basecios%\00000001%code2%.tik support\Diffs\%diffpath%\%diffpath%_tik.diff temp\%basecios%\00000001%code2new%.tik
-
+support\jptch temp\%basecios%\00000001%code2%.tik support\Diffs\%diffpath%\%diffpath%_tik.diff temp\%basecios%\00000001%code2new%.tik
 
 :notik
 
@@ -28236,7 +27431,7 @@ del temp\cIOSrev.bat>nul
 support\sfk hex %cIOSversionNum% -digits=8 >hex.txt
 
 ::set a file with 1 line as a variable
-set /p cIOShexNumber= <hex.txt
+set /p cIOShexNumber=<hex.txt
 if exist hex.txt del hex.txt>nul
 
 ::-----
@@ -28246,7 +27441,7 @@ if /i "%basecios%" EQU "cIOS223[37-38]-v4" set baseNumber=75
 support\sfk hex %baseNumber% -digits=8 >hex.txt
 
 ::set a file with 1 line as a variable
-set /p basehexNumber= <hex.txt
+set /p basehexNumber=<hex.txt
 if exist hex.txt del hex.txt>nul
 
 
@@ -28302,7 +27497,7 @@ set var=%cIOSFamilyName%
 call support\subscripts\Ascii2hex.bat
 ::setlocal DISABLEDELAYEDEXPANSION
 support\sfk filter -quiet "temphex.txt" -rep _,_,0x_ -write -yes
-set /p cIOSFamilyNamehex= <temphex.txt
+set /p cIOSFamilyNamehex=<temphex.txt
 del /f /q temphex.txt
 set cIOSFamilyNamehex=0x%cIOSFamilyNamehex:~0,-4%
 support\hexalter.exe "temp\%basecios%\00000000.app" 0x10=%cIOSFamilyNamehex%
@@ -28314,7 +27509,7 @@ set var=%cIOSsubversion%
 call support\subscripts\Ascii2hex.bat
 ::setlocal DISABLEDELAYEDEXPANSION
 support\sfk filter -quiet "temphex.txt" -rep _,_,0x_ -write -yes
-set /p cIOSsubversionhex= <temphex.txt
+set /p cIOSsubversionhex=<temphex.txt
 del /f /q temphex.txt
 set cIOSsubversionhex=0x%cIOSsubversionhex:~0,-4%
 support\hexalter.exe "temp\%basecios%\00000000.app" 0x20=%cIOSsubversionhex%
@@ -28379,17 +27574,17 @@ support\sfk -spat filter temp\ciosmaps.xml -!"patch offset0x28530 size4 original
 
 ::get contentscount\basemodules\modulescount --> basemodules=lastbasemodules+1 (includes 00000000.app)
 
-set /p topline= <temp\ciosmaps.xml
+set /p topline=<temp\ciosmaps.xml
 
 ::-------disable getting info for now, not needed-------
 goto:DisableGettingcIOSINFO
 
 echo %topline%>temp\temp.txt
 support\sfk filter temp\temp.txt -rep _*contentscount__ -rep _" "*__ -write -yes>nul
-set /p contentscount= <temp\temp.txt
+set /p contentscount=<temp\temp.txt
 
 support\sfk dec %lastbasemodule%>temp\temp.txt
-set /p basemodules= <temp\temp.txt
+set /p basemodules=<temp\temp.txt
 set /a basemodules=%basemodules%+1
 
 
@@ -28451,14 +27646,14 @@ if not ERRORLEVEL 1 (set /a contentid=%contentid%+1) & (goto:EOF)
 
 ::get current contendid
 support\sfk hex %contentid% -digits=8 >temp\hex.txt
-set /p contentidhex= <temp\hex.txt
+set /p contentidhex=<temp\hex.txt
 set contentidhex=%contentidhex:~0,-1%
 
 ::get patchoffset
 findStr /I /C:"patch offset" "temp\temp.txt" >nul
 if ERRORLEVEL 1 goto:skip
 support\sfk -spat filter temp\temp.txt -rep _*"patch offset"__ -rep _" "*__ -rep _"LineEnd"*__ -write -yes>nul
-set /p patchoffset= <temp\temp.txt
+set /p patchoffset=<temp\temp.txt
 :skip
 
 
@@ -28474,7 +27669,7 @@ if /i "%getnewbytes%" NEQ "on" goto:skip
 support\sfk -spat filter temp\temp.txt -rep _*"newbytes"__ -rep _\x20\x20__ -lsrep _\x20__ -rep _"LineEnd"*__ -rep _" "*__ -write -yes>nul
 
 set newbytestemp=
-set /p newbytestemp= <temp\temp.txt
+set /p newbytestemp=<temp\temp.txt
 set newbytes=%newbytes%%newbytestemp%
 if "%newbytes%"=="" goto:EOF
 if /i "%newbytes:~0,2%" NEQ "0x" (set newbytes=) & (goto:EOF)
@@ -28517,7 +27712,7 @@ goto:quickskip
 
 set /a contentid=%contentid%+1
 support\sfk hex %contentid% -digits=8 >temp\hex.txt
-set /p contentidhex= <temp\hex.txt
+set /p contentidhex=<temp\hex.txt
 set contentidhex=%contentidhex:~0,-1%
 
 ::set xmlLine=%*
@@ -28526,7 +27721,7 @@ echo %*>temp\temp.txt
 
 ::get module
 support\sfk -spat filter temp\temp.txt -rep _*" module"__ -rep _" "*__ -write -yes>nul
-set /p module= <temp\temp.txt
+set /p module=<temp\temp.txt
 
 if exist "%d2xFolder%\%module%.app" copy "%d2xFolder%\%module%.app" "temp\%basecios%\%contentidhex%.app"
 
@@ -28549,7 +27744,7 @@ if /i "%usetmdedit%" NEQ "Y" goto:repackwad
 
 ::get tmd version from cIOS	; e.g. <ciosgroup name="d2x-v10-beta53-alt" version="21010" basescount="10">
 support\sfk -spat filter "%xml%" -and+"ciosgroup name" -and+"version" -and+"basescount" -rep _*version\x3d\x22__ -rep _\x22*__ >temp\d2xversion.xml
-set /p tmdversion= <temp\d2xversion.xml
+set /p tmdversion=<temp\d2xversion.xml
 del temp\d2xversion.xml>nul
 
 
@@ -28573,8 +27768,7 @@ del temp\%basecios%\00000001%code2%.tmd>nul
 echo.
 echo Repacking Wad
 echo.
-
-if /i "%LegacyCIOS%" NEQ "Y" %WiiPy% wad pack --fakesign "temp\%basecios%" "%Drive%\WAD\%wadname%.wad">nul
+if /i "%LegacyCIOS%" NEQ "Y" support\rustwii.exe wad pack --fakesign "temp\%basecios%" "%Drive%\WAD\%wadname%.wad">nul
 if /i "%LegacyCIOS%" EQU "Y" support\wadmii -in "temp\%basecios%" -out "%Drive%\WAD\%wadname%.wad"
 
 ::delete unpacked files
@@ -28598,13 +27792,13 @@ if /i "%DRIVE:~1,1%" EQU ":" (set "DRIVEadj=%DRIVE%") else (set "DRIVEadj=..\%DR
 patchios "%Driveadj%\WAD\%wadname%.wad" -slot %ciosslot% -v %ciosversion%
 cd..
 ::no fakesign for legacy d2x-beta.bat support
-::if /i "%LegacyCIOS%" NEQ "Y" %WiiPy% fakesign "%Drive%\WAD\%wadname%.wad">nul
+::if /i "%LegacyCIOS%" NEQ "Y" support\rustwii.exe fakesign "%Drive%\WAD\%wadname%.wad">nul
 echo.
 goto:skip
 :skipoverride
 
 ::Change slot\version using WiiPy instead of patchios.exe
-%WiiPy% iospatch -s %ciosslot% -v %ciosversion% "%Drive%\WAD\%wadname%.wad"
+support\rustwii.exe ios patch -s %ciosslot% -v %ciosversion% "%Drive%\WAD\%wadname%.wad"
 
 echo.
 :skip
@@ -28618,7 +27812,7 @@ goto:wadverifyretry
 
 
 :simpleDMLcheck
-if not exist "%Drive%"\WAD\%wadname% goto:missing
+if not exist "%Drive%\WAD\%wadname%" goto:missing
 
 :pass
 echo.
@@ -28629,7 +27823,7 @@ if /i "%AdvancedDownload%" NEQ "Y" echo "echo %name%: Valid">>temp\ModMii_Log.ba
 goto:NEXT
 
 :missing
-if /i "%attempt%" EQU "1" goto:missingretry
+if /i "%attempt%" LSS "%MaxAttempts%" goto:missingretry
 echo.
 support\sfk echo [%magentatext%] This file has failed to download properly multiple times, Skipping download.
 if /i "%AdvancedDownload%" NEQ "Y" echo "support\sfk echo %name%: [%redtext%]Missing">>temp\ModMii_Log.bat
@@ -28647,16 +27841,13 @@ goto:DOWNLOADSTART2
 
 ::----------------------------------------THEMES-------------------------------------
 :THEMES
-if not exist "%Drive%"\themes mkdir "%Drive%"\themes
+if not exist "%Drive%\themes" mkdir "%Drive%\themes"
 
 ::----if exist and fails md5 check, delete and redownload----
-if exist "%Drive%"\themes\%wadname%.csm (goto:checkexisting) else (goto:nocheckexisting)
+if exist "%Drive%\themes\%wadname%.csm" (goto:checkexisting) else (goto:nocheckexisting)
 :checkexisting
-set md5check=
-support\sfk md5 -quiet -verify %md5% "%Drive%"\themes\%wadname%.csm
-if errorlevel 1 set md5check=fail
-IF "%md5check%"=="" set md5check=pass
-if /i "%md5check%" NEQ "fail" goto:pass
+echo ,%md5%,%md5alt%,>temp\md5.txt
+for /f "tokens=1" %%A in ('support\sfk md5 "%Drive%\themes\%wadname%.csm"') do findstr /i ",%%A,"  "temp\md5.txt" >nul && goto:pass
 
 :fail
 echo.
@@ -28665,7 +27856,7 @@ support\sfk echo [%yellowtext%] The current version of the file will be deleted 
 echo.
 SET /a retry=%retry%+1
 SET /a attempt=%attempt%+1
-del "%Drive%"\themes\%wadname%.csm>nul
+del "%Drive%\themes\%wadname%.csm">nul
 goto:DOWNLOADSTART2
 
 :pass
@@ -28690,12 +27881,9 @@ if /i "%wadname:~-5,-1%" EQU "vWii" echo Downloading Base theme app from vWii Sy
 echo.
 
 ::----if exist and fails md5 check, delete and redownload----
-if not exist "%Drive%"\themes\%dlname% goto:nocheckexisting
-set md5basecheck=
-support\sfk md5 -quiet -verify %md5base% "%Drive%"\themes\%dlname%
-if errorlevel 1 set md5basecheck=fail
-IF "%md5basecheck%"=="" set md5basecheck=pass
-if /i "%md5basecheck%" NEQ "fail" goto:pass
+if not exist "%Drive%\themes\%dlname%" goto:nocheckexisting
+echo ,%md5base%,%md5basealt%,>temp\md5.txt
+for /f "tokens=1" %%A in ('support\sfk md5 "%Drive%\themes\%dlname%"') do findstr /i ",%%A,"  "temp\md5.txt" >nul && goto:pass
 
 :fail
 echo.
@@ -28704,7 +27892,7 @@ support\sfk echo [%yellowtext%] The current version of the file will be deleted 
 echo.
 SET /a retry=%retry%+1
 SET /a attempt=%attempt%+1
-del "%Drive%"\themes\%dlname%>nul
+del "%Drive%\themes\%dlname%">nul
 if exist temp\%dlname% del temp\%dlname%>nul
 goto:DOWNLOADSTART2
 
@@ -28718,36 +27906,36 @@ goto:mym_download
 if exist temp\%dlname% goto:AlreadyinTemp
 
 
-%WiiPy% nus content -v %version% -o "temp\%dlname%" -d %code1%%code2% %dlname:~0,8%
+support\rustwii.exe nus content -v %version% -o "temp\%dlname%" -d %code1%%code2% %dlname:~0,8%
 
 if /i "%code1%%code2%" NEQ "0000000700000002" goto:AlreadyinTemp
 
 echo.
 echo Fixing vWii aspect ratio for Everybody Votes and Check Mii Out channels...
-%WiiPy% u8 unpack "temp\%dlname%" "temp\%dlname:~0,-4%">nul
+support\rustwii.exe u8 unpack "temp\%dlname%" "temp\%dlname:~0,-4%">nul
 
 ::fixes aspect ratio on vWii for Everybody Votes and Check Mii Out channels
 ::use partcopy and partcopy +append to remove 8 bytes from 0x10-0x17 [48 41 4A 00 48 41 50 00], and also change 0x82 to 0x80 at offset 0xB
 support\sfk partcopy "temp\%dlname:~0,-4%\titlelist\wwdb.bin" -fromto 0x0 0x10 "temp\wwdb.bin" -yes +sfk partcopy "temp\%dlname:~0,-4%\titlelist\wwdb.bin" -allfrom 0x18 "temp\wwdb.bin" -yes -append>nul
 support\sfk setbytes "temp\wwdb.bin" 0xB 0x80 -yes>nul
 if exist "temp\wwdb.bin" move /y "temp\wwdb.bin" "temp\%dlname:~0,-4%\titlelist\wwdb.bin">nul
-%WiiPy% u8 pack "temp\%dlname:~0,-4%" "temp\%dlname%"
+support\rustwii.exe u8 pack "temp\%dlname:~0,-4%" "temp\%dlname%"
 if exist "temp\%dlname:~0,-4%" rd /s /q "temp\%dlname:~0,-4%"
 
 
 
 :AlreadyinTemp
-if exist temp\%dlname% copy /y temp\%dlname% "%Drive%"\themes\%dlname% >nul
+if exist temp\%dlname% copy /y temp\%dlname% "%Drive%\themes\%dlname%" >nul
 
 
 
 
 ::----Check base APP-----------
 ::----check after downloading - if md5 check fails, delete and redownload----
-if exist "%Drive%"\themes\%dlname% goto:checkexisting
+if exist "%Drive%\themes\%dlname%" goto:checkexisting
 
 :missing
-if /i "%attempt%" EQU "1" goto:missingretry
+if /i "%attempt%" LSS "%MaxAttempts%" goto:missingretry
 echo.
 support\sfk echo [%magentatext%] This file has failed to download properly multiple times, Skipping download.
 echo.
@@ -28763,20 +27951,16 @@ SET /a attempt=%attempt%+1
 goto:DOWNLOADSTART2
 
 :checkexisting
-
-set md5basecheck=
-support\sfk md5 -quiet -verify %md5base% "%Drive%"\themes\%dlname%
-if errorlevel 1 set md5basecheck=fail
-IF "%md5basecheck%"=="" set md5basecheck=pass
-if /i "%md5basecheck%" NEQ "fail" goto:pass
+echo ,%md5base%,%md5basealt%,>temp\md5.txt
+for /f "tokens=1" %%A in ('support\sfk md5 "%Drive%\themes\%dlname%"') do findstr /i ",%%A,"  "temp\md5.txt" >nul && goto:pass
 
 :fail
-if /i "%attempt%" NEQ "1" goto:multiplefail
+if /i "%attempt%" GEQ "%MaxAttempts%" goto:multiplefail
 echo.
 support\sfk echo [%yellowtext%] This base app already exists but it failed MD5 verification.
 support\sfk echo [%yellowtext%] The current version of the file will be deleted and the file will be re-downloaded.
 echo.
-del "%Drive%"\themes\%dlname%>nul
+del "%Drive%\themes\%dlname%">nul
 if exist temp\%dlname% del temp\%dlname%>nul
 SET /a retry=%retry%+1
 SET /a attempt=%attempt%+1
@@ -28802,7 +27986,7 @@ goto:mym_download
 
 
 
-::-------------------mym download to build csm file---------------------
+::-------------------mym download to build CSM file---------------------
 
 :mym_download
 
@@ -28818,15 +28002,12 @@ echo.
 
 ::----if exist and fails md5 check, delete and redownload----
 if not exist "temp\%mym0%" goto:nocheckexisting
-set md5mymcheck=
-support\sfk md5 -quiet -verify %md5mym0% "temp\%mym0%"
-if errorlevel 1 set md5mymcheck=fail
-IF "%md5mymcheck%"=="" set md5mymcheck=pass
-if /i "%md5mymcheck%" NEQ "fail" goto:pass
+echo ,%md5mym0%,>temp\md5.txt
+for /f "tokens=1" %%A in ('support\sfk md5 "temp\%mym0%"') do findstr /i ",%%A,"  "temp\md5.txt" >nul && goto:pass
 
 :fail
 echo.
-support\sfk echo [%yellowtext%] This mym file already exists but it failed MD5 verification.
+support\sfk echo [%yellowtext%] This MYM file already exists but it failed MD5 verification.
 support\sfk echo [%yellowtext%] The current version of the file will be deleted and the file will be re-downloaded.
 echo.
 SET /a retry=%retry%+1
@@ -28846,12 +28027,12 @@ support\wget --no-check-certificate -q --show-progress -t 3 -O "temp\%mym0%" "ht
 
 
 
-::----Check mym file after downloading-----------
+::----Check MYM file after downloading-----------
 ::----check after downloading - if md5 check fails, delete and redownload----
 if exist "temp\%mym0%" goto:checkexisting
 
 :missing
-if /i "%attempt%" EQU "1" goto:missingretry
+if /i "%attempt%" LSS "%MaxAttempts%" goto:missingretry
 echo.
 support\sfk echo [%magentatext%] This file has failed to download properly multiple times, Skipping download.
 echo.
@@ -28867,15 +28048,11 @@ SET /a attempt=%attempt%+1
 goto:DOWNLOADSTART2
 
 :checkexisting
-set md5mymcheck=
-
-support\sfk md5 -quiet -verify %md5mym0% "temp\%mym0%"
-if errorlevel 1 set md5mymcheck=fail
-IF "%md5mymcheck%"=="" set md5mymcheck=pass
-if /i "%md5mymcheck%" NEQ "fail" goto:pass
+echo ,%md5mym0%,>temp\md5.txt
+for /f "tokens=1" %%A in ('support\sfk md5 "temp\%mym0%"') do findstr /i ",%%A,"  "temp\md5.txt" >nul && goto:pass
 
 :fail
-if /i "%attempt%" NEQ "1" goto:multiplefail
+if /i "%attempt%" GEQ "%MaxAttempts%" goto:multiplefail
 echo.
 support\sfk echo [%yellowtext%] This File already exists but it failed MD5 verification.
 support\sfk echo [%yellowtext%] The current version of the file will be deleted and the file will be re-downloaded.
@@ -28903,7 +28080,7 @@ echo.
 
 
 :download_mym2
-if /i "%mym0%" EQU "%mym2%" goto:thememiiDL
+if /i "%mym0%" EQU "%mym2%" goto:build_csm
 
 if /i "%effect%" EQU "No-Spin" set mym2=optional_non_spinning_outline.mym
 if /i "%effect%" EQU "No-Spin" set md5mym2=9e70e955aa9ba04cb904b350402ed5b3
@@ -28920,48 +28097,23 @@ goto:mym2_download
 
 
 
-::---------thememii cmd line download-------------
-:thememiiDL
-
-call Support\subscripts\dependency.bat themewii
-if /i "%dependency%" EQU "F" call Support\subscripts\dependency.bat themewii
-if /i "%dependency%" NEQ "F" goto:build_csm
-
-echo.
-support\sfk echo [%magentatext%] This file has failed to download properly multiple times, Skipping download.
-echo.
-set multiplefail=Y
-if /i "%AdvancedDownload%" NEQ "Y" echo "support\sfk echo %name%: [%redtext%]Missing">>temp\ModMii_Log.bat
-goto:NEXT
-
-
-
 :build_csm
 if /i "%category%" EQU "SMTHEME" goto:SMTHEME2
 echo.
 echo Building Theme (%wadname%.csm), please wait...
 echo.
 
-if exist "temp\temp.csm" del "temp\temp.csm">nul
-if exist "temp\temp2.csm" del "temp\temp2.csm">nul
+support\rustwii.exe theme apply-mym "temp\%mym1%" "temp\%dlname%" "%Drive%\themes\%wadname%.csm"
+if /i "%errorlevel%" EQU "0" support\rustwii.exe theme apply-mym "temp\%mym2%" "%Drive%\themes\%wadname%.csm" "%Drive%\themes\%wadname%.csm"
+if /i "%errorlevel%" NEQ "0" if exist "%Drive%\themes\%wadname%.csm" del "%Drive%\themes\%wadname%.csm">nul
 
-cd /d temp\themewii
-themewii.exe "..\%mym1%" "..\%dlname%" "..\temp.csm">nul
-themewii.exe "..\%mym2%" "..\temp.csm" "..\temp2.csm">nul
-cd ..\..
 
-if exist "temp\temp2.csm" move /y "temp\temp2.csm" "%Drive%\themes\%wadname%.csm">nul
-if exist "temp\temp.csm" del "temp\temp.csm">nul
-
-::%WiiPy% theme mym "temp\%mym1%" "temp\%dlname%" "%Drive%\themes\%wadname%.csm"
-::%WiiPy% theme mym "temp\%mym2%" "%Drive%\themes\%wadname%.csm" "%Drive%\themes\%wadname%.csm"
-::if /i "%errorlevel%" NEQ "0" if exist "%Drive%\themes\%wadname%.csm" del "%Drive%\themes\%wadname%.csm">nul
 
 ::----check after downloading - if md5 check fails, delete and redownload----
-if exist "%Drive%"\themes\%wadname%.csm goto:checkexisting
+if exist "%Drive%\themes\%wadname%.csm" goto:checkexisting
 
 :missing
-if /i "%attempt%" EQU "1" goto:missingretry
+if /i "%attempt%" LSS "%MaxAttempts%" goto:missingretry
 echo.
 support\sfk echo [%magentatext%] This file has failed to download properly multiple times, Skipping download.
 echo.
@@ -28977,19 +28129,16 @@ SET /a attempt=%attempt%+1
 goto:DOWNLOADSTART2
 
 :checkexisting
-set md5check=
-support\sfk md5 -quiet -verify %md5% "%Drive%"\themes\%wadname%.csm
-if errorlevel 1 set md5check=fail
-IF "%md5check%"=="" set md5check=pass
-if /i "%md5check%" NEQ "fail" goto:pass
+echo ,%md5%,%md5alt%,>temp\md5.txt
+for /f "tokens=1" %%A in ('support\sfk md5 "%Drive%\themes\%wadname%.csm"') do findstr /i ",%%A,"  "temp\md5.txt" >nul && goto:pass
 
 :fail
-if /i "%attempt%" NEQ "1" goto:multiplefail
+if /i "%attempt%" GEQ "%MaxAttempts%" goto:multiplefail
 echo.
 support\sfk echo [%yellowtext%] This file already exists but it failed MD5 verification.
 support\sfk echo [%yellowtext%] The current version of the file will be deleted and the file will be re-downloaded.
 echo.
-del "%Drive%"\themes\%wadname%.csm>nul
+del "%Drive%\themes\%wadname%.csm">nul
 SET /a retry=%retry%+1
 SET /a attempt=%attempt%+1
 goto:DOWNLOADSTART2
@@ -29016,8 +28165,8 @@ goto:NEXT
 :CHEATS
 echo This "download" saves copies of cheats from txtcodes\ to codes\ in AccioHacks format
 echo.
-if not exist "%DRIVE%"\txtcodes\*.txt echo "support\sfk echo Copy of Cheat Codes for AccioHacks: [%redtext%]Missing">>temp\ModMii_Log.bat
-if not exist "%DRIVE%"\txtcodes\*.txt (support\sfk echo txtcodes Missing, first download some!) & (goto:NEXT)
+if not exist "%DRIVE%\txtcodes\*.txt" echo "support\sfk echo Copy of Cheat Codes for AccioHacks: [%redtext%]Missing">>temp\ModMii_Log.bat
+if not exist "%DRIVE%\txtcodes\*.txt" (support\sfk echo txtcodes Missing, first download some!) & (goto:NEXT)
 
 
 if not exist temp\wiitdb.xml echo Downloading wiitdb.xml...
@@ -29040,7 +28189,7 @@ support\sfk -spat filter -quiet temp\wiitdb.xml -+"<game name=" -+"<id>" -+"<typ
 ::L (%Accio2%) = The first letter of the title of the game. or '#' if it starts with a number.
 
 ::--console codes--
-::all letter codes are the same as the first letter of the title ID for games with 4-digit title IDs (i.e. not always the case for Wii and Gamecube games which have 6 digit IDs)
+::all letter codes are the same as the first letter of the title ID for games with 4-digit title IDs (i.e. not always the case for Wii and GameCube games which have 6 digit IDs)
 ::Wii = R
 ::GameCube = G
 ::WiiWare = W
@@ -29059,7 +28208,7 @@ support\sfk -spat filter -quiet temp\wiitdb.xml -+"<game name=" -+"<id>" -+"<typ
 
 
 
-dir /b /a-d "%DRIVE%"\txtcodes\*.txt>temp\existingcodes.txt
+dir /b /a-d "%DRIVE%\txtcodes\*.txt">temp\existingcodes.txt
 support\sfk filter -quiet temp\existingcodes.txt -rep _.txt__ -write -yes
 support\sfk filter -quiet temp\existingcodes.txt -no-empty-lines -no-blank-lines -write -yes
 
@@ -29088,7 +28237,7 @@ support\sfk filter -quiet temp\wiitdb_.xml -le+"<id>%titleid%</id>" -context=1 >
 if not exist "temp\wiitdb_.txt" (echo unable to locate ID in wiitdb, skipping...) & (goto:EOF)
 
 ::get Accio2: first letter of title, make # if a number
-set /p Accio2= <temp\wiitdb_.txt
+set /p Accio2=<temp\wiitdb_.txt
 set "Accio2=%Accio2:~0,1%"
 
 ::if not numeric goto:skip
@@ -29104,7 +28253,7 @@ if "%titleid:~4%"=="" (set "Accio1=%titleid:~0,1%") & (goto:skip)
 
 ::check wiitdb for 6 digit IDs whether Accio1 should be R (Wii) or G (GameCube)
 support\sfk filter -quiet temp\wiitdb_.txt -le+"</type>" -rep _"</*"__ -rep _"*>"__ -write -yes
-set /p Accio1= <temp\wiitdb_.txt
+set /p Accio1=<temp\wiitdb_.txt
 
 if /i "%Accio1%" EQU "R" goto:skip
 if /i "%Accio1%" NEQ "G" (echo Unexpected Channel Letter ID, skipping...) & (goto:EOF)
@@ -29125,8 +28274,8 @@ if exist "temp\wiitdb_.txt" del "temp\wiitdb_.txt">nul
 if exist "temp\existingcodes.txt" del "temp\existingcodes.txt">nul
 
 ::Simple Check
-If exist "%DRIVE%"\codes echo "echo Copy of Cheat Codes for AccioHacks: Found">>temp\ModMii_Log.bat
-If not exist "%DRIVE%"\codes echo "support\sfk echo Copy of Cheat Codes for AccioHacks: [%redtext%]Missing">>temp\ModMii_Log.bat
+If exist "%DRIVE%\codes" echo "echo Copy of Cheat Codes for AccioHacks: Found">>temp\ModMii_Log.bat
+If not exist "%DRIVE%\codes" echo "support\sfk echo Copy of Cheat Codes for AccioHacks: [%redtext%]Missing">>temp\ModMii_Log.bat
 
 
 goto:NEXT
@@ -29154,21 +28303,21 @@ if exist temp\%wadname% goto:AlreadyinTemp
 ::support\sharpii.exe nusd -id %code1%%code2% -v %version% -o temp\%wadname% -s %dlname:~0,8%
 ::if exist "temp\%wadname:~0,-4%" rd /s /q "temp\%wadname:~0,-4%"
 
-%WiiPy% nus content -v %version% -o "temp\%wadname%" -d %code1%%code2% %dlname:~0,8%
+support\rustwii.exe nus content -v %version% -o "temp\%wadname%" -d %code1%%code2% %dlname:~0,8%
 
 ::patch only for vwii system menus
 if /i "%code1%%code2%" NEQ "0000000700000002" goto:AlreadyinTemp
 
 echo.
 echo Fixing vWii aspect ratio for Everybody Votes and Check Mii Out channels...
-%WiiPy% u8 unpack "temp\%wadname%" "temp\%wadname:~0,-4%">nul
+support\rustwii.exe u8 unpack "temp\%wadname%" "temp\%wadname:~0,-4%">nul
 
 ::fixes aspect ratio on vWii for Everybody Votes and Check Mii Out channels
 ::use partcopy and partcopy +append to remove 8 bytes from 0x10-0x17 [48 41 4A 00 48 41 50 00], and also change 0x82 to 0x80 at offset 0xB
 support\sfk partcopy "temp\%wadname:~0,-4%\titlelist\wwdb.bin" -fromto 0x0 0x10 "temp\wwdb.bin" -yes +sfk partcopy "temp\%wadname:~0,-4%\titlelist\wwdb.bin" -allfrom 0x18 "temp\wwdb.bin" -yes -append>nul
 support\sfk setbytes "temp\wwdb.bin" 0xB 0x80 -yes>nul
 if exist "temp\wwdb.bin" move /y "temp\wwdb.bin" "temp\%wadname:~0,-4%\titlelist\wwdb.bin">nul
-%WiiPy% u8 pack "temp\%wadname:~0,-4%" "temp\%wadname%"
+support\rustwii.exe u8 pack "temp\%wadname:~0,-4%" "temp\%wadname%"
 if exist "temp\%wadname:~0,-4%" rd /s /q "temp\%wadname:~0,-4%"
 
 
@@ -29183,11 +28332,8 @@ goto:URLverifyretry
 :DownloadURL
 ::----if exist and fails md5 check, delete and redownload----
 if not exist "%Drive%\%path1%%filename%" goto:nocheckexisting
-set md5check=
-support\sfk md5 -quiet -verify %md5% "%Drive%\%path1%%filename%"
-if errorlevel 1 set md5check=fail
-IF "%md5check%"=="" set md5check=pass
-if /i "%md5check%" NEQ "fail" goto:pass
+echo ,%md5%,%md5alt%,>temp\md5.txt
+for /f "tokens=1" %%A in ('support\sfk md5 "%Drive%\%path1%%filename%"') do findstr /i ",%%A,"  "temp\md5.txt" >nul && goto:pass
 
 :fail
 echo.
@@ -29226,7 +28372,7 @@ if exist "%Drive%\%path1%%filename%" goto:checkexisting
 
 :missing
 :missingauto
-if /i "%attempt%" EQU "1" goto:missingretry
+if /i "%attempt%" LSS "%MaxAttempts%" goto:missingretry
 echo.
 support\sfk echo [%magentatext%] This file has failed to download properly multiple times, Skipping download.
 echo.
@@ -29249,28 +28395,20 @@ goto:DOWNLOADSTART2
 if /i "%category%" EQU "auto" goto:autopass
 set md5check=
 
-::if "%md5:~32,1%"=="" (echo md5) else (echo sha1)
 if "%md5%"=="" goto:autopass
 if "%md5:~32,1%"=="" goto:checkmd5
+if "%md5:~32,1%"=="," goto:checkmd5
 ::sha1
 certutil -hashfile "%Drive%\%path1%%filename%" SHA1>"temp\sha1.txt"
-findStr /I /B /C:"%md5%" "temp\sha1.txt" >nul
-IF ERRORLEVEL 1 (set md5check=fail) & (goto:fail)
-set md5check=pass
-goto:pass
+findStr /I /R /C:"^%md5%" "temp\sha1.txt" >nul
+IF ERRORLEVEL 1 (set md5check=fail) else (set md5check=pass)
+if /i "%md5check%" EQU "fail" (goto:fail) else (goto:pass)
 
 
 :checkmd5
-support\sfk md5 -quiet -verify %md5% "%Drive%\%path1%%filename%"
-if errorlevel 1 set md5check=fail
+echo ,%md5%,%md5alt%,>temp\md5.txt
+for /f "tokens=1" %%A in ('support\sfk md5 "%Drive%\%path1%%filename%"') do findstr /i ",%%A,"  "temp\md5.txt" >nul && set md5check=pass || set md5check=fail
 
-if /i "%wadname%" NEQ "bootmii_sd_files.zip" goto:notbootmiisd
-set md5check=fail
-support\sfk md5 -quiet -verify %md5% "%Drive%\%path1%%filename%"
-if not errorlevel 1 set md5check=pass
-support\sfk md5 -quiet -verify %md5alt% "%Drive%\%path1%%filename%"
-if not errorlevel 1 set md5check=pass
-set md5alt=
 :notbootmiisd
 
 IF "%md5check%"=="" set md5check=pass
@@ -29278,7 +28416,7 @@ if /i "%md5check%" NEQ "fail" goto:pass
 
 
 :fail
-if /i "%attempt%" NEQ "1" goto:multiplefail
+if /i "%attempt%" GEQ "%MaxAttempts%" goto:multiplefail
 echo.
 support\sfk echo [%yellowtext%] This file already exists but it failed MD5 verification.
 support\sfk echo [%yellowtext%] The current version of the file will be deleted and the file will be re-downloaded.
@@ -29329,7 +28467,7 @@ call support\subscripts\OSC.bat
 if /i "%code1%" EQU "all" goto:NEXT
 
 
-::save YAWM's elf and dol to root when applicable
+::save YAWM's ELF and DOL to root when applicable
 :rootYAWMcheck
 if /i "%wadname%" NEQ "yawmME.zip" goto:next
 
@@ -29343,8 +28481,8 @@ goto:next
 
 ::-----Bannerbomb yawmME instead of HackMii installer------
 :rootYAWM
-if exist "%Drive%"\apps\yawmME\yawmME_boot.elf copy /Y "%Drive%"\apps\yawmME\yawmME_boot.elf "%Drive%"\boot.elf >nul
-if exist "%Drive%"\apps\yawmME\boot.dol copy /Y "%Drive%"\apps\yawmME\boot.dol "%Drive%"\boot.dol >nul
+if exist "%Drive%\apps\yawmME\yawmME_boot.elf" copy /Y "%Drive%\apps\yawmME\yawmME_boot.elf" "%Drive%\boot.elf" >nul
+if exist "%Drive%\apps\yawmME\boot.dol" copy /Y "%Drive%\apps\yawmME\boot.dol" "%Drive%\boot.dol" >nul
 if /i "%AbstinenceWiz%" EQU "Y" copy /Y "Support\ExploitAppSelector.bat" "%Drive%\ExploitAppSelector.bat" >nul
 
 
@@ -29364,7 +28502,7 @@ goto:NEXT
 
 :fullextract
 
-::always make sure this is deleted for Wii Link Patcher style downloads
+::always make sure this is deleted for github api style downloads (like CEMU)
 if exist temp\latest.json del temp\latest.json>nul
 
 set "DRIVErestore=%Drive%"
@@ -29381,7 +28519,7 @@ goto:skip
 if /i "%PCSAVE%" EQU "Local" set "DRIVE=%cd%"
 
 if /i "%PCSAVE%" NEQ "Auto" goto:skip
-if /i "%Homedrive%" EQU "%ModMiiDrive%" set "DRIVE=%cd%"
+if /i "%systemdrive%" EQU "%ModMiiDrive%" set "DRIVE=%cd%"
 :skip
 
 if not exist "%Drive%" mkdir "%Drive%"
@@ -29403,6 +28541,7 @@ if /i "%AUSKIP%" EQU "OFF" support\wget --no-check-certificate -q --show-progres
 if /i "%AUSKIP%" EQU "OFF" goto:skip
 
 ::Auto-Updating downloads will skip update check if cached on first attempt only
+if exist "temp\%zipname%" goto:FullExtractZipAlreadyExists
 if exist "temp\%wadname%" goto:fullextract2
 support\wget --no-check-certificate -q --show-progress -t 3 -O "temp\%wadname%" %code2%
 :skip
@@ -29411,10 +28550,11 @@ support\wget --no-check-certificate -q --show-progress -t 3 -O "temp\%wadname%" 
 if exist "temp\%wadname%" >nul findstr "^" "temp\%wadname%" || del "temp\%wadname%"
 
 if /i "%name%" EQU "Cemu" goto:CemuStuff
+if /i "%name%" EQU "Dolphin" goto:CemuStuff
 if /i "%wadname%" EQU "latest.json" goto:latestjson
 
 if exist "temp\%wadname%" goto:fullextract2
-if /i "%attempt%" EQU "1" goto:missingauto
+if /i "%attempt%" LSS "%MaxAttempts%" goto:missingauto
 if exist "temp\%wadname%" goto:fullextract2
 
 goto:URLverifyretry
@@ -29429,23 +28569,19 @@ if /i "%wadname%" EQU "Twilight-hack-v0.1-beta2.zip" goto:fullextract2
 ::----if exist and fails md5 check, delete and redownload----
 if not exist "%Drive%\%path1%%filename%" goto:nocheckexisting
 
-set md5check=
-
-::if "%md5:~32,1%"=="" (echo md5) else (echo sha1)
 if "%md5%"=="" goto:nocheckexisting
 if "%md5:~32,1%"=="" goto:checkmd5
+if "%md5:~32,1%"=="," goto:checkmd5
 ::sha1
 certutil -hashfile "%Drive%\%path1%%filename%" SHA1>"temp\sha1.txt"
-findStr /I /B /C:"%md5%" "temp\sha1.txt" >nul
+findStr /I /R /C:"^%md5%" "temp\sha1.txt" >nul
 IF ERRORLEVEL 1 (set md5check=fail) else (set md5check=pass)
 goto:notbootmiisd
 
 
 :checkmd5
-support\sfk md5 -quiet -verify %md5% "%Drive%\%path1%%filename%"
-if errorlevel 1 set md5check=fail
-IF "%md5check%"=="" set md5check=pass
-if /i "%md5check%" NEQ "fail" goto:pass
+echo ,%md5%,%md5alt%,>temp\md5.txt
+for /f "tokens=1" %%A in ('support\sfk md5 "%Drive%\%path1%%filename%"') do findstr /i ",%%A,"  "temp\md5.txt" >nul && goto:pass
 
 :fail
 echo.
@@ -29480,6 +28616,7 @@ if not exist "temp\%wadname%" goto:missing
 ::extract selected apps differently...
 
 if /i "%name%" EQU "Cemu" goto:CemuStuff
+if /i "%name%" EQU "Dolphin" goto:CemuStuff
 if /i "%wadname%" EQU "latest.json" goto:latestjson
 if /i "%CODE1%" EQU "PC" goto:PC
 
@@ -29487,8 +28624,8 @@ if /i "%CODE1%" EQU "PC" goto:PC
 if /i "%name%" EQU "Tiramisu" support\7za X -aoa "temp\%wadname%" -o"%Drive%" -x!versions.json
 if /i "%name%" EQU "Tiramisu" goto:skipnormalextraction
 
-if /i "%wadname%" EQU "USBLoader(s)-ahbprot58-SD-USB-v14-IDCL-(Wii+vWii).zip" support\7za x -aoa temp\%dlname% -o"%Drive%" *.%version% -r
-if /i "%wadname%" EQU "USBLoader(s)-ahbprot58-SD-USB-v14-IDCL-(Wii+vWii).zip" goto:skipnormalextraction
+if /i "%name%" EQU "USB Loader Forwarder Channel\DOL" support\7za x -aoa temp\%dlname% -o"%Drive%" *.%version% -r
+if /i "%name%" EQU "USB Loader Forwarder Channel\DOL" goto:skipnormalextraction
 
 if /i "%wadname%" EQU "indiana-pwns.zip" (support\7za X -aoa "temp\%wadname%" -o"%Drive%" private -r) & (goto:skipnormalextraction)
 
@@ -29501,6 +28638,9 @@ if /i "%wadname%" EQU "return-jodi.zip" goto:skipnormalextraction
 if /i "%wadname%" EQU "EriHaKawai-USA+PAL.zip" support\7za X -aoa "temp\%wadname%" -o"%Drive%" private -r
 if /i "%wadname%" EQU "EriHaKawai-USA+PAL.zip" goto:skipnormalextraction
 
+if /i "%wadname%" EQU "contentbomb.zip" support\7za X -aoa "temp\%wadname%" -o"%Drive%" private -r
+if /i "%wadname%" EQU "contentbomb.zip" goto:skipnormalextraction
+
 
 ::if /i "%name%" EQU "Neogamma Backup Disc Loader" (support\7za X -aoa "temp\%wadname%" -o"%Drive%" apps -r) & (support\7za X -aoa "temp\%wadname%" -o"%Drive%" NeoGamma -r) & (goto:skipnormalextraction)
 
@@ -29508,7 +28648,7 @@ if /i "%wadname%" EQU "EriHaKawai-USA+PAL.zip" goto:skipnormalextraction
 if /i "%path1%" EQU "apps\SIP\" (support\7za X -aoa "temp\%wadname%" -o"%Drive%" apps -r) & (goto:skipnormalextraction)
 
 
-if /i "%name%" NEQ "WiiFlow Forwarder Channel\dol" goto:skipFLOWF
+if /i "%name%" NEQ "WiiFlow Forwarder Channel\DOL" goto:skipFLOWF
 ::if /i "%MENU1%" EQU "S" support\7za e -aoa temp\%dlname% -o"%Drive%"/ *.wad *.dol -r
 support\7za X -aoa temp\%dlname% -o"%Drive%" -r
 goto:skipnormalextraction
@@ -29522,9 +28662,9 @@ if /i "%MENU1%" EQU "S" goto:skipnormalextraction
 support\7za x -aoa temp\%dlname% -o"%Drive%" -r -x!switch2uneek-4EMUNand-v12-S2RL.wad
 
 if not exist "%DRIVEU%" mkdir "%DRIVEU%"
-if not exist "%DRIVEU%"\nandpath.txt echo NOFILE>"%DRIVEU%"\nandpath.txt
-if exist "%DRIVEU%"\nandslot.bin goto:skipnormalextraction
-support\sfk echo 00000000 +hextobin "%DRIVEU%"\nandslot.bin>nul
+if not exist "%DRIVEU%\nandpath.txt" echo NOFILE>"%DRIVEU%\nandpath.txt"
+if exist "%DRIVEU%\nandslot.bin" goto:skipnormalextraction
+support\sfk echo 00000000 +hextobin "%DRIVEU%\nandslot.bin">nul
 
 goto:skipnormalextraction
 :skipS2U
@@ -29543,8 +28683,8 @@ if exist "%Drive%\boot.dol" del "%Drive%\boot.dol"> nul
 if /i "%AbstinenceWiz%" NEQ "Y" goto:skipnormalextraction
 if /i "%FIRMSTART%" EQU "4.3" goto:skipnormalextraction
 if /i "%FIRMSTART%" EQU "4.2" goto:skipnormalextraction
-if exist "%Drive%"\apps\yawmME\yawmME_boot.elf copy /Y "%Drive%"\apps\yawmME\yawmME_boot.elf "%Drive%"\boot.elf >nul
-if exist "%Drive%"\apps\yawmME\boot.dol copy /Y "%Drive%"\apps\yawmME\boot.dol "%Drive%"\boot.dol >nul
+if exist "%Drive%\apps\yawmME\yawmME_boot.elf" copy /Y "%Drive%\apps\yawmME\yawmME_boot.elf" "%Drive%\boot.elf" >nul
+if exist "%Drive%\apps\yawmME\boot.dol" copy /Y "%Drive%\apps\yawmME\boot.dol" "%Drive%\boot.dol" >nul
 ::copy /Y "Support\ExploitAppSelector.bat" "%Drive%\ExploitAppSelector.bat" >nul
 goto:skipnormalextraction
 :skipcasper
@@ -29556,10 +28696,18 @@ if /i "%name%" NEQ "Wilbrand" goto:skipWilbrand
 echo Wilbrand by giantpune
 echo.
 echo MAC:%macaddress%
-echo 4.3%REGION%
+echo %FIRMSTART%%REGION%
 echo.
 
 ::get yesterday's date
+where powershell.exe >nul 2>&1
+if errorlevel 1 goto:nopower
+::cleaner version but would fail if a user uninstalled powershell
+for /f "delims=" %%A in ('powershell.exe -NoProfile -Command "(Get-Date).AddDays(-1).ToString('MM/dd/yyyy', [Globalization.CultureInfo]::InvariantCulture)"') do set "yesterday=%%A"
+if exist temp\temp.txt del temp\temp.txt>nul
+temp\wilbrand.exe %macaddress% %yesterday% %FIRMSTART%%REGION% "%Drive%">temp\temp.txt
+goto:afterwil
+:nopower
 
 FOR /F "tokens=*" %%g IN ('support\sfk date') do (SET CurDate=%%g)
 ::echo %CurDate%
@@ -29606,11 +28754,12 @@ if /i "%month%" EQU "11" set day=30
 ::echo %Month%/%day%/%year%
 
 if exist temp\temp.txt del temp\temp.txt>nul
+temp\wilbrand.exe %macaddress% %Month%/%day%/%year% %FIRMSTART%%REGION% "%Drive%">temp\temp.txt
 
-temp\wilbrand.exe %macaddress% %Month%/%day%/%year% 4.3%REGION% "%Drive%">temp\temp.txt
+:afterwil
 
 findStr /I /C:"Wrote to:" "temp\temp.txt" >nul
-IF not ERRORLEVEL 1 (echo "echo %name% - 4.3%REGION% - MAC:%macaddress%: Valid">>temp\ModMii_Log.bat) & (echo.) & (support\sfk echo [%greentext%]Download Successful) & (echo.) & (goto:NEXT)
+IF not ERRORLEVEL 1 (echo "echo %name% - %FIRMSTART%%REGION% - MAC:%macaddress%: Valid">>temp\ModMii_Log.bat) & (echo.) & (support\sfk echo [%greentext%]Download Successful) & (echo.) & (goto:NEXT)
 
 goto:skipnormalextraction
 
@@ -29647,12 +28796,21 @@ support\7za x -aoa "temp\%wadname%" -o"%Drive%\%path1%" -r
 if /i "%shortcuts%" EQU "n" goto:skip
 if /i "%PCSAVE%" EQU "Local" goto:createshortcuts
 if /i "%PCSAVE%" NEQ "Auto" goto:skip
-if /i "%Homedrive%" NEQ "%ModMiiDrive%" goto:skip
+if /i "%systemdrive%" NEQ "%ModMiiDrive%" goto:skip
 :createshortcuts
-if exist "%homedrive%\Program Files (x86)" (set OSbit=64) else (set OSbit=32)
+if exist "%systemdrive%\Program Files (x86)" (set OSbit=64) else (set OSbit=32)
 
 if not exist "%Drive%\%path1%WiiBackupManager_Win%OSbit%.exe" goto:skip
 support\nircmd.exe shortcut "%Drive%\%path1%WiiBackupManager_Win%OSbit%.exe" "~$folder.desktop$" "WiiBackupManager"
+
+if defined WINELOADER if exist "%userprofile%\Desktop\WiiBackupManager.lnk" (
+    @ping 127.0.0.1 -n 3 -w 1000 > nul
+    if exist "%userprofile%\Desktop\WiiBackupManager.desktop" (
+        del "%userprofile%\Desktop\WiiBackupManager.lnk" >nul
+        support\sfk filter -spat "%userprofile%\Desktop\WiiBackupManager.desktop" -rep _" \x22\x22"__ -write -yes >nul
+    )
+)
+
 support\nircmd.exe shortcut "%Drive%\%path1%WiiBackupManager_Win%OSbit%.exe" "~$folder.programs$\ModMii" "WiiBackupManager"
 :skip
 goto:skipnormalextraction
@@ -29673,10 +28831,19 @@ if /i "%KeepDesk%" EQU "n" if exist "%userprofile%\Desktop\UWUVCI AIO.lnk" del "
 if /i "%shortcuts%" EQU "n" goto:skip
 if /i "%PCSAVE%" EQU "Local" goto:createshortcuts
 if /i "%PCSAVE%" NEQ "Auto" goto:skip
-if /i "%Homedrive%" NEQ "%ModMiiDrive%" goto:skip
+if /i "%systemdrive%" NEQ "%ModMiiDrive%" goto:skip
 :createshortcuts
 if not exist "%Drive%\%path1%%filename%" goto:skip
 support\nircmd.exe shortcut "%Drive%\%path1%%filename%" "~$folder.desktop$" "UWUVCI AIO"
+
+if defined WINELOADER if exist "%userprofile%\Desktop\UWUVCI AIO.lnk" (
+    @ping 127.0.0.1 -n 3 -w 1000 > nul
+    if exist "%userprofile%\Desktop\UWUVCI AIO.desktop" (
+        del "%userprofile%\Desktop\UWUVCI AIO.lnk" >nul
+        support\sfk filter -spat "%userprofile%\Desktop\UWUVCI AIO.desktop" -rep _" \x22\x22"__ -write -yes >nul
+    )
+)
+
 support\nircmd.exe shortcut "%Drive%\%path1%%filename%" "~$folder.programs$\ModMii" "UWUVCI AIO"
 :skip
 goto:skipnormalextraction
@@ -29698,13 +28865,20 @@ copy /y support\common-key.bin "%Drive%\%path1%common-key.bin">nul
 if /i "%shortcuts%" EQU "n" goto:skip
 if /i "%PCSAVE%" EQU "Local" goto:createshortcuts
 if /i "%PCSAVE%" NEQ "Auto" goto:skip
-if /i "%Homedrive%" NEQ "%ModMiiDrive%" goto:skip
+if /i "%systemdrive%" NEQ "%ModMiiDrive%" goto:skip
 
 :createshortcuts
-if exist "%homedrive%\Program Files (x86)" (set OSbit=64) else (set OSbit=32)
+if exist "%systemdrive%\Program Files (x86)" (set OSbit=64) else (set OSbit=32)
 if not exist "%Drive%\%path1%ShowMiiWads_Win%OSbit%.exe" goto:skip
-support\nircmd.exe shortcut "%Drive%\%path1%ShowMiiWads_Win%OSbit%.exe" "~$folder.desktop$" "ShowMiiWads"
-support\nircmd.exe shortcut "%Drive%\%path1%ShowMiiWads_Win%OSbit%.exe" "~$folder.programs$\ModMii" "ShowMiiWads"
+support\nircmd.exe shortcut "%Drive%\%path1%ShowMiiWads_Win%OSbit%.exe" "~$folder.desktop$" "%name%"
+if defined WINELOADER if exist "%userprofile%\Desktop\%name%.lnk" (
+    @ping 127.0.0.1 -n 3 -w 1000 > nul
+    if exist "%userprofile%\Desktop\%name%.desktop" (
+        del "%userprofile%\Desktop\%name%.lnk" >nul
+        support\sfk filter -spat "%userprofile%\Desktop\%name%.desktop" -rep _" \x22\x22"__ -write -yes >nul
+    )
+)
+support\nircmd.exe shortcut "%Drive%\%path1%ShowMiiWads_Win%OSbit%.exe" "~$folder.programs$\ModMii" "%name%"
 :skip
 goto:skipnormalextraction
 :notSMW
@@ -29721,10 +28895,19 @@ temp\unrar.exe x -y "temp\%wadname%" "%Drive%\%path1%"
 if /i "%shortcuts%" EQU "n" goto:skip
 if /i "%PCSAVE%" EQU "Local" goto:createshortcuts
 if /i "%PCSAVE%" NEQ "Auto" goto:skip
-if /i "%Homedrive%" NEQ "%ModMiiDrive%" goto:skip
+if /i "%systemdrive%" NEQ "%ModMiiDrive%" goto:skip
 :createshortcuts
 if not exist "%Drive%\%path1%CustomizeMii.exe" goto:skip
 support\nircmd.exe shortcut "%Drive%\%path1%CustomizeMii.exe" "~$folder.desktop$" "CustomizeMii"
+
+if defined WINELOADER if exist "%userprofile%\Desktop\CustomizeMii.lnk" (
+    @ping 127.0.0.1 -n 3 -w 1000 > nul
+    if exist "%userprofile%\Desktop\CustomizeMii.desktop" (
+        del "%userprofile%\Desktop\CustomizeMii.lnk" >nul
+        support\sfk filter -spat "%userprofile%\Desktop\CustomizeMii.desktop" -rep _" \x22\x22"__ -write -yes >nul
+    )
+)
+
 support\nircmd.exe shortcut "%Drive%\%path1%CustomizeMii.exe" "~$folder.programs$\ModMii" "CustomizeMii"
 :skip
 goto:skipnormalextraction
@@ -29739,11 +28922,18 @@ support\7za x -aoa "temp\%wadname%" -o"%Drive%\%path1%" -r
 if /i "%shortcuts%" EQU "n" goto:skip
 if /i "%PCSAVE%" EQU "Local" goto:createshortcuts
 if /i "%PCSAVE%" NEQ "Auto" goto:skip
-if /i "%Homedrive%" NEQ "%ModMiiDrive%" goto:skip
+if /i "%systemdrive%" NEQ "%ModMiiDrive%" goto:skip
 :createshortcuts
 
-if exist "%Drive%\%path1%WiiGSC.exe" support\nircmd.exe shortcut "%Drive%\%path1%WiiGSC.exe" "~$folder.desktop$" "Wii Game Shortcut Creator"
-if exist "%Drive%\%path1%WiiGSC.exe" support\nircmd.exe shortcut "%Drive%\%path1%WiiGSC.exe" "~$folder.programs$\ModMii" "Wii Game Shortcut Creator"
+if exist "%Drive%\%path1%%filename%" support\nircmd.exe shortcut "%Drive%\%path1%%filename%" "~$folder.desktop$" "%name%"
+if defined WINELOADER if exist "%userprofile%\Desktop\%name%.lnk" (
+    @ping 127.0.0.1 -n 3 -w 1000 > nul
+    if exist "%userprofile%\Desktop\%name%.desktop" (
+        del "%userprofile%\Desktop\%name%.lnk" >nul
+        support\sfk filter -spat "%userprofile%\Desktop\%name%.desktop" -rep _" \x22\x22"__ -write -yes >nul
+    )
+)
+if exist "%Drive%\%path1%WiiGSC.exe" support\nircmd.exe shortcut "%Drive%\%path1%WiiGSC.exe" "~$folder.programs$\ModMii" "%name%"
 if exist "%Drive%\%path1%CrazyInstaller.exe" support\nircmd.exe shortcut "%Drive%\%path1%CrazyInstaller.exe" "~$folder.programs$\ModMii" "Crazy Installer"
 ::if exist "%Drive%\%path1%KeyStego.exe" support\nircmd.exe shortcut "%Drive%\%path1%KeyStego.exe" "~$folder.programs$\ModMii" "KeyStego"
 
@@ -29757,7 +28947,7 @@ goto:skipnormalextraction
 
 
 
-::Cemu ("latest.json" + zip)
+::Cemu ("latest.json" + zip) & Dolphin
 if /i "%name%" NEQ "Cemu" goto:notCemuStuff
 :CemuStuff
 
@@ -29765,6 +28955,8 @@ set fullzipname=
 
 if exist "%Drive%\%path1%%filename%" (set shortcuts=n) else (set shortcuts=y)
 if not exist "%Drive%\%path1%" mkdir "%Drive%\%path1%"
+
+if not exist "temp\%wadname%" goto:extractzip
 
 ::delete if file is empty (if empty)
 >nul findstr "^" "temp\%wadname%" || del "temp\%wadname%"
@@ -29774,50 +28966,65 @@ if not exist "temp\%wadname%" goto:extractzip
 
 ::set version=*
 ::support\sfk filter -spat "temp\%wadname%" -+"\x22tag\x5fname\x22: \x22" -rep _"*\x22tag\x5fname\x22: \x22"__ -rep _\x22*__ > temp\latest2.json
-::set /p version= <"temp\latest2.json"
+::set /p version=<"temp\latest2.json"
 ::if "%version%"=="" set version=*
 ::echo version:"%version%"
 
 if exist "temp\latest2.json" del "temp\latest2.json">nul
 
-support\sfk filter "temp\%wadname%" -+"browser_download_url" +filter -spat -le+"%zipname:~-15%\x22" -rep _*http_http_ -rep _\x22__ > temp\latest2.json
-set /p code3= <"temp\latest2.json"
+if /i "%name%" EQU "Dolphin" support\sfk filter "temp\%wadname%" -rep _"%parsename%*"_%parsename%_ -rep _*"Windows x64"__ -rep _*http_http_ > temp\latest2.json
+if /i "%name%" EQU "Cemu" support\sfk filter "temp\%wadname%" -+"browser_download_url" +filter -spat -le+"%zipname:~-15%\x22" -rep _*http_http_ -rep _\x22__ > temp\latest2.json
+set /p code3=<"temp\latest2.json"
 ::echo code3:"%code3%"
 
 if exist "temp\%wadname%" del "temp\%wadname%">nul
 
 support\sfk filter -write -yes "temp\latest2.json" -rep _*/__ >nul
-set /p fullzipname= <"temp\latest2.json"
+set /p fullzipname=<"temp\latest2.json"
 ::echo fullzipname:"%fullzipname%"
 
 if exist "temp\latest2.json" del "temp\latest2.json">nul
 
-::latest version always saved to temp\%zipname% for offline caching, 40mb cost
+::latest version always saved to temp\%zipname% for offline caching, 40mb cost for CEMU and 20mb for Dolphin
 if not exist "temp\%fullzipname%" (support\wget --no-check-certificate -q --show-progress -t 3 -O "temp\%fullzipname%" "%code3%") & (if exist "temp\%fullzipname%" copy /y "temp\%fullzipname%" "temp\%zipname%" >nul)
 
 
 :extractzip
 if not exist "temp\%zipname%" goto:skipnormalextraction
-if exist "temp\%name%" rd /s /q "temp\%name%"
-mkdir "temp\%name%"
-support\7za x -aoa "temp\%zipname%" -o"temp\%name%"
-move /y "temp\%name%\%name:~0,1%*" "temp\%name%\%name%">nul
-::move command gives "Access denied", remove trailing \ from path1 for robocopy to work
-robocopy "temp\%name%\%name%" "%Drive%\%path1:~0,-1%" /E /MOVE>nul
-if exist "temp\%name%" rd /s /q "temp\%name%"
-if not exist "%Drive%\%path1%%filename%" goto:skipnormalextraction
-::goto:latestshortcut2
 
-:latestshortcut2
+if /i "%name%" EQU "Dolphin" (set "foldername=Dolphin-x64") else (set "foldername=%name%")
+
+if exist "temp\%foldername%" rd /s /q "temp\%foldername%"
+mkdir "temp\%foldername%"
+support\7za x -aoa "temp\%zipname%" -o"temp\%foldername%"
+if /i "%name%" EQU "Cemu" for /d %%i in ("temp\%foldername%\%name%*") do ren "%%i" "%foldername%"
+::copy only if newer
+xcopy "temp\%foldername%\*" "%Drive%\Program Files" /E /Y /I /D>nul
+if exist "temp\%foldername%" rd /s /q "temp\%foldername%"
+::create portable.txt for Dolphin
+if /i "%name%" EQU "Dolphin" echo Having portable.txt where Dolphin.exe is saved changes its app data location from the User Documents folder to where Dolphin is saved>"%Drive%\%path1%portable.txt"
+if not exist "%Drive%\%path1%%filename%" goto:skipnormalextraction
+::goto:latestshortcut
+
+:latestshortcut
 
 if /i "%shortcuts%" EQU "n" goto:skip
 if /i "%PCSAVE%" EQU "Local" goto:createshortcuts
 if /i "%PCSAVE%" NEQ "Auto" goto:skip
-if /i "%Homedrive%" NEQ "%ModMiiDrive%" goto:skip
+if /i "%systemdrive%" NEQ "%ModMiiDrive%" goto:skip
 
 :createshortcuts
 if not exist "%Drive%\%path1%%filename%" goto:skipnormalextraction
 support\nircmd.exe shortcut "%Drive%\%path1%%filename%" "~$folder.desktop$" "%name%"
+
+if defined WINELOADER if exist "%userprofile%\Desktop\%name%.lnk" (
+    @ping 127.0.0.1 -n 3 -w 1000 > nul
+    if exist "%userprofile%\Desktop\%name%.desktop" (
+        del "%userprofile%\Desktop\%name%.lnk" >nul
+        support\sfk filter -spat "%userprofile%\Desktop\%name%.desktop" -rep _" \x22\x22"__ -write -yes >nul
+    )
+)
+
 support\nircmd.exe shortcut "%Drive%\%path1%%filename%" "~$folder.programs$\ModMii" "%name%"
 
 :skip
@@ -29834,12 +29041,7 @@ goto:next
 
 
 
-
-
-
-
-
-::WiiLink Patcher stuff (or anything using "latest.json")
+::Anything using "latest.json" (except Not Cemu or Dolphin)
 if /i "%wadname%" NEQ "latest.json" goto:notlatestjson
 :latestjson
 
@@ -29855,32 +29057,30 @@ if exist "temp\%wadname%" goto:continue
 ::no wifi? check for cached download
 if not exist "temp\%filename%" goto:skipnormalextraction
 ::sfk copy only if newer, -mirror arg will overwrite even if older
-
-support\sfk copy "temp\%filename%" "%Drive%\%path1%%filename%" -yes
-goto:latestshortcut
+if /i "%filename:~-4%" EQU ".exe" support\sfk copy "temp\%filename%" "%Drive%\%path1%%filename%" -yes
+if /i "%filename:~-4%" EQU ".exe" goto:latestshortcut
 :continue
 
 support\sfk filter "temp\%wadname%" -+"browser_download_url" -!"ARM64" +filter -spat -le+"%parsename%\x22" -rep _*http_http_ -rep _\x22__ > temp\latest2.json
-
-set /p code3= <"temp\latest2.json"
+set /p code3=<"temp\latest2.json"
 ::echo code3:"%code3%"
-
 
 if exist "temp\%wadname%" del "temp\%wadname%">nul
 if "%code3%"=="" goto:skipnormalextraction
 
 support\sfk filter -write -yes "temp\latest2.json" -rep _*/__ >nul
-set /p fullfilename= <"temp\latest2.json"
+set /p fullfilename=<"temp\latest2.json"
 ::echo fullfilename:"%fullfilename%"
 
 if exist "temp\latest2.json" del "temp\latest2.json">nul
 
-::latest version always saved to temp\%filename% for offline caching, 20mb cost for WiiLink & 10MB cost for TWBM
+::latest version always saved to temp\%filename% for offline caching, ~10MB cost for TWBM
 if not exist "temp\%fullfilename%" support\wget --no-check-certificate -q --show-progress -t 3 -O "temp\%fullfilename%" "%code3%"
 
 if exist "temp\%fullfilename%" if /i "%fullfilename:~-4%" EQU ".exe" copy /y "temp\%fullfilename%" "temp\%filename%" >nul
 if exist "temp\%fullfilename%" if /i "%fullfilename:~-4%" EQU ".zip" support\7za e -aoa "temp\%fullfilename%" -otemp *.* -r>nul
-
+if exist "temp\%fullfilename%" if /i "%fullfilename:~-3%" EQU ".7z" if /i "%version%" EQU "2" support\7za x -aoa "temp\%fullfilename%" -o"%Drive%\Program Files\" -r
+if exist "temp\%fullfilename%" if /i "%fullfilename:~-3%" EQU ".7z" if /i "%version%" NEQ "2" support\7za x -aoa "temp\%fullfilename%" -o"%Drive%\%path1%" -r
 if exist "temp\%fullfilename%" goto:continue
 if not exist "temp\%filename%" goto:skipnormalextraction
 ::sfk copy only if newer, -mirror arg will overwrite even if older
@@ -29888,55 +29088,11 @@ support\sfk copy "temp\%filename%" "%Drive%\%path1%%filename%" -yes
 goto:latestshortcut
 :continue
 
-
 if /i "%Drive%" EQU "temp" goto:latestshortcut
-
-::copy /y "temp\%fullfilename%" "%Drive%\%path1%%filename%" >nul
-
 if /i "%fullfilename:~-4%" EQU ".exe" copy /y "temp\%fullfilename%" "%Drive%\%path1%%filename%" >nul
 if /i "%fullfilename:~-4%" EQU ".zip" support\7za e -aoa "temp\%fullfilename%" -o"%Drive%\%path1%" *.* -r>nul
-if /i "%name%" EQU "TinyWiiBackupManager" move /y "%Drive%\%path1%TinyWiiBackupManager.exe" "%Drive%\%path1%%filename%" >nul
-if /i "%name%" EQU "TinyWiiBackupManager" del "%Drive%\%path1%\Rename TinyWiiBackupManager*" >nul
-
-::goto:latestshortcut
-
-:latestshortcut
-if /i "%filename%" NEQ "WiiLinkPatcher.exe" goto:latestshortcut2
-
-if /i "%shortcuts%" EQU "n" goto:skip
-if /i "%PCSAVE%" EQU "Local" goto:createshortcuts
-if /i "%PCSAVE%" NEQ "Auto" goto:skip
-if /i "%Homedrive%" NEQ "%ModMiiDrive%" goto:skip
-
-:createshortcuts
-if not exist "%Drive%\%path1%%filename%" goto:skipnormalextraction
-
-::build launcher script to open (and rename) latest exe to compensate for wiilink's inability to properly update itself
-
-SET AppFileName=
-echo @echo off>"%Drive%\%path1%%filename:~0,-4%.bat"
-echo FOR /F "tokens=*" %%%%g IN ('dir /b /T:C /Od "%filename:~0,-4%*%filename:~-4%"') do (SET AppFileName=%%%%g)>>"%Drive%\%path1%%filename:~0,-4%.bat"
-echo if "%%AppFileName%%" NEQ "%filename%" move /y "%%AppFileName%%" %filename%^>nul>>"%Drive%\%path1%%filename:~0,-4%.bat"
-echo call %filename%>>"%Drive%\%path1%%filename:~0,-4%.bat"
-
-::override icon
-support\nircmd.exe shortcut "%Drive%\%path1%%filename:~0,-4%.bat" "~$folder.desktop$" "%name%" icon "%Drive%\%path1%%filename%"
-support\nircmd.exe shortcut "%Drive%\%path1%%filename:~0,-4%.bat" "~$folder.programs$\ModMii" "%name%" icon "%Drive%\%path1%%filename%"
-
-:skip
-if not exist "%Drive%\%path1%%filename%" goto:skipnormalextraction
-support\sfk echo [%greentext%]Download Successful
-echo.
-set "DRIVE=%DRIVErestore%"
-echo "echo %name%: Found">>temp\ModMii_Log.bat
-goto:next
+goto:latestshortcut
 :notlatestjson
-
-
-
-
-
-
 
 
 
@@ -29956,17 +29112,24 @@ goto:afterarchive
 :archive
 if /i "%version%" NEQ "2" support\7za x -aoa "temp\%wadname%" -o"%Drive%\%path1%" -r
 if /i "%version%" EQU "2" support\7za x -aoa "temp\%wadname%" -o"%Drive%\Program Files\" -r
-::create portable.txt for Dolphin
-if /i "%name%" EQU "Dolphin" echo Having portable.txt where Dolphin.exe is saved changes its app data location from the User Documents folder to where Dolphin is saved>"%Drive%\%path1%portable.txt"
+
+
 ::also save HashMyFiles for drag and drop
 if /i "%name%" EQU "HashMyFiles" support\7za x -aoa "temp\%wadname%" -o"temp\%dlname:~0,-4%" -r
 :afterarchive
 if /i "%shortcuts%" EQU "n" goto:skip
 if /i "%PCSAVE%" EQU "Local" goto:createshortcuts
 if /i "%PCSAVE%" NEQ "Auto" goto:skip
-if /i "%Homedrive%" NEQ "%ModMiiDrive%" goto:skip
+if /i "%systemdrive%" NEQ "%ModMiiDrive%" goto:skip
 :createshortcuts
 if exist "%Drive%\%path1%%filename%" support\nircmd.exe shortcut "%Drive%\%path1%%filename%" "~$folder.desktop$" "%name%"
+if defined WINELOADER if exist "%userprofile%\Desktop\%name%.lnk" (
+    @ping 127.0.0.1 -n 3 -w 1000 > nul
+    if exist "%userprofile%\Desktop\%name%.desktop" (
+        del "%userprofile%\Desktop\%name%.lnk" >nul
+        support\sfk filter -spat "%userprofile%\Desktop\%name%.desktop" -rep _" \x22\x22"__ -write -yes >nul
+    )
+)
 if exist "%Drive%\%path1%%filename%" support\nircmd.exe shortcut "%Drive%\%path1%%filename%" "~$folder.programs$\ModMii" "%name%"
 :skip
 goto:skipnormalextraction
@@ -30091,7 +29254,7 @@ goto:EOF
 
 if exist hex.txt del hex.txt>nul
 
-if not exist "%DRIVE%"\WAD mkdir "%DRIVE%"\WAD
+if not exist "%Drive%\WAD" mkdir "%Drive%\WAD"
 
 ::echo     If you encounter long periods of inactivity, type "C" while holding "Ctrl",
 ::echo     then type "N", then "Enter" (i.e. Ctrl+C, N, Enter)
@@ -30112,13 +29275,12 @@ if /i "%DEC%" EQU "MIOS" set "wadname=RVL-mios-v%VERFINAL%.wad"
 
 if /i "%ROOTSAVE%" EQU "OFF" (set wadfolder=WAD\) else (set wadfolder=)
 
-::wiipy.exe
 if exist "%Drive%\%wadfolder%%wadname%" del "%Drive%\%wadfolder%%wadname%">nul
-if /i "%verfinal%" NEQ "NEW" %WiiPy% nus title %codeA%%HEX% -v %VER% --wad "%Drive%\%wadfolder%%wadname%"
-if /i "%verfinal%" EQU "NEW" %WiiPy% nus title %codeA%%HEX% --wad "%Drive%\%wadfolder%%wadname%"
+if /i "%verfinal%" NEQ "NEW" support\rustwii.exe nus title %codeA%%HEX% -v %VER% --wad "%Drive%\%wadfolder%%wadname%"
+if /i "%verfinal%" EQU "NEW" support\rustwii.exe nus title %codeA%%HEX% --wad "%Drive%\%wadfolder%%wadname%"
 
-if /i "%codeA%" EQU "00000007" %WiiPy% wad convert -r -o "%Drive%\%wadfolder%%wadname%" "%Drive%\%wadfolder%%wadname%"
-if /i "%codeA%" EQU "00070008" %WiiPy% wad convert -r -o "%Drive%\%wadfolder%%wadname%" "%Drive%\%wadfolder%%wadname%"
+if /i "%codeA%" EQU "00000007" support\rustwii.exe wad convert --retail -o "%Drive%\%wadfolder%%wadname%" "%Drive%\%wadfolder%%wadname%"
+if /i "%codeA%" EQU "00070008" support\rustwii.exe wad convert --retail -o "%Drive%\%wadfolder%%wadname%" "%Drive%\%wadfolder%%wadname%"
 
 
 ::get version # if * is entered
@@ -30127,9 +29289,9 @@ if /i "%verfinal%" NEQ "NEW" goto:SkipGettingV
 
 if exist temp\hexdump.txt del temp\hexdump.txt>nul
 support\sfk hexdump -pure -nofile -offlen 0xEDC 0x02 "%Drive%\%wadfolder%%wadname%">temp\hexdump.txt
-set /p verfinal= <temp\hexdump.txt
+set /p verfinal=<temp\hexdump.txt
 support\sfk dec %verfinal%>temp\hexdump.txt
-set /p verfinal= <temp\hexdump.txt
+set /p verfinal=<temp\hexdump.txt
 set verfinal=%verfinal:~0,-1%
 
 set "wadname2=%wadname%"
@@ -30141,7 +29303,7 @@ if exist "%Drive%\%wadfolder%%wadname%" del "%Drive%\%wadfolder%%wadname%">nul
 if exist "%Drive%\%wadfolder%%wadname2%" move /y "%Drive%\%wadfolder%%wadname2%" "%Drive%\%wadfolder%%wadname%">nul
 
 ::dir /b "temp\titles\%codeA%%HEX%">"%temp%\ver.txt"
-::set /p VER= <"%temp%\ver.txt"
+::set /p VER=<"%temp%\ver.txt"
 ::set VERFINAL=%VER%
 ::::echo %VER%
 :SkipGettingV
@@ -30166,8 +29328,8 @@ echo.
 
 ::cd support
 ::if /i "%DRIVE:~1,1%" EQU ":" (set "DRIVEadj=%DRIVE%") else (set "DRIVEadj=..\%DRIVE%")
-::::fakesign! fakesign it with %WiiPy% fakesign too!
-::if exist "%Driveadj%\%wadfolder%%wadname%" (patchios "%Driveadj%\%wadfolder%%wadname%"%PATCHCODE%%slotcode%%versioncode%) & (wiipy.exe fakesign "%Driveadj%\%wadfolder%%wadname%">nul) & (echo.) & (echo Note: Patches are not always successful, read the PatchIOS log above for details) & (@ping 127.0.0.1 -n 2 -w 1000> nul)
+::::fakesign! fakesign it with support\rustwii.exe fakesign too!
+::if exist "%Driveadj%\%wadfolder%%wadname%" (patchios "%Driveadj%\%wadfolder%%wadname%%PATCHCODE%%slotcode%%versioncode%") & (wiipy.exe fakesign "%Driveadj%\%wadfolder%%wadname%">nul) & (echo.) & (echo Note: Patches are not always successful, read the PatchIOS log above for details) & (@ping 127.0.0.1 -n 2 -w 1000> nul)
 ::cd..
 
 ::convert %SLOTCODE% from legacy patchios format " -slot ###" to " -s ###" for wiipy
@@ -30177,12 +29339,14 @@ if not "%SLOTCODE%"=="" set "SLOTCODE= -s %SLOTCODE:~7%"
 if "%PATCHCODE%"=="" goto:tinyskip
 echo %PATCHCODE%>temp\patchcode.txt
 support\sfk filter -quiet "temp\patchcode.txt" -rep _-FS_-fs_ -rep _-ES_-ei_ -rep _-NP_-na_ -rep _-VP_-vd_ -write -yes
-set /p PATCHCODE= <temp\patchcode.txt
+::support\sfk filter -quiet "temp\patchcode.txt" -rep _-FS_--sig-checks_ -rep _-ES_--es-identify_ -rep _-NP_--dev-flash_ -rep _-VP_--allow-downgrade_ -write -yes
+set /p PATCHCODE=<temp\patchcode.txt
 :tinyskip
 
 
 if not exist "%Drive%\%wadfolder%%wadname%" goto:nopatching
-%WiiPy% iospatch%PATCHCODE%%slotcode%%versioncode% "%Drive%\%wadfolder%%wadname%"
+support\rustwii.exe ios patch%PATCHCODE%%slotcode%%versioncode% "%Drive%\%wadfolder%%wadname%"
+::%WiiPy% iospatch%PATCHCODE%%slotcode%%versioncode% "%Drive%\%wadfolder%%wadname%"
 
 echo.
 echo Double checking applied patches...
@@ -30205,7 +29369,7 @@ if /i "%patchname2%" EQU "[]" set patchname2=
 if /i "%wadname%" EQU "IOS%DEC%-64-v%VERFINAL%%patchname2%%slotname%%versionname%%vWiiName%.wad" echo Everything looks good!
 if /i "%wadname%" EQU "IOS%DEC%-64-v%VERFINAL%%patchname2%%slotname%%versionname%%vWiiName%.wad" goto:nopatching
 echo Renaming file to align with applied patches as follows:
-support\sfk.exe echo [%bluetext%]"IOS%DEC%-64-v%VERFINAL%[%redtext%]%patchname2%[%bluetext%]%slotname%%versionname%%vWiiName%.wad"
+support\sfk echo [%bluetext%]"IOS%DEC%-64-v%VERFINAL%[%redtext%]%patchname2%[%bluetext%]%slotname%%versionname%%vWiiName%.wad"
 echo.
 move /y "%Drive%\%wadfolder%%wadname%" "%Drive%\%wadfolder%IOS%DEC%-64-v%VERFINAL%%patchname2%%slotname%%versionname%%vWiiName%.wad">nul
 set "wadname=IOS%DEC%-64-v%VERFINAL%%patchname2%%slotname%%versionname%%vWiiName%.wad"
@@ -30217,7 +29381,7 @@ if exist "%Drive%\%wadfolder%%wadname%" (goto:there) else (goto:missing)
 
 
 :SYSMENU
-::if exist "temp\titles\00000001%HEX%\%VER%\00000001%HEX%-NUS-v%VER%.wad" move /Y "temp\titles\00000001%HEX%\%VER%\00000001%HEX%-NUS-v%VER%.wad" "%Drive%"\%wadfolder%SystemMenu-NUS-v%VERFINAL%.wad>nul
+::if exist "temp\titles\00000001%HEX%\%VER%\00000001%HEX%-NUS-v%VER%.wad" move /Y "temp\titles\00000001%HEX%\%VER%\00000001%HEX%-NUS-v%VER%.wad" "%Drive%\%wadfolder%SystemMenu-NUS-v%VERFINAL%.wad">nul
 
 ::if /i "%verfinal%" EQU "NEW" goto:option1notNUS
 
@@ -30227,16 +29391,16 @@ goto:option1notNUS
 if /i "%OPTION1%" EQU "ON" goto:option1on
 if /i "%OPTION1%" EQU "ALL" (goto:option1on) else (goto:option1noton)
 :option1on
-if not exist "%Drive%"\00000001\%HEX%\v%verfinal% mkdir "%Drive%"\00000001\%HEX%\v%verfinal%
-if exist "temp\titles\00000001%HEX%\%VER%" copy /Y "temp\titles\00000001%HEX%\%VER%" "%Drive%"\00000001\%HEX%\v%verfinal% >nul
+if not exist "%Drive%\00000001\%HEX%\v%verfinal%" mkdir "%Drive%\00000001\%HEX%\v%verfinal%"
+if exist "temp\titles\00000001%HEX%\%VER%" copy /Y "temp\titles\00000001%HEX%\%VER%" "%Drive%\00000001\%HEX%\v%verfinal%" >nul
 
 :option1noton
 
 if /i "%OPTION1%" EQU "NUS" goto:option1NUS
 if /i "%OPTION1%" EQU "ALL" (goto:option1NUS) else (goto:option1notNUS)
 :option1NUS
-if not exist "%Drive%"\NUS\00000001%HEX%v%verfinal% mkdir "%Drive%"\NUS\00000001%HEX%v%verfinal%
-copy /y "temp\titles\00000001%HEX%\%VER%" "%Drive%"\NUS\00000001%HEX%v%verfinal% >nul
+if not exist "%Drive%\NUS\00000001%HEX%v%verfinal%" mkdir "%Drive%\NUS\00000001%HEX%v%verfinal%"
+copy /y "temp\titles\00000001%HEX%\%VER%" "%Drive%\NUS\00000001%HEX%v%verfinal%" >nul
 :option1notNUS
 
 ::if exist temp\titles rd /s /q temp\titles
@@ -30248,7 +29412,7 @@ if exist "%Drive%\%wadfolder%%wadname%" (goto:there) else (goto:missing)
 
 :MIOS2
 ::if /i "%ROOTSAVE%" EQU "OFF" (set wadfolder=WAD\) else (set wadfolder=)
-::if exist "temp\titles\00000001%HEX%\%VER%\00000001%HEX%-NUS-v%VER%.wad" move /Y "temp\titles\00000001%HEX%\%VER%\00000001%HEX%-NUS-v%VER%.wad" "%Drive%"\%wadfolder%RVL-mios-v%VERFINAL%.wad>nul
+::if exist "temp\titles\00000001%HEX%\%VER%\00000001%HEX%-NUS-v%VER%.wad" move /Y "temp\titles\00000001%HEX%\%VER%\00000001%HEX%-NUS-v%VER%.wad" "%Drive%\%wadfolder%RVL-mios-v%VERFINAL%.wad">nul
 
 ::if /i "%verfinal%" EQU "NEW" goto:option1notNUS
 
@@ -30258,15 +29422,15 @@ goto:option1notNUS
 if /i "%OPTION1%" EQU "ON" goto:option1on
 if /i "%OPTION1%" EQU "ALL" (goto:option1on) else (goto:option1noton)
 :option1on
-if not exist "%Drive%"\00000001\%HEX%\v%verfinal% mkdir "%Drive%"\00000001\%HEX%\v%verfinal%
-if exist "temp\titles\00000001%HEX%\%VER%" copy /Y "temp\titles\00000001%HEX%\%VER%" "%Drive%"\00000001\%HEX%\v%verfinal% >nul
+if not exist "%Drive%\00000001\%HEX%\v%verfinal%" mkdir "%Drive%\00000001\%HEX%\v%verfinal%"
+if exist "temp\titles\00000001%HEX%\%VER%" copy /Y "temp\titles\00000001%HEX%\%VER%" "%Drive%\00000001\%HEX%\v%verfinal%" >nul
 :option1noton
 
 if /i "%OPTION1%" EQU "NUS" goto:option1NUS
 if /i "%OPTION1%" EQU "ALL" (goto:option1NUS) else (goto:option1notNUS)
 :option1NUS
-if not exist "%Drive%"\NUS\00000001%HEX%v%verfinal% mkdir "%Drive%"\NUS\00000001%HEX%v%verfinal%
-copy /y "temp\titles\00000001%HEX%\%VER%" "%Drive%"\NUS\00000001%HEX%v%verfinal% >nul
+if not exist "%Drive%\NUS\00000001%HEX%v%verfinal%" mkdir "%Drive%\NUS\00000001%HEX%v%verfinal%"
+copy /y "temp\titles\00000001%HEX%\%VER%" "%Drive%\NUS\00000001%HEX%v%verfinal%" >nul
 :option1notNUS
 
 ::if exist temp\titles rd /s /q temp\titles
@@ -30277,7 +29441,7 @@ if exist "%Drive%\%wadfolder%%wadname%" (goto:there) else (goto:missing)
 ::----check after downloading - if md5 check fails, delete and redownload----
 
 :missing
-if /i "%attempt%" EQU "1" goto:missingretry
+if /i "%attempt%" LSS "%MaxAttempts%" goto:missingretry
 echo.
 support\sfk echo [%magentatext%] This file has failed to download properly multiple times, Skipping download.
 support\sfk echo -spat \x20 \x20 \x20 [%magentatext%] Most likely reason is that the file does not exist.
@@ -30315,11 +29479,8 @@ goto:NEXT
 ::----if exist and fails md5 check, delete and redownload----
 
 if not exist "%Drive%\%path1%%filename%" goto:nocheckexisting
-set md5check=
-support\sfk md5 -quiet -verify %md5% "%Drive%\%path1%%filename%"
-if errorlevel 1 set md5check=fail
-IF "%md5check%"=="" set md5check=pass
-if /i "%md5check%" NEQ "fail" goto:pass
+echo ,%md5%,%md5alt%,>temp\md5.txt
+for /f "tokens=1" %%A in ('support\sfk md5 "%Drive%\%path1%%filename%"') do findstr /i ",%%A,"  "temp\md5.txt" >nul && goto:pass
 
 :fail
 echo.
@@ -30335,7 +29496,7 @@ goto:DOWNLOADSTART2
 :pass
 support\sfk echo [%greentext%]This file already exists and has been verified, Skipping download
 echo.
-COPY /Y "%Drive%\%path1%%filename%" "%Drive%"\boot.elf> nul
+COPY /Y "%Drive%\%path1%%filename%" "%Drive%\boot.elf"> nul
 ::erase boot.dol on root if exists as some cases will prioritize it over boot.elf
 if exist "%Drive%\boot.dol" del "%Drive%\boot.dol"> nul
 COPY /Y "%Drive%\%path1%bootmini.elf" "%Drive%\bootmini.elf"> nul
@@ -30371,7 +29532,7 @@ if exist "%Drive%\%path1%meta.xml" support\sfk filter -quiet "%Drive%\%path1%met
 if exist "%Drive%\%path1%%filename%" goto:checkexisting
 
 :missing
-if /i "%attempt%" EQU "1" goto:missingretry
+if /i "%attempt%" LSS "%MaxAttempts%" goto:missingretry
 echo.
 support\sfk echo [%magentatext%] This file has failed to download properly multiple times, Skipping download.
 echo.
@@ -30388,14 +29549,11 @@ if exist temp\%wadname% del temp\%wadname%>nul
 goto:DOWNLOADSTART2
 
 :checkexisting
-set md5check=
-support\sfk md5 -quiet -verify %md5% "%Drive%\%path1%%filename%"
-if errorlevel 1 set md5check=fail
-IF "%md5check%"=="" set md5check=pass
-if /i "%md5check%" NEQ "fail" goto:pass
+echo ,%md5%,%md5alt%,>temp\md5.txt
+for /f "tokens=1" %%A in ('support\sfk md5 "%Drive%\%path1%%filename%"') do findstr /i ",%%A,"  "temp\md5.txt" >nul && goto:pass
 
 :fail
-if /i "%attempt%" NEQ "1" goto:multiplefail
+if /i "%attempt%" GEQ "%MaxAttempts%" goto:multiplefail
 echo.
 support\sfk echo [%yellowtext%] This file already exists but it failed MD5 verification.
 support\sfk echo [%yellowtext%] The current version of the file will be deleted and the file will be re-downloaded.
@@ -30435,8 +29593,8 @@ goto:next
 
 ::-----Bannerbomb yawmME instead of HackMii installer------
 :RenameBootToHackMii
-if exist "%Drive%"\apps\yawmME\yawmME_boot.elf copy /Y "%Drive%"\apps\yawmME\yawmME_boot.elf "%Drive%"\boot.elf >nul
-if exist "%Drive%"\apps\yawmME\boot.dol copy /Y "%Drive%"\apps\yawmME\boot.dol "%Drive%"\boot.dol >nul
+if exist "%Drive%\apps\yawmME\yawmME_boot.elf" copy /Y "%Drive%\apps\yawmME\yawmME_boot.elf" "%Drive%\boot.elf" >nul
+if exist "%Drive%\apps\yawmME\boot.dol" copy /Y "%Drive%\apps\yawmME\boot.dol" "%Drive%\boot.dol" >nul
 ::copy /Y "Support\ExploitAppSelector.bat" "%Drive%\ExploitAppSelector.bat" >nul
 goto:next
 
@@ -30459,7 +29617,7 @@ set var=%path-1:~0,204%
 call support\subscripts\Ascii2hex.bat
 ::setlocal DISABLEDELAYEDEXPANSION
 support\sfk filter -quiet "temphex.txt" -rep _,_,0x_ -write -yes
-set /p hex= <temphex.txt
+set /p hex=<temphex.txt
 del /f /q temphex.txt
 set hex=0x%hex:~0,-4%
 if /i "%FORWARDERTYPE%" EQU "1" support\hexalter.exe "%Drive%\DOLS\%wadname%.dol" 0x7F979=0x2f,%hex%
@@ -30470,7 +29628,7 @@ set var=%path-1:~204%
 call support\subscripts\Ascii2hex.bat
 ::setlocal DISABLEDELAYEDEXPANSION
 support\sfk filter -quiet "temphex.txt" -rep _,_,0x_ -write -yes
-set /p hex= <temphex.txt
+set /p hex=<temphex.txt
 del /f /q temphex.txt
 set hex=0x%hex:~0,-4%
 if /i "%FORWARDERTYPE%" EQU "1" support\hexalter.exe "%Drive%\DOLS\%wadname%.dol" 0x7FA46=%hex%
@@ -30484,7 +29642,7 @@ set var=%path-2:~0,204%
 call support\subscripts\Ascii2hex.bat
 ::setlocal DISABLEDELAYEDEXPANSION
 support\sfk filter -quiet "temphex.txt" -rep _,_,0x_ -write -yes
-set /p hex= <temphex.txt
+set /p hex=<temphex.txt
 del /f /q temphex.txt
 set hex=0x%hex:~0,-4%
 if /i "%FORWARDERTYPE%" EQU "1" support\hexalter.exe "%Drive%\DOLS\%wadname%.dol" 0x7FA79=0x2f,%hex%
@@ -30495,7 +29653,7 @@ set var=%path-2:~204%
 call support\subscripts\Ascii2hex.bat
 ::setlocal DISABLEDELAYEDEXPANSION
 support\sfk filter -quiet "temphex.txt" -rep _,_,0x_ -write -yes
-set /p hex= <temphex.txt
+set /p hex=<temphex.txt
 del /f /q temphex.txt
 set hex=0x%hex:~0,-4%
 if /i "%FORWARDERTYPE%" EQU "1" support\hexalter.exe "%Drive%\DOLS\%wadname%.dol" 0x7FB46=%hex%
@@ -30509,7 +29667,7 @@ set var=%path-3:~0,204%
 call support\subscripts\Ascii2hex.bat
 ::setlocal DISABLEDELAYEDEXPANSION
 support\sfk filter -quiet "temphex.txt" -rep _,_,0x_ -write -yes
-set /p hex= <temphex.txt
+set /p hex=<temphex.txt
 del /f /q temphex.txt
 set hex=0x%hex:~0,-4%
 if /i "%FORWARDERTYPE%" EQU "1" support\hexalter.exe "%Drive%\DOLS\%wadname%.dol" 0x7FB79=0x2f,%hex%
@@ -30520,7 +29678,7 @@ set var=%path-3:~204%
 call support\subscripts\Ascii2hex.bat
 ::setlocal DISABLEDELAYEDEXPANSION
 support\sfk filter -quiet "temphex.txt" -rep _,_,0x_ -write -yes
-set /p hex= <temphex.txt
+set /p hex=<temphex.txt
 del /f /q temphex.txt
 set hex=0x%hex:~0,-4%
 if /i "%FORWARDERTYPE%" EQU "1" support\hexalter.exe "%Drive%\DOLS\%wadname%.dol" 0x7FC46=%hex%
@@ -30534,7 +29692,7 @@ set var=%path-4:~0,204%
 call support\subscripts\Ascii2hex.bat
 ::setlocal DISABLEDELAYEDEXPANSION
 support\sfk filter -quiet "temphex.txt" -rep _,_,0x_ -write -yes
-set /p hex= <temphex.txt
+set /p hex=<temphex.txt
 del /f /q temphex.txt
 set hex=0x%hex:~0,-4%
 if /i "%FORWARDERTYPE%" EQU "1" support\hexalter.exe "%Drive%\DOLS\%wadname%.dol" 0x7FC79=0x2f,%hex%
@@ -30545,7 +29703,7 @@ set var=%path-4:~204%
 call support\subscripts\Ascii2hex.bat
 ::setlocal DISABLEDELAYEDEXPANSION
 support\sfk filter -quiet "temphex.txt" -rep _,_,0x_ -write -yes
-set /p hex= <temphex.txt
+set /p hex=<temphex.txt
 del /f /q temphex.txt
 set hex=0x%hex:~0,-4%
 if /i "%FORWARDERTYPE%" EQU "1" support\hexalter.exe "%Drive%\DOLS\%wadname%.dol" 0x7FD46=%hex%
@@ -30559,7 +29717,7 @@ set var=%path-5:~0,204%
 call support\subscripts\Ascii2hex.bat
 ::setlocal DISABLEDELAYEDEXPANSION
 support\sfk filter -quiet "temphex.txt" -rep _,_,0x_ -write -yes
-set /p hex= <temphex.txt
+set /p hex=<temphex.txt
 del /f /q temphex.txt
 set hex=0x%hex:~0,-4%
 if /i "%FORWARDERTYPE%" EQU "1" support\hexalter.exe "%Drive%\DOLS\%wadname%.dol" 0x7FD79=0x2f,%hex%
@@ -30570,7 +29728,7 @@ set var=%path-5:~204%
 call support\subscripts\Ascii2hex.bat
 ::setlocal DISABLEDELAYEDEXPANSION
 support\sfk filter -quiet "temphex.txt" -rep _,_,0x_ -write -yes
-set /p hex= <temphex.txt
+set /p hex=<temphex.txt
 del /f /q temphex.txt
 set hex=0x%hex:~0,-4%
 if /i "%FORWARDERTYPE%" EQU "1" support\hexalter.exe "%Drive%\DOLS\%wadname%.dol" 0x7FE46=%hex%
@@ -30584,7 +29742,7 @@ set var=%path-6:~0,204%
 call support\subscripts\Ascii2hex.bat
 ::setlocal DISABLEDELAYEDEXPANSION
 support\sfk filter -quiet "temphex.txt" -rep _,_,0x_ -write -yes
-set /p hex= <temphex.txt
+set /p hex=<temphex.txt
 del /f /q temphex.txt
 set hex=0x%hex:~0,-4%
 if /i "%FORWARDERTYPE%" EQU "1" support\hexalter.exe "%Drive%\DOLS\%wadname%.dol" 0x7FE79=0x2f,%hex%
@@ -30595,7 +29753,7 @@ set var=%path-6:~204%
 call support\subscripts\Ascii2hex.bat
 ::setlocal DISABLEDELAYEDEXPANSION
 support\sfk filter -quiet "temphex.txt" -rep _,_,0x_ -write -yes
-set /p hex= <temphex.txt
+set /p hex=<temphex.txt
 del /f /q temphex.txt
 set hex=0x%hex:~0,-4%
 if /i "%FORWARDERTYPE%" EQU "1" support\hexalter.exe "%Drive%\DOLS\%wadname%.dol" 0x7FF46=%hex%
@@ -30609,7 +29767,7 @@ set var=%path-7:~0,204%
 call support\subscripts\Ascii2hex.bat
 ::setlocal DISABLEDELAYEDEXPANSION
 support\sfk filter -quiet "temphex.txt" -rep _,_,0x_ -write -yes
-set /p hex= <temphex.txt
+set /p hex=<temphex.txt
 del /f /q temphex.txt
 set hex=0x%hex:~0,-4%
 if /i "%FORWARDERTYPE%" EQU "1" support\hexalter.exe "%Drive%\DOLS\%wadname%.dol" 0x7FF79=0x2f,%hex%
@@ -30620,7 +29778,7 @@ set var=%path-7:~204%
 call support\subscripts\Ascii2hex.bat
 ::setlocal DISABLEDELAYEDEXPANSION
 support\sfk filter -quiet "temphex.txt" -rep _,_,0x_ -write -yes
-set /p hex= <temphex.txt
+set /p hex=<temphex.txt
 del /f /q temphex.txt
 set hex=0x%hex:~0,-4%
 if /i "%FORWARDERTYPE%" EQU "1" support\hexalter.exe "%Drive%\DOLS\%wadname%.dol" 0x80046=%hex%
@@ -30634,7 +29792,7 @@ set var=%path-8:~0,204%
 call support\subscripts\Ascii2hex.bat
 ::setlocal DISABLEDELAYEDEXPANSION
 support\sfk filter -quiet "temphex.txt" -rep _,_,0x_ -write -yes
-set /p hex= <temphex.txt
+set /p hex=<temphex.txt
 del /f /q temphex.txt
 set hex=0x%hex:~0,-4%
 if /i "%FORWARDERTYPE%" EQU "1" support\hexalter.exe "%Drive%\DOLS\%wadname%.dol" 0x80079=0x2f,%hex%
@@ -30645,7 +29803,7 @@ set var=%path-8:~204%
 call support\subscripts\Ascii2hex.bat
 ::setlocal DISABLEDELAYEDEXPANSION
 support\sfk filter -quiet "temphex.txt" -rep _,_,0x_ -write -yes
-set /p hex= <temphex.txt
+set /p hex=<temphex.txt
 del /f /q temphex.txt
 set hex=0x%hex:~0,-4%
 if /i "%FORWARDERTYPE%" EQU "1" support\hexalter.exe "%Drive%\DOLS\%wadname%.dol" 0x80146=%hex%
@@ -30659,7 +29817,7 @@ set var=%path-9:~0,204%
 call support\subscripts\Ascii2hex.bat
 ::setlocal DISABLEDELAYEDEXPANSION
 support\sfk filter -quiet "temphex.txt" -rep _,_,0x_ -write -yes
-set /p hex= <temphex.txt
+set /p hex=<temphex.txt
 del /f /q temphex.txt
 set hex=0x%hex:~0,-4%
 if /i "%FORWARDERTYPE%" EQU "1" support\hexalter.exe "%Drive%\DOLS\%wadname%.dol" 0x80179=0x2f,%hex%
@@ -30670,7 +29828,7 @@ set var=%path-9:~204%
 call support\subscripts\Ascii2hex.bat
 ::setlocal DISABLEDELAYEDEXPANSION
 support\sfk filter -quiet "temphex.txt" -rep _,_,0x_ -write -yes
-set /p hex= <temphex.txt
+set /p hex=<temphex.txt
 del /f /q temphex.txt
 set hex=0x%hex:~0,-4%
 if /i "%FORWARDERTYPE%" EQU "1" support\hexalter.exe "%Drive%\DOLS\%wadname%.dol" 0x80246=%hex%
@@ -30684,7 +29842,7 @@ set var=%path-10:~0,204%
 call support\subscripts\Ascii2hex.bat
 ::setlocal DISABLEDELAYEDEXPANSION
 support\sfk filter -quiet "temphex.txt" -rep _,_,0x_ -write -yes
-set /p hex= <temphex.txt
+set /p hex=<temphex.txt
 del /f /q temphex.txt
 set hex=0x%hex:~0,-4%
 if /i "%FORWARDERTYPE%" EQU "1" support\hexalter.exe "%Drive%\DOLS\%wadname%.dol" 0x80279=0x2f,%hex%
@@ -30695,7 +29853,7 @@ set var=%path-10:~204%
 call support\subscripts\Ascii2hex.bat
 ::setlocal DISABLEDELAYEDEXPANSION
 support\sfk filter -quiet "temphex.txt" -rep _,_,0x_ -write -yes
-set /p hex= <temphex.txt
+set /p hex=<temphex.txt
 del /f /q temphex.txt
 set hex=0x%hex:~0,-4%
 if /i "%FORWARDERTYPE%" EQU "1" support\hexalter.exe "%Drive%\DOLS\%wadname%.dol" 0x80346=%hex%
@@ -30709,7 +29867,7 @@ set var=%URLPATH%
 call support\subscripts\Ascii2hex.bat
 ::setlocal DISABLEDELAYEDEXPANSION
 support\sfk filter -quiet "temphex.txt" -rep _,_,0x_ -write -yes
-set /p hex= <temphex.txt
+set /p hex=<temphex.txt
 del /f /q temphex.txt
 set hex=0x%hex:~0,-4%
 echo Patching %wadname%.dol with %URLPATH%
@@ -30733,7 +29891,7 @@ call support\subscripts\Ascii2hex.bat
 
 
 support\sfk filter -quiet "temphex.txt" -rep _,_,0x_ -write -yes
-set /p hex= <temphex.txt
+set /p hex=<temphex.txt
 del /f /q temphex.txt
 set hex=0x%hex:~0,-4%
 echo Patching %wadname%.dol with %FORWARDERTITLEID%
@@ -30757,15 +29915,12 @@ if /i "%bigt%" NEQ "1" (echo.) & (echo Patching Channel Type: 000100%bigt%) & (s
 echo.
 :noFORWARDERTITLEID
 
-
-
-
 if exist "%Drive%\DOLS\%wadname%.dol" goto:there
 
 ::----check after downloading----
 
 :missingstuff
-if /i "%attempt%" EQU "1" goto:missingretry
+if /i "%attempt%" LSS "%MaxAttempts%" goto:missingretry
 echo.
 support\sfk echo [%magentatext%] This file has failed to download properly multiple times, Skipping download.
 echo.
@@ -30786,6 +29941,7 @@ if /i "%name:~-3%" EQU "WAD" goto:HiddenChannelBuildCode
 if /i "%FORWARDERDOLorISO%" NEQ "1" goto:FORWARDERISO
 echo "echo %name%: Found">>temp\ModMii_Log.bat
 echo.
+if not "%WADdol%"=="" (echo new.dol created successfully!) & (goto:NEXT)
 support\sfk echo [%greentext%]Advanced Download Successful
 goto:NEXT
 
@@ -30793,7 +29949,7 @@ goto:NEXT
 :HiddenChannelBuildCode
 echo Creating Hidden Channel WAD...
 echo.
-::apply ODB to dol, save copy of hidden-base.wxd, inject new dol into content 1 and change title ID
+::apply ODB to DOL, save copy of hidden-base.wxd, inject new DOL into content 1 and change title ID
 call Support\subscripts\dependency.bat ODB
 if /i "%dependency%" EQU "F" goto:missingstuff
 
@@ -30804,12 +29960,13 @@ if not exist "temp\ODBforwarder.app" goto:missingstuff
 
 copy Support\hidden-base.wxd "%Drive%\WAD\%wadname%.wad">nul
 
-%WiiPy% wad set -i 1 "%Drive%\WAD\%wadname%.wad" "temp\ODBforwarder.app"
+support\rustwii.exe wad set -i 1 "%Drive%\WAD\%wadname%.wad" "temp\ODBforwarder.app"
 if not errorlevel 0 (del "%Drive%\WAD\%wadname%.wad">nul) & (goto:missingstuff)
 
 del "temp\ODBforwarder.app">nul
 
-%WiiPy% wad edit --tid "%FORWARDERTITLEID%" "%Drive%\WAD\%wadname%.wad"
+support\rustwii.exe wad edit --tid "%FORWARDERTITLEID%" "%Drive%\WAD\%wadname%.wad"
+
 if not errorlevel 0 (del "%Drive%\WAD\%wadname%.wad">nul) & (goto:missingstuff)
 
 
@@ -30835,22 +29992,22 @@ if /i "%FORWARDERDOLorISO%" EQU "2" move /y "%Drive%\DOLS\%FORWARDERNAME%.dol" "
 if /i "%FORWARDERDOLorISO%" NEQ "2" copy /v /y "%Drive%\DOLS\%FORWARDERNAME%.dol" "support\disc-template\sys\main.dol">nul
 
 ::make WBFS folder for forwarder ISO
-if not exist "%Drive%\WBFS\%FORWARDERNAME% [%discid%]" mkdir "%Drive%\WBFS\%FORWARDERNAME% [%discid%]"
-if exist "%Drive%\WBFS\%FORWARDERNAME% [%discid%]\%discid%.iso" del "%Drive%\WBFS\%FORWARDERNAME% [%discid%]\%discid%.iso" >nul
+if not exist "%Drive%\wbfs\%FORWARDERNAME% [%discid%]" mkdir "%Drive%\wbfs\%FORWARDERNAME% [%discid%]"
+if exist "%Drive%\wbfs\%FORWARDERNAME% [%discid%]\%discid%.iso" del "%Drive%\wbfs\%FORWARDERNAME% [%discid%]\%discid%.iso" >nul
 
 %wit% copy -s ./Support/disc-template/ -d "%Drive%/WBFS/%FORWARDERNAME% [%discid%]/%discid%.iso" --id %discid% --name "%FORWARDERNAME%" -q -C
 
 del "support\disc-template\sys\main.dol">nul
 
 
-if exist "%Drive%\WBFS\%FORWARDERNAME% [%discid%]\%discid%.iso" echo Forwarder ISO Created
+if exist "%Drive%\wbfs\%FORWARDERNAME% [%discid%]\%discid%.iso" echo Forwarder ISO Created
 
-if exist "%Drive%\WBFS\%FORWARDERNAME% [%discid%]\%discid%.iso" (goto:there) else (goto:missing)
+if exist "%Drive%\wbfs\%FORWARDERNAME% [%discid%]\%discid%.iso" (goto:there) else (goto:missing)
 
 ::----check after downloading----
 
 :missing
-if /i "%attempt%" EQU "1" goto:missingretry
+if /i "%attempt%" LSS "%MaxAttempts%" goto:missingretry
 echo.
 support\sfk echo [%magentatext%] This file has failed to download properly multiple times, Skipping download.
 echo.
@@ -30889,7 +30046,7 @@ if /i "%category%" EQU "ios" goto:noskip
 if /i "%category%" EQU "patchios" (goto:noskip) else (goto:miniskip)
 :noskip
 if "%wadname:~-4%" NEQ ".wad" (set movename="%wadname%.wad") else (set movename="%wadname%")
-if /i "%ROOTSAVE%" EQU "ON" move /Y "%Drive%"\WAD\%movename% "%DRIVE%"\%movename% >nul
+if /i "%ROOTSAVE%" EQU "ON" move /Y "%Drive%\WAD\%movename%" "%DRIVE%\%movename%" >nul
 :miniskip
 
 
@@ -30899,7 +30056,7 @@ if /i "%MENU1%" EQU "W" goto:exception
 if /i "%MENU1%" NEQ "SU" goto:skipwizardexceptions
 :exception
 if "%wadname:~-4%" NEQ ".wad" (set movename="%wadname%.wad") else (set movename="%wadname%")
-move /Y "%Drive%"\WAD\%movename% "%DRIVE%"\%movename% >nul
+move /Y "%Drive%\WAD\%movename%" "%DRIVE%\%movename%" >nul
 :skipwizardexceptions
 ::----------------------------
 
@@ -30908,8 +30065,9 @@ if /i "%category%" EQU "userdefined" goto:quickskip
 if /i "%category%" EQU "FORWARDER" goto:quickskip
 if /i "%AdvancedDownload%" EQU "Y" goto:customcopyandpatch
 :quickskip
-findStr /V /I /X /C:"%CurrentDLNAME%" "temp\DLgotos.txt" >"temp\DLgotos2.txt"
-move /y "temp\DLgotos2.txt" "temp\DLgotos.txt">nul
+support\sfk filter temp\DLgotos.txt -quiet -skipfirst=1 -write -yes
+
+
 
 goto:DLSETTINGS3
 
@@ -30929,24 +30087,24 @@ if /i "%ROOTSAVE%" EQU "OFF" (set wadfolder=WAD\) else (set wadfolder=)
 
 ::move from WAD folder
 if "%alreadyexists%" EQU "yes" goto:makeacopy
-if exist "%DRIVE%"\WAD\%wadname%.wad move /Y "%DRIVE%"\WAD\%wadname%.wad "%DRIVE%"\%wadfolder%%wadnameless%%patchname%%slotname%%versionname%.wad>nul
+if exist "%Drive%\WAD\%wadname%.wad" move /Y "%Drive%\WAD\%wadname%.wad" "%DRIVE%\%wadfolder%%wadnameless%%patchname%%slotname%%versionname%.wad">nul
 goto:nocopy
 
 :makeacopy
-if exist "%DRIVE%"\WAD\%wadname%.wad copy /Y "%DRIVE%"\WAD\%wadname%.wad "%DRIVE%"\%wadfolder%%wadnameless%%patchname%%slotname%%versionname%.wad>nul
+if exist "%Drive%\WAD\%wadname%.wad" copy /Y "%Drive%\WAD\%wadname%.wad" "%DRIVE%\%wadfolder%%wadnameless%%patchname%%slotname%%versionname%.wad">nul
 :nocopy
 
-if exist "%DRIVE%"\%wadfolder%%wadnameless%%patchname%%slotname%%versionname%.wad goto:copyisthere
+if exist "%DRIVE%\%wadfolder%%wadnameless%%patchname%%slotname%%versionname%.wad" goto:copyisthere
 
-if not exist "%DRIVE%"\WAD mkdir "%DRIVE%"\WAD >nul
+if not exist "%Drive%\WAD" mkdir "%Drive%\WAD" >nul
 
 ::move from root
 if "%alreadyexists%" EQU "yes" goto:makeacopy
-if exist "%DRIVE%"\%wadname%.wad move /Y "%DRIVE%"\%wadname%.wad "%DRIVE%"\%wadfolder%%wadnameless%%patchname%%slotname%%versionname%.wad>nul
+if exist "%DRIVE%\%wadname%.wad" move /Y "%DRIVE%\%wadname%.wad" "%DRIVE%\%wadfolder%%wadnameless%%patchname%%slotname%%versionname%.wad">nul
 goto:nocopy
 
 :makeacopy
-if exist "%DRIVE%"\%wadname%.wad copy /Y "%DRIVE%"\%wadname%.wad "%DRIVE%"\%wadfolder%%wadnameless%%patchname%%slotname%%versionname%.wad>nul
+if exist "%DRIVE%\%wadname%.wad" copy /Y "%DRIVE%\%wadname%.wad" "%DRIVE%\%wadfolder%%wadnameless%%patchname%%slotname%%versionname%.wad">nul
 :nocopy
 
 if exist "%DRIVE%\%wadfolder%%wadnameless%%patchname%%slotname%%versionname%.wad" (goto:copyisthere) else (goto:missing)
@@ -30955,10 +30113,10 @@ if exist "%DRIVE%\%wadfolder%%wadnameless%%patchname%%slotname%%versionname%.wad
 echo.
 ::cd support
 ::if /i "%DRIVE:~1,1%" EQU ":" (set "DRIVEadj=%DRIVE%") else (set "DRIVEadj=..\%DRIVE%")
-::patchios "%DRIVEadj%"\%wadfolder%%wadnameless%%patchname%%slotname%%versionname%.wad%PATCHCODE%%slotcode%%versioncode%
+::patchios "%DRIVEadj%\%wadfolder%%wadnameless%%patchname%%slotname%%versionname%.wad%PATCHCODE%%slotcode%%versioncode%"
 ::cd..
 ::::fakesign!
-::%WiiPy% fakesign "%DRIVE%\%wadfolder%%wadnameless%%patchname%%slotname%%versionname%.wad">nul
+::support\rustwii.exe fakesign "%DRIVE%\%wadfolder%%wadnameless%%patchname%%slotname%%versionname%.wad">nul
 
 ::convert %SLOTCODE% from legacy patchios format " -slot ###" to " -s ###" for wiipy
 if not "%SLOTCODE%"=="" set "SLOTCODE= -s %SLOTCODE:~7%"
@@ -30967,15 +30125,15 @@ if not "%SLOTCODE%"=="" set "SLOTCODE= -s %SLOTCODE:~7%"
 if "%PATCHCODE%"=="" goto:tinyskip
 echo %PATCHCODE%>temp\patchcode.txt
 support\sfk filter -quiet "temp\patchcode.txt" -rep _-FS_-fs_ -rep _-ES_-ei_ -rep _-NP_-na_ -rep _-VP_-vd_ -write -yes
-set /p PATCHCODE= <temp\patchcode.txt
+set /p PATCHCODE=<temp\patchcode.txt
 :tinyskip
 
-%WiiPy% iospatch%PATCHCODE%%slotcode%%versioncode% "%DRIVE%\%wadfolder%%wadnameless%%patchname%%slotname%%versionname%.wad"
+support\rustwii.exe ios patch%PATCHCODE%%slotcode%%versioncode% "%DRIVE%\%wadfolder%%wadnameless%%patchname%%slotname%%versionname%.wad"
 if not errorlevel 0 if /i "%wadname:~0,4%" EQU "cIOS" support\sfk echo [%yellowtext%]Warning: Slot # or Version # was not changed properly
 if /i "%wadname:~0,4%" EQU "cIOS" goto:nopatching
 
 ::if not exist "%Drive%\%wadfolder%%wadname%" goto:nopatching
-::%WiiPy% iospatch%PATCHCODE%%slotcode%%versioncode% "%Drive%\%wadfolder%%wadname%"
+::support\rustwii.exe ios patch%PATCHCODE%%slotcode%%versioncode% "%Drive%\%wadfolder%%wadname%"
 
 
 echo.
@@ -31002,23 +30160,23 @@ if /i "%patchname2%" EQU "[]" set patchname2=
 if /i "%wadnameless%%patchname%%slotname%%versionname%.wad" EQU "%wadnameless%%patchname2%%slotname%%versionname%.wad" echo Everything looks good!
 if /i "%wadnameless%%patchname%%slotname%%versionname%.wad" EQU "%wadnameless%%patchname2%%slotname%%versionname%.wad" goto:nopatching
 echo Renaming file to align with applied patches as follows:
-support\sfk.exe echo [%bluetext%]"%wadnameless%[%redtext%]%patchname2%[%bluetext%]%slotname%%versionname%.wad"
+support\sfk echo [%bluetext%]"%wadnameless%[%redtext%]%patchname2%[%bluetext%]%slotname%%versionname%.wad"
 echo.
 move /y "%DRIVE%\%wadfolder%%wadnameless%%patchname%%slotname%%versionname%.wad" "%DRIVE%\%wadfolder%%wadnameless%%patchname2%%slotname%%versionname%.wad">nul
 set "patchname=%patchname2%"
 :nopatching
 
 
-if exist "%DRIVE%"\%wadfolder%%wadnameless%%patchname%%slotname%%versionname%.wad goto:there
+if exist "%DRIVE%\%wadfolder%%wadnameless%%patchname%%slotname%%versionname%.wad" goto:there
 
 ::----check after Advanced downloading----
 :missing
-if /i "%attempt%" EQU "1" goto:missingretry
+if /i "%attempt%" LSS "%MaxAttempts%" goto:missingretry
 echo.
 support\sfk echo [%magentatext%] This file has failed to download properly multiple times, Skipping download.
 echo.
-findStr /V /I /X /C:"%CurrentDLNAME%" "temp\DLgotos.txt" >"temp\DLgotos2.txt"
-move /y "temp\DLgotos2.txt" "temp\DLgotos.txt">nul
+support\sfk filter temp\DLgotos.txt -quiet -skipfirst=1 -write -yes
+
 echo "support\sfk echo %wadnameless%%patchname%%slotname%%versionname%.wad: [%redtext%]Missing">>temp\ModMii_Log.bat
 goto:DLSETTINGS3
 
@@ -31039,8 +30197,8 @@ if /i "%multiplefail%" EQU "Y" (echo "support\sfk echo %wadnameless%%patchname%%
 :miniskip
 
 
-findStr /V /I /X /C:"%CurrentDLNAME%" "temp\DLgotos.txt" >"temp\DLgotos2.txt"
-move /y "temp\DLgotos2.txt" "temp\DLgotos.txt">nul
+support\sfk filter temp\DLgotos.txt -quiet -skipfirst=1 -write -yes
+
 goto:DLSETTINGS3
 
 ::---------------------------------------SNEEKINSTALLER----------------------------------
@@ -31074,7 +30232,7 @@ if not exist "%DRIVE%\sneek\rev.txt" support\sfk echo [%redtext%]SD:\sneek\ fold
 echo If you want to launch UNEEK using Bootmii or Switch2Uneek,
 echo you need to replace SD:\sneek\kernel.bin with UNEEK's kernel.bin (USB version).
 echo.
-echo If you launch UNEEK using USB-Loader GX or nswitch, it loads USB:\sneek\ directly
+echo If you launch UNEEK using USB Loader GX or nswitch, it loads USB:\sneek\ directly
 echo so you can skip it to keep SNEEK (SD version) on your SD card.
 echo.
 if not exist "%DRIVE%\sneek\rev.txt" echo Note: If you know that the detected folder is for UNEEK or UNEEK+DI, then you should choose to replace.
@@ -31084,7 +30242,7 @@ echo.
 
 :SNEEKreplace
 set SNEEKreplace="
-set /p SNEEKreplace=Enter Selection Here: 
+set /p SNEEKreplace=Enter Selection Here:
 set "SNEEKreplace=%SNEEKreplace:"=%"
 echo.
 if /i "%SNEEKreplace%" EQU "S" goto:skipcheck
@@ -31125,7 +30283,7 @@ if not exist "%DRIVE%\sneek\rev.txt" support\sfk echo [%redtext%]SD:\sneek\ fold
 echo If you want to launch UNEEK using Bootmii, Nswitch or Switch2Uneek,
 echo SD:\sneek\kernel.bin with UNEEK's kernel.bin (USB version) is needed.
 echo.
-echo If you launch UNEEK using USB-Loader GX or nswitch, it loads USB:\sneek\ directly
+echo If you launch UNEEK using USB Loader GX or nswitch, it loads USB:\sneek\ directly
 echo so you can skip it to keep SNEEK (SD version) on your SD card.
 echo.
 if not exist "%DRIVE%\sneek\rev.txt" echo Note: If you know that the detected folder is for SNEEK or SNEEK+DI, then you should choose to replace.
@@ -31135,7 +30293,7 @@ echo.
 
 :UNEEKreplace
 set UNEEKreplace="
-set /p UNEEKreplace=Enter Selection Here: 
+set /p UNEEKreplace=Enter Selection Here:
 set "UNEEKreplace=%UNEEKreplace:"=%"
 
 echo.
@@ -31146,7 +30304,8 @@ if /i "%UNEEKreplace%" NEQ "A" goto:notabort
 if /i "%cmdlinemode%" NEQ "Y" goto:MENU
 
 echo User aborted %neekname% installation due to conflict with UNEEK >temp\ModMii_CMD_LINE_NEEK_Errors.txt
-if /i "%SKINmode%" NEQ "Y" start notepad "temp\ModMii_CMD_LINE_NEEK_Errors.txt"
+if /i "%SKINmode%" NEQ "Y" if not defined WINELOADER start notepad "temp\ModMii_CMD_LINE_NEEK_Errors.txt"
+if /i "%SKINmode%" NEQ "Y" if defined WINELOADER start "" "%WINDIR%\system32\winebrowser.exe" -nohome "temp\ModMii_CMD_LINE_NEEK_Errors.txt"
 if /i "%SNEEKSELECT%" EQU "3" goto:SNKNANDBUILDER
 if exist support\settings.bak move /y support\settings.bak support\settings.bat>nul
 if /i "%SKINmode%" EQU "Y" start support\wizapp PB CLOSE
@@ -31173,35 +30332,35 @@ goto:UNEEKreplace
 
 ::delete DI files from USB if detected if building UNEEK (kernel will be replaced)
 if /i "%SNEEKTYPE%" NEQ "U" goto:skip
-::if exist "%DRIVEU%"\SNEEK\kernel.bin del "%DRIVEU%"\SNEEK\kernel.bin>nul
-if exist "%DRIVEU%"\SNEEK\di.bin del "%DRIVEU%"\SNEEK\di.bin>nul
-::if exist "%DRIVEU%"\SNEEK\font.bin del "%DRIVEU%"\SNEEK\font.bin>nul
+::if exist "%DRIVEU%\SNEEK\kernel.bin" del "%DRIVEU%\SNEEK\kernel.bin">nul
+if exist "%DRIVEU%\SNEEK\di.bin" del "%DRIVEU%\SNEEK\di.bin">nul
+::if exist "%DRIVEU%\SNEEK\font.bin" del "%DRIVEU%\SNEEK\font.bin">nul
 :skip
 
 
 ::delete DI files from SD if detected if building SNEEK (kernel will be replaced)
 if /i "%SNEEKTYPE%" NEQ "S" goto:skip
-::if exist "%DRIVE%"\SNEEK\kernel.bin del "%DRIVE%"\SNEEK\kernel.bin>nul
-if exist "%DRIVE%"\SNEEK\di.bin del "%DRIVE%"\SNEEK\di.bin>nul
-::if exist "%DRIVE%"\SNEEK\font.bin del "%DRIVE%"\SNEEK\font.bin>nul
+::if exist "%DRIVE%\SNEEK\kernel.bin" del "%DRIVE%\SNEEK\kernel.bin">nul
+if exist "%DRIVE%\SNEEK\di.bin" del "%DRIVE%\SNEEK\di.bin">nul
+::if exist "%DRIVE%\SNEEK\font.bin" del "%DRIVE%\SNEEK\font.bin">nul
 :skip
 
 
 
 ::Special handling of bootmii\armboot.bin to avoid deleting Bootmii-SD Files
-if not exist "%DRIVE%"\bootmii\armboot.bin goto:skip
+if not exist "%DRIVE%\bootmii\armboot.bin" goto:skip
 
 ::No Bootmii-SD Files
-if not exist "%DRIVE%"\bootmii\ppcboot.elf del "%DRIVE%"\bootmii\armboot.bin>nul
-if not exist "%DRIVE%"\bootmii\ppcboot.elf goto:skip
+if not exist "%DRIVE%\bootmii\ppcboot.elf" del "%DRIVE%\bootmii\armboot.bin">nul
+if not exist "%DRIVE%\bootmii\ppcboot.elf" goto:skip
 
 
 ::RENAME Bootmii Booter Folder
 set countbootmii=0
 :renamebootmii
 SET /a countbootmii=%countbootmii%+1
-if exist "%DRIVE%"\bootmii_SDBooter%countbootmii% goto:renamebootmii
-rename "%DRIVE%"\bootmii bootmii_SDBooter%countbootmii% >nul
+if exist "%DRIVE%\bootmii_SDBooter%countbootmii%" goto:renamebootmii
+rename "%DRIVE%\bootmii" bootmii_SDBooter%countbootmii% >nul
 :skip
 
 
@@ -31251,14 +30410,10 @@ set md5=e1c094efd57d19e9a3726bcb8f543660
 echo.
 echo Downloading Official Sneek Installer (%wadname:~14,5%)
 
-if not exist temp\%wadname:~0,-4%\SNEEKInstaller.exe goto:nocheck
+if not exist "temp\%wadname:~0,-4%\SNEEKInstaller.exe" goto:nocheck
 
-set md5check=
-support\sfk md5 -quiet -verify %md5% temp\%wadname:~0,-4%\SneekInstaller.exe
-
-if errorlevel 1 set md5check=fail
-if "%md5check%"=="" set md5check=pass
-if /i "%md5check%" NEQ "fail" goto:AlreadyinTemp
+echo ,%md5%,%md5alt%,>temp\md5.txt
+for /f "tokens=1" %%A in ('support\sfk md5 "temp\%wadname:~0,-4%\SNEEKInstaller.exe"') do findstr /i ",%%A,"  "temp\md5.txt" >nul && goto:AlreadyinTemp
 
 :nocheck
 if exist temp\%wadname:~0,-4% rd /s /q temp\%wadname:~0,-4%
@@ -31271,7 +30426,7 @@ if exist temp\%wadname% temp\unrar.exe x -y temp\%wadname% temp\%wadname:~0,-4%
 if exist temp\%wadname% del temp\%wadname%>nul
 
 :AlreadyinTemp
-if not exist temp\%wadname:~0,-4%\SNEEKInstaller.exe goto:sneekwarning
+if not exist "temp\%wadname:~0,-4%\SNEEKInstaller.exe" goto:sneekwarning
 
 ::create empty sneek installer config file
 type NUL > temp\%wadname:~0,-4%\sinst.ini
@@ -31305,20 +30460,21 @@ call "Support\subscripts\DB.bat"
 
 ::check md5 if exists already
 if not exist "temp\%wadname%" goto:skip
-support\sfk md5 -quiet -verify %md5% "temp\%wadname%"
-if not errorlevel 1 (echo %wadname% already downloaded and verified, continuing...) & (goto:AlreadyinTemp)
-support\sfk.exe echo [%redtext%]%wadname% already exists but failed MD5 verification, redownloading...
+
+echo ,%md5%,%md5alt%,>temp\md5.txt
+for /f "tokens=1" %%A in ('support\sfk md5 "temp\%wadname%"') do findstr /i ",%%A,"  "temp\md5.txt" >nul && (echo %wadname% already downloaded and verified, continuing... & goto:AlreadyinTemp)
+support\sfk echo [%redtext%]%wadname% already exists but failed MD5 verification, redownloading...
 del "temp\%wadname%">nul
 :skip
 
-%WiiPy% nus content -v %version% -o "temp\%dlname%" -d %code1%%code2% %dlname:~0,8%
+support\rustwii.exe nus content -v %version% -o "temp\%dlname%" -d %code1%%code2% %dlname:~0,8%
 
 if not exist "temp\%dlname%" goto:sneekwarning
 move /Y "temp\%dlname%" "temp\%wadname%">nul
 
 ::check md5
-support\sfk md5 -quiet -verify %md5% "temp\%wadname%"
-if errorlevel 1 (del "temp\%wadname%">nul) & (goto:sneekwarning)
+echo ,%md5%,%md5alt%,>temp\md5.txt
+for /f "tokens=1" %%A in ('support\sfk md5 "temp\%wadname%"') do findstr /i ",%%A,"  "temp\md5.txt" >nul || (del "temp\%wadname%">nul & goto:sneekwarning)
 
 
 
@@ -31349,20 +30505,22 @@ call "Support\subscripts\DB.bat"
 
 ::check md5 if exists already
 if not exist "temp\%wadname%" goto:skip
-support\sfk md5 -quiet -verify %md5% "temp\%wadname%"
-if not errorlevel 1 (echo %wadname% already downloaded and verified, continuing...) & (goto:AlreadyinTemp)
-support\sfk.exe echo [%redtext%]%wadname% already exists but failed MD5 verification, redownloading...
+
+echo ,%md5%,%md5alt%,>temp\md5.txt
+for /f "tokens=1" %%A in ('support\sfk md5 "temp\%wadname%"') do findstr /i ",%%A,"  "temp\md5.txt" >nul && (echo %wadname% already downloaded and verified, continuing... & goto:AlreadyinTemp)
+
+support\sfk echo [%redtext%]%wadname% already exists but failed MD5 verification, redownloading...
 del "temp\%wadname%">nul
 :skip
 
-%WiiPy% nus content -v %version% -o "temp\%dlname%" -d %code1%%code2% %dlname:~0,8%
+support\rustwii.exe nus content -v %version% -o "temp\%dlname%" -d %code1%%code2% %dlname:~0,8%
 
 if not exist "temp\%dlname%" goto:sneekwarning
 move /Y "temp\%dlname%" "temp\%wadname%">nul
 
 ::check md5
-support\sfk md5 -quiet -verify %md5% "temp\%wadname%"
-if errorlevel 1 (del "temp\%wadname%">nul) & (goto:sneekwarning)
+echo ,%md5%,%md5alt%,>temp\md5.txt
+for /f "tokens=1" %%A in ('support\sfk md5 "temp\%wadname%"') do findstr /i ",%%A,"  "temp\md5.txt" >nul || (del "temp\%wadname%">nul & goto:sneekwarning)
 
 
 
@@ -31393,15 +30551,15 @@ if not exist temp\font%SNKFONT%.bin support\wget --no-check-certificate -q --sho
 :skip
 
 if /i "%SNEEKTYPE:~0,1%" NEQ "S" goto:skip
-if not exist "%DRIVE%"\SNEEK mkdir "%DRIVE%"\SNEEK
-if exist temp\font%SNKFONT%.bin copy /Y temp\font%SNKFONT%.bin "%DRIVE%"\SNEEK\font.bin>nul
-if not exist "%DRIVE%"\SNEEK\font.bin goto:sneekwarning
+if not exist "%DRIVE%\SNEEK" mkdir "%DRIVE%\SNEEK"
+if exist temp\font%SNKFONT%.bin copy /Y temp\font%SNKFONT%.bin "%DRIVE%\SNEEK\font.bin">nul
+if not exist "%DRIVE%\SNEEK\font.bin" goto:sneekwarning
 :skip
 
 if /i "%SNEEKTYPE:~0,1%" NEQ "U" goto:skip
-if not exist "%DRIVEU%"\SNEEK mkdir "%DRIVEU%"\SNEEK
-if exist temp\font%SNKFONT%.bin copy /Y temp\font%SNKFONT%.bin "%DRIVEU%"\SNEEK\font.bin>nul
-if not exist "%DRIVEU%"\SNEEK\font.bin goto:sneekwarning
+if not exist "%DRIVEU%\SNEEK" mkdir "%DRIVEU%\SNEEK"
+if exist temp\font%SNKFONT%.bin copy /Y temp\font%SNKFONT%.bin "%DRIVEU%\SNEEK\font.bin">nul
+if not exist "%DRIVEU%\SNEEK\font.bin" goto:sneekwarning
 :skip
 
 
@@ -31421,7 +30579,7 @@ if exist "temp\dimodule-usb.elf" del "temp\dimodule-usb.elf">nul
 :EXTRACT
 support\7za e -aoa "temp\%neekname%\%neekname%-rev%CurrentRev%.zip" -o"temp" *.* -r>temp\7zalog.txt
 findStr /I /C:"Everything is Ok" "temp\7zalog.txt" >nul
-IF ERRORLEVEL 1 (Corrupted archive detected and deleted, please try again..) & (del temp\7zalog.txt>nul) & (del "temp\%neekname%\%neekname%-rev%CurrentRev%.zip">nul) & (goto:sneekwarning)
+IF ERRORLEVEL 1 (echo Corrupted archive detected and deleted, please try again..) & (del temp\7zalog.txt>nul) & (del "temp\%neekname%\%neekname%-rev%CurrentRev%.zip">nul) & (goto:sneekwarning)
 del temp\7zalog.txt>nul
 
 ::---------------SKIN MODE-------------
@@ -31461,16 +30619,7 @@ if /i "%sneekverbose%" EQU "on" echo ControlClick ("SNEEK Installer","SNEEK setu
 ::ControlSetText vs ControlSend
 
 ::support for unicode (only if on windows 10, as it may not work on older versions), restored back to 437 later
-ver>temp\temp.txt
-support\sfk filter -quiet "temp\temp.txt" -rep _*" "__ -rep _"."*__ -rep _"]"__ -write -yes
-support\sfk filter -quiet "temp\temp.txt" -no-empty-lines -no-blank-lines -write -yes
-set /p winver= <temp\temp.txt
-::echo %winver%
 if /i %winver% GEQ 10 chcp 65001>nul
-::old simple method:: ver | findstr "10.0">NUL && chcp 65001>nul
-
-
-
 
 
 echo ControlSetText("SNEEK Installer","","[CLASS:Edit; INSTANCE:2]","%cd%\temp")>>custom.au3
@@ -31554,33 +30703,33 @@ if /i "%neek2o%" EQU "on" goto:neek2orevinfo
 
 if /i "%sneekverbose%" EQU "on" goto:sneekverbose
 
-if /i "%SNEEKTYPE%" EQU "SD" echo SNEEK+DI rev%CurrentRev% >"%DRIVEabsolute%"\sneek\rev.txt
-if /i "%SNEEKTYPE%" EQU "S" echo SNEEK rev%CurrentRev% >"%DRIVEabsolute%"\sneek\rev.txt
+if /i "%SNEEKTYPE%" EQU "SD" echo SNEEK+DI rev%CurrentRev% >"%DRIVEabsolute%\sneek\rev.txt"
+if /i "%SNEEKTYPE%" EQU "S" echo SNEEK rev%CurrentRev% >"%DRIVEabsolute%\sneek\rev.txt"
 if /i "%SSD%" EQU "off" goto:miniskip
-if /i "%SNEEKTYPE%" EQU "SD" echo SNEEK+DI (with SD Access On) rev%CurrentRev% >"%DRIVEabsolute%"\sneek\rev.txt
-if /i "%SNEEKTYPE%" EQU "S" echo SNEEK (with SD Access On) rev%CurrentRev% >"%DRIVEabsolute%"\sneek\rev.txt
+if /i "%SNEEKTYPE%" EQU "SD" echo SNEEK+DI (with SD Access On) rev%CurrentRev% >"%DRIVEabsolute%\sneek\rev.txt"
+if /i "%SNEEKTYPE%" EQU "S" echo SNEEK (with SD Access On) rev%CurrentRev% >"%DRIVEabsolute%\sneek\rev.txt"
 :miniskip
 
-if /i "%SNEEKTYPE%" EQU "UD" echo UNEEK+DI rev%CurrentRev% >"%DRIVEabsolute%"\sneek\rev.txt
-if /i "%SNEEKTYPE%" EQU "UD" echo UNEEK+DI rev%CurrentRev% >"%DRIVEUabsolute%"\sneek\rev.txt
+if /i "%SNEEKTYPE%" EQU "UD" echo UNEEK+DI rev%CurrentRev% >"%DRIVEabsolute%\sneek\rev.txt"
+if /i "%SNEEKTYPE%" EQU "UD" echo UNEEK+DI rev%CurrentRev% >"%DRIVEUabsolute%\sneek\rev.txt"
 
-if /i "%SNEEKTYPE%" EQU "U" echo UNEEK rev%CurrentRev% >"%DRIVEabsolute%"\sneek\rev.txt
-if /i "%SNEEKTYPE%" EQU "U" echo UNEEK rev%CurrentRev% >"%DRIVEUabsolute%"\sneek\rev.txt
+if /i "%SNEEKTYPE%" EQU "U" echo UNEEK rev%CurrentRev% >"%DRIVEabsolute%\sneek\rev.txt"
+if /i "%SNEEKTYPE%" EQU "U" echo UNEEK rev%CurrentRev% >"%DRIVEUabsolute%\sneek\rev.txt"
 goto:skipsneekverbose
 
 :sneekverbose
-if /i "%SNEEKTYPE%" EQU "SD" echo SNEEK+DI (verbose) rev%CurrentRev% >"%DRIVEabsolute%"\sneek\rev.txt
-if /i "%SNEEKTYPE%" EQU "S" echo SNEEK (verbose) rev%CurrentRev% >"%DRIVEabsolute%"\sneek\rev.txt
+if /i "%SNEEKTYPE%" EQU "SD" echo SNEEK+DI (verbose) rev%CurrentRev% >"%DRIVEabsolute%\sneek\rev.txt"
+if /i "%SNEEKTYPE%" EQU "S" echo SNEEK (verbose) rev%CurrentRev% >"%DRIVEabsolute%\sneek\rev.txt"
 if /i "%SSD%" EQU "off" goto:miniskip
-if /i "%SNEEKTYPE%" EQU "SD" echo SNEEK+DI (verbose and SD Access On) rev%CurrentRev% >"%DRIVEabsolute%"\sneek\rev.txt
-if /i "%SNEEKTYPE%" EQU "S" echo SNEEK (verbose and SD Access On) rev%CurrentRev% >"%DRIVEabsolute%"\sneek\rev.txt
+if /i "%SNEEKTYPE%" EQU "SD" echo SNEEK+DI (verbose and SD Access On) rev%CurrentRev% >"%DRIVEabsolute%\sneek\rev.txt"
+if /i "%SNEEKTYPE%" EQU "S" echo SNEEK (verbose and SD Access On) rev%CurrentRev% >"%DRIVEabsolute%\sneek\rev.txt"
 :miniskip
 
-if /i "%SNEEKTYPE%" EQU "UD" echo UNEEK+DI (verbose) rev%CurrentRev% >"%DRIVEabsolute%"\sneek\rev.txt
-if /i "%SNEEKTYPE%" EQU "UD" echo UNEEK+DI (verbose) rev%CurrentRev% >"%DRIVEUabsolute%"\sneek\rev.txt
+if /i "%SNEEKTYPE%" EQU "UD" echo UNEEK+DI (verbose) rev%CurrentRev% >"%DRIVEabsolute%\sneek\rev.txt"
+if /i "%SNEEKTYPE%" EQU "UD" echo UNEEK+DI (verbose) rev%CurrentRev% >"%DRIVEUabsolute%\sneek\rev.txt"
 
-if /i "%SNEEKTYPE%" EQU "U" echo UNEEK (verbose) rev%CurrentRev% >"%DRIVEabsolute%"\sneek\rev.txt
-if /i "%SNEEKTYPE%" EQU "U" echo UNEEK (verbose) rev%CurrentRev% >"%DRIVEUabsolute%"\sneek\rev.txt
+if /i "%SNEEKTYPE%" EQU "U" echo UNEEK (verbose) rev%CurrentRev% >"%DRIVEabsolute%\sneek\rev.txt"
+if /i "%SNEEKTYPE%" EQU "U" echo UNEEK (verbose) rev%CurrentRev% >"%DRIVEUabsolute%\sneek\rev.txt"
 :skipsneekverbose
 goto:skipneek2orevinfo
 
@@ -31589,39 +30738,39 @@ goto:skipneek2orevinfo
 
 if /i "%sneekverbose%" EQU "on" goto:sneekverbose
 
-if /i "%SNEEKTYPE%" EQU "SD" echo SNEEK+DI neek2o rev%CurrentRev% >"%DRIVEabsolute%"\sneek\rev.txt
-if /i "%SNEEKTYPE%" EQU "S" echo SNEEK neek2o rev%CurrentRev% >"%DRIVEabsolute%"\sneek\rev.txt
+if /i "%SNEEKTYPE%" EQU "SD" echo SNEEK+DI neek2o rev%CurrentRev% >"%DRIVEabsolute%\sneek\rev.txt"
+if /i "%SNEEKTYPE%" EQU "S" echo SNEEK neek2o rev%CurrentRev% >"%DRIVEabsolute%\sneek\rev.txt"
 
 
 if /i "%SSD%" EQU "off" goto:miniskip
-if /i "%SNEEKTYPE%" EQU "SD" echo SNEEK+DI (with SD Access On) neek2o rev%CurrentRev% >"%DRIVEabsolute%"\sneek\rev.txt
-if /i "%SNEEKTYPE%" EQU "S" echo SNEEK (with SD Access On) neek2o rev%CurrentRev% >"%DRIVEabsolute%"\sneek\rev.txt
+if /i "%SNEEKTYPE%" EQU "SD" echo SNEEK+DI (with SD Access On) neek2o rev%CurrentRev% >"%DRIVEabsolute%\sneek\rev.txt"
+if /i "%SNEEKTYPE%" EQU "S" echo SNEEK (with SD Access On) neek2o rev%CurrentRev% >"%DRIVEabsolute%\sneek\rev.txt"
 :miniskip
 
-if /i "%SNEEKTYPE%" EQU "UD" echo UNEEK+DI neek2o rev%CurrentRev% >"%DRIVEabsolute%"\sneek\rev.txt
-if /i "%SNEEKTYPE%" EQU "UD" echo UNEEK+DI neek2o rev%CurrentRev% >"%DRIVEUabsolute%"\sneek\rev.txt
+if /i "%SNEEKTYPE%" EQU "UD" echo UNEEK+DI neek2o rev%CurrentRev% >"%DRIVEabsolute%\sneek\rev.txt"
+if /i "%SNEEKTYPE%" EQU "UD" echo UNEEK+DI neek2o rev%CurrentRev% >"%DRIVEUabsolute%\sneek\rev.txt"
 
-if /i "%SNEEKTYPE%" EQU "U" echo UNEEK neek2o rev%CurrentRev% >"%DRIVEabsolute%"\sneek\rev.txt
-if /i "%SNEEKTYPE%" EQU "U" echo UNEEK neek2o rev%CurrentRev% >"%DRIVEUabsolute%"\sneek\rev.txt
+if /i "%SNEEKTYPE%" EQU "U" echo UNEEK neek2o rev%CurrentRev% >"%DRIVEabsolute%\sneek\rev.txt"
+if /i "%SNEEKTYPE%" EQU "U" echo UNEEK neek2o rev%CurrentRev% >"%DRIVEUabsolute%\sneek\rev.txt"
 goto:skipsneekverbose
 
 :sneekverbose
-if /i "%SNEEKTYPE%" EQU "SD" echo SNEEK+DI (verbose) neek2o rev%CurrentRev% >"%DRIVEabsolute%"\sneek\rev.txt
-if /i "%SNEEKTYPE%" EQU "S" echo SNEEK (verbose) neek2o rev%CurrentRev% >"%DRIVEabsolute%"\sneek\rev.txt
+if /i "%SNEEKTYPE%" EQU "SD" echo SNEEK+DI (verbose) neek2o rev%CurrentRev% >"%DRIVEabsolute%\sneek\rev.txt"
+if /i "%SNEEKTYPE%" EQU "S" echo SNEEK (verbose) neek2o rev%CurrentRev% >"%DRIVEabsolute%\sneek\rev.txt"
 
 ::neek2o sd access temporarily always disabled
 goto:miniskip
 
 if /i "%SSD%" EQU "off" goto:miniskip
-if /i "%SNEEKTYPE%" EQU "SD" echo SNEEK+DI (verbose and SD Access On) neek2o rev%CurrentRev% >"%DRIVEabsolute%"\sneek\rev.txt
-if /i "%SNEEKTYPE%" EQU "S" echo SNEEK (verbose and SD Access On) neek2o rev%CurrentRev% >"%DRIVEabsolute%"\sneek\rev.txt
+if /i "%SNEEKTYPE%" EQU "SD" echo SNEEK+DI (verbose and SD Access On) neek2o rev%CurrentRev% >"%DRIVEabsolute%\sneek\rev.txt"
+if /i "%SNEEKTYPE%" EQU "S" echo SNEEK (verbose and SD Access On) neek2o rev%CurrentRev% >"%DRIVEabsolute%\sneek\rev.txt"
 :miniskip
 
-if /i "%SNEEKTYPE%" EQU "UD" echo UNEEK+DI (verbose) neek2o rev%CurrentRev% >"%DRIVEabsolute%"\sneek\rev.txt
-if /i "%SNEEKTYPE%" EQU "UD" echo UNEEK+DI (verbose) neek2o rev%CurrentRev% >"%DRIVEUabsolute%"\sneek\rev.txt
+if /i "%SNEEKTYPE%" EQU "UD" echo UNEEK+DI (verbose) neek2o rev%CurrentRev% >"%DRIVEabsolute%\sneek\rev.txt"
+if /i "%SNEEKTYPE%" EQU "UD" echo UNEEK+DI (verbose) neek2o rev%CurrentRev% >"%DRIVEUabsolute%\sneek\rev.txt"
 
-if /i "%SNEEKTYPE%" EQU "U" echo UNEEK (verbose) neek2o rev%CurrentRev% >"%DRIVEabsolute%"\sneek\rev.txt
-if /i "%SNEEKTYPE%" EQU "U" echo UNEEK (verbose) neek2o rev%CurrentRev% >"%DRIVEUabsolute%"\sneek\rev.txt
+if /i "%SNEEKTYPE%" EQU "U" echo UNEEK (verbose) neek2o rev%CurrentRev% >"%DRIVEabsolute%\sneek\rev.txt"
+if /i "%SNEEKTYPE%" EQU "U" echo UNEEK (verbose) neek2o rev%CurrentRev% >"%DRIVEUabsolute%\sneek\rev.txt"
 :skipsneekverbose
 
 
@@ -31644,7 +30793,8 @@ echo Some files required for %neekname% installation >temp\ModMii_CMD_LINE_NEEK_
 echo are missing. Aborting %neekname% installation, >>temp\ModMii_CMD_LINE_NEEK_Errors.txt
 echo check your internet connection then try again. >>temp\ModMii_CMD_LINE_NEEK_Errors.txt
 
-if /i "%SKINmode%" NEQ "Y" start notepad "temp\ModMii_CMD_LINE_NEEK_Errors.txt"
+if /i "%SKINmode%" NEQ "Y" if not defined WINELOADER start notepad "temp\ModMii_CMD_LINE_NEEK_Errors.txt"
+if /i "%SKINmode%" NEQ "Y" if defined WINELOADER start "" "%WINDIR%\system32\winebrowser.exe" -nohome "temp\ModMii_CMD_LINE_NEEK_Errors.txt"
 
 if /i "%SNEEKSELECT%" EQU "3" goto:SNKNANDBUILDER
 
@@ -31661,7 +30811,7 @@ echo.
 
 if /i "%SKINmode%" EQU "Y" goto:noaudio
 if /i "%AudioOption%" NEQ "on" goto:noaudio
-start support\nircmd.exe mediaplay 3000 "%Fail.mp3%"
+start %Audio% "%Fail.mp3%"
 :noaudio
 
 echo Press any key to return to the Main Menu.
@@ -31672,7 +30822,7 @@ goto:MENU
 
 
 
-::------------------------wad2nand-install wads from temp\wad to emu nand--------------------
+::------------------------wad2nand-install wads from temp\wad to emu NAND--------------------
 :wad2nand
 
 cls
@@ -31686,25 +30836,21 @@ if /i "%emuwadcount%" EQU "0" goto:skipSMWall
 ::---------------SKIN MODE-------------
 if /i "%SkinMode%" EQU "Y" start support\wizapp PB UPDATE 10
 
-if not "%addwadfolder%"=="" goto:forceSMW
-if not exist temp\WAD\*.wad goto:skipSMWall
+if not exist temp\WAD\*.wad goto:skiptempwads
+echo Installing wads from "temp\WAD\"
+echo     to emulated NAND: "%nandpath%\"
+echo.
+support\rustwii.exe emunand install-title "temp\WAD" --skip-hash "%nandpath%"
+echo.
+:skiptempwads
 
-:forceSMW
-
-if exist temp\WAD\*.wad echo Installing wads from "temp\WAD\"
-if exist temp\WAD\*.wad echo     to emulated nand: "%nandpath%\"
-if exist temp\WAD\*.wad echo.
-if exist temp\WAD\*.wad %WiiPy% emunand title --install "temp\WAD" --skip-hash "%nandpath%"
-if exist temp\WAD\*.wad echo.
-
-if not "%addwadfolder%"=="" echo Installing wads from "%addwadfolder%"
-if not "%addwadfolder%"=="" echo     to emulated nand: "%nandpath%\"
-if not "%addwadfolder%"=="" echo.
-if not "%addwadfolder%"=="" %WiiPy% emunand title --install "%addwadfolder%" --skip-hash "%nandpath%"
-if not "%addwadfolder%"=="" echo.
+if "%addwadfolder%"=="" goto:skipSMWall
+echo Installing wads from "%addwadfolder%"
+echo     to emulated NAND: "%nandpath%\"
+echo.
+support\rustwii.exe emunand install-title "%addwadfolder%" --skip-hash "%nandpath%"
+echo.
 :skipSMWall
-
-
 
 ::---------------SKIN MODE-------------
 if /i "%SkinMode%" EQU "Y" start support\wizapp PB UPDATE 50
@@ -31727,10 +30873,8 @@ if exist temp\WAD\*.wad move temp\WAD\*.wad temp\>nul
 ::restore setting.txt if applicable
 if /i "%SNEEKSELECT%" EQU "5" goto:skipSMW
 if not exist "%nandpath%\title\00000001\00000002\data" mkdir "%nandpath%\title\00000001\00000002\data"
-if /i "%SNKSERIAL%" EQU "current" move /y "%nandpath%"\setting.txt "%nandpath%"\title\00000001\00000002\data\setting.txt>nul
+if /i "%SNKSERIAL%" EQU "current" move /y "%nandpath%\setting.txt" "%nandpath%\title\00000001\00000002\data\setting.txt">nul
 :skipSMW
-
-if exist support\ShowMiiWads.cfg del support\ShowMiiWads.cfg>nul
 
 
 
@@ -31760,14 +30904,14 @@ if /i "%SNKSERIAL%" EQU "current" goto:skip
 echo.
 echo Building setting.txt using serial number: %SNKSERIAL%
 
-if /i "%SNKREGION%" EQU "K" %WiiPy% setting gen %SNKSERIAL% KOR
-if /i "%SNKREGION%" EQU "U" %WiiPy% setting gen %SNKSERIAL% USA
-if /i "%SNKREGION%" EQU "E" %WiiPy% setting gen %SNKSERIAL% EUR
-if /i "%SNKREGION%" EQU "J" %WiiPy% setting gen %SNKSERIAL% JPN
+if /i "%SNKREGION%" EQU "K" support\rustwii.exe setting gen %SNKSERIAL% KOR
+if /i "%SNKREGION%" EQU "U" support\rustwii.exe setting gen %SNKSERIAL% USA
+if /i "%SNKREGION%" EQU "E" support\rustwii.exe setting gen %SNKSERIAL% EUR
+if /i "%SNKREGION%" EQU "J" support\rustwii.exe setting gen %SNKSERIAL% JPN
 
-move /y setting.txt "%nandpath%"\title\00000001\00000002\data\setting.txt >nul
+move /y setting.txt "%nandpath%\title\00000001\00000002\data\setting.txt" >nul
 
-if exist "%nandpath%"\title\00000001\00000002\data\setting.txt (echo setting.txt built using this serial: %SNKSERIAL% >>"%nandpath%\nandinfo.txt") else (echo setting.txt failed to build properly >>"%nandpath%\nandinfo.txt")
+if exist "%nandpath%\title\00000001\00000002\data\setting.txt" (echo setting.txt built using this serial: %SNKSERIAL% >>"%nandpath%\nandinfo.txt") else (echo setting.txt failed to build properly >>"%nandpath%\nandinfo.txt")
 
 :skip
 
@@ -31793,7 +30937,7 @@ if /i "%SNKVERSION%" EQU "v" (set SNKVERSION2=vWii) else (set SNKVERSION2=%SNKVE
 
 if exist "temp\themes\DarkWii_%themecolour%_%effect%_%SNKVERSION2%%SNKREGION%.csm" (echo Custom System Menu Theme Installed - Dark Wii %themecolour% >>"%nandpath%\nandinfo.txt") else (echo Custom System Menu Theme Failed to Install Properly >>"%nandpath%\nandinfo.txt")
 
-move /y "temp\themes\DarkWii_%themecolour%_%effect%_%SNKVERSION2%%SNKREGION%.csm" "%nandpath%"\title\00000001\00000002\content\%SMTHEMEAPP%.app>nul
+move /y "temp\themes\DarkWii_%themecolour%_%effect%_%SNKVERSION2%%SNKREGION%.csm" "%nandpath%\title\00000001\00000002\content\%SMTHEMEAPP%.app">nul
 
 goto:quickskip2
 :quickskip
@@ -31811,7 +30955,7 @@ if /i "%SNKVERSION%" EQU "V" (set SNKREGION2=%SNKREGION%_vWii) else (set SNKREGI
 
 if exist "temp\themes\%SMTHEMEAPP%_%SNKVERSION2%%SNKREGION2%.app" (echo Original System Menu Theme Applied >>"%nandpath%\nandinfo.txt") else (echo Failed to Restore Original System Menu Theme >>"%nandpath%\nandinfo.txt")
 
-move /y "temp\themes\%SMTHEMEAPP%_%SNKVERSION2%%SNKREGION2%.app" "%nandpath%"\title\00000001\00000002\content\%SMTHEMEAPP%.app>nul
+move /y "temp\themes\%SMTHEMEAPP%_%SNKVERSION2%%SNKREGION2%.app" "%nandpath%\title\00000001\00000002\content\%SMTHEMEAPP%.app">nul
 goto:quickskip2
 :quickskip
 
@@ -31821,7 +30965,7 @@ if /i "%ThemeSelection:~-4%" NEQ ".csm" goto:quickskip
 echo.
 echo Copying theme: "%ThemeSelection%"
 
-copy /y "%ThemeSelection%" "%nandpath%"\title\00000001\00000002\content\%SMTHEMEAPP%.app>nul
+copy /y "%ThemeSelection%" "%nandpath%\title\00000001\00000002\content\%SMTHEMEAPP%.app">nul
 IF %ERRORLEVEL% EQU 0 echo Copied theme: "%ThemeSelection%" >>"%nandpath%\nandinfo.txt"
 IF %ERRORLEVEL% NEQ 0 echo Failed to copy theme: "%ThemeSelection%" >>"%nandpath%\nandinfo.txt"
 goto:quickskip2
@@ -31838,40 +30982,34 @@ if /i "%SNKVERSION%" EQU "V" (set SNKREGION2=%SNKREGION%_vWii) else (set SNKREGI
 ::set dlname=0000007b_4.1U.app
 
 echo.
-echo Building %SNKVERSION2%%SNKREGION2% csm from: "%ThemeSelection%"
+echo Building %SNKVERSION2%%SNKREGION2% CSM from: "%ThemeSelection%"
 
 if not exist "temp\themes\%SMTHEMEAPP%_%SNKVERSION2%%SNKREGION2%.app" echo Failed to download %SMTHEMEAPP%_%SNKVERSION2%%SNKREGION2%.app to build theme >>"%nandpath%\nandinfo.txt"
 if not exist "temp\themes\%SMTHEMEAPP%_%SNKVERSION2%%SNKREGION2%.app" (echo Failed to download %SMTHEMEAPP%_%SNKVERSION2%%SNKREGION2%.app to build theme) & (goto:quickskip2)
 
-call Support\subscripts\dependency.bat themewii
-if /i "%dependency%" EQU "F" echo Failed to download themewii.exe to build %SNKVERSION2%%SNKREGION2% theme: "%ThemeSelection%" >>"%nandpath%\nandinfo.txt"
-if /i "%dependency%" EQU "F" goto:quickskip2
-
 call Support\subscripts\dependency.bat spin
-if /i "%dependency%" EQU "F" echo Failed to download spin effect mym to build %SNKVERSION2%%SNKREGION2% theme: "%ThemeSelection%" >>"%nandpath%\nandinfo.txt"
+if /i "%dependency%" EQU "F" echo Failed to download spin effect MYM to build %SNKVERSION2%%SNKREGION2% theme: "%ThemeSelection%" >>"%nandpath%\nandinfo.txt"
 if /i "%dependency%" EQU "F" goto:quickskip2
 
 if /i "%effect%" EQU "No-Spin" set mym2=optional_non_spinning_outline.mym
 if /i "%effect%" EQU "Spin" set mym2=optional_spinning_outline_.mym
 if /i "%effect%" EQU "Fast-Spin" set mym2=optional_fast_spinning_outline.mym
 
-cd /d temp\themewii
-themewii.exe "%ThemeSelection%" "..\themes\%SMTHEMEAPP%_%SNKVERSION2%%SNKREGION2%.app" "..\temp1.csm"
-themewii.exe "..\%mym2%" "..\temp1.csm" "..\temp.csm"
-cd ..\..
 echo.
-::%WiiPy% theme mym "%ThemeSelection%" "temp\themes\%SMTHEMEAPP%_%SNKVERSION2%%SNKREGION2%.app" "temp\temp1.csm"
-::%WiiPy% theme mym "temp\%mym2%" "temp\temp1.csm" "temp\temp.csm"
-::if /i "%errorlevel%" NEQ "0" if exist "temp\temp.csm" del "temp\temp.csm">nul
+support\rustwii.exe theme apply-mym "%ThemeSelection%" "temp\themes\%SMTHEMEAPP%_%SNKVERSION2%%SNKREGION2%.app" "temp\temp1.csm"
+echo.
+if /i "%errorlevel%" EQU "0" support\rustwii.exe theme apply-mym "temp\%mym2%" "temp\temp1.csm" "temp\temp.csm"
+if /i "%errorlevel%" NEQ "0" if exist "temp\temp.csm" del "temp\temp.csm">nul
+echo.
 
 if exist "temp\temp1.csm" del "temp\temp1.csm">nul
 if exist "temp\themes\%SMTHEMEAPP%_%SNKVERSION2%%SNKREGION2%.app" del "temp\themes\%SMTHEMEAPP%_%SNKVERSION2%%SNKREGION2%.app">nul
 
-if not exist "temp\temp.csm" echo Failed to build %SNKVERSION2%%SNKREGION2% csm
-if not exist "temp\temp.csm" echo Failed to build %SNKVERSION2%%SNKREGION2% csm from: "%ThemeSelection%" >>"%nandpath%\nandinfo.txt"
+if not exist "temp\temp.csm" echo Failed to build %SNKVERSION2%%SNKREGION2% CSM
+if not exist "temp\temp.csm" echo Failed to build %SNKVERSION2%%SNKREGION2% CSM from: "%ThemeSelection%" >>"%nandpath%\nandinfo.txt"
 if not exist "temp\temp.csm" goto:quickskip2
 
-move /y "temp\temp.csm" "%nandpath%"\title\00000001\00000002\content\%SMTHEMEAPP%.app>nul
+move /y "temp\temp.csm" "%nandpath%\title\00000001\00000002\content\%SMTHEMEAPP%.app">nul
 IF %ERRORLEVEL% EQU 0 echo Applied %SNKVERSION2%%SNKREGION2% theme with %effect% effect from: "%ThemeSelection%" >>"%nandpath%\nandinfo.txt"
 IF %ERRORLEVEL% NEQ 0 echo Failed to apply %SNKVERSION2%%SNKREGION2% theme: "%ThemeSelection%" >>"%nandpath%\nandinfo.txt"
 ::goto:quickskip2
@@ -31885,14 +31023,14 @@ if exist temp\themes rd /s /q temp\themes
 if exist temp\WAD rd /s /q temp\WAD
 
 
-::disable wbfs and games folder creation for now
+::disable WBFS and games folder creation for now
 goto:notDI
 if /i "%SNEEKSELECT%" EQU "5" goto:skip
 ::---------if building uneek+di or sneek+di add games\wbfs folder to usb---------
 if /i "%SNEEKTYPE:~1,1%" NEQ "D" goto:notDI
 if not exist "%DRIVEU%\games" mkdir "%DRIVEU%\games" >nul
 if /i "%neek2o%" EQU "off" goto:notDI
-if not exist "%DRIVEU%\WBFS" mkdir "%DRIVEU%\WBFS" >nul
+if not exist "%DRIVEU%\wbfs" mkdir "%DRIVEU%\wbfs" >nul
 :notDI
 
 
@@ -31906,13 +31044,15 @@ echo.
 echo Building cdb.vff to speed up the time required to launch s\uneek the first time
 
 if exist temp\cdb.vff goto:nobuild
-fsutil file createnew temp\cdb.vff 20971520>nul
+::fsutil file createnew temp\cdb.vff 20971520>nul
+::above doesn't work in wine, so using the below instead
+support\sfk make-zero-file temp\cdb.vff 20971520b>nul
 support\sfk setbytes "temp\cdb.vff" 0x0 0x56464620FEFF0100014000000020 -yes>nul
 support\sfk setbytes "temp\cdb.vff" 0x20 0xF0FFFFFF -yes>nul
 support\sfk setbytes "temp\cdb.vff" 0x14020 0xF0FFFFFF -yes>nul
 :nobuild
 
-if exist temp\cdb.vff copy /y temp\cdb.vff "%nandpath%"\title\00000001\00000002\data\cdb.vff>nul
+if exist temp\cdb.vff copy /y temp\cdb.vff "%nandpath%\title\00000001\00000002\data\cdb.vff">nul
 
 :skip
 
@@ -31945,16 +31085,16 @@ support\7za x -aoa "temp\EmuPriiloader.zip" -o"%nandpath%" -r
 move /y "%nandpath%\title\00000001\00000002\content\%SMAPP%.app" "%nandpath%\title\00000001\00000002\content\1%SMAPP:~1%.app" >nul
 move /Y "%nandpath%\title\00000001\00000002\content\000000Priiloader.app" "%nandpath%\title\00000001\00000002\content\%SMAPP%.app" >nul
 
-::if not exist "%nandpath%"\title\00000001\00000002\data mkdir "%nandpath%"\title\00000001\00000002\data >nul
-::move /Y temp\hacks.ini "%nandpath%"\title\00000001\00000002\data\hacks.ini >nul
-::move /Y temp\hacks_hash.ini "%nandpath%"\title\00000001\00000002\data\hackshas.ini >nul
+::if not exist "%nandpath%\title\00000001\00000002\data" mkdir "%nandpath%\title\00000001\00000002\data" >nul
+::move /Y temp\hacks.ini "%nandpath%\title\00000001\00000002\data\hacks.ini" >nul
+::move /Y temp\hacks_hash.ini "%nandpath%\title\00000001\00000002\data\hackshas.ini" >nul
 
 if /i "%SNKFLOW%" NEQ "Y" goto:skipSNKpri
 
-echo Adding WiiFlow forwarder dol to Priiloader's installed file.
+echo Adding WiiFlow forwarder DOL to Priiloader's installed file.
 echo.
 
-if exist temp\Priiloader-Forwader-Loader-BWFA.dol move /y temp\Priiloader-Forwader-Loader-BWFA.dol "%nandpath%"\title\00000001\00000002\data\main.bin>nul
+if exist temp\Priiloader-Forwader-Loader-BWFA.dol move /y temp\Priiloader-Forwader-Loader-BWFA.dol "%nandpath%\title\00000001\00000002\data\main.bin">nul
 
 :skipSNKpri
 
@@ -31966,9 +31106,9 @@ echo.
 echo Removing Priiloader from emulated NAND
 echo.
 move /y "%nandpath%\title\00000001\00000002\content\1%SMAPP:~1%.app" "%nandpath%\title\00000001\00000002\content\%SMAPP%.app" >nul
-if exist "%nandpath%"\title\00000001\00000002\data\hacks.ini del "%nandpath%"\title\00000001\00000002\data\hacks.ini >nul
-if exist "%nandpath%"\title\00000001\00000002\data\hackshas.ini del "%nandpath%"\title\00000001\00000002\data\hackshas.ini >nul
-if exist "%nandpath%"\title\00000001\00000002\data\main.bin del "%nandpath%"\title\00000001\00000002\data\main.bin >nul
+if exist "%nandpath%\title\00000001\00000002\data\hacks.ini" del "%nandpath%\title\00000001\00000002\data\hacks.ini" >nul
+if exist "%nandpath%\title\00000001\00000002\data\hackshas.ini" del "%nandpath%\title\00000001\00000002\data\hackshas.ini" >nul
+if exist "%nandpath%\title\00000001\00000002\data\main.bin" del "%nandpath%\title\00000001\00000002\data\main.bin" >nul
 
 echo Priiloader Uninstalled >>"%nandpath%\nandinfo.txt"
 
@@ -32030,7 +31170,7 @@ if /i "%SkinMode%" EQU "Y" start support\wizapp PB UPDATE 100
 
 ::small pause
 ::@ping 127.0.0.1 -n 2 -w 1000> nul
-
+if /i "%debug%" EQU "on" pause
 goto:finishsneekinstall
 
 
@@ -32095,7 +31235,7 @@ if /i "%problematicDLs%" EQU "0" (set snkfailure=) else (set snkfailure= but wit
 
 if /i "%SKINmode%" EQU "Y" goto:noaudio
 if /i "%AudioOption%" NEQ "on" goto:noaudio
-if /i "%problematicDLs%" EQU "0" (start support\nircmd.exe mediaplay 3000 "%Success.mp3%") else (start support\nircmd.exe mediaplay 3000 "%Fail.mp3%")
+if /i "%problematicDLs%" EQU "0" (start %Audio% "%Success.mp3%") else (start %Audio% "%Fail.mp3%")
 :noaudio
 
 :nocheck
@@ -32103,7 +31243,7 @@ if /i "%problematicDLs%" EQU "0" (start support\nircmd.exe mediaplay 3000 "%Succ
 if /i "%SKINmode%" EQU "Y" goto:noaudio
 if /i "%SNEEKSELECT%" NEQ "1" goto:noaudio
 if /i "%AudioOption%" NEQ "on" goto:noaudio
-start support\nircmd.exe mediaplay 3000 "%Success.mp3%"
+start %Audio% "%Success.mp3%"
 :noaudio
 
 if /i "%cmdlinemode%" EQU "Y" goto:problemlog
@@ -32111,7 +31251,7 @@ if /i "%cmdlinemode%" EQU "Y" goto:problemlog
 set MENUREAL=
 
 cls
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
 echo.
 
@@ -32121,21 +31261,21 @@ if /i "%FIRMSTART%" EQU "o" echo                              Abstinence Wizard 
 echo.
 :notabstinence
 
-::both sneek install and nand build
+::both sneek install and NAND build
 if /i "%SNEEKSELECT%" NEQ "3" goto:skip
 if /i "%neek2o%" EQU "on" goto:neek2o3report
 
-if /i "%SNEEKTYPE%" EQU "SD" echo    %snksuccess% installed SNEEK+DI rev%CurrentRev% and built a %SNKVERSION%%SNKREGION% Emulated Nand%snkfailure%
-if /i "%SNEEKTYPE%" EQU "UD" echo    %snksuccess% installed UNEEK+DI rev%CurrentRev% and built a %SNKVERSION%%SNKREGION% Emulated Nand%snkfailure%
-if /i "%SNEEKTYPE%" EQU "S" echo    %snksuccess% installed SNEEK rev%CurrentRev% and built a %SNKVERSION%%SNKREGION% Emulated Nand%snkfailure%
-if /i "%SNEEKTYPE%" EQU "U" echo    %snksuccess% installed UNEEK rev%CurrentRev% and built a %SNKVERSION%%SNKREGION% Emulated Nand%snkfailure%
+if /i "%SNEEKTYPE%" EQU "SD" echo    %snksuccess% installed SNEEK+DI rev%CurrentRev% and built a %SNKVERSION%%SNKREGION% Emulated nand%snkfailure%
+if /i "%SNEEKTYPE%" EQU "UD" echo    %snksuccess% installed UNEEK+DI rev%CurrentRev% and built a %SNKVERSION%%SNKREGION% Emulated nand%snkfailure%
+if /i "%SNEEKTYPE%" EQU "S" echo    %snksuccess% installed SNEEK rev%CurrentRev% and built a %SNKVERSION%%SNKREGION% Emulated nand%snkfailure%
+if /i "%SNEEKTYPE%" EQU "U" echo    %snksuccess% installed UNEEK rev%CurrentRev% and built a %SNKVERSION%%SNKREGION% Emulated nand%snkfailure%
 goto:skip
 
 :neek2o3report
-if /i "%SNEEKTYPE%" EQU "SD" echo    %snksuccess% installed SNEEK+DI neek2o rev%CurrentRev% and built a %SNKVERSION%%SNKREGION% Emulated Nand%snkfailure%
-if /i "%SNEEKTYPE%" EQU "UD" echo    %snksuccess% installed UNEEK+DI neek2o rev%CurrentRev% and built a %SNKVERSION%%SNKREGION% Emulated Nand%snkfailure%
-if /i "%SNEEKTYPE%" EQU "S" echo    %snksuccess% installed SNEEK neek2o rev%CurrentRev% and built a %SNKVERSION%%SNKREGION% Emulated Nand%snkfailure%
-if /i "%SNEEKTYPE%" EQU "U" echo    %snksuccess% installed UNEEK neek2o rev%CurrentRev% and built a %SNKVERSION%%SNKREGION% Emulated Nand%snkfailure%
+if /i "%SNEEKTYPE%" EQU "SD" echo    %snksuccess% installed SNEEK+DI neek2o rev%CurrentRev% and built a %SNKVERSION%%SNKREGION% Emulated nand%snkfailure%
+if /i "%SNEEKTYPE%" EQU "UD" echo    %snksuccess% installed UNEEK+DI neek2o rev%CurrentRev% and built a %SNKVERSION%%SNKREGION% Emulated nand%snkfailure%
+if /i "%SNEEKTYPE%" EQU "S" echo    %snksuccess% installed SNEEK neek2o rev%CurrentRev% and built a %SNKVERSION%%SNKREGION% Emulated nand%snkfailure%
+if /i "%SNEEKTYPE%" EQU "U" echo    %snksuccess% installed UNEEK neek2o rev%CurrentRev% and built a %SNKVERSION%%SNKREGION% Emulated nand%snkfailure%
 :skip
 
 ::only install sneek
@@ -32160,12 +31300,12 @@ if /i "%SNEEKTYPE%" EQU "S" echo    Successfully installed SNEEK neek2o rev%Curr
 
 
 
-::only build nand
+::only build NAND
 if /i "%SNEEKSELECT%" NEQ "2" goto:skip
-if /i "%SNEEKTYPE%" EQU "SD" echo    %snksuccess% Built a %SNKVERSION%%SNKREGION% Emulated Nand%snkfailure%
-if /i "%SNEEKTYPE%" EQU "UD" echo    %snksuccess% Built a %SNKVERSION%%SNKREGION% Emulated Nand%snkfailure%
-if /i "%SNEEKTYPE%" EQU "U" echo    %snksuccess% Built a %SNKVERSION%%SNKREGION% Emulated Nand%snkfailure%
-if /i "%SNEEKTYPE%" EQU "S" echo    %snksuccess% Built a %SNKVERSION%%SNKREGION% Emulated Nand%snkfailure%
+if /i "%SNEEKTYPE%" EQU "SD" echo    %snksuccess% Built a %SNKVERSION%%SNKREGION% Emulated nand%snkfailure%
+if /i "%SNEEKTYPE%" EQU "UD" echo    %snksuccess% Built a %SNKVERSION%%SNKREGION% Emulated nand%snkfailure%
+if /i "%SNEEKTYPE%" EQU "U" echo    %snksuccess% Built a %SNKVERSION%%SNKREGION% Emulated nand%snkfailure%
+if /i "%SNEEKTYPE%" EQU "S" echo    %snksuccess% Built a %SNKVERSION%%SNKREGION% Emulated nand%snkfailure%
 :skip
 
 
@@ -32201,7 +31341,8 @@ if exist support\settings.bak move /y support\settings.bak support\settings.bat>
 if /i "%problematicDLs%" EQU "0" exit
 support\sfk filter -quiet "temp\ModMii_Log.bat" -rep _"support\sfk echo "__ -rep _"echo "__ -rep _"[%redtext%]"__ -rep _"[%yellowtext%]"__ -write -yes
 move /y "temp\ModMii_Log.bat" "temp\ModMii_CMD_LINE_Log_Errors.txt">nul
-if /i "%SKINmode%" NEQ "Y" start notepad "temp\ModMii_CMD_LINE_Log_Errors.txt"
+if /i "%SKINmode%" NEQ "Y" if not defined WINELOADER start notepad "temp\ModMii_CMD_LINE_Log_Errors.txt"
+if /i "%SKINmode%" NEQ "Y" if defined WINELOADER start "" "%WINDIR%\system32\winebrowser.exe" -nohome "temp\ModMii_CMD_LINE_Log_Errors.txt"
 if /i "%SKINmode%" EQU "Y" start support\wizapp PB CLOSE
 exit
 :notcmdfinish
@@ -32229,32 +31370,29 @@ echo    * Make sure the contents of "%DRIVEU%" is saved to your FAT32 Hard Drive
 echo.
 echo    CUSTOMIZED NOTES FOR YOUR BUILD OF NEEK:
 echo.
-echo   * When launching any form of SNEEK for the first time, it could take a long time
-echo     to load the System Menu, but it will be much quicker the second time around.
+echo   * The first NEEK boot may take a while; subsequent boots will be much faster.
 echo.
 echo   * If you experience issues make sure your device is formatted as FAT32,
 echo     MBR (not GPT) and the drive is set to primary (not logical).
-echo     ModMii's USB-Loader Setup Wizard can help with FAT32 and MBR.
+echo     ModMii's USB Loader Setup Wizard can help with FAT32 and MBR.
 echo.
 echo   * If you have problems loading your Emulated NAND, copy cert.sys
-echo     from an original nand dump to your emulated nand's sys folder.
+echo     from an original NAND dump to your emulated NAND's sys folder.
 echo.
 echo   * You can manually override Bootmii to launch neek by renaming
 echo     your BootmiiNeek folder to SD:\Bootmii and launching "Bootmii"
 echo.
 echo   * You can launch uneek (or uneek+DI) without requiring an SD Card
-echo     using USB-Loader GX or nswitch. GX also has an option to copy
+echo     using USB Loader GX or nswitch. GX also has an option to copy
 echo     a console's SYSCONF into your current emuNAND (channel) path,
 echo     so if you add new controllers or a balance board to your NAND,
 echo     use the copy SYSCONF feature also add it to your EmuNAND.
 echo.
-echo   * SD:\Bootmii is not required to launch neek from USB-Loader GX or nswitch.
-echo     If you use either of these, you can have both SNEEK and UNEEK at
-echo     the same time (with or without DI). ModMii will detect SNEEK when
-echo     installing UNEEK and vice versa and ask if you want to overwrite SD files.
-echo     For dual boot you will want only SNEEK files on SD and only UNEEK files on USB.
-echo     The version of NEEK that will GX will load is based on your EmuNAND
-echo     location in USB-Loader GX's settings: Sneek if on SD, and Uneek if on USB.
+echo   * SD:\Bootmii isn't required when launching neek via USB Loader GX or nswitch.
+echo     Both SNEEK and UNEEK (with or without DI) can coexist. ModMii detects
+echo     existing NEEK files and asks before overwriting them. For dual boot,
+echo     keep SNEEK files on SD and UNEEK files on USB. USB Loader GX selects
+echo     which to load based on the EmuNAND location: SD for SNEEK, USB for UNEEK.
 echo.
 
 
@@ -32293,7 +31431,7 @@ echo.
 
 echo   * To add Games to the Game/DI Menu, you can use ModMii, WiiBackupManager
 echo     or wit.exe to extract Games in neek format to your FAT32 USB Hard Drive.
-if /i "%neek2o%" EQU "on" echo     neek2o is also able to load standard game file formats from USB:\WBFS.
+if /i "%neek2o%" EQU "on" echo     neek2o is also able to load standard game file formats from USB:\wbfs.
 echo.
 
 
@@ -32307,7 +31445,7 @@ echo   * Access neek settings by pressing "2" on the Wiimote while in
 echo     the emulated system menu.
 echo.
 echo   * Both ModMii and ShowMiiWads can be used to decrypt your real
-echo     Wii's Bootmii NAND dump (nand.bin) to use as an emulated NAND,
+echo     Wii's Bootmii NAND dump (NAND.bin) to use as an emulated NAND,
 echo     and they can add custom channels/WADs to an emulated NAND.
 echo     ShowMiiWads is available on ModMii Classic's Download Page 5.
 echo.
@@ -32329,7 +31467,8 @@ exit
 
 if /i "%SNEEKSELECT%" EQU "1" goto:miniskip
 if /i "%SNEEKSELECT%" EQU "4" goto:miniskip
-if exist "%nandpath%\nandinfo.txt" start notepad "%nandpath%\nandinfo.txt"
+if exist "%nandpath%\nandinfo.txt" if not defined WINELOADER start notepad "%nandpath%\nandinfo.txt"
+if exist "%nandpath%\nandinfo.txt" if defined WINELOADER start "" "%WINDIR%\system32\winebrowser.exe" -nohome "%nandpath%\nandinfo.txt"
 :miniskip
 
 
@@ -32396,7 +31535,7 @@ if /i "%DB%" EQU "C" goto:noaudio
 if /i "%SKINmode%" EQU "Y" goto:noaudio
 if /i "%AudioOption%" NEQ "on" goto:noaudio
 if /i "%played%" EQU "yes" goto:noaudio
-if /i "%problematicDLs%" EQU "0" (start support\nircmd.exe mediaplay 3000 "%Success.mp3%") else (start support\nircmd.exe mediaplay 3000 "%Fail.mp3%")
+if /i "%problematicDLs%" EQU "0" (start %Audio% "%Success.mp3%") else (start %Audio% "%Fail.mp3%")
 set played=yes
 :noaudio
 
@@ -32405,7 +31544,7 @@ if not exist "%appdata%\Microsoft\Windows\Start Menu\Programs\ModMii\" goto:skip
 if not exist "%appdata%\Microsoft\Windows\Start Menu\Programs\ModMii\ModMii.lnk" support\nircmd.exe shortcut "%cd%\ModMii.exe" "~$folder.programs$\ModMii" "ModMii"
 if not exist "%appdata%\Microsoft\Windows\Start Menu\Programs\ModMii\ModMii Skin.lnk" support\nircmd.exe shortcut "%cd%\ModMiiSkin.exe" "~$folder.programs$\ModMii" "ModMii Skin"
 if not exist "%appdata%\Microsoft\Windows\Start Menu\Programs\ModMii\Uninstall.lnk" support\nircmd.exe shortcut "%cd%\Uninstall.exe" "~$folder.programs$\ModMii" "Uninstall"
-if not exist "%appdata%\Microsoft\Windows\Start Menu\Programs\ModMii\Website & Help.lnk" support\nircmd.exe shortcut "https://modmii.github.io" "~$folder.programs$\ModMii" "Website & Help"
+if not exist "%appdata%\Microsoft\Windows\Start Menu\Programs\ModMii\Website & Help.lnk" if not exist "%appdata%\Microsoft\Windows\Start Menu\Programs\ModMii\Website & Help.url" support\nircmd.exe shortcut "https://modmii.github.io" "~$folder.programs$\ModMii" "Website & Help"
 if not exist "%appdata%\Microsoft\Windows\Start Menu\Programs\ModMii\Open ModMii Folder.lnk" support\nircmd.exe shortcut "%windir%\explorer.exe" "~$folder.programs$\ModMii" "Open ModMii Folder" "%cd%\"
 :skip
 
@@ -32423,7 +31562,8 @@ support\sfk filter -quiet "temp\ModMii_Log.bat" -rep _"support\sfk echo "__ -rep
 move /y "temp\ModMii_Log.bat" "temp\ModMii_CMD_LINE_Log.txt">nul
 
 if /i "%SKINmode%" EQU "Y" (start support\wizapp PB CLOSE) & (exit)
-if /i "%problematicDLs%" NEQ "0" start notepad "temp\ModMii_CMD_LINE_Log.txt"
+if /i "%problematicDLs%" NEQ "0" if not defined WINELOADER start notepad "temp\ModMii_CMD_LINE_Log.txt"
+if /i "%problematicDLs%" NEQ "0" if defined WINELOADER start "" "%WINDIR%\system32\winebrowser.exe" -nohome "temp\ModMii_CMD_LINE_Log.txt"
 exit
 :notcmdfinish
 
@@ -32431,7 +31571,7 @@ exit
 
 cls
 
-echo                                        ModMii                                v%currentversion%
+echo                                        ModMii                             v%currentversion%
 echo                                       by XFlak
 echo.
 if /i "%DB%" EQU "N" echo                                     DOWNLOAD LOG
@@ -32453,9 +31593,12 @@ if /i "%DB%" EQU "C" goto:skipcopytoSDmsg
 
 echo.
 
+if /i "%problematicDLs%" EQU "0" support\sfk echo -spat \x20 \x20[%greentext%]* %DLTOTAL% file\x28s\x29 downloaded succcessfully
+if /i "%problematicDLs%" NEQ "0" support\sfk echo -spat \x20 \x20[%redtext%]* %problematicDLs% of %DLTOTAL% file\x28s\x29 are Invalid, Missing or were Not Updated properly
+if /i "%problematicDLs%" NEQ "0" echo.
+if /i "%problematicDLs%" NEQ "0" echo    * Make sure you have free space here: %DrivesNeedingFreeSpace%
+if /i "%problematicDLs%" NEQ "0" echo      Check internet connection (try disabling firewall/bypasing proxy if applicable)
 
-if /i "%problematicDLs%" NEQ "0" goto:problems
-support\sfk echo -spat \x20 \x20[%greentext%]* %DLTOTAL% file\x28s\x29 downloaded succcessfully
 
 if /i "%MENU1%" EQU "W" goto:showme
 if /i "%MENU1%" EQU "H" goto:showme
@@ -32466,32 +31609,22 @@ if /i "%AbstinenceWiz%" EQU "Y" goto:showme
 goto:dontshow
 
 :showme
-support\sfk echo -spat \x20 \x20 [%greentext%] You should now follow your custom generated ModMii guide.
-:dontshow
-goto:noproblems
-
-
-
-
-:problems
-support\sfk echo -spat \x20 \x20[%redtext%]* %problematicDLs% of %DLTOTAL% file\x28s\x29 are Invalid, Missing or were Not Updated properly
-echo.
-echo    * Make sure you have free space here: %DrivesNeedingFreeSpace%
-echo      Check internet connection (try disabling firewall/bypasing proxy if applicable)
+if /i "%problematicDLs%" EQU "0" support\sfk echo -spat \x20 \x20 [%greentext%] You should now follow your custom generated ModMii guide.
+if /i "%problematicDLs%" EQU "0" goto:dontshow
 support\sfk echo -spat \x20 \x20 [%redtext%] Enter \x22R\x22 to repeat download before proceeding with your ModMii guide.
 goto:skipcopytoSDmsg
+:dontshow
 
-:noproblems
+
 if /i "%USBCONFIG%" EQU "USB" goto:skipcopytoSDmsg
 echo.
-
 echo    * Make sure the contents of "%DRIVE%" is saved to your FAT32 SD Card
 echo.
 echo    * Most homebrew (except Bootmii ^& Sneek) also work if copied
 echo      to a FAT32 Hard Drive and plugged into USB Port0
 echo.
 echo    * If you don't have an SD Card or a Hard Drive you can still load apps
-echo      (dol\elf files) or install WADs to your Wii via the internet by opening
+echo      (DOL\ELF files) or install WADs to your Wii via the internet by opening
 echo      them with ModMii or via drag and drop
 :skipcopytoSDmsg
 
@@ -32549,7 +31682,7 @@ if not "%REALDRIVE%"=="" set "DRIVE=%REALDRIVE%"
 :skip
 
 set FINISH="
-set /p FINISH=Enter Selection Here: 
+set /p FINISH=Enter Selection Here:
 set "FINISH=%FINISH:"=%"
 
 if "%FINISH%"=="" goto:badkey
@@ -32578,13 +31711,15 @@ if /i "%FINISH%" EQU "M" goto:MENU
 if /i "%FINISH%" EQU "E" EXIT
 
 if not exist "%DRIVE%" goto:drivedoesnotexist2
-if /i "%FINISH%" EQU "O" explorer "%DRIVE%"
+if /i "%FINISH%" EQU "O" if not defined WINELOADER start explorer "%DRIVE%"
+if /i "%FINISH%" EQU "O" if defined WINELOADER start "" "%WINDIR%\system32\winebrowser.exe" -nohome "%DRIVE%"
 if /i "%FINISH%" EQU "O" goto:Finish2
 :drivedoesnotexist2
 
 if /i "%DB%" NEQ "C" goto:nolog
 if not exist "custom.md5" goto:nolog
-if /i "%FINISH%" EQU "L" start notepad "custom.md5"
+if /i "%FINISH%" EQU "L" if not defined WINELOADER start notepad "custom.md5"
+if /i "%FINISH%" EQU "L" if defined WINELOADER start "" "%WINDIR%\system32\winebrowser.exe" -nohome "custom.md5"
 if /i "%FINISH%" EQU "L" goto:Finish2
 :nolog
 
@@ -32685,10 +31820,17 @@ set multiplefail=
 set AdvancedDownload=
 
 ::delete if file is empty (if empty)
->nul findstr "^" "temp\DLgotos.txt" || del "temp\DLgotos.txt"
+if exist "temp\DLgotos.txt" >nul findstr "^" "temp\DLgotos.txt" || del "temp\DLgotos.txt"
 
 ::when queue is done, full pause when debug is on otherwise just a brief delay
 if not exist temp\DLgotos.txt if /i "%debug%" EQU "on" (pause) else (@ping 127.0.0.1 -n 2 -w 1000> nul)
+
+if "%WADdol%"=="" goto:smallskip
+if exist "%WADdol%" goto:NoDolBuild
+echo Something went wrong...
+@ping 127.0.0.1 -n 2 -w 1000> nul
+goto:modifyDOL
+:smallskip
 
 if not exist temp\DLgotos.txt goto:FINISH
 
@@ -32698,7 +31840,7 @@ if not exist temp\DLgotos.txt goto:FINISH
 
 :processDLnext
 
-set /p CurrentDLNAME= <temp\DLgotos.txt
+set /p CurrentDLNAME=<temp\DLgotos.txt
 
 ::set CurrentDLNAME=%*
 
@@ -32723,18 +31865,13 @@ goto:downloadstart
 :EXPLOITS
 
 
-::check if only 1 exploit (since str2hax is always a secondary option, only happens if str2hax explicity selected. Unless on 4.3 then we'll make LetterBomb Secondary
-
-if /i "%FIRMSTART%" EQU "4.3" goto:skip
-if /i "%EXPLOIT%" EQU "X" (copy /y "%Drive%\%guidename%"+Support\Guide\str2hax.001 "%Drive%\%guidename%">nul) & (goto:%afterexploit%)
-:skip
-
 if /i "%AbstinenceWiz%" EQU "Y" (echo You only need to perform ONE of the these exploits to complete this guide.^<br^>^<br^> >>"%Drive%\%guidename%") & (goto:skipthispart)
 
-::title for multiple exploits
-echo ^<font size^=^"5^"^>^<b^>Launch an Exploit^<^/b^>^<^/font^>^<br^>>>"%Drive%\%guidename%"
-if /i "%FIRMSTART%" EQU "v" if /i "%EXPLOIT%" NEQ "?" goto:copyexploit
+::exploit title
+echo ^<font size="5" id="exploit"^>^<a href="#exploit" class="anchor-link"^>^<b^>Launch an Exploit^</b^>^</a^>^</font^>^<br^>>>"%Drive%\%guidename%"
 
+
+if /i "%FIRMSTART%" EQU "v" echo ^<br^>>>"%Drive%\%guidename%"
 
 If /i "%MENU1%" EQU "H" goto:startYawmME
 
@@ -32745,9 +31882,9 @@ If /i "%FIRMSTART%" NEQ "4.3" goto:startYawmME
 :skip
 
 
-echo You only need to perform ONE of the these exploits to complete this guide.^<br^>^<br^>>>"%Drive%\%guidename%"
+if /i "%FIRMSTART%" NEQ "v" echo You only need to perform ONE of the these exploits to complete this guide.^<br^>^<br^>>>"%Drive%\%guidename%"
 
-if /i "%FIRMSTART%" NEQ "v" echo Note that if you're missing an SD Card or your SD Card reader is broken, you can use the str2hax exploit to install the HBC but skip installing and using Bootmii to make a nand backup until you get an SD Card. For now, save ^<a href^=^"https^:^/^/hbb1.oscwii.org^/api^/contents^/nanddumper_ios^/nanddumper_ios.zip^" target^=^"_blank^"^>nanddumper@IOS^<^/a^> to your USB Hard Drive ^(also available on ModMii Classic's Download Page 2^) and launch it after installing the HBC to create a Bootmii compatible nand backup saved to USB^:^/wii^/backups^/.^<br^>^<br^>>>"%Drive%\%guidename%"
+if /i "%FIRMSTART%" NEQ "v" echo Note that if you're missing an SD Card or your SD Card reader is broken, you can use the str2hax exploit to install the HBC but skip installing and using Bootmii to make a NAND backup until you get an SD Card. For now, save ^<a href^=^"https^:^/^/hbb1.oscwii.org^/api^/contents^/nanddumper_ios^/nanddumper_ios.zip^" target^=^"_blank^"^>nanddumper@IOS^<^/a^> to your USB Hard Drive ^(also available on ModMii Classic's Download Page 2^) and launch it after installing the HBC to create a Bootmii compatible NAND backup saved to USB^:^/wii^/backups^/.^<br^>^<br^>>>"%Drive%\%guidename%"
 
 goto:skipthispart
 
@@ -32761,124 +31898,10 @@ echo You only need to perform ONE of the these exploits to complete this guide.^
 echo ^<div style^>>>"%Drive%\%guidename%"
 
 
+if /i "%FIRMSTART%" NEQ "v" (echo ^<button class^=^"tablinks btn btn--large btn--primary^" id^=^"defaultOpen^" style^=^"font-size^: x-large^;^" onclick=^"openTab^('ExploitTab', 'Contentbomb'^)^"^>Contentbomb^<^/button^>>>"%Drive%\%guidename%") & (echo ^<button class^=^"tablinks btn btn--large btn--info^" style^=^"font-size^: x-large^;^" onclick^=^"openTab^('ExploitTab', 'str2hax'^)^"^>str2hax^<^/button^>>>"%Drive%\%guidename%") & (echo ^<button class^=^"tablinks btn btn--large btn--info^" style^=^"font-size^: x-large^;^" onclick^=^"openTab^('ExploitTab', 'Wilbrand'^)^"^>Wilbrand^<^/button^>^<br^>^<br^>>>"%Drive%\%guidename%")
 
-::For 3.0-4.2 make Bannerbomb primary, str2hax & WilbrandWeb secondary, copy script, and goto after
-if /i "%FIRMSTART%" EQU "3.x" (echo ^<button class^=^"tablinks btn btn--large btn--primary^" id^=^"defaultOpen^" style^=^"font-size^: x-large^;^" onclick=^"openTab^('ExploitTab', 'Bannerbomb v1'^)^"^>Bannerbomb v1^<^/button^>>>"%Drive%\%guidename%") & (echo ^<button class^=^"tablinks btn btn--large btn--info^" style^=^"font-size^: x-large^;^" onclick^=^"openTab^('ExploitTab', 'str2hax'^)^"^>str2hax^<^/button^>>>"%Drive%\%guidename%") & (echo ^<button class^=^"tablinks btn btn--large btn--info^" style^=^"font-size^: x-large^;^" onclick^=^"openTab^('ExploitTab', 'Wilbrand'^)^"^>Wilbrand^<^/button^>>>"%Drive%\%guidename%") & (goto:afterbuttons)
-if /i "%FIRMSTART%" EQU "4.0" (echo ^<button class^=^"tablinks btn btn--large btn--primary^" id^=^"defaultOpen^" style^=^"font-size^: x-large^;^" onclick=^"openTab^('ExploitTab', 'Bannerbomb v1'^)^"^>Bannerbomb v1^<^/button^>>>"%Drive%\%guidename%") & (echo ^<button class^=^"tablinks btn btn--large btn--info^" style^=^"font-size^: x-large^;^" onclick^=^"openTab^('ExploitTab', 'str2hax'^)^"^>str2hax^<^/button^>>>"%Drive%\%guidename%") & (echo ^<button class^=^"tablinks btn btn--large btn--info^" style^=^"font-size^: x-large^;^" onclick^=^"openTab^('ExploitTab', 'Wilbrand'^)^"^>Wilbrand^<^/button^>>>"%Drive%\%guidename%") & (goto:afterbuttons)
-if /i "%FIRMSTART%" EQU "4.1" (echo ^<button class^=^"tablinks btn btn--large btn--primary^" id^=^"defaultOpen^" style^=^"font-size^: x-large^;^" onclick=^"openTab^('ExploitTab', 'Bannerbomb v1'^)^"^>Bannerbomb v1^<^/button^>>>"%Drive%\%guidename%") & (echo ^<button class^=^"tablinks btn btn--large btn--info^" style^=^"font-size^: x-large^;^" onclick^=^"openTab^('ExploitTab', 'str2hax'^)^"^>str2hax^<^/button^>>>"%Drive%\%guidename%") & (echo ^<button class^=^"tablinks btn btn--large btn--info^" style^=^"font-size^: x-large^;^" onclick^=^"openTab^('ExploitTab', 'Wilbrand'^)^"^>Wilbrand^<^/button^>>>"%Drive%\%guidename%") & (goto:afterbuttons)
-if /i "%FIRMSTART%" EQU "4.2" (echo ^<button class^=^"tablinks btn btn--large btn--primary^" id^=^"defaultOpen^" style^=^"font-size^: x-large^;^" onclick=^"openTab^('ExploitTab', 'Bannerbomb v2'^)^"^>Bannerbomb v2^<^/button^>>>"%Drive%\%guidename%") & (echo ^<button class^=^"tablinks btn btn--large btn--info^" style^=^"font-size^: x-large^;^" onclick^=^"openTab^('ExploitTab', 'str2hax'^)^"^>str2hax^<^/button^>>>"%Drive%\%guidename%") & (echo ^<button class^=^"tablinks btn btn--large btn--info^" style^=^"font-size^: x-large^;^" onclick^=^"openTab^('ExploitTab', 'Wilbrand'^)^"^>Wilbrand^<^/button^>>>"%Drive%\%guidename%") & (goto:afterbuttons)
+::if /i "%FIRMSTART%" EQU "v" (echo ^<button class^=^"tablinks btn btn--large btn--primary^" id^=^"defaultOpen^" style^=^"font-size^: x-large^;^" onclick=^"openTab^('ExploitTab', 'Contentbomb'^)^"^>Contentbomb^<^/button^>>>"%Drive%\%guidename%") & (echo ^<button class^=^"tablinks btn btn--large btn--info^" style^=^"font-size^: x-large^;^" onclick^=^"openTab^('ExploitTab', 'Browser Exploit'^)^"^>Browser Exploit^<^/button^>^<br^>^<br^>>>"%Drive%\%guidename%")
 
-
-
-
-::make whatever was selected the primary
-
-if /i "%FIRMSTART%" NEQ "v" goto:skip
-if /i "%EXPLOIT%" EQU "?" echo ^<button class^=^"tablinks btn btn--large btn--primary^" id^=^"defaultOpen^" style^=^"font-size^: x-large^;^" onclick=^"openTab^('ExploitTab', 'Browser Exploit'^)^"^>Browser Exploit^<^/button^>>>"%Drive%\%guidename%"
-:skip
-
-if /i "%EXPLOIT%" EQU "S" echo ^<button class^=^"tablinks btn btn--large btn--primary^" id^=^"defaultOpen^" style^=^"font-size^: x-large^;^" onclick=^"openTab^('ExploitTab', 'Smash Stack'^)^"^>Smash Stack^<^/button^>>>"%Drive%\%guidename%"
-
-if /i "%EXPLOIT%" NEQ "W" goto:skip
-if /i "%Wilbrand%" NEQ "*" echo ^<button class^=^"tablinks btn btn--large btn--primary^" id^=^"defaultOpen^" style^=^"font-size^: x-large^;^" onclick=^"openTab^('ExploitTab', 'LetterBomb'^)^"^>LetterBomb^<^/button^>>>"%Drive%\%guidename%"
-if /i "%Wilbrand%" EQU "*" echo ^<button class^=^"tablinks btn btn--large btn--primary^" id^=^"defaultOpen^" style^=^"font-size^: x-large^;^" onclick=^"openTab^('ExploitTab', 'Wilbrand'^)^"^>Wilbrand^<^/button^>>>"%Drive%\%guidename%"
-:skip
-
-
-if /i "%EXPLOIT%" EQU "L" echo ^<button class^=^"tablinks btn btn--large btn--primary^" id^=^"defaultOpen^" style^=^"font-size^: x-large^;^" onclick=^"openTab^('ExploitTab', 'Indiana Pwns'^)^"^>Indiana Pwns^<^/button^>>>"%Drive%\%guidename%"
-
-if /i "%EXPLOIT%" EQU "Y" echo ^<button class^=^"tablinks btn btn--large btn--primary^" id^=^"defaultOpen^" style^=^"font-size^: x-large^;^" onclick=^"openTab^('ExploitTab', 'Yu-Gi Owned'^)^"^>Yu-Gi Owned^<^/button^>>>"%Drive%\%guidename%"
-
-if /i "%EXPLOIT%" EQU "LB" echo ^<button class^=^"tablinks btn btn--large btn--primary^" id^=^"defaultOpen^" style^=^"font-size^: x-large^;^" onclick=^"openTab^('ExploitTab', 'Bathaxx'^)^"^>Bathaxx^<^/button^>>>"%Drive%\%guidename%"
-
-if /i "%EXPLOIT%" EQU "LS" echo ^<button class^=^"tablinks btn btn--large btn--primary^" id^=^"defaultOpen^" style^=^"font-size^: x-large^;^" onclick=^"openTab^('ExploitTab', 'Return of the Jodi'^)^"^>Return of the Jodi^<^/button^>>>"%Drive%\%guidename%"
-
-if /i "%EXPLOIT%" EQU "TOS" echo ^<button class^=^"tablinks btn btn--large btn--primary^" id^=^"defaultOpen^" style^=^"font-size^: x-large^;^" onclick=^"openTab^('ExploitTab', 'Eri HaKawai'^)^"^>Eri HaKawai^<^/button^>>>"%Drive%\%guidename%"
-
-if /i "%EXPLOIT%" EQU "T" echo ^<button class^=^"tablinks btn btn--large btn--primary^" id^=^"defaultOpen^" style^=^"font-size^: x-large^;^" onclick=^"openTab^('ExploitTab', 'Twilight Hack'^)^"^>Twilight Hack^<^/button^>>>"%Drive%\%guidename%"
-
-
-if /i "%FIRMSTART%" EQU "v" goto:skip
-::str2hax primary if "all" exploits selected, unless MAC addy actually entered for Wilbrand, then make that primary cuz that took effort
-if /i "%EXPLOIT%" EQU "?" goto:stay
-if /i "%EXPLOIT%" EQU "X" (goto:stay) else (goto:skip)
-:stay
-
-if /i "%Wilbrand%" NEQ "*" echo ^<button class^=^"tablinks btn btn--large btn--primary^" id^=^"defaultOpen^" style^=^"font-size^: x-large^;^" onclick=^"openTab^('ExploitTab', 'str2hax'^)^"^>str2hax^<^/button^>>>"%Drive%\%guidename%"
-
-if /i "%Wilbrand%" EQU "*" echo ^<button class^=^"tablinks btn btn--large btn--primary^" id^=^"defaultOpen^" style^=^"font-size^: x-large^;^" onclick=^"openTab^('ExploitTab', 'Wilbrand'^)^"^>Wilbrand^<^/button^>>>"%Drive%\%guidename%"
-
-::str2hax secondary if "all" selected but mac addy entered
-if /i "%Wilbrand%" EQU "*" echo ^<button class^=^"tablinks btn btn--large btn--info^" style^=^"font-size^: x-large^;^" onclick^=^"openTab^('ExploitTab', 'str2hax'^)^"^>str2hax^<^/button^>>>"%Drive%\%guidename%"
-:skip
-
-
-
-
-::str2hax secondary if exploit is NOT "all" OR "X" 
-if /i "%FIRMSTART%" EQU "v" goto:skip
-if /i "%EXPLOIT%" EQU "?" goto:skip
-if /i "%EXPLOIT%" NEQ "X" echo ^<button class^=^"tablinks btn btn--large btn--info^" style^=^"font-size^: x-large^;^" onclick^=^"openTab^('ExploitTab', 'str2hax'^)^"^>str2hax^<^/button^>>>"%Drive%\%guidename%"
-
-:skip
-
-::fill in secondaries
-
-
-if /i "%FIRMSTART%" NEQ "v" goto:skip
-if /i "%EXPLOIT%" NEQ "?" echo ^<button class^=^"tablinks btn btn--large btn--info^" style^=^"font-size^: x-large^;^" onclick^=^"openTab^('ExploitTab', 'Browser Exploit'^)^"^>Browser Exploit^<^/button^>>>"%Drive%\%guidename%"
-:skip
-
-
-::wilbrand is never a secondary, if it's secondary Letterbomb used instead
-
-::fill in secondaries
-if /i "%FIRMSTART%" NEQ "4.3" goto:skip
-if /i "%Wilbrand%" EQU "*" goto:skip
-if /i "%EXPLOIT%" NEQ "W" echo ^<button class^=^"tablinks btn btn--large btn--info^" style^=^"font-size^: x-large^;^" onclick^=^"openTab^('ExploitTab', 'LetterBomb'^)^"^>LetterBomb^<^/button^>>>"%Drive%\%guidename%"
-:skip
-
-
-if /i "%EXPLOIT%" EQU "S" goto:skip
-If /i "%SMASH%" EQU "*" echo ^<button class^=^"tablinks btn btn--large btn--info^" style^=^"font-size^: x-large^;^" onclick^=^"openTab^('ExploitTab', 'Smash Stack'^)^"^>Smash Stack^<^/button^>>>"%Drive%\%guidename%"
-:skip
-
-
-if /i "%EXPLOIT%" EQU "L" goto:skip
-If /i "%PWNS%" EQU "*" echo ^<button class^=^"tablinks btn btn--large btn--info^" style^=^"font-size^: x-large^;^" onclick^=^"openTab^('ExploitTab', 'Indiana Pwns'^)^"^>Indiana Pwns^<^/button^>>>"%Drive%\%guidename%"
-:skip
-
-if /i "%EXPLOIT%" EQU "Y" goto:skip
-If /i "%YUGI%" EQU "*" echo ^<button class^=^"tablinks btn btn--large btn--info^" style^=^"font-size^: x-large^;^" onclick^=^"openTab^('ExploitTab', 'Yu-Gi Owned'^)^"^>Yu-Gi Owned^<^/button^>>>"%Drive%\%guidename%"
-:skip
-
-if /i "%EXPLOIT%" EQU "LB" goto:skip
-If /i "%Bathaxx%" EQU "*" echo ^<button class^=^"tablinks btn btn--large btn--info^" style^=^"font-size^: x-large^;^" onclick^=^"openTab^('ExploitTab', 'Bathaxx'^)^"^>Bathaxx^<^/button^>>>"%Drive%\%guidename%"
-:skip
-
-if /i "%EXPLOIT%" EQU "LS" goto:skip
-If /i "%ROTJ%" EQU "*" echo ^<button class^=^"tablinks btn btn--large btn--info^" style^=^"font-size^: x-large^;^" onclick^=^"openTab^('ExploitTab', 'Return of the Jodi'^)^"^>Return of the Jodi^<^/button^>>>"%Drive%\%guidename%"
-:skip
-
-if /i "%EXPLOIT%" EQU "TOS" goto:skip
-If /i "%TOS%" EQU "*" echo ^<button class^=^"tablinks btn btn--large btn--info^" style^=^"font-size^: x-large^;^" onclick^=^"openTab^('ExploitTab', 'Eri HaKawai'^)^"^>Eri HaKawai^<^/button^>>>"%Drive%\%guidename%"
-:skip
-
-if /i "%EXPLOIT%" EQU "T" goto:skip
-If /i "%TWI%" EQU "*" echo ^<button class^=^"tablinks btn btn--large btn--info^" style^=^"font-size^: x-large^;^" onclick^=^"openTab^('ExploitTab', 'Twilight Hack'^)^"^>Twilight Hack^<^/button^>>>"%Drive%\%guidename%"
-:skip
-
-:afterbuttons
-
-echo ^<br^>^<br^>>>"%Drive%\%guidename%"
-
-if /i "%FIRMSTART%" EQU "v" goto:skip
-
-echo ^<div id^=^"str2hax^" class^=^"ExploitTab^"^>>>"%Drive%\%guidename%"
-copy /y "%Drive%\%guidename%"+Support\Guide\str2hax.001 "%Drive%\%guidename%">nul
-echo ^<^/div^>>>"%Drive%\%guidename%"
-
-:skip
 
 if /i "%Aroma%" NEQ "*" goto:skip
 echo ^<div id^=^"Browser Exploit^" class^=^"ExploitTab^"^>>>"%Drive%\%guidename%"
@@ -32896,89 +31919,14 @@ support\sfk filter "%Drive%\%guidename%" -!"<!--CompatBootAroma-->" -write -yes>
 echo ^<^/div^>>>"%Drive%\%guidename%"
 :skip
 
-if /i "%BB1%" EQU "*" echo ^<div id^=^"Bannerbomb v1^" class^=^"ExploitTab^"^>>>"%Drive%\%guidename%"
-if /i "%BB1%" EQU "*" copy /y "%Drive%\%guidename%"+Support\Guide\BBv1.001 "%Drive%\%guidename%">nul
-if /i "%BB1%" EQU "*" echo ^<^/div^>>>"%Drive%\%guidename%"
+if /i "%Contentbomb%" EQU "*" copy /y "%Drive%\%guidename%"+Support\Guide\Contentbomb.001 "%Drive%\%guidename%">nul
+If /i "%Contentbomb%" EQU "*" if /i "%FIRMSTART%" EQU "v" copy /y "%Drive%\%guidename%"+Support\Guide\HBC2vWii.001 "%Drive%\%guidename%">nul
+if /i "%Contentbomb%" EQU "*" echo ^<^/div^>>>"%Drive%\%guidename%"
 
-
-if /i "%BB2%" EQU "*" echo ^<div id^=^"Bannerbomb v2^" class^=^"ExploitTab^"^>>>"%Drive%\%guidename%"
-if /i "%BB2%" EQU "*" copy /y "%Drive%\%guidename%"+Support\Guide\BBv2.001 "%Drive%\%guidename%">nul
-if /i "%BB2%" EQU "*" echo ^<^/div^>>>"%Drive%\%guidename%"
-
-
-
-if /i "%Wilbrand%" EQU "*" echo ^<div id^=^"Wilbrand^" class^=^"ExploitTab^"^>>>"%Drive%\%guidename%"
-if /i "%Wilbrand%" EQU "*" copy /y "%Drive%\%guidename%"+Support\Guide\Wilbrand.001 "%Drive%\%guidename%">nul
-if /i "%Wilbrand%" EQU "*" echo Note^: this exploit is console specific and has been created by ModMii for the ^<i^>4.3%region%^<^/i^> console with MAC address ^<i^>%macaddress:~0,-4%^*^*^*^*^<^/i^>. If you want to use this exploit on a different 4.3 console, use ModMii to build it again, or construct and download LetterBomb directly through your browser ^<a href^=^"https^:^/^/modmii.github.io^/LetterBomb.html^" target^=^"_blank^"^>here^<^/a^>.^<br^>>>"%Drive%\%guidename%"
-if /i "%Wilbrand%" EQU "*" echo ^<^/div^>>>"%Drive%\%guidename%"
-
-
-
-
-
-
-if /i "%FIRMSTART%" NEQ "4.3" goto:skip
-echo ^<div id^=^"LetterBomb^" class^=^"ExploitTab^"^>>>"%Drive%\%guidename%"
-copy /y "%Drive%\%guidename%"+Support\Guide\LetterBomb.001 "%Drive%\%guidename%">nul
-
-if /i "%REGION%" NEQ "E" echo ^<li^>Input your Wii's MAC Address and ^set your System Menu Version to 4.3%REGION%.>>"%Drive%\%guidename%"
-if /i "%REGION%" EQU "E" echo ^<li^>Input your Wii's MAC Address and confirm System Menu Version 4.3E is selected.>>"%Drive%\%guidename%"
-
-
-copy /y "%Drive%\%guidename%"+Support\Guide\LetterBomb2.001 "%Drive%\%guidename%">nul
-echo ^<^/div^>>>"%Drive%\%guidename%"
-:skip
-
-
-
-if /i "%FIRMSTART%" EQU "4.2" copy /y "%Drive%\%guidename%"+Support\Guide\WilbrandWeb.001 "%Drive%\%guidename%">nul
-if /i "%FIRMSTART%" EQU "4.1" copy /y "%Drive%\%guidename%"+Support\Guide\WilbrandWeb.001 "%Drive%\%guidename%">nul
-if /i "%FIRMSTART%" EQU "4.0" copy /y "%Drive%\%guidename%"+Support\Guide\WilbrandWeb.001 "%Drive%\%guidename%">nul
-if /i "%FIRMSTART%" EQU "3.x" copy /y "%Drive%\%guidename%"+Support\Guide\WilbrandWeb.001 "%Drive%\%guidename%">nul
-
-
-:copyexploit
-
-If /i "%SMASH%" EQU "*" echo ^<div id^=^"Smash Stack^" class^=^"ExploitTab^"^>>>"%Drive%\%guidename%"
-If /i "%SMASH%" EQU "*" copy /y "%Drive%\%guidename%"+Support\Guide\SmashStack.001 "%Drive%\%guidename%">nul
-If /i "%SMASH%" EQU "*" if /i "%FIRMSTART%" EQU "v" copy /y "%Drive%\%guidename%"+Support\Guide\HBC2vWii.001 "%Drive%\%guidename%">nul
-If /i "%SMASH%" EQU "*" echo ^<^/div^>>>"%Drive%\%guidename%"
-
-If /i "%PWNS%" EQU "*" echo ^<div id^=^"Indiana Pwns^" class^=^"ExploitTab^"^>>>"%Drive%\%guidename%"
-If /i "%PWNS%" EQU "*" copy /y "%Drive%\%guidename%"+Support\Guide\PWNS.001 "%Drive%\%guidename%">nul
-If /i "%PWNS%" EQU "*" if /i "%FIRMSTART%" EQU "v" copy /y "%Drive%\%guidename%"+Support\Guide\HBC2vWii.001 "%Drive%\%guidename%">nul
-If /i "%PWNS%" EQU "*" echo ^<^/div^>>>"%Drive%\%guidename%"
-
-If /i "%YUGI%" EQU "*" echo ^<div id^=^"Yu-Gi Owned^" class^=^"ExploitTab^"^>>>"%Drive%\%guidename%"
-If /i "%YUGI%" EQU "*" copy /y "%Drive%\%guidename%"+Support\Guide\YUGI.001 "%Drive%\%guidename%">nul
-If /i "%YUGI%" EQU "*" if /i "%FIRMSTART%" EQU "v" copy /y "%Drive%\%guidename%"+Support\Guide\HBC2vWii.001 "%Drive%\%guidename%">nul
-If /i "%YUGI%" EQU "*" echo ^<^/div^>>>"%Drive%\%guidename%"
-
-If /i "%Bathaxx%" EQU "*" echo ^<div id^=^"Bathaxx^" class^=^"ExploitTab^"^>>>"%Drive%\%guidename%"
-If /i "%Bathaxx%" EQU "*" copy /y "%Drive%\%guidename%"+Support\Guide\Bathaxx.001 "%Drive%\%guidename%">nul
-If /i "%Bathaxx%" EQU "*" if /i "%FIRMSTART%" EQU "v" copy /y "%Drive%\%guidename%"+Support\Guide\HBC2vWii.001 "%Drive%\%guidename%">nul
-If /i "%Bathaxx%" EQU "*" echo ^<^/div^>>>"%Drive%\%guidename%"
-
-If /i "%ROTJ%" EQU "*" echo ^<div id^=^"Return of the Jodi^" class^=^"ExploitTab^"^>>>"%Drive%\%guidename%"
-If /i "%ROTJ%" EQU "*" copy /y "%Drive%\%guidename%"+Support\Guide\ROTJ.001 "%Drive%\%guidename%">nul
-If /i "%ROTJ%" EQU "*" if /i "%FIRMSTART%" EQU "v" copy /y "%Drive%\%guidename%"+Support\Guide\HBC2vWii.001 "%Drive%\%guidename%">nul
-If /i "%ROTJ%" EQU "*" echo ^<^/div^>>>"%Drive%\%guidename%"
-
-If /i "%TOS%" EQU "*" echo ^<div id^=^"Eri HaKawai^" class^=^"ExploitTab^"^>>>"%Drive%\%guidename%"
-If /i "%TOS%" EQU "*" copy /y "%Drive%\%guidename%"+Support\Guide\EriHaKawai.001 "%Drive%\%guidename%">nul
-If /i "%TOS%" EQU "*" if /i "%FIRMSTART%" EQU "v" copy /y "%Drive%\%guidename%"+Support\Guide\HBC2vWii.001 "%Drive%\%guidename%">nul
-If /i "%TOS%" EQU "*" echo ^<^/div^>>>"%Drive%\%guidename%"
-
-If /i "%TWI%" EQU "*" echo ^<div id^=^"Twilight Hack^" class^=^"ExploitTab^"^>>>"%Drive%\%guidename%"
-If /i "%TWI%" EQU "*" copy /y "%Drive%\%guidename%"+Support\Guide\Twilight.001 "%Drive%\%guidename%">nul
-If /i "%TWI%" EQU "*" echo ^<^/div^>>>"%Drive%\%guidename%"
-
-
-if /i "%FIRMSTART%" EQU "v" if /i "%EXPLOIT%" NEQ "?" support\sfk filter "%Drive%\%guidename%" -rep _"<!--vWiiNAND--"__ -rep _"--vWiiNAND-->"__ -write -yes>nul
-if /i "%FIRMSTART%" EQU "v" if /i "%EXPLOIT%" NEQ "?" goto:%afterexploit%
-
-copy /y "%Drive%\%guidename%"+Support\Guide\side_spoiler_script.001 "%Drive%\%guidename%">nul
-support\sfk filter -quiet "%Drive%\%guidename%" -rep _defaultOpenPLACEHOLDER_defaultOpen_ -write -yes
+if /i "%FIRMSTART%" NEQ "v" copy /y "%Drive%\%guidename%"+Support\Guide\str2hax.001 "%Drive%\%guidename%">nul
+if /i "%FIRMSTART%" NEQ "v" copy /y "%Drive%\%guidename%"+Support\Guide\WilbrandWeb.001 "%Drive%\%guidename%">nul
+if /i "%FIRMSTART%" NEQ "v" copy /y "%Drive%\%guidename%"+Support\Guide\side_spoiler_script.001 "%Drive%\%guidename%">nul
+if /i "%FIRMSTART%" NEQ "v" support\sfk filter -quiet "%Drive%\%guidename%" -rep _defaultOpenPLACEHOLDER_defaultOpen_ -write -yes
 
 goto:%afterexploit%
 
@@ -32993,7 +31941,7 @@ set guidename=ModMii_Wizard_Guide.html
 set tabname=ModMii Wizard Guide
 
 if /i "%MENU1%" EQU "H" (set guidename=ModMii_HackMii_Solutions_Guide.html) & (set tabname=ModMii HackMii Solutions Guide)
-if /i "%MENU1%" EQU "U" (set guidename=ModMii_USBLoader_Setup_Guide.html) & (set tabname=ModMii USB-Loader Setup Guide)
+if /i "%MENU1%" EQU "U" (set guidename=ModMii_USBLoader_Setup_Guide.html) & (set tabname=ModMii USB Loader Setup Guide)
 if /i "%MENU1%" EQU "SU" (set guidename=ModMii_sysCheck_Updater_Guide.html) & (set tabname=ModMii SysCheck Updater Guide)
 if /i "%MENU1%" EQU "RC" (set guidename=ModMii_Region_Change_Guide.html) & (set tabname=ModMii Region Change Guide)
 if /i "%AbstinenceWiz%" EQU "Y" (set guidename=ModMii_Abstinence_Guide.html) & (set tabname=ModMii Abstinence Guide)
@@ -33005,14 +31953,19 @@ if exist "%temp%\Get-Disk.txt" del "%temp%\Get-Disk.txt">nul
 SET COUNT7=1
 cls
 
-echo Generating Guide, it should pop up in a moment.
+
+if /i "%debug%" EQU "on" (echo Generating Guide...) else (echo Generating Guide, it should pop up in a moment.)
 echo.
 if /i "%SETTINGS%" EQU "G" echo Please read your guide carefully.
 if /i "%SETTINGS%" NEQ "G" echo You can start to carefully read your guide while ModMii keeps working.
 echo.
-echo Your guide is being saved to:
-if /i "%Drive:~1,1%" EQU ":" echo   "%Drive%\%guidename%"
-if /i "%Drive:~1,1%" NEQ ":" echo   "%cd%\%Drive%\%guidename%"
+echo Your guide is being saved to your desktop:
+echo  1) "%userprofile%\Desktop\ModMii Guide.html"
+echo.
+echo And also to:
+if /i "%Drive:~1,1%" EQU ":" echo  2) "%Drive%\%guidename%"
+if /i "%Drive:~1,1%" NEQ ":" echo  2) "%cd%\%Drive%\%guidename%"
+if /i "%debug%" EQU "on" (echo.) & (echo Debug Mode is Enabled, suppressing guide pop-up.)
 if /i "%SETTINGS%" NEQ "G" @ping 127.0.0.1 -n 3 -w 1000> nul
 
 
@@ -33025,8 +31978,8 @@ if not exist "%DRIVE%" mkdir "%DRIVE%" >nul
 :Count6
 if not exist "%Drive%\%guidename%" goto:norename
 SET /a COUNT6=%COUNT6%+1
-if exist "%DRIVE%"\%guidename:~0,-5%%COUNT6%.html goto:Count6
-move /y "%Drive%\%guidename%" "%DRIVE%"\%guidename:~0,-5%%COUNT6%.html >nul
+if exist "%DRIVE%\%guidename:~0,-5%%COUNT6%.html" goto:Count6
+move /y "%Drive%\%guidename%" "%DRIVE%\%guidename:~0,-5%%COUNT6%.html" >nul
 :norename
 
 
@@ -33034,31 +31987,11 @@ move /y "%Drive%\%guidename%" "%DRIVE%"\%guidename:~0,-5%%COUNT6%.html >nul
 
 ::so this works instead... why was I bothering with sfk echo before? Answer: it doesn't work with exclamation marks!
 ::echo ^<html^>
-support\sfk echo -spat \x3chtml\x3e >"%Drive%\%guidename%"
-support\sfk echo -spat \x3chead\x3e >>"%Drive%\%guidename%"
-support\sfk echo -spat \x3ctitle\x3e%tabname%\x3c/title\x3e >>"%Drive%\%guidename%"
-support\sfk echo -spat \x3clink rel=\x22icon\x22 type=\x22image/ico\x22 href=\x22https\x3a\x2f\x2fraw.githubusercontent.com/modmii/modmii.github.io/master/Support/icon.ico\x22\x3e\x3c/link\x3e>>"%Drive%\%guidename%"
+support\sfk echo -spat \x3chtml\x3e\x3chead\x3e\x3ctitle\x3e%tabname%\x3c/title\x3e >"%Drive%\%guidename%"
 
-support\sfk echo -spat \x3cstyle type=\x22text/css\x22\x3e>>"%Drive%\%guidename%"
-support\sfk echo -spat body { font-family: Calibri, Arial, Helvetica, \x22Century Gothic\x22, sans-serif; }>>"%Drive%\%guidename%"
-
-echo ol ^> li^:^:marker ^{font^-weight^: bold^;^}>>"%Drive%\%guidename%"
-
-support\sfk echo -spat \x3c/style\x3e>>"%Drive%\%guidename%"
-
-
-::UTF-8 fix just in case
-echo ^<meta http-equiv^=^"Content-Type^" content^=^"text^/html^; charset^=UTF-8^"^> >>"%Drive%\%guidename%"
-::so this works... why was I bothering with sfk echo before? Answer: it doesn't work with exclamation marks!
-
-
-support\sfk echo -spat \x3c/head\x3e >>"%Drive%\%guidename%"
-support\sfk echo -spat \x3cbody style=\x22margin:5px 5px 5px 35px;\x22\x3e >>"%Drive%\%guidename%"
 support\sfk echo -spat %tabname%\x3cspan style\x3d\x22float\x3aright\x3b\x22\x3ev%currentversion%\x7c%DBversion% Generated on %DATE% - %TIME:~0,-6%\x3c\x2fspan\x3e\x3cbr\x3e\x3cbr\x3e >>"%Drive%\%guidename%"
 
-
 copy /y "%Drive%\%guidename%"+Support\Guide\sprint-paramstart.001 "%Drive%\%guidename%">nul
-
 
 if /i "%MENU1%" NEQ "RC" goto:notRC
 support\sfk echo -spat \x3cli\x3eDesired System Menu is %FIRM%%REGION%\x3c/li\x3e>>"%Drive%\%guidename%"
@@ -33072,6 +32005,7 @@ goto:skipusb
 
 ::------Abstinence parameters---------------
 if /i "%AbstinenceWiz%" NEQ "Y" goto:notAbstinenceWiz
+
 if /i "%FIRMSTART%" NEQ "o" support\sfk echo -spat \x3cli\x3eCurrent System Menu is %FIRMSTART%%REGION%\x3c/li\x3e>>"%Drive%\%guidename%"
 if /i "%FIRMSTART%" EQU "o" support\sfk echo -spat \x3cli\x3eCurrent System Menu is less than 2.2%REGION%\x3c/li\x3e>>"%Drive%\%guidename%"
 
@@ -33138,7 +32072,7 @@ if /i "%ThemeSelection%" EQU "BL" support\sfk echo -spat \x3cli\x3eInstall Dark 
 if /i "%ThemeSelection%" EQU "O" support\sfk echo -spat \x3cli\x3eInstall Dark Wii Orange Theme\x3c/li\x3e>>"%Drive%\%guidename%"
 if /i "%ThemeSelection%" EQU "D" support\sfk echo -spat \x3cli\x3eInstall Default Theme\x3c/li\x3e>>"%Drive%\%guidename%"
 support\sfk echo -spat \x3cli\x3eSystem Menu Region is %REGION%\x3c/li\x3e>>"%Drive%\%guidename%"
-goto:ExploitList
+goto:skip
 :notWiiu2
 
 
@@ -33148,29 +32082,20 @@ if /i "%VIRGIN%" EQU "Y" support\sfk echo -spat \x3cli\x3eInstall and\or update 
 if /i "%VIRGIN%" EQU "N" support\sfk echo -spat \x3cli\x3eInstall and\or update only user-selected Wii softmods\x3c/li\x3e>>"%Drive%\%guidename%"
 
 if /i "%MENU1%" EQU "SU" goto:miniskip
-if /i "%FIRMSTART%" NEQ "o" support\sfk echo -spat \x3cli\x3eCurrent System Menu is %FIRMSTART%%REGION%\x3c/li\x3e>>"%Drive%\%guidename%"
-if /i "%FIRMSTART%" EQU "o" support\sfk echo -spat \x3cli\x3eCurrent System Menu is less than 2.2%REGION%\x3c/li\x3e>>"%Drive%\%guidename%"
+
+::set FIRMSTART equal to a space for HackMii Solutions stop things like this from causes crashes "%FIRMSTART:~0,1%"
+if /i "%MENU1%" EQU "H" set "FIRMSTART= "
+
+if /i "%MENU1%" EQU "H" support\sfk echo -spat \x3cli\x3eConsole Type: Wii\x3c/li\x3e>>"%Drive%\%guidename%"
+if /i "%MENU1%" NEQ "H" if /i "%FIRMSTART%" NEQ "o" support\sfk echo -spat \x3cli\x3eCurrent System Menu is %FIRMSTART%%REGION%\x3c/li\x3e>>"%Drive%\%guidename%"
+if /i "%MENU1%" NEQ "H" if /i "%FIRMSTART%" EQU "o" support\sfk echo -spat \x3cli\x3eCurrent System Menu is less than 2.2%REGION%\x3c/li\x3e>>"%Drive%\%guidename%"
 
 
 
-:ExploitList
-if /i "%EXPLOIT%" EQU "BE" support\sfk echo -spat \x3cli\x3eBrowser Exploit selected\x3c/li\x3e>>"%Drive%\%guidename%"
-if /i "%EXPLOIT%" EQU "S" support\sfk echo -spat \x3cli\x3eSuper Smash Brothers Brawl exploit selected\x3c/li\x3e>>"%Drive%\%guidename%"
-if /i "%EXPLOIT%" EQU "L" support\sfk echo -spat \x3cli\x3eLEGO Indiana Jones exploit selected\x3c/li\x3e>>"%Drive%\%guidename%"
-if /i "%EXPLOIT%" EQU "Y" support\sfk echo -spat \x3cli\x3eYu-Gi-Oh! 5D's exploit selected\x3c/li\x3e>>"%Drive%\%guidename%"
-if /i "%EXPLOIT%" EQU "LB" support\sfk echo -spat \x3cli\x3eLEGO Batman exploit selected\x3c/li\x3e>>"%Drive%\%guidename%"
-if /i "%EXPLOIT%" EQU "LS" support\sfk echo -spat \x3cli\x3eLEGO Star Wars exploit selected\x3c/li\x3e>>"%Drive%\%guidename%"
-if /i "%EXPLOIT%" EQU "TOS" support\sfk echo -spat \x3cli\x3eTales of Symphonia Dawn of the New World exploit selected\x3c/li\x3e>>"%Drive%\%guidename%"
-if /i "%EXPLOIT%" EQU "T" support\sfk echo -spat \x3cli\x3eTwilight Princess: The Legend of Zelda exploit selected\x3c/li\x3e>>"%Drive%\%guidename%"
-if /i "%EXPLOIT%" EQU "W" support\sfk echo -spat \x3cli\x3eWilbrand\LetterBomb exploit selected\x3c/li\x3e>>"%Drive%\%guidename%"
-if /i "%EXPLOIT%" EQU "X" support\sfk echo -spat \x3cli\x3estr2hax exploit selected\x3c/li\x3e>>"%Drive%\%guidename%"
-if /i "%EXPLOIT%" EQU "?"  support\sfk echo -spat \x3cli\x3eDownload all available exploits\x3c/li\x3e>>"%Drive%\%guidename%"
-
+:skip
 if /i "%ctype%" EQU "WiiU" goto:usbparam
 
-
 if /i "%MENU1%" EQU "H" goto:skipusb
-
 
 support\sfk echo -spat \x3cli\x3eDesired System Menu is %FIRM%%REGION%\x3c/li\x3e>>"%Drive%\%guidename%"
 
@@ -33211,8 +32136,8 @@ if /i "%hermesOPTION%" EQU "on" support\sfk echo -spat \x3cli\x3eInstall Hermes 
 
 
 if /i "%MENU1%" EQU "SU" goto:skip
-if /i "%FWDOPTION%" EQU "off" support\sfk echo -spat \x3cli\x3eDo not install a USB-Loader Forwarder Channel (can be enabled in options)\x3c/li\x3e>>"%Drive%\%guidename%"
-if /i "%FWDOPTION%" EQU "on" support\sfk echo -spat \x3cli\x3eInstall a USB-Loader Forwarder Channel (can be disabled in options)\x3c/li\x3e>>"%Drive%\%guidename%"
+if /i "%FWDOPTION%" EQU "off" support\sfk echo -spat \x3cli\x3eDo not install a USB Loader Forwarder Channel (can be enabled in options)\x3c/li\x3e>>"%Drive%\%guidename%"
+if /i "%FWDOPTION%" EQU "on" support\sfk echo -spat \x3cli\x3eInstall a USB Loader Forwarder Channel (can be disabled in options)\x3c/li\x3e>>"%Drive%\%guidename%"
 :skip
 
 if /i "%ExtraProtectionOPTION%" EQU "off" support\sfk echo -spat \x3cli\x3eDo not install Extra Brick Protection (patched IOS60 in unused system menu IOS slots) (can be enabled in options)\x3c/li\x3e>>"%Drive%\%guidename%"
@@ -33234,12 +32159,12 @@ if /i "%USBGUIDE%" NEQ "Y" goto:skipusb
 :usbparam
 
 
-if /i "%LOADER%" EQU "CFG" support\sfk echo -spat \x3cli\x3eDownload Configurable USB-Loader\x3c/li\x3e>>"%Drive%\%guidename%"
-if /i "%LOADER%" EQU "GX" support\sfk echo -spat \x3cli\x3eDownload USB-Loader GX\x3c/li\x3e>>"%Drive%\%guidename%"
+if /i "%LOADER%" EQU "CFG" support\sfk echo -spat \x3cli\x3eDownload Configurable USB Loader\x3c/li\x3e>>"%Drive%\%guidename%"
+if /i "%LOADER%" EQU "GX" support\sfk echo -spat \x3cli\x3eDownload USB Loader GX\x3c/li\x3e>>"%Drive%\%guidename%"
 if /i "%LOADER%" EQU "FLOW" support\sfk echo -spat \x3cli\x3eDownload WiiFlow\x3c/li\x3e>>"%Drive%\%guidename%"
-if /i "%LOADER%" EQU "ALL" support\sfk echo -spat \x3cli\x3eDownload USB-Loader GX, Configurable USB-Loader and WiiFlow\x3c/li\x3e>>"%Drive%\%guidename%"
-if /i "%USBCONFIG%" EQU "USB" support\sfk echo -spat \x3cli\x3eUSB-Loader Settings and config files saved to USB Hard Drive\x3c/li\x3e>>"%Drive%\%guidename%"
-if /i "%USBCONFIG%" EQU "SD" support\sfk echo -spat \x3cli\x3eUSB-Loader Settings and config files saved to SD Card\x3c/li\x3e>>"%Drive%\%guidename%"
+if /i "%LOADER%" EQU "ALL" support\sfk echo -spat \x3cli\x3eDownload USB Loader GX, Configurable USB Loader and WiiFlow\x3c/li\x3e>>"%Drive%\%guidename%"
+if /i "%USBCONFIG%" EQU "USB" support\sfk echo -spat \x3cli\x3eUSB Loader Settings and config files saved to USB Hard Drive\x3c/li\x3e>>"%Drive%\%guidename%"
+if /i "%USBCONFIG%" EQU "SD" support\sfk echo -spat \x3cli\x3eUSB Loader Settings and config files saved to SD Card\x3c/li\x3e>>"%Drive%\%guidename%"
 :skipusb
 
 If /i "%MENU1%" NEQ "SU" goto:skip
@@ -33295,8 +32220,7 @@ If /i "%MENU1%" EQU "SU" echo ^<^/ul^>^<^/div^>^<^/div^>^<^/div^>^<br^>>>"%Drive
 
 :Important notes title and bullet opening tag
 
-echo ^<font size^=^"6^"^>^<li^>^<a name^=^"Notes^"^>Important Notes^<^/a^>^<^/li^>^<^/font^>^<br^>^<ul style^=align^=^"left^" type^=^"disc^"^>>>"%Drive%\%guidename%"
-
+echo ^<font size="6" id="notes"^>^<li^>^<a href="#notes" class="anchor-link"^>Important Notes^</a^>^</li^>^</font^>^<br^>^<ul style=align="left" type="disc"^>>>"%Drive%\%guidename%"
 
 if /i "%AbstinenceWiz%" NEQ "Y" goto:skipAWnotes
 copy /y "%Drive%\%guidename%"+Support\Guide\AbstinenceNotes.001 "%Drive%\%guidename%">nul
@@ -33312,13 +32236,15 @@ if /i "%FIRMSTART%" NEQ "U" goto:skip
 support\sfk echo -spat \x3cli\x3eThis guide requires an internet connection on your console and an SD Card.\x3c/li\x3e>>"%Drive%\%guidename%"
 support\sfk echo -spat \x3cul style=align=\x22left\x22 type=\x22square\x22\x3e	\x3cli\x3eA USB Hard Drive can later be used to store game backups, Virtual Console injects, etc, but not to store WiiU homebrew applications which are required to set everything up.\x3c/li\x3e \x3c/ul\x3e>>"%Drive%\%guidename%"
 copy /y "%Drive%\%guidename%"+Support\Guide\WiiUnotes.001 "%Drive%\%guidename%">nul
+support\sfk filter "%Drive%\%guidename%" -rep _"<!--vWiiOnly--"__ -rep _"--vWiiOnly-->"__ -rep _"<!--WiiUvWii--"__ -rep _"--WiiUvWii-->"__ -write -yes>nul
 goto:skipnotes
 :skip
 
 if /i "%FIRMSTART%" NEQ "U2" goto:skip
-support\sfk echo -spat \x3cli\x3eThis guide requires an internet connection on your console and an SD Card. Note that without internet you can still softmod vWii Only using an SD Card and one of six supported Wii games^\discs with exploits.\x3c/li\x3e>>"%Drive%\%guidename%"
+support\sfk echo -spat \x3cli\x3eThis guide requires an internet connection on your console and an SD Card. Note that without internet you can still softmod vWii Only using just an SD Card.\x3c/li\x3e>>"%Drive%\%guidename%"
 support\sfk echo -spat \x3cul style=align=\x22left\x22 type=\x22square\x22\x3e	\x3cli\x3eA USB Hard Drive can later be used to store game backups, Virtual Console injects, etc, but not to store WiiU homebrew applications which are required to set everything up.\x3c/li\x3e \x3c/ul\x3e>>"%Drive%\%guidename%"
 copy /y "%Drive%\%guidename%"+Support\Guide\WiiUnotes.001 "%Drive%\%guidename%">nul
+support\sfk filter "%Drive%\%guidename%" -rep _"<!--WiiUvWii--"__ -rep _"--WiiUvWii-->"__ -write -yes>nul
 goto:skipnotes
 :skip
 
@@ -33337,11 +32263,11 @@ echo ^<ul style^=align^=^"left^" type^=^"square^"^>>>"%Drive%\%guidename%"
 echo ^<li^>If you don't have an SD Card, you can still complete this guide using a Hard Drive formatted as FAT32 in place of an SD Card.^<^/li^>>>"%Drive%\%guidename%"
 
 echo ^<ul style^=align^=^"left^" type^=^"square^"^>>>"%Drive%\%guidename%"
-echo ^<li^>Use ModMii's USB-Loader Setup feature if you need help formatting your HDD as FAT32.^<^/li^>>>"%Drive%\%guidename%"
+echo ^<li^>Use ModMii's USB Loader Setup feature if you need help formatting your HDD as FAT32.^<^/li^>>>"%Drive%\%guidename%"
 echo ^<li^>Make sure to always plug your hard drive into USB port0 - the one on the back furthest from the edge of the WiiU.^<^/li^>>>"%Drive%\%guidename%"
 echo ^<^/ul^>>>"%Drive%\%guidename%"
 
-echo ^<li^>If you don't have an SD Card or Hard Drive, you can launch Wii^\vWii apps and install WADs over the internet to your Wii from your PC. Just open apps ^(boot.dol\elf files^) or WADs with ModMii.^<^/li^>>>"%Drive%\%guidename%"
+echo ^<li^>If you don't have an SD Card or Hard Drive, you can launch Wii^\vWii apps and install WADs over the internet to your Wii from your PC. Just open apps ^(boot.dol/elf files^) or WADs with ModMii.^<^/li^>>>"%Drive%\%guidename%"
 echo ^<ul style^=align^=^"left^" type^=^"square^"^>>>"%Drive%\%guidename%"
 echo ^<li^>Note that some apps may not work properly or support all features if they require an SD or HDD.^<^/li^>>>"%Drive%\%guidename%"
 echo ^<^/ul^>>>"%Drive%\%guidename%"
@@ -33349,31 +32275,18 @@ echo ^<^/ul^>>>"%Drive%\%guidename%"
 goto:smallskip
 :notVsu
 
-If /i "%EXPLOIT%" NEQ "BE" goto:NotBE
-support\sfk echo -spat \x3cli\x3eThis guide requires an internet connection on your console and an SD Card. Note that without internet you can still softmod vWii Only using an SD Card and one of six supported Wii games^\discs with exploits.\x3c/li\x3e>>"%Drive%\%guidename%"
-echo ^<ul style^=align^=^"left^" type^=^"square^"^>>>"%Drive%\%guidename%"
-echo ^<li^>Internet on the WiiU is not needed if it's already running Aroma.^<^/li^>>>"%Drive%\%guidename%"
-echo ^<^/ul^>>>"%Drive%\%guidename%"
-goto:smallskip
-:NotBE
 
-support\sfk echo -spat \x3cli\x3eThis guide requires an SD Card and either an internet connection on your console or one of six supported Wii games^\discs with exploits.\x3c/li\x3e>>"%Drive%\%guidename%"
+support\sfk echo -spat \x3cli\x3eThis guide requires an SD Card.\x3c/li\x3e>>"%Drive%\%guidename%"
 echo ^<ul style^=align^=^"left^" type^=^"square^"^>>>"%Drive%\%guidename%"
-If /i "%EXPLOIT%" EQU "?" echo ^<li^>Specific games and internet on the WiiU is not needed if it's already running Aroma.^<^/li^>>>"%Drive%\%guidename%"
-If /i "%EXPLOIT%" NEQ "?" echo ^<li^>Specific games and internet on the WiiU is not needed if it's already running Aroma; however, you will first need to repeat the ModMii Wizard and this time choose the Browser Exploit option.^<^/li^>>>"%Drive%\%guidename%"
+echo ^<li^>Internet on the WiiU is not needed.^<^/li^>>>"%Drive%\%guidename%"
 echo ^<^/ul^>>>"%Drive%\%guidename%"
-
 :smallskip
 copy /y "%Drive%\%guidename%"+Support\Guide\WiiUnotes.001 "%Drive%\%guidename%">nul
+support\sfk filter "%Drive%\%guidename%" -rep _"<!--WiiUOnly--"__ -rep _"--WiiUOnly-->"__ -write -yes>nul
 goto:skipnotes
 :skip
 
-
-
-
-If /i "%EXPLOIT%" NEQ "X" support\sfk echo -spat \x3cli\x3eThis guide does not require an internet connection on your Wii.\x3c/li\x3e>>"%Drive%\%guidename%"
-If /i "%EXPLOIT%" EQU "X" support\sfk echo -spat \x3cli\x3eThis guide only requires an internet connection on your Wii for the str2hax step.\x3c/li\x3e>>"%Drive%\%guidename%"
-
+support\sfk echo -spat \x3cli\x3eThis guide does not require an internet connection on your Wii.\x3c/li\x3e>>"%Drive%\%guidename%"
 
 If /i "%MENU1%" EQU "SU" goto:notes4NoFAT32_SD
 If /i "%MENU1%" EQU "RC" (goto:notes4NoFAT32_SD) else (goto:skip)
@@ -33384,12 +32297,12 @@ echo ^<ul style^=align^=^"left^" type^=^"square^"^>>>"%Drive%\%guidename%"
 echo ^<li^>If you don't have an SD Card, you can still accomplish ^<u^>most^<^/u^> Wii softmods using a Hard Drive formatted as FAT32 in place of an SD Card ^(SD is notably required for Bootmii^).^<^/li^>>>"%Drive%\%guidename%"
 
 echo ^<ul style^=align^=^"left^" type^=^"square^"^>>>"%Drive%\%guidename%"
-echo ^<li^>Use ModMii's USB-Loader Setup feature if you need help formatting your HDD as FAT32.^<^/li^>>>"%Drive%\%guidename%"
+echo ^<li^>Use ModMii's USB Loader Setup feature if you need help formatting your HDD as FAT32.^<^/li^>>>"%Drive%\%guidename%"
 echo ^<li^>Make sure to always plug your hard drive into USB port0 - the one nearest the edge of the Wii.^<^/li^>>>"%Drive%\%guidename%"
 echo ^<^/ul^>>>"%Drive%\%guidename%"
 
 ::RC should not be done over WiFi
-If /i "%MENU1%" NEQ "RC" echo ^<li^>If you don't have an SD Card or Hard Drive, you can launch Wii^\vWii apps and install WADs over the internet to your Wii from your PC. Just open apps ^(boot.dol\elf files^) or WADs with ModMii.^<^/li^>>>"%Drive%\%guidename%"
+If /i "%MENU1%" NEQ "RC" echo ^<li^>If you don't have an SD Card or Hard Drive, you can launch Wii^\vWii apps and install WADs over the internet to your Wii from your PC. Just open apps ^(boot.dol/elf files^) or WADs with ModMii.^<^/li^>>>"%Drive%\%guidename%"
 If /i "%MENU1%" NEQ "RC" echo ^<ul style^=align^=^"left^" type^=^"square^"^>>>"%Drive%\%guidename%"
 If /i "%MENU1%" NEQ "RC" echo ^<li^>Note that some apps may not work properly or support all features if they require an SD or HDD.^<^/li^>>>"%Drive%\%guidename%"
 If /i "%MENU1%" NEQ "RC" echo ^<^/ul^>>>"%Drive%\%guidename%"
@@ -33406,16 +32319,16 @@ if /i "%MENU1%" EQU "H" support\sfk filter "%Drive%\%guidename%" -rep _"An SD Ca
 :skipnotes
 
 
-::----USB-Loader Notes----
+::----USB Loader Notes----
 if /i "%USBGUIDE%" NEQ "Y" goto:skipall
 if /i "%MENU1%" EQU "W" goto:skip
 if /i "%cIOS249[56]-d2x-v10-beta52%" EQU "*" goto:skip
 if /i "%cIOS249[56]-d2x-vWii%" EQU "*" goto:skip
-support\sfk echo -spat \x3cli\x3ecIOS(s) required to use USB-Loaders, if you are missing cIOS(s) run the ModMii Wizard function to softmod your Wii^\vWii before setting up your USB-Loader and/or external Hard-Drive. If softmodding a Wii Mini follow ^<a href^=^"https^:^/^/wii.hacks.guide^" target^=^"_blank^"^>wii.hacks.guide^<^/a^>.\x3c/li\x3e>>"%Drive%\%guidename%"
+support\sfk echo -spat \x3cli\x3ecIOS(s) required to use USB Loaders, if you are missing cIOS(s) run the ModMii Wizard function to softmod your Wii^\vWii before setting up your USB Loader and/or external Hard-Drive. If softmodding a Wii Mini follow ^<a href^=^"https^:^/^/wii.hacks.guide^" target^=^"_blank^"^>wii.hacks.guide^<^/a^>.\x3c/li\x3e>>"%Drive%\%guidename%"
 
 :skip
 
-support\sfk echo -spat \x3cli\x3eAfter completing this guide, you can launch your USB-Loader via the Homebrew Channel or a USB-Loader forwarder channel.\x3c/li\x3e>>"%Drive%\%guidename%"
+support\sfk echo -spat \x3cli\x3eAfter completing this guide, you can launch your USB Loader via the Homebrew Channel or a USB Loader forwarder channel.\x3c/li\x3e>>"%Drive%\%guidename%"
 
 copy /y "%Drive%\%guidename%"+Support\Guide\usbloadernotes.001 "%Drive%\%guidename%">nul
 
@@ -33432,7 +32345,7 @@ if /i "%ctype%" EQU "Wii" support\sfk filter "%Drive%\%guidename%" -rep _"<!--Wi
 
 
 
-echo ^<li^>Detailed guides covering a broad range of related topics available at the ^<a href^=^"https://sites.google.com/site/completesg^" target^=^"_blank^"^>Complete Softmod Guide^<^/a^>, ^<a href^=^"https://wii.hacks.guide^" target^=^"_blank^"^>wii.hacks.guide^</a^> and ^<a href^=^"https://wiiu.hacks.guide^" target^=^"_blank^"^>wiiu.hacks.guide^</a^>^</li^> >>"%Drive%\%guidename%"
+echo ^<li^>Detailed guides covering a broad range of related topics available at ^<a href^=^"https://wii.hacks.guide^" target^=^"_blank^"^>wii.hacks.guide^</a^> and ^<a href^=^"https://wiiu.hacks.guide^" target^=^"_blank^"^>wiiu.hacks.guide^</a^>.^</li^> >>"%Drive%\%guidename%"
 
 echo ^<li^>If you come across a term or abbreviation that you're not familar with you can reference the ^<a href^=^"https://wiibrew.org/wiki/Glossary^" target^=^"_blank^"^>WiiBrew Glossary^<^/a^> or the ^<a href^=^"https://sites.google.com/site/completesg/other-stuff/wii-glossary^" target^=^"_blank^"^>CSG Glossary^</a^>^</li^> >>"%Drive%\%guidename%"
 
@@ -33442,7 +32355,8 @@ echo ^<li^>If you need help, have questions, or just want to chat visit the ^<a 
 
 ::Start of AbstinenceWizGUIDE steps listings. This must be here for the guide
 if /i "%AbstinenceWiz%" NEQ "Y" goto:NotAbstinenceWiz
-support\sfk echo -spat \x3cfont size=\x226\x22\x3e\x3cli\x3e\x3ca name=\x22Hacking\x22\x3eLaunch %neekname% Without Hacking Your Wii\x3c/a\x3e\x3c/li\x3e\x3c/font\x3e\x3cbr\x3e\x3col\x3e>>"%Drive%\%guidename%"
+echo ^<font size="6" id="hack"^>^<li^>^<a href="#hack" class="anchor-link"^>Launch %neekname% Without Hacking Your Wii^</a^>^</li^>^</font^>^<br^>^<ol^>>>"%Drive%\%guidename%"
+
 goto:SDformat
 ::goto:CasperPickUp
 :NotAbstinenceWiz
@@ -33458,7 +32372,7 @@ if /i "%MENU1%" EQU "U" goto:USBGUIDESTEP1
 
 if /i "%MENU1%" NEQ "W" goto:skip
 if /i "%FIRMSTART%" NEQ "U2" goto:tinyskip
-echo ^<font size^=^"6^"^>^<li^>^<a name^=^"Hacking^"^>Hacking your WiiU^<^/a^>^<^/li^>^<^/font^>^<br^>^<ol^>>>"%Drive%\%guidename%"
+echo ^<font size="6" id="hack"^>^<li^>^<a href="#hack" class="anchor-link"^>Hacking your WiiU^</a^>^</li^>^</font^>^<br^>^<ol^>>>"%Drive%\%guidename%"
 copy /y "%Drive%\%guidename%"+Support\Guide\LegacyCFW.001 "%Drive%\%guidename%">nul
 copy /y "%Drive%\%guidename%"+Support\Guide\side_spoiler_script.001 "%Drive%\%guidename%">nul
 support\sfk filter -quiet "%Drive%\%guidename%" -rep _defaultOpenPLACEHOLDER_defaultOpen3_ -write -yes
@@ -33466,31 +32380,31 @@ goto:skip
 :tinyskip
 
 if /i "%FIRMSTART%" NEQ "U" goto:tinyskip
-echo ^<font size^=^"6^"^>^<li^>^<a name^=^"Hacking^"^>Hacking your WiiU^<^/a^>^<^/li^>^<^/font^>^<br^>^<ol^>>>"%Drive%\%guidename%"
+echo ^<font size="6" id="hack"^>^<li^>^<a href="#hack" class="anchor-link"^>Hacking your WiiU^</a^>^</li^>^</font^>^<br^>^<ol^>>>"%Drive%\%guidename%"
 copy /y "%Drive%\%guidename%"+Support\Guide\LegacyCFW.001 "%Drive%\%guidename%">nul
 copy /y "%Drive%\%guidename%"+Support\Guide\side_spoiler_script.001 "%Drive%\%guidename%">nul
 support\sfk filter -quiet "%Drive%\%guidename%" -rep _defaultOpenPLACEHOLDER_defaultOpen3_ -write -yes
 goto:skip
 :tinyskip
 
-if /i "%FIRMSTART%" EQU "v" echo ^<font size^=^"6^"^>^<li^>^<a name^=^"Hacking^"^>Hacking your vWii^<^/a^>^<^/li^>^<^/font^>^<br^>^<ol^>>>"%Drive%\%guidename%"
-if /i "%FIRMSTART%" EQU "v" if /i "%EXPLOIT%" EQU "?" echo ^<b^>If your WiiU is already modded and running Aroma you can skip ahead to the "Install The Homebrew Channel (HBC) for vWii" step.^<^/b^>^<br^>^<br^>>>"%Drive%\%guidename%"
-if /i "%FIRMSTART%" EQU "v" if /i "%EXPLOIT%" EQU "BE" echo ^<b^>If your WiiU is already modded and running Aroma you can skip ahead to the "Install The Homebrew Channel (HBC) for vWii" step.^<^/b^>^<br^>^<br^>>>"%Drive%\%guidename%"
+if /i "%FIRMSTART%" EQU "v" echo ^<font size="6" id="hack"^>^<li^>^<a href="#hack" class="anchor-link"^>Hacking your vWii^</a^>^</li^>^</font^>^<br^>^<ol^>>>"%Drive%\%guidename%"
 if /i "%FIRMSTART%" EQU "v" goto:skip
 
-echo ^<font size^=^"6^"^>^<li^>^<a name^=^"Hacking^"^>Hacking your Wii^<^/a^>^<^/li^>^<^/font^>^<br^>^<ol^>>>"%Drive%\%guidename%"
+echo ^<font size="6" id="hack"^>^<li^>^<a href="#hack" class="anchor-link"^>Hacking your Wii^</a^>^</li^>^</font^>^<br^>^<ol^>>>"%Drive%\%guidename%"
 :skip
 
 
 if /i "%MENU1%" NEQ "SU" goto:skip
-if /i "%FIRMSTART%" NEQ "v" echo ^<font size^=^"6^"^>^<li^>^<a name^=^"Hacking^"^>Updating your Wii Hacks^<^/a^>^<^/li^>^<^/font^>^<br^>^<ol^>>>"%Drive%\%guidename%"
-if /i "%FIRMSTART%" EQU "v" echo ^<font size^=^"6^"^>^<li^>^<a name^=^"Hacking^"^>Updating your vWii Hacks^<^/a^>^<^/li^>^<^/font^>^<br^>^<ol^>>>"%Drive%\%guidename%"
+if /i "%FIRMSTART%" NEQ "v" echo ^<font size="6" id="hack"^>^<li^>^<a href="#hack" class="anchor-link"^>Updating your Wii Hacks^</a^>^</li^>^</font^>^<br^>^<ol^>>>"%Drive%\%guidename%"
+if /i "%FIRMSTART%" EQU "v" echo ^<font size="6" id="hack"^>^<li^>^<a href="#hack" class="anchor-link"^>Updating your vWii Hacks^</a^>^</li^>^</font^>^<br^>^<ol^>>>"%Drive%\%guidename%"
+
 if /i "%FIRMSTART%" EQU "v" goto:PRIIGUIDEvWii
 :skip
 
-if /i "%MENU1%" EQU "H" echo ^<font size^=^"6^"^>^<li^>^<a name^=^"Hacking^"^>Resolving HackMii Installer Issues^<^/a^>^<^/li^>^<^/font^>^<br^>^<ol^>>>"%Drive%\%guidename%"
+if /i "%MENU1%" EQU "H" echo ^<font size="6" id="hackmiisolutions"^>^<li^>^<a href="#hackmiisolutions" class="anchor-link"^>Resolving HackMii Installer Issues^</a^>^</li^>^</font^>^<br^>^<ol^>>>"%Drive%\%guidename%"
 
-if /i "%MENU1%" EQU "RC" echo ^<font size^=^"6^"^>^<li^>^<a name^=^"Hacking^"^>Region Changing your Wii^<^/a^>^<^/li^>^<^/font^>^<br^>^<ol^>>>"%Drive%\%guidename%"
+
+if /i "%MENU1%" EQU "RC" echo ^<font size="6" id="rc"^>^<li^>^<a href="#rc" class="anchor-link"^>Region Changing your Wii^</a^>^</li^>^</font^>^<br^>^<ol^>>>"%Drive%\%guidename%"
 
 if /i "%MENU1%" EQU "RC" copy /y "%Drive%\%guidename%"+Support\Guide\NANDBACKUP.001 "%Drive%\%guidename%">nul
 
@@ -33503,9 +32417,11 @@ if /i "%MENU1%" EQU "RC" goto:PRIIGUIDE
 :SDformat
 if /i "%MENU1%" EQU "SU" goto:notfat32
 
-support\sfk echo -spat \x3cfont size="5"\x3e\x3cli\x3eSet SD Card Partition Style to MBR (if applicable)\x3c/li\x3e\x3c/font\x3e\x3cbr\x3e>>"%Drive%\%guidename%"
+if not defined WINELOADER echo ^<font size="5" id="sdmbr"^>^<li^>^<a href="#sdmbr" class="anchor-link"^>Set SD Card Partition Style to MBR (if applicable)^</a^>^</li^>^</font^>^<br^>>>"%Drive%\%guidename%"
+if defined WINELOADER echo ^<font size="5" id="sdformat"^>^<li^>^<a href="#sdformat" class="anchor-link"^>Format SD Card as MBR and FAT32 (if applicable)^</a^>^</li^>^</font^>^<br^>>>"%Drive%\%guidename%"
 
 ::---------------------Connected Drive Information Spoiler (1 of 2: SD)------------------------
+if defined WINELOADER goto:SkipUSBSpoiler
 echo powershell "Invoke-Command {Get-Disk | Format-Table -AutoSize -Wrap}" ^>Get-Disk.txt>"%temp%\Get-Disk.bat"
 echo powershell "Invoke-Command {Get-CimInstance -ClassName Win32_LogicalDisk | Where-Object {$PSItem.FileSystem -ne $null} | Select-Object DeviceID,Filesystem}" ^>format2.txt>>"%temp%\Get-Disk.bat"
 echo exit>>"%temp%\Get-Disk.bat"
@@ -33540,7 +32456,7 @@ cd /d "%ModMiiDir%"
 if exist "%temp%\Get-Disk.txt" support\sfk filter -quiet "%temp%\Get-Disk.txt" -ls!- -ls!0 -no-empty-lines -no-blank-lines -write -yes
 
 ::if exist "%temp%\format.txt" cmd /a /c type "%temp%\format.txt">"%temp%\format2.txt"
-support\sfk filter -quiet "%temp%\format2.txt" -ls!- -ls!"%homedrive%" -no-empty-lines -no-blank-lines -write -yes
+support\sfk filter -quiet "%temp%\format2.txt" -ls!- -ls!"%systemdrive%" -no-empty-lines -no-blank-lines -write -yes
 
 ::check if file is null
 ::for %%R in (temp\Get-Disk.txt) do if %%~zR lss 1 (echo no removable drives) else (echo yes removable drives)
@@ -33572,7 +32488,7 @@ for /f %%a in (Get-Disk.txt) do set /a TotalDrives+=1
 cd /d "%ModMiiDir%"
 ::echo %TotalDrives%
 
-::if /i %TotalDrives% GTR 1 echo ^<^/pre^>Partition Style below should be MBR by default for almost all SD Cards. If for some reason yours is not, convert it to MBR using the directions from ModMii's USB-Loader Setup guide.^<br^>^<pre^>>>"%Drive%\%guidename%"
+::if /i %TotalDrives% GTR 1 echo ^<^/pre^>Partition Style below should be MBR by default for almost all SD Cards. If for some reason yours is not, convert it to MBR using the directions from ModMii's USB Loader Setup guide.^<br^>^<pre^>>>"%Drive%\%guidename%"
 
 if /i %TotalDrives% GTR 1 echo ^<br^>>>"%Drive%\%guidename%"
 if /i %TotalDrives% GTR 1 copy /y "%Drive%\%guidename%"+"%temp%\Get-Disk.txt" "%Drive%\%guidename%">nul
@@ -33585,16 +32501,19 @@ echo ^<^/pre^>^<^/div^>^<^/div^>^<^/div^>>>"%Drive%\%guidename%"
 :SkipUSBSpoiler
 
 
+if defined WINELOADER copy /y "%Drive%\%guidename%"+Support\Guide\MBRsd_wine.001 "%Drive%\%guidename%">nul
+if defined WINELOADER goto:usbnote
+
 copy /y "%Drive%\%guidename%"+Support\Guide\MBRsd.001 "%Drive%\%guidename%">nul
 copy /y "%Drive%\%guidename%"+Support\Guide\side_spoiler_script.001 "%Drive%\%guidename%">nul
 support\sfk filter -quiet "%Drive%\%guidename%" -rep _defaultOpenPLACEHOLDER_defaultOpen5_ -write -yes
 
 if /i "%PCSAVE%" EQU "Portable" goto:portableF32
 if /i "%PCSAVE%" NEQ "Auto" goto:skip
-if /i "%Homedrive%" NEQ "%cd:~0,2%" goto:portableF32
+if /i "%systemdrive%" NEQ "%cd:~0,2%" goto:portableF32
 :skip
 support\sfk filter -quiet -spat "%Drive%\%guidename%" -rep _"shortcuts on your Start Menu or Desktop."_"shortcuts on your Start Menu or Desktop or directly from %cd:_=\x5f%\Program Files"_ -write -yes
-if /i "%Homedrive%" NEQ "%cd:~0,2%" support\sfk filter -quiet "%Drive%\%guidename%" -rep _"<!--formatwarning"__ -rep _"formatwarning-->"__ -write -yes
+if /i "%systemdrive%" NEQ "%cd:~0,2%" support\sfk filter -quiet "%Drive%\%guidename%" -rep _"<!--formatwarning"__ -rep _"formatwarning-->"__ -write -yes
 goto:noportableF32
 
 :portableF32
@@ -33603,29 +32522,29 @@ support\sfk filter -quiet "%Drive%\%guidename%" -rep _"<!--formatwarning"__ -rep
 :noportableF32
 
 
-support\sfk echo -spat \x3cfont size="5"\x3e\x3cli\x3eFormat the SD Card as FAT32 (if applicable)\x3c/li\x3e\x3c/font\x3e\x3cbr\x3e>>"%Drive%\%guidename%"
-
-
+echo ^<font size="5" id="sdformat"^>^<li^>^<a href="#sdformat" class="anchor-link"^>Format the SD Card as FAT32 (if applicable)^</a^>^</li^>^</font^>^<br^>>>"%Drive%\%guidename%"
+:usbnote
 if /i "%FIRMSTART%" EQU "U2" goto:skip
 if /i "%FIRMSTART%" EQU "U" goto:skip
 if /i "%FIRMSTART%" EQU "v" goto:skip
 
 
 echo ^<i^>Note: If you don't have an SD Card, you can still accomplish ^<u^>most^<^/u^> things using a Hard Drive formatted as FAT32 in place of an SD Card ^(SD is notably required for Bootmii^). Make sure to always plug your hard drive into USB port0 - the one nearest the edge of the Wii. If you don't have an SD Card or Hard Drive,>>"%Drive%\%guidename%"
-echo you can launch apps and install WADs over the internet to your Wii from your PC. Just open apps (boot.dol^\elf files) or WADs with ModMii. Note that some apps may not work properly or support all features if they require an SD or HDD and you should never attempt to change the region of a console via the internet.^</i^>^<br^>>>"%Drive%\%guidename%"
+echo you can launch apps and install WADs over the internet to your Wii from your PC. Just open apps (boot.dol^\elf files) or WADs with ModMii. Note that some apps may not work properly or support all features if they require an SD or HDD and you should never attempt to change the region of a console via the internet.^</i^>^<br^>^<br^>>>"%Drive%\%guidename%"
 :skip
+
+if defined WINELOADER goto:noportableF32
 
 copy /y "%Drive%\%guidename%"+Support\Guide\FAT32_SD.001 "%Drive%\%guidename%">nul
 
-
 if /i "%PCSAVE%" EQU "Portable" goto:portableF32
 if /i "%PCSAVE%" NEQ "Auto" goto:skip
-if /i "%Homedrive%" NEQ "%cd:~0,2%" goto:portableF32
+if /i "%systemdrive%" NEQ "%cd:~0,2%" goto:portableF32
 :skip
 
 support\sfk filter -quiet -spat "%Drive%\%guidename%" -rep _"shortcuts on your Start Menu or Desktop."_"shortcuts on your Start Menu or Desktop or directly from %cd:_=\x5f%\Program Files"_ -write -yes
 
-if /i "%Homedrive%" NEQ "%cd:~0,2%" support\sfk filter -quiet "%Drive%\%guidename%" -rep _"<!--formatwarning"__ -rep _"formatwarning-->"__ -write -yes
+if /i "%systemdrive%" NEQ "%cd:~0,2%" support\sfk filter -quiet "%Drive%\%guidename%" -rep _"<!--formatwarning"__ -rep _"formatwarning-->"__ -write -yes
 
 goto:noportableF32
 
@@ -33649,42 +32568,18 @@ if /i "%FIRMSTART%" EQU "U2" support\sfk filter -spat -quiet "%Drive%\%guidename
 if /i "%FIRMSTART:~0,1%" NEQ "U" copy /y "%Drive%\%guidename%"+Support\Guide\FolderStructure_Wii.001 "%Drive%\%guidename%">nul
 
 
-echo ^<li^>When the files are finished copying to the SD card, you should safely remove your SD Card from your computer and reinsert it into your console and proceed to the next step.^<^/ul^>^<^/ol^>^<br^> >>"%Drive%\%guidename%"
+echo ^<li^>When the files have finished copying to the SD card, you should safely remove your SD Card from your computer and reinsert it into your console and proceed to the next step.^<^/ul^>^<br^> >>"%Drive%\%guidename%"
+
+if not defined WINELOADER echo ^<^/ol^> >>"%Drive%\%guidename%"
 :notfat32
-::::::::::::::::::
+
+
 
 if /i "%FIRMSTART%" NEQ "v" goto:skipvWiiStuff
-
-
-::Browser Exploit Only
-if /i "%EXPLOIT%" NEQ "BE" goto:ManyVwiiExploits
-support\sfk echo -spat \x3cfont size="5"\x3e\x3cli\x3eMake a NAND backup\x3c/li\x3e\x3c/font\x3e\x3cbr\x3e>>"%Drive%\%guidename%"
-copy /y "%Drive%\%guidename%"+Support\Guide\WiiUNandBackup.001 "%Drive%\%guidename%">nul
-support\sfk echo -spat \x3cfont size="5"\x3e\x3cli\x3eInstall The Homebrew Channel (HBC) for vWii\x3c/li\x3e\x3c/font\x3e\x3cbr\x3e>>"%Drive%\%guidename%"
-copy /y "%Drive%\%guidename%"+Support\Guide\Payloader.001 "%Drive%\%guidename%">nul
-support\sfk filter "%Drive%\%guidename%" -!"Installing the Payload-Loader will let you access Aroma" -write -yes>nul
-::support\sfk filter "%Drive%\%guidename%" -rep _"press <kbd>Y</kbd> to set this to your default environment, then "__ -write -yes>nul
-::support\sfk filter "%Drive%\%guidename%" -rep _"press <kbd>Y</kbd> to set this to your default autobooting option (or choose your preferred title to autoboot), then "__ -write -yes>nul
-support\sfk filter "%Drive%\%guidename%" -cut "<b>Payload-Loader Installer Steps" to "Payload-Loader Steps above------------------------------>" -write -yes>nul
-support\sfk echo -spat \x3cb\x3evWii Compat Installer to install the HBC\x3c/b\x3e\x3cbr\x3e>>"%Drive%\%guidename%"
-
-copy /y "%Drive%\%guidename%"+Support\Guide\CompatInstaller.001 "%Drive%\%guidename%">nul
-support\sfk filter "%Drive%\%guidename%" -!"<!--CompatBootAroma-->" -write -yes>nul
-goto:PRIIGUIDEvWii
-
-
-:ManyVwiiExploits
-if /i "%EXPLOIT%" EQU "?" support\sfk echo -spat \x3cfont size=\x225\x22\x3e\x3cli\x3eInstall The Homebrew Channel (HBC) ^& Make a NAND backup\x3c/li\x3e\x3c/font\x3e\x3cbr\x3e>>"%Drive%\%guidename%"
-if /i "%EXPLOIT%" NEQ "?" support\sfk echo -spat \x3cfont size="5"\x3e\x3cli\x3eInstall The Homebrew Channel (HBC) for vWii\x3c/li\x3e\x3c/font\x3e\x3cbr\x3e>>"%Drive%\%guidename%"
-
-::copy /y "%Drive%\%guidename%"+Support\Guide\HBC.001 "%Drive%\%guidename%">nul
-::support\sfk filter "%Drive%\%guidename%" -rep _" and Bootmii"__ -rep _"If this Wii was previously modified"_"If this vWii was previously modified"_ -rep _", Bootmii boot2"__ -rep _"all or some of these"_"both of these"_ -write -yes>nul
-::support\sfk filter "%Drive%\%guidename%" -!"If your Wii has Bootmii installed as boot2" -write -rep _" or Bootmii"__ -rep _"first time modding your Wii"_"first time modding your vWii"_ -write -yes>nul
+echo ^<font size="5" id="hbc"^>^<li^>^<a href="#hbc" class="anchor-link"^>Install The Homebrew Channel (HBC)^</a^>^</li^>^</font^>^<br^>>>"%Drive%\%guidename%"
 
 set afterexploit=PRIIGUIDEvWii
 goto:exploits
-
-
 :skipvWiiStuff
 
 
@@ -33692,7 +32587,8 @@ if /i "%FIRMSTART%" EQU "U2" goto:WiiUSteps
 if /i "%FIRMSTART%" EQU "U" goto:WiiUSteps
 goto:noWiiUSteps
 :WiiUSteps
-support\sfk echo -spat \x3cfont size="5"\x3e\x3cli\x3eMake a NAND backup\x3c/li\x3e\x3c/font\x3e\x3cbr\x3e>>"%Drive%\%guidename%"
+echo ^<font size="5" id="backup"^>^<li^>^<a href="#backup" class="anchor-link"^>Make a NAND backup^</a^>^</li^>^</font^>^<br^>>>"%Drive%\%guidename%"
+
 copy /y "%Drive%\%guidename%"+Support\Guide\WiiUNandBackup.001 "%Drive%\%guidename%">nul
 copy /y "%Drive%\%guidename%"+Support\Guide\Payloader.001 "%Drive%\%guidename%">nul
 copy /y "%Drive%\%guidename%"+Support\Guide\AutobootingAroma.001 "%Drive%\%guidename%">nul
@@ -33703,9 +32599,9 @@ if /i "%FIRMSTART%" EQU "U" goto:skip
 ::--------End of hacking steps listings (and line break). This must be here for the hacking guide------------
 support\sfk echo -spat \x3c/ol\x3e\x3cbr\x3e>>"%Drive%\%guidename%"
 
-echo ^<font size^=^"6^"^>^<li^>^<a name^=^"Hacking^"^>Hacking your vWii^<^/a^>^<^/li^>^<^/font^>^<br^>^<ol^>>>"%Drive%\%guidename%"
+echo ^<font size="6" id="vhack"^>^<li^>^<a href="#vhack" class="anchor-link"^>Hacking your vWii^</a^>^</li^>^</font^>^<br^>^<ol^>>>"%Drive%\%guidename%"
 
-support\sfk echo -spat \x3cfont size="5"\x3e\x3cli\x3eInstall The Homebrew Channel (HBC) for vWii\x3c/li\x3e\x3c/font\x3e\x3cbr\x3e>>"%Drive%\%guidename%"
+echo ^<font size="5" id="hbc"^>^<li^>^<a href="#hbc" class="anchor-link"^>Install The Homebrew Channel (HBC) for vWii^</a^>^</li^>^</font^>^<br^>>>"%Drive%\%guidename%"
 
 copy /y "%Drive%\%guidename%"+Support\Guide\CompatInstaller.001 "%Drive%\%guidename%">nul
 
@@ -33732,7 +32628,7 @@ if /i "%customSMfix%" EQU "yes" (goto:SKIPWAD) else (goto:installwads)
 ::--------End of hacking steps listings (and line break). This must be here for the hacking guide------------
 support\sfk echo -spat \x3c/ol\x3e\x3cbr\x3e>>"%Drive%\%guidename%"
 
-echo ^<font size^=^"6^"^>^<li^>^<a name^=^"Done^"^>After Modding your WiiU^<^/a^>^<^/li^>^<^/font^>^<br^>^<ul style^=^align^=^"left^" type^=^"disc^"^>>>"%Drive%\%guidename%"
+echo ^<font size="6" id="after"^>^<li^>^<a href="#after" class="anchor-link"^>After Modding your WiiU^</a^>^</li^>^</font^>^<br^>^<ul style=align="left" type="disc"^>>>"%Drive%\%guidename%"
 copy /y "%Drive%\%guidename%"+Support\Guide\AfterModdingU.001 "%Drive%\%guidename%">nul
 echo ^<^/ul^>^<br^>>>"%Drive%\%guidename%"
 
@@ -33790,8 +32686,6 @@ If /i "%FIRMSTART%" EQU "4.3" goto:nonkorean
 
 copy /y "%Drive%\%guidename%"+Support\Guide\HMSolutions.001 "%Drive%\%guidename%">nul
 
-::support\sfk echo -spat \x3cfont size="5"\x3e\x3cli\x3eLaunch YAWM ModMii Edition\x3c/li\x3e\x3c/font\x3e\x3cbr\x3e>>"%Drive%\%guidename%"
-
 set afterexploit=continueKorean
 goto:exploits
 :continueKorean
@@ -33823,7 +32717,7 @@ if /i "%IOS58%" EQU "*" goto:installwads
 If /i "%HM%" NEQ "*" goto:PRIIGUIDE
 
 :UpdateHBCfirst
-echo ^<font size^=^"5^"^>^<li^>Update The Homebrew Channel (HBC) and Bootmii^<^/li^>^<^/font^>^<br^>^<ul style^=^align^=^"left^" type^=^"disc^"^>>>"%Drive%\%guidename%"
+echo ^<font size="5" id="hbc"^>^<li^>^<a href="#hbc" class="anchor-link"^>Update The Homebrew Channel (HBC) and Bootmii^</a^>^</li^>^</font^>^<br^>^<ul style=align="left" type="disc"^>>>"%Drive%\%guidename%"
 
 echo ^<li^>Launch the HackMii Installer from the Homebrew Channel.^<^/ul^>>>"%Drive%\%guidename%"
 
@@ -33923,11 +32817,11 @@ if /i "%YAWM%" NEQ "*" goto:pickmeup
 if /i "%SETTINGS%" EQU "G" goto:skipconfig
 if /i "%SETTINGSHM%" EQU "G" goto:skipconfig
 
-if /i "%YAWM%" EQU "*" if not exist "%Drive%"\WAD mkdir "%Drive%"\WAD
-if /i "%YAWM%" EQU "*" echo ;wm_config.txt made by ModMii> "%Drive%"\WAD\wm_config.txt
-if /i "%YAWM%" EQU "*" echo NANDDevice=Disable>> "%Drive%"\WAD\wm_config.txt
-if /i "%YAWM%" EQU "*" echo StartupPath=/WAD>> "%Drive%"\WAD\wm_config.txt
-::if /i "%YAWM%" EQU "*" echo FatDevice=sd>> "%Drive%"\WAD\wm_config.txt
+if /i "%YAWM%" EQU "*" if not exist "%Drive%\WAD" mkdir "%Drive%\WAD"
+if /i "%YAWM%" EQU "*" echo ;wm_config.txt made by ModMii> "%Drive%\WAD\wm_config.txt"
+if /i "%YAWM%" EQU "*" echo NANDDevice=Disable>> "%Drive%\WAD\wm_config.txt"
+if /i "%YAWM%" EQU "*" echo StartupPath=/WAD>> "%Drive%\WAD\wm_config.txt"
+::if /i "%YAWM%" EQU "*" echo FatDevice=sd>> "%Drive%\WAD\wm_config.txt"
 :skipconfig
 
 copy /y "%Drive%\%guidename%"+Support\Guide\WADheader.001 "%Drive%\%guidename%">nul
@@ -33935,11 +32829,6 @@ copy /y "%Drive%\%guidename%"+Support\Guide\WADheader.001 "%Drive%\%guidename%">
 if /i "%MII%" NEQ "*" goto:skip
 if /i "%FIRMSTART%" EQU "v" support\sfk filter "%Drive%\%guidename%" -rep _"<!--vWiiMii--"__ -rep _"--vWiiMii-->"__ -write -yes>nul
 if /i "%FIRMSTART%" EQU "U2" support\sfk filter "%Drive%\%guidename%" -rep _"<!--vWiiMii--"__ -rep _"--vWiiMii-->"__ -write -yes>nul
-:skip
-
-
-if /i "%OHBC%" NEQ "*" goto:skip
-if /i "%OHBC113%" EQU "*" support\sfk filter "%Drive%\%guidename%" -rep _"<!--vWiiLULZ--"__ -rep _"--vWiiLULZ-->"__ -write -yes>nul
 :skip
 
 
@@ -34048,11 +32937,13 @@ if /i "%IOS58%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk 
 :skip
 
 if /i "%IOS59%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eIOS59-64-v9249\x3c/li\x3e>>"%Drive%\%guidename%")
-
+if /i "%IOS60%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eIOS60-64-v6174\x3c/li\x3e>>"%Drive%\%guidename%")
 if /i "%IOS60P%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eIOS60v65535^(ModMii-IOS60-v6174^)\x3c/li\x3e>>"%Drive%\%guidename%")
 if /i "%IOS61%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eIOS61-64-v5662\x3c/li\x3e>>"%Drive%\%guidename%")
 if /i "%IOS62%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eIOS62-64-v6430\x3c/li\x3e>>"%Drive%\%guidename%")
+if /i "%IOS70%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eIOS70-64-v6687\x3c/li\x3e>>"%Drive%\%guidename%")
 if /i "%IOS70K%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eIOS70v65535^(ModMii-IOS60-v6174^)\x3c/li\x3e>>"%Drive%\%guidename%")
+if /i "%IOS80%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eIOS80-64-v6944\x3c/li\x3e>>"%Drive%\%guidename%")
 if /i "%IOS80K%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eIOS80v65535^(ModMii-IOS60-v6174^)\x3c/li\x3e>>"%Drive%\%guidename%")
 if /i "%IOS9%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eIOS9-64-v1034\x3c/li\x3e>>"%Drive%\%guidename%")
 if /i "%MII%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eMii-Channel-NUS-v6\x3c/li\x3e>>"%Drive%\%guidename%")
@@ -34094,73 +32985,73 @@ if /i "%SK%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk ech
 ::if /i "%customSMfix%" EQU "yes" goto:skipSMlist
 :customSMfix
 if /i "%SM4.1E%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.1E_v450\x3c/li\x3e>>"%Drive%\%guidename%")
-if /i "%SM4.1E-DWB%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.1E_v450_DarkWiiBlue_%effect%\x3c/li\x3e>>"%Drive%\%guidename%")
-if /i "%SM4.1E-DWG%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.1E_v450_DarkWiiGreen_%effect%\x3c/li\x3e>>"%Drive%\%guidename%")
-if /i "%SM4.1E-DWO%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.1E_v450_DarkWiiOrange_%effect%\x3c/li\x3e>>"%Drive%\%guidename%")
-if /i "%SM4.1E-DWR%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.1E_v450_DarkWiiRed_%effect%\x3c/li\x3e>>"%Drive%\%guidename%")
+if /i "%DarkWii_Blue_4.1E_W%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.1E_v450_DarkWiiBlue_%effect%\x3c/li\x3e>>"%Drive%\%guidename%")
+if /i "%DarkWii_Green_4.1E_W%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.1E_v450_DarkWiiGreen_%effect%\x3c/li\x3e>>"%Drive%\%guidename%")
+if /i "%DarkWii_Orange_4.1E_W%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.1E_v450_DarkWiiOrange_%effect%\x3c/li\x3e>>"%Drive%\%guidename%")
+if /i "%DarkWii_Red_4.1E_W%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.1E_v450_DarkWiiRed_%effect%\x3c/li\x3e>>"%Drive%\%guidename%")
 if /i "%SM4.1J%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.1J_v448\x3c/li\x3e>>"%Drive%\%guidename%")
-if /i "%SM4.1J-DWB%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.1J_v448_DarkWiiBlue_%effect%\x3c/li\x3e>>"%Drive%\%guidename%")
-if /i "%SM4.1J-DWG%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.1J_v448_DarkWiiGreen_%effect%\x3c/li\x3e>>"%Drive%\%guidename%")
-if /i "%SM4.1J-DWO%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.1J_v448_DarkWiiOrange_%effect%\x3c/li\x3e>>"%Drive%\%guidename%")
-if /i "%SM4.1J-DWR%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.1J_v448_DarkWiiRed_%effect%\x3c/li\x3e>>"%Drive%\%guidename%")
+if /i "%DarkWii_Blue_4.1J_W%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.1J_v448_DarkWiiBlue_%effect%\x3c/li\x3e>>"%Drive%\%guidename%")
+if /i "%DarkWii_Green_4.1J_W%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.1J_v448_DarkWiiGreen_%effect%\x3c/li\x3e>>"%Drive%\%guidename%")
+if /i "%DarkWii_Orange_4.1J_W%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.1J_v448_DarkWiiOrange_%effect%\x3c/li\x3e>>"%Drive%\%guidename%")
+if /i "%DarkWii_Red_4.1J_W%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.1J_v448_DarkWiiRed_%effect%\x3c/li\x3e>>"%Drive%\%guidename%")
 if /i "%SM4.1K%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.1K_v454\x3c/li\x3e>>"%Drive%\%guidename%")
-if /i "%SM4.1K-DWB%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.1K_v454_DarkWiiBlue_%effect%\x3c/li\x3e>>"%Drive%\%guidename%")
-if /i "%SM4.1K-DWG%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.1K_v454_DarkWiiGreen_%effect%\x3c/li\x3e>>"%Drive%\%guidename%")
-if /i "%SM4.1K-DWO%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.1K_v454_DarkWiiOrange_%effect%\x3c/li\x3e>>"%Drive%\%guidename%")
-if /i "%SM4.1K-DWR%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.1K_v454_DarkWiiRed_%effect%\x3c/li\x3e>>"%Drive%\%guidename%")
+if /i "%DarkWii_Blue_4.1K_W%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.1K_v454_DarkWiiBlue_%effect%\x3c/li\x3e>>"%Drive%\%guidename%")
+if /i "%DarkWii_Green_4.1K_W%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.1K_v454_DarkWiiGreen_%effect%\x3c/li\x3e>>"%Drive%\%guidename%")
+if /i "%DarkWii_Orange_4.1K_W%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.1K_v454_DarkWiiOrange_%effect%\x3c/li\x3e>>"%Drive%\%guidename%")
+if /i "%DarkWii_Red_4.1K_W%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.1K_v454_DarkWiiRed_%effect%\x3c/li\x3e>>"%Drive%\%guidename%")
 if /i "%SM4.1U%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.1U_v449\x3c/li\x3e>>"%Drive%\%guidename%")
-if /i "%SM4.1U-DWB%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.1U_v449_DarkWiiBlue_%effect%\x3c/li\x3e>>"%Drive%\%guidename%")
-if /i "%SM4.1U-DWG%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.1U_v449_DarkWiiGreen_%effect%\x3c/li\x3e>>"%Drive%\%guidename%")
-if /i "%SM4.1U-DWO%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.1U_v449_DarkWiiOrange_%effect%\x3c/li\x3e>>"%Drive%\%guidename%")
-if /i "%SM4.1U-DWR%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.1U_v449_DarkWiiRed_%effect%\x3c/li\x3e>>"%Drive%\%guidename%")
+if /i "%DarkWii_Blue_4.1U_W%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.1U_v449_DarkWiiBlue_%effect%\x3c/li\x3e>>"%Drive%\%guidename%")
+if /i "%DarkWii_Green_4.1U_W%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.1U_v449_DarkWiiGreen_%effect%\x3c/li\x3e>>"%Drive%\%guidename%")
+if /i "%DarkWii_Orange_4.1U_W%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.1U_v449_DarkWiiOrange_%effect%\x3c/li\x3e>>"%Drive%\%guidename%")
+if /i "%DarkWii_Red_4.1U_W%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.1U_v449_DarkWiiRed_%effect%\x3c/li\x3e>>"%Drive%\%guidename%")
 if /i "%SM4.2E%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.2E_v482\x3c/li\x3e>>"%Drive%\%guidename%")
-if /i "%SM4.2E-DWB%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.2E_v482_DarkWiiBlue_%effect%\x3c/li\x3e>>"%Drive%\%guidename%")
-if /i "%SM4.2E-DWG%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.2E_v482_DarkWiiGreen_%effect%\x3c/li\x3e>>"%Drive%\%guidename%")
-if /i "%SM4.2E-DWO%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.2E_v482_DarkWiiOrange_%effect%\x3c/li\x3e>>"%Drive%\%guidename%")
-if /i "%SM4.2E-DWR%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.2E_v482_DarkWiiRed_%effect%\x3c/li\x3e>>"%Drive%\%guidename%")
+if /i "%DarkWii_Blue_4.2E_W%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.2E_v482_DarkWiiBlue_%effect%\x3c/li\x3e>>"%Drive%\%guidename%")
+if /i "%DarkWii_Green_4.2E_W%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.2E_v482_DarkWiiGreen_%effect%\x3c/li\x3e>>"%Drive%\%guidename%")
+if /i "%DarkWii_Orange_4.2E_W%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.2E_v482_DarkWiiOrange_%effect%\x3c/li\x3e>>"%Drive%\%guidename%")
+if /i "%DarkWii_Red_4.2E_W%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.2E_v482_DarkWiiRed_%effect%\x3c/li\x3e>>"%Drive%\%guidename%")
 if /i "%SM4.2J%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.2J_v480\x3c/li\x3e>>"%Drive%\%guidename%")
-if /i "%SM4.2J-DWB%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.2J_v480_DarkWiiBlue_%effect%\x3c/li\x3e>>"%Drive%\%guidename%")
-if /i "%SM4.2J-DWG%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.2J_v480_DarkWiiGreen_%effect%\x3c/li\x3e>>"%Drive%\%guidename%")
-if /i "%SM4.2J-DWO%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.2J_v480_DarkWiiOrange_%effect%\x3c/li\x3e>>"%Drive%\%guidename%")
-if /i "%SM4.2J-DWR%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.2J_v480_DarkWiiRed_%effect%\x3c/li\x3e>>"%Drive%\%guidename%")
+if /i "%DarkWii_Blue_4.2J_W%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.2J_v480_DarkWiiBlue_%effect%\x3c/li\x3e>>"%Drive%\%guidename%")
+if /i "%DarkWii_Green_4.2J_W%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.2J_v480_DarkWiiGreen_%effect%\x3c/li\x3e>>"%Drive%\%guidename%")
+if /i "%DarkWii_Orange_4.2J_W%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.2J_v480_DarkWiiOrange_%effect%\x3c/li\x3e>>"%Drive%\%guidename%")
+if /i "%DarkWii_Red_4.2J_W%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.2J_v480_DarkWiiRed_%effect%\x3c/li\x3e>>"%Drive%\%guidename%")
 if /i "%SM4.2K%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.2K_v486\x3c/li\x3e>>"%Drive%\%guidename%")
-if /i "%SM4.2K-DWB%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.2K_v486_DarkWiiBlue_%effect%\x3c/li\x3e>>"%Drive%\%guidename%")
-if /i "%SM4.2K-DWG%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.2K_v486_DarkWiiGreen_%effect%\x3c/li\x3e>>"%Drive%\%guidename%")
-if /i "%SM4.2K-DWO%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.2K_v486_DarkWiiOrange_%effect%\x3c/li\x3e>>"%Drive%\%guidename%")
-if /i "%SM4.2K-DWR%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.2K_v486_DarkWiiRed_%effect%\x3c/li\x3e>>"%Drive%\%guidename%")
+if /i "%DarkWii_Blue_4.2K_W%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.2K_v486_DarkWiiBlue_%effect%\x3c/li\x3e>>"%Drive%\%guidename%")
+if /i "%DarkWii_Green_4.2K_W%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.2K_v486_DarkWiiGreen_%effect%\x3c/li\x3e>>"%Drive%\%guidename%")
+if /i "%DarkWii_Orange_4.2K_W%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.2K_v486_DarkWiiOrange_%effect%\x3c/li\x3e>>"%Drive%\%guidename%")
+if /i "%DarkWii_Red_4.2K_W%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.2K_v486_DarkWiiRed_%effect%\x3c/li\x3e>>"%Drive%\%guidename%")
 if /i "%SM4.2U%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.2U_v481\x3c/li\x3e>>"%Drive%\%guidename%")
-if /i "%SM4.2U-DWB%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.2U_v481_DarkWiiBlue_%effect%\x3c/li\x3e>>"%Drive%\%guidename%")
-if /i "%SM4.2U-DWG%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.2U_v481_DarkWiiGreen_%effect%\x3c/li\x3e>>"%Drive%\%guidename%")
-if /i "%SM4.2U-DWO%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.2U_v481_DarkWiiOrange_%effect%\x3c/li\x3e>>"%Drive%\%guidename%")
-if /i "%SM4.2U-DWR%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.2U_v481_DarkWiiRed_%effect%\x3c/li\x3e>>"%Drive%\%guidename%")
+if /i "%DarkWii_Blue_4.2U_W%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.2U_v481_DarkWiiBlue_%effect%\x3c/li\x3e>>"%Drive%\%guidename%")
+if /i "%DarkWii_Green_4.2U_W%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.2U_v481_DarkWiiGreen_%effect%\x3c/li\x3e>>"%Drive%\%guidename%")
+if /i "%DarkWii_Orange_4.2U_W%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.2U_v481_DarkWiiOrange_%effect%\x3c/li\x3e>>"%Drive%\%guidename%")
+if /i "%DarkWii_Red_4.2U_W%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.2U_v481_DarkWiiRed_%effect%\x3c/li\x3e>>"%Drive%\%guidename%")
 if /i "%SM4.3E%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.3E_v514\x3c/li\x3e>>"%Drive%\%guidename%")
-if /i "%SM4.3E-DWB%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.3E_v514_DarkWiiBlue_%effect%\x3c/li\x3e>>"%Drive%\%guidename%")
-if /i "%SM4.3E-DWG%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.3E_v514_DarkWiiGreen_%effect%\x3c/li\x3e>>"%Drive%\%guidename%")
-if /i "%SM4.3E-DWO%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.3E_v514_DarkWiiOrange_%effect%\x3c/li\x3e>>"%Drive%\%guidename%")
-if /i "%SM4.3E-DWR%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.3E_v514_DarkWiiRed_%effect%\x3c/li\x3e>>"%Drive%\%guidename%")
+if /i "%DarkWii_Blue_4.3E_W%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.3E_v514_DarkWiiBlue_%effect%\x3c/li\x3e>>"%Drive%\%guidename%")
+if /i "%DarkWii_Green_4.3E_W%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.3E_v514_DarkWiiGreen_%effect%\x3c/li\x3e>>"%Drive%\%guidename%")
+if /i "%DarkWii_Orange_4.3E_W%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.3E_v514_DarkWiiOrange_%effect%\x3c/li\x3e>>"%Drive%\%guidename%")
+if /i "%DarkWii_Red_4.3E_W%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.3E_v514_DarkWiiRed_%effect%\x3c/li\x3e>>"%Drive%\%guidename%")
 if /i "%vSM4.3E%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.3E_v610_vWii\x3c/li\x3e>>"%Drive%\%guidename%")
 
 if /i "%SM4.3J%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.3J_v512\x3c/li\x3e>>"%Drive%\%guidename%")
-if /i "%SM4.3J-DWB%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.3J_v512_DarkWiiBlue_%effect%\x3c/li\x3e>>"%Drive%\%guidename%")
-if /i "%SM4.3J-DWG%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.3J_v512_DarkWiiGreen_%effect%\x3c/li\x3e>>"%Drive%\%guidename%")
-if /i "%SM4.3J-DWO%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.3J_v512_DarkWiiOrange_%effect%\x3c/li\x3e>>"%Drive%\%guidename%")
-if /i "%SM4.3J-DWR%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.3J_v512_DarkWiiRed_%effect%\x3c/li\x3e>>"%Drive%\%guidename%")
+if /i "%DarkWii_Blue_4.3J_W%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.3J_v512_DarkWiiBlue_%effect%\x3c/li\x3e>>"%Drive%\%guidename%")
+if /i "%DarkWii_Green_4.3J_W%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.3J_v512_DarkWiiGreen_%effect%\x3c/li\x3e>>"%Drive%\%guidename%")
+if /i "%DarkWii_Orange_4.3J_W%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.3J_v512_DarkWiiOrange_%effect%\x3c/li\x3e>>"%Drive%\%guidename%")
+if /i "%DarkWii_Red_4.3J_W%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.3J_v512_DarkWiiRed_%effect%\x3c/li\x3e>>"%Drive%\%guidename%")
 if /i "%vSM4.3J%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.3J_v608_vWii\x3c/li\x3e>>"%Drive%\%guidename%")
 if /i "%SM4.3K%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.3K_v518\x3c/li\x3e>>"%Drive%\%guidename%")
-if /i "%SM4.3K-DWB%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.3K_v518_DarkWiiBlue_%effect%\x3c/li\x3e>>"%Drive%\%guidename%")
-if /i "%SM4.3K-DWG%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.3K_v518_DarkWiiGreen_%effect%\x3c/li\x3e>>"%Drive%\%guidename%")
-if /i "%SM4.3K-DWO%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.3K_v518_DarkWiiOrange_%effect%\x3c/li\x3e>>"%Drive%\%guidename%")
-if /i "%SM4.3K-DWR%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.3K_v518_DarkWiiRed_%effect%\x3c/li\x3e>>"%Drive%\%guidename%")
+if /i "%DarkWii_Blue_4.3K_W%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.3K_v518_DarkWiiBlue_%effect%\x3c/li\x3e>>"%Drive%\%guidename%")
+if /i "%DarkWii_Green_4.3K_W%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.3K_v518_DarkWiiGreen_%effect%\x3c/li\x3e>>"%Drive%\%guidename%")
+if /i "%DarkWii_Orange_4.3K_W%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.3K_v518_DarkWiiOrange_%effect%\x3c/li\x3e>>"%Drive%\%guidename%")
+if /i "%DarkWii_Red_4.3K_W%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.3K_v518_DarkWiiRed_%effect%\x3c/li\x3e>>"%Drive%\%guidename%")
 if /i "%SM4.3U%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.3U_v513\x3c/li\x3e>>"%Drive%\%guidename%")
-if /i "%SM4.3U-DWB%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.3U_v513_DarkWiiBlue_%effect%\x3c/li\x3e>>"%Drive%\%guidename%")
-if /i "%SM4.3U-DWG%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.3U_v513_DarkWiiGreen_%effect%\x3c/li\x3e>>"%Drive%\%guidename%")
-if /i "%SM4.3U-DWO%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.3U_v513_DarkWiiOrange_%effect%\x3c/li\x3e>>"%Drive%\%guidename%")
-if /i "%SM4.3U-DWR%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.3U_v513_DarkWiiRed_%effect%\x3c/li\x3e>>"%Drive%\%guidename%")
+if /i "%DarkWii_Blue_4.3U_W%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.3U_v513_DarkWiiBlue_%effect%\x3c/li\x3e>>"%Drive%\%guidename%")
+if /i "%DarkWii_Green_4.3U_W%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.3U_v513_DarkWiiGreen_%effect%\x3c/li\x3e>>"%Drive%\%guidename%")
+if /i "%DarkWii_Orange_4.3U_W%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.3U_v513_DarkWiiOrange_%effect%\x3c/li\x3e>>"%Drive%\%guidename%")
+if /i "%DarkWii_Red_4.3U_W%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.3U_v513_DarkWiiRed_%effect%\x3c/li\x3e>>"%Drive%\%guidename%")
 if /i "%vSM4.3U%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eSystemMenu_4.3U_v609_vWii\x3c/li\x3e>>"%Drive%\%guidename%")
 
 :skipSMlist
 
-if /i "%USBX%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eUSBLoader^(s^)-ahbprot58-SD-USB-v14-IDCL-^(Wii+vWii^) ^(see spoiler for boot info^)\x3c/li\x3e>>"%Drive%\%guidename%")
+if /i "%USBX%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3eUSBLoader_ModMii_IDCL ^(see spoiler for boot info^)\x3c/li\x3e>>"%Drive%\%guidename%")
 
 if /i "%vIOS9%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3evIOS9-64-v1290-vWii\x3c/li\x3e>>"%Drive%\%guidename%")
 if /i "%vIOS12%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3evIOS12-64-v782-vWii\x3c/li\x3e>>"%Drive%\%guidename%")
@@ -34190,6 +33081,7 @@ if /i "%vIOS57%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk
 if /i "%vIOS58%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3evIOS58-64-v6432-vWii\x3c/li\x3e>>"%Drive%\%guidename%")
 if /i "%vIOS59%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3evIOS59-64-v9249-vWii\x3c/li\x3e>>"%Drive%\%guidename%")
 if /i "%vIOS62%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3evIOS62-64-v6942-vWii\x3c/li\x3e>>"%Drive%\%guidename%")
+if /i "%vIOS80%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3evIOS80-64-v7200-vWii\x3c/li\x3e>>"%Drive%\%guidename%")
 if /i "%vIOS80P%" EQU "*" (SET /a guidewadcount=%guidewadcount%+1) & (support\sfk echo -spat \x3cli\x3evIOS80v7200[FS-ES-NP-VP]-vWii\x3c/li\x3e>>"%Drive%\%guidename%")
 
 
@@ -34244,11 +33136,35 @@ echo ^<ol^>>>"%Drive%\%guidename%"
 set vWiitag=
 if /i "%FIRMSTART%" EQU "v" set vWiitag=-vWii
 
-for /F "tokens=*" %%A in (temp\stubs.txt) do echo ^<li^>STUB-IOS%%A-64-v404%vWiitag%^<^/li^>>>"%Drive%\%guidename%"
+for /F "tokens=*" %%A in (temp\stubs.txt) do call :ProcessStub "%%A"
+goto:Continue
+:ProcessStub
+set "stubnum=%~1"
+set "stubver=404"
+if /i "%stubnum%" EQU "3" set stubver=65280
+if /i "%stubnum%" EQU "4" set stubver=65280
+if /i "%stubnum%" EQU "10" set stubver=768
+if /i "%stubnum%" EQU "11" set stubver=256
+if /i "%stubnum%" EQU "16" set stubver=512
+if /i "%stubnum%" EQU "20" set stubver=256
+if /i "%stubnum%" EQU "30" set stubver=2816
+if /i "%stubnum%" EQU "40" set stubver=3072
+if /i "%stubnum%" EQU "50" set stubver=5120
+if /i "%stubnum%" EQU "51" set stubver=4864
+if /i "%stubnum%" EQU "52" set stubver=5888
+if /i "%stubnum%" EQU "60" set stubver=6400
+if /i "%stubnum%" EQU "70" set stubver=6912
+if /i "%stubnum%" EQU "222" set stubver=65280
+if /i "%stubnum%" EQU "223" set stubver=65280
+if /i "%FIRMSTART%" EQU "v" set stubver=404
+echo ^<li^>STUB-IOS%stubnum%-64-v%stubver%%vWiitag%^<^/li^>>>"%Drive%\%guidename%"
+goto:EOF
+:Continue
 
-echo ^<br^>Note: You can recover a bit more space by following the steps above except pressing ^<kbd^>-^<^/kbd^> instead of ^<kbd^>^+^<^/kbd^> to uninstall the %TotalSTUBS% stub IOS WADs. Do NOT uninstall any other WADs unless you know what you are doing; see warning about uninstalling WADs above.^<br^>^<br^>>>"%Drive%\%guidename%"
+echo ^<br^>Note: You can recover a bit more space by following the steps above except pressing ^<kbd^>-^<^/kbd^> instead of ^<kbd^>^+^<^/kbd^> to uninstall the %TotalSTUBS% stub IOS WADs. Do ^<u^>NOT^<^/u^> uninstall any other WADs unless you know what you are doing; see warning about uninstalling WADs above.>>"%Drive%\%guidename%"
 
-
+::all vWii stubs will be v404
+if /i "%FIRMSTART%" NEQ "v" echo Also note stubs that are ^<i^>not v404^<^/i^> are expected to be installed on consoles through official updates. If you prefer to keep your console closer to its original, unmodified state, you may want to install rather than uninstall them.>>"%Drive%\%guidename%"
 
 ::end ordered list and close spoiler
 echo ^<^/ol^>^<^/div^>^<^/div^>^<^/div^>>>"%Drive%\%guidename%"
@@ -34369,9 +33285,6 @@ If /i "%HM%" NEQ "*" goto:MyMGuide
 
 
 
-::if /i "%MENU1%" NEQ "SU" support\sfk echo -spat \x3cfont size=\x225\x22\x3e\x3cli\x3eReinstall the Homebrew Channel (if applicable)\x3c/li\x3e\x3c/font\x3e\x3cbr\x3e>>"%Drive%\%guidename%"
-
-
 ::syscheck updater logic
 If /i "%MENU1%" NEQ "SU" goto:miniskip
 if /i "%IOS58%" NEQ "*" goto:MyMGuide
@@ -34379,8 +33292,6 @@ if /i "%IOS58%" NEQ "*" goto:MyMGuide
 ::redirect to initial HBC installation instructions instead of reinstall for when no prior instructions exist
 if /i %HBCversion% GEQ 1.1.0 goto:UpdateHBCfirst
 
-::support\sfk echo -spat \x3cfont size=\x225\x22\x3e\x3cli\x3eReinstall the Homebrew Channel\x3c/li\x3e\x3c/font\x3e\x3cbr\x3e>>"%Drive%\%guidename%"
-::copy /y "%Drive%\%guidename%"+Support\Guide\HBCreinstall2.001 "%Drive%\%guidename%">nul
 goto:MyMGuide
 :miniskip
 
@@ -34443,19 +33354,22 @@ if /i "%USBGUIDE%" EQU "Y" goto:USBGUIDESTEP1
 :AFTERMODDING
 
 if /i "%FIRMSTART%" NEQ "U2" goto:notU2
-echo ^<font size^=^"6^"^>^<li^>^<a name^=^"Done^"^>After Modding your WiiU and vWii^<^/a^>^<^/li^>^<^/font^>^<br^>^<ul style^=^align^=^"left^" type^=^"disc^"^>>>"%Drive%\%guidename%"
+echo ^<font size="6" id="after"^>^<li^>^<a href="#after" class="anchor-link"^>After Modding your WiiU and vWii^</a^>^</li^>^</font^>^<br^>^<ul style=align="left" type="disc"^>>>"%Drive%\%guidename%"
 copy /y "%Drive%\%guidename%"+Support\Guide\AfterModdingU.001 "%Drive%\%guidename%">nul
-if /i "%USBGUIDE%" NEQ "Y" echo ^<li^>To play Wii ^(and Gamecube^) games off a USB hard drive or SD Card, run the USB-Loader Setup wizard from ModMii's Main Menu.>>"%Drive%\%guidename%"
+if /i "%USBGUIDE%" EQU "Y" support\sfk filter "%Drive%\%guidename%" -rep _"<!--WiiUredundant3--"__ -rep _"--WiiUredundant3-->"__ -write -yes>nul
+
+
+if /i "%USBGUIDE%" NEQ "Y" echo ^<li^>To play Wii ^(and GameCube^) games off a USB hard drive or SD Card, run the USB Loader Setup wizard from ModMii's Main Menu.>>"%Drive%\%guidename%"
 copy /y "%Drive%\%guidename%"+Support\Guide\AfterModdingV.001 "%Drive%\%guidename%">nul
 goto:supportxflak
 :notU2
 
 if /i "%FIRMSTART%" NEQ "V" goto:notV
-echo ^<font size^=^"6^"^>^<li^>^<a name^=^"Done^"^>After Modding your vWii^<^/a^>^<^/li^>^<^/font^>^<br^>^<ul style^=^align^=^"left^" type^=^"disc^"^>>>"%Drive%\%guidename%"
+echo ^<font size="6" id="after"^>^<li^>^<a href="#after" class="anchor-link"^>After Modding your vWii^</a^>^</li^>^</font^>^<br^>^<ul style=align="left" type="disc"^>>>"%Drive%\%guidename%"
 
 echo ^<li^>You're all set! Enjoy your modded console and I'd love it if you'd consider ^<a href="https://modmii.github.io/donations.html" target="_blank"^>buying me a coffee^</a^>!>>"%Drive%\%guidename%"
 
-if /i "%USBGUIDE%" NEQ "Y" echo ^<li^>To play Wii ^(and Gamecube^) games off a USB hard drive or SD Card, run the USB-Loader Setup wizard from ModMii's Main Menu.>>"%Drive%\%guidename%"
+if /i "%USBGUIDE%" NEQ "Y" echo ^<li^>To play Wii ^(and GameCube^) games off a USB hard drive or SD Card, run the USB Loader Setup wizard from ModMii's Main Menu.>>"%Drive%\%guidename%"
 
 echo ^<li^>Optionally use ^<a href^=^"https^:^/^/www.gamebrew.org^/wiki^/UStealth_Wii_U^" target^=^"_blank^"^>UStealth for Windows^<^/a^> ^(also available on ModMii's Download Page 5^) or the homebrew app ^<a href^=^"https^:^/^/oscwii.org^/library^/app^/USB_Toggle^" target^=^"_blank^"^>USB Toggle 2.0^<^/a^> to hide USB hard drives so that the WiiU no longer asks you to Format them. The disk is then also hidden from Windows. If you want to copy something onto it later you have to first make your device visible again using either of the same tools. Of course you should not format it if Windows asks you to!>>"%Drive%\%guidename%"
 
@@ -34467,7 +33381,7 @@ support\sfk filter "%Drive%\%guidename%" -!"wii-u-to-vwii-forwarder-channels-ac.
 goto:supportxflak
 :notV
 
-echo ^<font size^=^"6^"^>^<li^>^<a name^=^"Done^"^>After Modding your Wii^<^/a^>^<^/li^>^<^/font^>^<br^>^<ul style^=^align^=^"left^" type^=^"disc^"^>>>"%Drive%\%guidename%"
+echo ^<font size="6" id="after"^>^<li^>^<a href="#after" class="anchor-link"^>After Modding your Wii^</a^>^</li^>^</font^>^<br^>^<ul style=align="left" type="disc"^>>>"%Drive%\%guidename%"
 
 echo ^<li^>You're all set! Enjoy your modded console and I'd love it if you'd consider ^<a href="https://modmii.github.io/donations.html" target="_blank"^>buying me a coffee^</a^>!>>"%Drive%\%guidename%"
 
@@ -34475,7 +33389,7 @@ if /i "%MENU1%" EQU "RC" echo ^<li^>Some of your currently installed Nintendo ch
 
 
 if /i "%MENU1%" EQU "U" goto:skip
-if /i "%USBGUIDE%" NEQ "Y" echo ^<li^>To play Wii ^(and Gamecube^) games off a USB hard drive or SD Card, run the USB-Loader Setup wizard from ModMii's Main Menu.>>"%Drive%\%guidename%"
+if /i "%USBGUIDE%" NEQ "Y" echo ^<li^>To play Wii ^(and GameCube^) games off a USB hard drive or SD Card, run the USB Loader Setup wizard from ModMii's Main Menu.>>"%Drive%\%guidename%"
 :skip
 
 copy /y "%Drive%\%guidename%"+Support\Guide\AfterModding.001 "%Drive%\%guidename%">nul
@@ -34488,7 +33402,7 @@ copy /y "%Drive%\%guidename%"+Support\Guide\Credits-XFlak-End.001 "%Drive%\%guid
 
 
 ::guide finish, remove carriage returns and open
-support\sfk filter "%Drive%\%guidename%" -lsrep _.__ -rep _"printbutton {"_".printbutton {"_ -write -yes>nul
+support\sfk filter "%Drive%\%guidename%" -lsrep _.__ -write -yes>nul
 
 ::replace <kbd> tags for keyboard buttons with <kbd class="keyboard-key nowrap" style="border: 1px solid #aaa; border-radius: 0.2em; box-shadow: 0.1em 0.1em 0.2em rgba(0,0,0,0.1); background-color: #f9f9f9; background-image: linear-gradient(to bottom, #eee, #f9f9f9, #eee); color: #000; padding: 0.1em 0.3em; font-family: inherit; font-size: 0.85em;">
 
@@ -34497,16 +33411,19 @@ support\sfk filter -spat "%Drive%\%guidename%" -rep _"<kbd>"_"<kbd class=\x22key
 support\sfk filter -spat "%Drive%\%guidename%" -rep _"<kbd2>"_"background-color: #f9f9f9; background-image: linear-gradient(to bottom, #eee, #f9f9f9, #eee); color: #000; padding: 0.1em 0.3em; font-family: inherit; font-size: 0.85em;\x22>"_ -write -yes>nul
 
 ::open html guide
-set "htmlfile=%Drive%\%guidename%"
-if /i "%Drive:~1,1%" NEQ ":" set "htmlfile=%cd%\%Drive%\%guidename%"
+set "htmlfile=%userprofile%\Desktop\ModMii Guide.html"
+copy /y "%Drive%\%guidename%" "%userprofile%\Desktop\ModMii Guide.html">nul
 
 if /i "%debug%" EQU "on" goto:skip
 
+if defined WINELOADER start "" "%htmlfile%"
+if defined WINELOADER goto:skip
+
 ::instead of `start "" "%htmlfile%"` start whatever browser that is used for http, so users aren't prompted to select what app to use if html file association not set
 powershell -NoProfile -Command ^
-    "$p=(Get-ItemProperty \"Registry::HKLM\Software\Classes\$((Get-ItemProperty 'Registry::HKCU\Software\Microsoft\Windows\Shell\Associations\UrlAssociations\http\UserChoice').ProgID)\shell\open\command\").'(default)'; Set-Content -Path 'temp\browser.txt' -Value $p"
+	"$p=(Get-ItemProperty ('Registry::HKEY_CLASSES_ROOT\' + (Get-ItemProperty 'Registry::HKCU\Software\Microsoft\Windows\Shell\Associations\UrlAssociations\http\UserChoiceLatest\ProgId','Registry::HKCU\Software\Microsoft\Windows\Shell\Associations\UrlAssociations\http\UserChoice' -ErrorAction SilentlyContinue | Where-Object ProgId | Select-Object -First 1).ProgId + '\shell\open\command')).'(default)'; Set-Content -Path 'temp\browser.txt' -Value $p"
 set /p cmd=<"temp\browser.txt"
-if exist "temp\browser.txt" del "temp\browser.txt">nul
+if exist "temp\browser.txt" del "temp\browser.txt"> nul
 
 ::don't start now
 ::start "" !cmd:%%1=file://%htmlfile:\=/%%1!
@@ -34514,7 +33431,7 @@ if exist "temp\browser.txt" del "temp\browser.txt">nul
 ::non-powershell method below
 ::for /F "skip=2 tokens=3*" %%a in ('reg query "HKCU\Software\Microsoft\Windows\Shell\Associations\UrlAssociations\http\UserChoice" /v ProgID') do for /F "skip=2 tokens=3*" %%b in ('reg query "HKLM\Software\Classes\%%a\shell\open\command" /ve') do set "cmd=%%b %%c"
 ::for French users it may have "REG_SZ" before browser path, corrected using sfk below
-::support\sfk filter -spat -quiet "temp\launchguide.bat" -rep _".html*"_".html"_ -lsrep _"start \x22\x22*%homedrive%"_"start \x22\x22 \x22%homedrive%"_ -write -yes
+::support\sfk filter -spat -quiet "temp\launchguide.bat" -rep _".html*"_".html"_ -lsrep _"start \x22\x22*%systemdrive%"_"start \x22\x22 \x22%systemdrive%"_ -write -yes
 
 setlocal EnableDelayedExpansion
 set "cmd=!cmd:%%1=file://%htmlfile:\=/%%1!"
@@ -34548,6 +33465,7 @@ if /i "%AbstinenceWiz%" NEQ "Y" goto:notAbstinenceWiz
 set casper=
 set BB1=
 set BB2=
+set Contentbomb=
 set SMASH=
 set PWNS=
 set Twi=
@@ -34567,12 +33485,13 @@ if /i "%SETTINGSHM%" EQU "G" goto:HACKMIISOLUTION
 goto:DLSETTINGS2
 
 
-::-------------USB-Loader Setup Steps--------------
+::-------------USB Loader Setup Steps--------------
 :USBGUIDESTEP1
 
-support\sfk echo -spat \x3cfont size=\x226\x22\x3e\x3cli\x3eUSB Loader and Hard Drive setup\x3c/li\x3e\x3c/font\x3e\x3cbr\x3e>>"%Drive%\%guidename%"
+echo ^<font size="6" id="usb"^>^<li^>^<a href="#usb" class="anchor-link"^>USB Loader and Hard Drive setup^</a^>^</li^>^</font^>^<br^>>>"%Drive%\%guidename%"
 
-if /i "%MENU1%" EQU "W" support\sfk echo -spat The rest of the guide is performed on your computer in order to set up your USB-Loader for your Wii or vWii. Also note that a FAT32 SD\SDHC\SDXC Card can optionally be used in place of a Hard Drive.\x3cbr\x3e\x3cbr\x3e>>"%Drive%\%guidename%"
+
+if /i "%MENU1%" EQU "W" support\sfk echo -spat The rest of the guide is performed on your computer in order to set up your USB Loader for your Wii or vWii. Also note that a FAT32 SD\SDHC\SDXC Card can optionally be used in place of a Hard Drive.\x3cbr\x3e\x3cbr\x3e>>"%Drive%\%guidename%"
 
 ::add <ol> but not for Abstinence Wizard
 support\sfk echo -spat \x3col\x3e>>"%Drive%\%guidename%"
@@ -34581,6 +33500,7 @@ support\sfk echo -spat \x3col\x3e>>"%Drive%\%guidename%"
 
 
 ::---------------------Connected Drive Information Spoiler (2 of 2)------------------------
+if defined WINELOADER goto:SkipUSBSpoiler
 if exist "%temp%\Get-Disk.txt" goto:USBSpoiler
 if exist "%temp%\format2.txt" goto:USBSpoiler
 echo powershell "Invoke-Command {Get-Disk | Format-Table -AutoSize -Wrap}" ^>Get-Disk.txt>"%temp%\Get-Disk.bat"
@@ -34618,7 +33538,7 @@ cd /d "%ModMiiDir%"
 if exist "%temp%\Get-Disk.txt" support\sfk filter -quiet "%temp%\Get-Disk.txt" -ls!- -ls!0 -no-empty-lines -no-blank-lines -write -yes
 
 ::if exist "%temp%\format.txt" cmd /a /c type "%temp%\format.txt">"%temp%\format2.txt"
-support\sfk filter -quiet "%temp%\format2.txt" -ls!- -ls!"%homedrive%" -no-empty-lines -no-blank-lines -write -yes
+support\sfk filter -quiet "%temp%\format2.txt" -ls!- -ls!"%systemdrive%" -no-empty-lines -no-blank-lines -write -yes
 
 ::check if file is null
 ::for %%R in (temp\Get-Disk.txt) do if %%~zR lss 1 (echo no removable drives) else (echo yes removable drives)
@@ -34649,7 +33569,7 @@ for /f %%a in (Get-Disk.txt) do set /a TotalDrives+=1
 cd /d "%ModMiiDir%"
 ::echo %TotalDrives%
 
-::if /i %TotalDrives% GTR 1 echo ^<^/pre^>Partition Style below should be MBR by default for almost all SD Cards. If for some reason yours is not, convert it to MBR using the directions from ModMii's USB-Loader Setup guide.^<br^>^<pre^>>>"%Drive%\%guidename%"
+::if /i %TotalDrives% GTR 1 echo ^<^/pre^>Partition Style below should be MBR by default for almost all SD Cards. If for some reason yours is not, convert it to MBR using the directions from ModMii's USB Loader Setup guide.^<br^>^<pre^>>>"%Drive%\%guidename%"
 
 if /i %TotalDrives% GTR 1 echo ^<br^>>>"%Drive%\%guidename%"
 if /i %TotalDrives% GTR 1 copy /y "%Drive%\%guidename%"+"%temp%\Get-Disk.txt" "%Drive%\%guidename%">nul
@@ -34665,6 +33585,8 @@ echo ^<^/pre^>^<^/div^>^<^/div^>^<^/div^>^<br^>>>"%Drive%\%guidename%"
 :CasperPickUp
 
 
+if defined WINELOADER copy /y "%Drive%\%guidename%"+Support\Guide\MBR_wine.001 "%Drive%\%guidename%">nul
+if defined WINELOADER if /i "%AbstinenceWiz%" NEQ "Y" (goto:notAW) else (goto:AbstinenceWizGUIDE)
 
 copy /y "%Drive%\%guidename%"+Support\Guide\MBR.001 "%Drive%\%guidename%">nul
 copy /y "%Drive%\%guidename%"+Support\Guide\side_spoiler_script.001 "%Drive%\%guidename%">nul
@@ -34673,12 +33595,12 @@ support\sfk filter -quiet "%Drive%\%guidename%" -rep _defaultOpenPLACEHOLDER_def
 
 if /i "%PCSAVE%" EQU "Portable" goto:portableF32
 if /i "%PCSAVE%" NEQ "Auto" goto:skip
-if /i "%Homedrive%" NEQ "%cd:~0,2%" goto:portableF32
+if /i "%systemdrive%" NEQ "%cd:~0,2%" goto:portableF32
 :skip
 
 support\sfk filter -quiet -spat "%Drive%\%guidename%" -rep _"shortcuts on your Start Menu or Desktop."_"shortcuts on your Start Menu or Desktop or directly from %cd:_=\x5f%\Program Files"_ -write -yes
 
-if /i "%Homedrive%" NEQ "%cd:~0,2%" support\sfk filter -quiet "%Drive%\%guidename%" -rep _"<!--formatwarning"__ -rep _"formatwarning-->"__ -write -yes
+if /i "%systemdrive%" NEQ "%cd:~0,2%" support\sfk filter -quiet "%Drive%\%guidename%" -rep _"<!--formatwarning"__ -rep _"formatwarning-->"__ -write -yes
 
 goto:noportableF32
 
@@ -34710,8 +33632,10 @@ if /i "%USBCONFIG%" NEQ "USB" goto:skipcopytousb
 if /i "%DriveU:~1,1%" EQU ":" set "fulldriveu=%Driveu%"
 if /i "%DriveU:~1,1%" NEQ ":" set "fulldriveu=%cd%\%Driveu%"
 
+if defined WINELOADER echo ^<^/ul^> >>"%Drive%\%guidename%"
 
-support\sfk echo -spat \x3cfont size=\x225\x22\x3e\x3cli\x3eCopy Files to the Hard Drive\x3c/li\x3e\x3c/font\x3e\x3cbr\x3e^<ul style^=align^=^"left^" type^=^"disc^"^>^<li^>At this time you should copy the files ModMii downloaded to the root of your hard-drive\partition (or SD Card if your HDD is WBFS).^<ul style^=align^=^"left^" type^=^"square^"^>^<li^>The files should be saved here: "%fulldriveu%"^<^/ul^>\x3cbr\x3e>>"%Drive%\%guidename%"
+echo ^<font size="5" id="usbcopy"^>^<li^>^<a href="#usbcopy" class="anchor-link"^>Copy Files to the Hard Drive^</a^>^</li^>^</font^>^<br^>^<ul style=align="left" type="disc"^>^<li^>At this time you should copy the files ModMii downloaded to the root of your hard-drive\partition (or SD Card if your HDD is WBFS).^<ul style=align="left" type="square"^>^<li^>The files should be saved here: "%fulldriveu%"^<^/ul^>^<br^>>>"%Drive%\%guidename%"
+
 copy /y "%Drive%\%guidename%"+Support\Guide\FolderStructure_Wii.001 "%Drive%\%guidename%">nul
 
 support\sfk echo -spat ^<^/ul^>When finished copying, you can proceed with the optional steps below or safely remove the hard drive from your computer and plug it into USB port0 on your console to start playing^!\x3cbr\x3e\x3cbr\x3e>>"%Drive%\%guidename%"
@@ -34720,52 +33644,52 @@ support\sfk echo -spat ^<^/ul^>When finished copying, you can proceed with the o
 :skipcopytousb
 
 ::-------------WiiBackupManager--------------
-support\sfk echo -spat \x3cfont size=\x225\x22\x3e\x3cli\x3eManage Game backups (optional)\x3c/li\x3e\x3c/font\x3e\x3cbr\x3e>>"%Drive%\%guidename%"
-
-
+echo ^<font size="5" id="gamemgmt"^>^<li^>^<a href="#gamemgmt" class="anchor-link"^>Manage Game backups (optional)^</a^>^</li^>^</font^>^<br^>>>"%Drive%\%guidename%"
 
 
 echo ^<ul style^=align^=^"left^" type^=^"disc^"^>>>"%Drive%\%guidename%"
 
 if /i "%PCSAVE%" EQU "Portable" goto:portableWBM
 if /i "%PCSAVE%" NEQ "Auto" goto:skip
-if /i "%Homedrive%" NEQ "%cd:~0,2%" goto:portableWBM
+if /i "%systemdrive%" NEQ "%cd:~0,2%" goto:portableWBM
 :skip
 
 
-echo ^<li^>Launch the below tools from shortcuts on your Start Menu or Desktop.>>"%Drive%\%guidename%"
+if not defined WINELOADER echo ^<li^>Launch the below tools from shortcuts on your Start Menu or Desktop.>>"%Drive%\%guidename%"
 goto:noportableWBM
 
 :portableWBM
-if /i "%USBCONFIG%" EQU "USB" echo ^<li^>WiiBackupManager.exe is saved here: "%DRIVEU%\Program Files\WiiBackupManager">>"%Drive%\%guidename%"
+if /i "%USBCONFIG%" EQU "USB" echo ^<li^>TinyWiiBackupManager is saved here: "%DRIVEU%\Program Files\TinyWiiBackupManager">>"%Drive%\%guidename%"
 if /i "%USBCONFIG%" EQU "USB" echo ^<li^>NKitProcessingApp.exe is saved here: "%DRIVEU%\Program Files\NKit">>"%Drive%\%guidename%"
-if /i "%USBCONFIG%" EQU "USB" echo ^<li^>GCBM.exe is saved here: "%DRIVEU%\Program Files\GCBM">>"%Drive%\%guidename%"
 
-if /i "%USBCONFIG%" NEQ "USB" echo ^<li^>WiiBackupManager.exe is saved here: "%DRIVE%\Program Files\WiiBackupManager">>"%Drive%\%guidename%"
+if /i "%USBCONFIG%" NEQ "USB" echo ^<li^>TinyWiiBackupManager is saved here: "%DRIVE%\Program Files\TinyWiiBackupManager">>"%Drive%\%guidename%"
 if /i "%USBCONFIG%" NEQ "USB" echo ^<li^>NKitProcessingApp.exe is saved here: "%DRIVE%\Program Files\NKit">>"%Drive%\%guidename%"
-if /i "%USBCONFIG%" NEQ "USB" echo ^<li^>GCBM.exe is saved here: "%DRIVE%\Program Files\GCBM">>"%Drive%\%guidename%"
 :noportableWBM
 
-
-::echo ^<^/ul^>^<br^>^<font size="5"^>^<b^>Wii Backup Manager^</b^>^</font^>^<br^>>>"%Drive%\%guidename%"
-::echo ^<i^>Wii Backup Manager (WBM) is a Windows program to help transfer Wii games to and from hard drives and SD cards.^<br^>It can also download game covers, list your games, identify what games are missing between devices, and more.^<^/i^>^<br^>^<br^>>>"%Drive%\%guidename%"
-
-copy /y "%Drive%\%guidename%"+Support\Guide\WBM.001 "%Drive%\%guidename%">nul
-
+if not defined WINELOADER copy /y "%Drive%\%guidename%"+Support\Guide\WBM.001 "%Drive%\%guidename%">nul
+if defined WINELOADER copy /y "%Drive%\%guidename%"+Support\Guide\WBM_wine.001 "%Drive%\%guidename%">nul
 
 echo ^<ul style^=align^=^"left^" type^=^"disc^"^>>>"%Drive%\%guidename%"
 
-if /i "%LOADER%" EQU "ALL" support\sfk echo -spat "\x3cli\x3eTo copy Wii Discs, launch USB-Loader GX or Configurable USB-Loader and insert the disc into your Wii, if you're not prompted to copy\install the game you can press <kbd>+</kbd> to start making a backup.">>"%Drive%\%guidename%"
-if /i "%LOADER%" EQU "CFG" support\sfk echo -spat "\x3cli\x3eTo copy Wii Discs, launch Configurable USB-Loader and insert the disc into your Wii, then press <kbd>+</kbd>.">>"%Drive%\%guidename%"
-if /i "%LOADER%" EQU "GX" support\sfk echo -spat "\x3cli\x3eTo copy Wii Discs, launch USB-Loader GX and insert the disc into your Wii, if you're not prompted to copy\install the game you can press <kbd>+</kbd> to start making a backup.">>"%Drive%\%guidename%"
+if /i "%LOADER%" EQU "ALL" support\sfk echo -spat "\x3cli\x3eTo copy Wii Discs, launch USB Loader GX or Configurable USB Loader and insert the disc into your Wii, if you're not prompted to copy\install the game you can press <kbd>+</kbd> to start making a backup.">>"%Drive%\%guidename%"
+if /i "%LOADER%" EQU "CFG" support\sfk echo -spat "\x3cli\x3eTo copy Wii Discs, launch Configurable USB Loader and insert the disc into your Wii, then press <kbd>+</kbd>.">>"%Drive%\%guidename%"
+if /i "%LOADER%" EQU "GX" support\sfk echo -spat "\x3cli\x3eTo copy Wii Discs, launch USB Loader GX and insert the disc into your Wii, if you're not prompted to copy\install the game you can press <kbd>+</kbd> to start making a backup.">>"%Drive%\%guidename%"
 
-if /i "%LOADER%" EQU "FLOW" support\sfk echo -spat "\x3cli\x3eWiiFlow Lite cannot be used to copy Wii Discs. You will have to use "CleanRip" or a different USB-Loader or an older version of WiiFlow.">>"%Drive%\%guidename%"
+if /i "%LOADER%" EQU "FLOW" support\sfk echo -spat "\x3cli\x3eWiiFlow Lite cannot be used to copy Wii Discs. You will have to use "CleanRip" or a different USB Loader or an older version of WiiFlow.">>"%Drive%\%guidename%"
 
 if "%ctype%"=="" echo ^<li^>To copy GameCube (or Wii) Discs, launch "CleanRip" from the HBC and insert the disc into your Wii, then follow the very simple on-screen instructions. Note that CleanRip does not support devices formatted as WBFS. Note that the WiiU is unable to read or copy GameCube Discs.>>"%Drive%\%guidename%"
 if /i "%ctype%" EQU "Wii" echo ^<li^>To copy GameCube (or Wii) Discs, launch "CleanRip" from the HBC and insert the disc into your Wii, then follow the very simple on-screen instructions. Note that CleanRip does not support devices formatted as WBFS.>>"%Drive%\%guidename%"
 if /i "%ctype%" EQU "WiiU" echo ^<li^>The WiiU is unable to read or copy GameCube Discs.>>"%Drive%\%guidename%"
 
-echo ^<ul style^=align^=^"left^" type^=^"square^"^>^<li^>^<b^>Warning^<^/b^>^: Using your console to rip games to NTFS is ^<u^>very^<^/u^> unstable, it is highly recommended to rip games to a FAT32 or WBFS formatted HDD, then transfer them to your NTFS drive using a computer. Recall that GameCube games cannot be played when saved to NTFS devices.^<^/ul^>>>"%Drive%\%guidename%"
+
+if /i "%MENU1%" EQU "W" if /i "%FIRMSTART%" EQU "U2" echo ^<li^>ModMii has already saved the WiiU Disc Dumper (wudd) and WUP Installer GX2 apps to your SD Card to support backing up WiiU discs. See ^<a href="https://wiiu.hacks.guide/dump-games" target="_blank"^>this page^</a^> for a tutorial on Dumping and Installing WiiU Discs, or this ^<a href="https://cemu.cfw.guide/using-dumpling" target="_blank"^>Dumpling tutorial^</a^> on making backups to use with CEMU (WiiU emulator for PC; available on ModMii Classic's Download Page 5).>>"%Drive%\%guidename%"
+
+if defined WINELOADER goto:skipthis
+if /i "%ctype%" EQU "Wii" echo ^<ul style^=align^=^"left^" type^=^"square^"^>^<li^>^<b^>Warning^<^/b^>^: Using your console to rip games to NTFS is ^<u^>very^<^/u^> unstable, it is highly recommended to rip games to a FAT32 or WBFS formatted HDD, then transfer them to your NTFS drive using a computer. Recall that GameCube games cannot be played when saved to NTFS devices.^<^/ul^>>>"%Drive%\%guidename%"
+if /i "%FIRMSTART%" EQU "U2" echo ^<ul style^=align^=^"left^" type^=^"square^"^>^<li^>^<b^>Warning^<^/b^>^: Using your console to rip Wii games to NTFS is ^<u^>very^<^/u^> unstable, it is highly recommended to rip games to a FAT32 or WBFS formatted HDD, then transfer them to your NTFS drive using a computer. Recall that GameCube games cannot be played when saved to NTFS devices.^<^/ul^>>>"%Drive%\%guidename%"
+if /i "%FIRMSTART%" EQU "V" echo ^<ul style^=align^=^"left^" type^=^"square^"^>^<li^>^<b^>Warning^<^/b^>^: Using your console to rip Wii games to NTFS is ^<u^>very^<^/u^> unstable, it is highly recommended to rip games to a FAT32 or WBFS formatted HDD, then transfer them to your NTFS drive using a computer. Recall that GameCube games cannot be played when saved to NTFS devices.^<^/ul^>>>"%Drive%\%guidename%"
+:skipthis
+
 
 
 echo ^<^/ul^>^<br^>>>"%Drive%\%guidename%"
@@ -34780,7 +33704,7 @@ echo ^<^/ul^>^<br^>>>"%Drive%\%guidename%"
 copy /y "%Drive%\%guidename%"+Support\Guide\CustomizeLoader.001 "%Drive%\%guidename%">nul
 
 
-if /i "%LOADER%" EQU "GX" echo ^<li^>If you have questions about getting started with USB-Loader GX ^<a href^=^"https^:^/^/wii.hacks.guide^/wii-loaders.html^#usb-loader-gx^" target^=^"_blank^"^>click here^<^/a^>.^<br^>>>"%Drive%\%guidename%"
+if /i "%LOADER%" EQU "GX" echo ^<li^>If you have questions about getting started with USB Loader GX ^<a href^=^"https^:^/^/wii.hacks.guide^/wii-loaders.html^#usb-loader-gx^" target^=^"_blank^"^>click here^<^/a^>.^<br^>>>"%Drive%\%guidename%"
 
 if /i "%LOADER%" EQU "FLOW" echo ^<li^>If you have questions about getting started with WiiFlow ^<a href^=^"https^:^/^/wii.hacks.guide^/wii-loaders.html^#wiiflow-lite^" target^=^"_blank^"^>click here^<^/a^>.^<br^>>>"%Drive%\%guidename%"
 
@@ -34789,7 +33713,7 @@ if /i "%LOADER%" EQU "FLOW" echo ^<li^>WiiFlow Lite emulator plugins allow the l
 if /i "%LOADER%" EQU "FLOW" echo ^<li^>A popular WiiFlow Lite theme is the beautiful 'Rhapsodii Shima' theme. Check it out by clicking ^<a href^=^"https^:^/^/gbatemp.net^/threads^/rhapsodii-shima-5-4.555062^" target^=^"_blank^"^>here^<^/a^>.^<^/ul^>>>"%Drive%\%guidename%"
 
 
-if /i "%LOADER%" EQU "ALL" echo ^<li^>If you have questions about getting started with USB-Loader GX or WiiFlow ^<a href^=^"https^:^/^/wii.hacks.guide^/wii-loaders.html^" target^=^"_blank^"^>click here^<^/a^>.^<br^>>>"%Drive%\%guidename%"
+if /i "%LOADER%" EQU "ALL" echo ^<li^>If you have questions about getting started with USB Loader GX or WiiFlow ^<a href^=^"https^:^/^/wii.hacks.guide^/wii-loaders.html^" target^=^"_blank^"^>click here^<^/a^>.^<br^>>>"%Drive%\%guidename%"
 
 if /i "%LOADER%" EQU "ALL" echo ^<ul style^=align^=^"left^" type^=^"square^"^>>>"%Drive%\%guidename%"
 if /i "%LOADER%" EQU "ALL" echo ^<li^>WiiFlow Lite emulator plugins allow the loader to also launch games for classic consoles as well. Grab the emulator plugins pack from ^<a href^=^"https^:^/^/gbatemp.net^/threads^/the-great-quest-for-wiiflow-plugins-tm-a-call-for-adventurers.563575" target^=^"_blank^"^>click here^<^/a^>.^<br^>>>"%Drive%\%guidename%"
@@ -34802,19 +33726,15 @@ if /i "%USBFOLDER%" NEQ "*" goto:skip
 ::---!!!DISABLED BUILDING CONFIG!!!---::
 ::copy /y "%Drive%\%guidename%"+Support\Guide\CustomizeCFG.001 "%Drive%\%guidename%">nul
 
+if /i "%USBCONFIG%" EQU "USB" echo ^<li^>To customize CFG USB Loader use the Configurator for Configurable USB Loader found here: "%DRIVEU%\usb-loader\CfgLoaderConfigurator.exe"^<br^>>>"%Drive%\%guidename%"
 
-if /i "%USBCONFIG%" EQU "USB" echo ^<li^>To customize CFG USB-Loader use the Configurator for Configurable USB-Loader found here: "%DRIVEU%\usb-loader\CfgLoaderConfigurator.exe"^<br^>>>"%Drive%\%guidename%"
-
-
-
-if /i "%USBCONFIG%" NEQ "USB" echo ^<li^>To customize CFG USB-Loader use the Configurator for Configurable USB-Loader found here: "%DRIVE%\usb-loader\CfgLoaderConfigurator.exe"^<br^>>>"%Drive%\%guidename%"
+if /i "%USBCONFIG%" NEQ "USB" echo ^<li^>To customize CFG USB Loader use the Configurator for Configurable USB Loader found here: "%DRIVE%\usb-loader\CfgLoaderConfigurator.exe"^<br^>>>"%Drive%\%guidename%"
 
 
 echo ^<ul style^=align^=^"left^" type^=^"square^"^>>>"%Drive%\%guidename%"
 echo ^<li^>For tips and tricks on using the Configurator ^<a href^=^"http^:^/^/gwht.wikidot.com^/configurable-options^" target^=^"_blank^"^>click here^<^/a^>.^<^/ul^>^<br^>>>"%Drive%\%guidename%"
 
-
-
+if defined WINELOADER echo Note: the Configurator tool is only available for Windows. However config text files can be adjusted manually using your preferred text editor.^<br^>^<br^>>>"%Drive%\%guidename%"
 :skip
 
 
@@ -34832,20 +33752,13 @@ GOTO:supportxflak
 
 
 ::copy files to USB
-if /i "%SNEEKTYPE:~0,1%" EQU "U" support\sfk echo -spat \x3cfont size=\x225\x22\x3e\x3cli\x3eCopy Files to the Hard Drive\x3c/li\x3e\x3c/font\x3e\x3cbr\x3eCopy everything inside the "%DRIVEU%" folder to the root of your FAT32 hard-drive\partition.\x3cbr\x3e\x3cbr\x3e>>"%Drive%\%guidename%"
+if /i "%SNEEKTYPE:~0,1%" EQU "U" echo ^<font size="5" id="usbcopy"^>^<li^>^<a href="#usbcopy" class="anchor-link"^>Copy Files to the Hard Drive^</a^>^</li^>^</font^>^<br^>Copy everything inside the "%DRIVEU%" folder to the root of your FAT32 hard-drive\partition.^<br^>^<br^>>>"%Drive%\%guidename%"
 
 if /i "%SNEEKTYPE:~0,1%" EQU "U" copy /y "%Drive%\%guidename%"+Support\Guide\FolderStructure_Wii.001 "%Drive%\%guidename%">nul
 
 if /i "%SNEEKTYPE:~0,1%" EQU "U" support\sfk echo -spat When finished copying safely remove it from your computer and plug it into USB port0 on your Wii and proceed to the next step.\x3cbr\x3e\x3cbr\x3e>>"%Drive%\%guidename%"
 
-
-
-
-
-
-support\sfk echo -spat \x3cfont size=\x225\x22\x3e\x3cli\x3eLaunch an Exploit on Your Wii\x3c/li\x3e\x3c/font\x3e\x3cbr\x3e\x3cbr\x3e>>"%Drive%\%guidename%"
-
-
+echo ^<font size="5" id="exploit"^>^<li^>^<a href="#exploit" class="anchor-link"^>Launch an Exploit on Your Wii^</a^>^</li^>^</font^>^<br^>^<br^>>>"%Drive%\%guidename%"
 
 ::goto exploit
 set afterexploit=continueAbstinenceguide
@@ -34866,7 +33779,7 @@ support\sfk echo -spat \x3cbr\x3eThis runs Casper which is configured to start %
 
 ::NEEK TIPS
 
-support\sfk echo -spat \x3cfont size=\x225\x22\x3e\x3cli\x3eHelpful Hints on Using %neekname%\x3c/li\x3e\x3c/font\x3e\x3cbr\x3e>>"%Drive%\%guidename%"
+echo ^<font size="5" id="help"^>^<li^>^<a href="#help" class="anchor-link"^>Helpful Hints on Using %neekname%^</a^>^</li^>^</font^>^<br^>>>"%Drive%\%guidename%"
 
 copy /y "%Drive%\%guidename%"+Support\Guide\NEEKTIPS.001 "%Drive%\%guidename%">nul
 if /i "%SNEEKTYPE:~-1%" EQU "D" copy /y "%Drive%\%guidename%"+Support\Guide\NEEKDITIPS.001 "%Drive%\%guidename%">nul

@@ -11,7 +11,7 @@ goto:skip
 
 echo %name% Detected, checking for updates...
 echo.
-if not exist "%homedrive%\Windows\System32\certutil.exe" (echo certutil.exe missing, unable to check if up to date, skipping...) & (@ping 127.0.0.1 -n 2 -w 1000> nul) & (goto:skip)
+if not exist "%systemdrive%\Windows\System32\certutil.exe" (echo certutil.exe missing, unable to check if up to date, skipping...) & (@ping 127.0.0.1 -n 2 -w 1000> nul) & (goto:skip)
 
 if not exist "temp\check_versions.date" goto:nodatecheck
 if not exist "temp\check_versions.txt" goto:nodatecheck
@@ -31,10 +31,10 @@ goto:skip
 
 if exist "temp\%name%.txt" del "temp\%name%.txt">nul
 support\sfk filter -spat -quiet "temp\check_versions.txt" -rep _"*\x22name\x22:\x22%name%\x22"__ +filter -spat -+"\x22path\x22:\x22%path1:\=/%%filename%\x22" -rep _"\x22asset\x22*"__ -rep _"*\x22sha1\x22"__ -rep _"\x22,*"__ -rep _"*\x22"__ >"temp\%name%.txt"
-if exist "temp\%name%.txt" set /p md5= <"temp\%name%.txt"
+if exist "temp\%name%.txt" set /p md5=<"temp\%name%.txt"
 
 certutil -hashfile "%Drive%\%path1%%filename%" SHA1>"temp\sha1.txt"
-findStr /I /B /C:"%md5%" "temp\sha1.txt" >nul
+findStr /I /R /C:"^%md5%" "temp\sha1.txt" >nul
 
 IF NOT ERRORLEVEL 1 goto:skip
 set /a OtherUpdateItems=%OtherUpdateItems%+1

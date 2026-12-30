@@ -1,4 +1,4 @@
-::ModMii v8.0.0 - Download Queue - Thu 10/10/2024 - 14:30:25.65
+::ModMii v8.1.0
 set AdvNumber=0
 if /i "%GetAdvNumberOnly%" EQU "Y" goto:endofqueue
 ::Queue Settings
@@ -123,23 +123,23 @@ SET A0e_70=*
 SET A01_60=*
 SET A0e_60=*
 SET A01_70=*
-SET A1c=*
-SET A1f=*
-SET A22=*
+SET O_vWiiJ=*
+SET O_vWiiU=*
+SET O_vWiiE=*
 SET A0d=*
 SET A0c=*
-SET A78=*
-SET A7b=*
-SET A7e=*
-SET A84=*
-SET A87=*
-SET A8a=*
-SET A81=*
-SET A8d=*
-SET A9d=*
-SET A94=*
-SET A97=*
-SET A9a=*
+SET O_4.1J=*
+SET O_4.1U=*
+SET O_4.1E=*
+SET O_4.2J=*
+SET O_4.2U=*
+SET O_4.2E=*
+SET O_4.1K=*
+SET O_4.2K=*
+SET O_4.3K=*
+SET O_4.3J=*
+SET O_4.3U=*
+SET O_4.3E=*
 SET cIOS222[38]-v4=*
 SET cIOS223[37-38]-v4=*
 SET cIOS222[38]-v5=*

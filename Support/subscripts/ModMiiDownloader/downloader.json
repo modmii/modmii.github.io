@@ -1,0 +1,2449 @@
+{
+    "downloadList": {
+        "nus": {
+            "sysmenus": {
+                "item": [
+                    {
+                        "id": "SM4.1U",
+                        "name": "4.1U",
+                        "altnames": [
+                            "4.1U System Menu"
+                        ],
+                        "toolTip": null,
+                        "tags": [
+                            "usa"
+                        ]
+                    },
+                    {
+                        "id": "SM4.2U",
+                        "name": "4.2U",
+                        "altnames": [
+                            "4.2U System Menu"
+                        ],
+                        "toolTip": null,
+                        "tags": [
+                            "usa"
+                        ]
+                    },
+                    {
+                        "id": "SM4.3U",
+                        "name": "4.3U",
+                        "altnames": [
+                            "4.3U System Menu"
+                        ],
+                        "toolTip": null,
+                        "tags": [
+                            "usa"
+                        ]
+                    },
+                    {
+                        "id": "SM4.1E",
+                        "name": "4.1E",
+                        "altnames": [
+                            "4.1E System Menu"
+                        ],
+                        "toolTip": null,
+                        "tags": [
+                            "eur"
+                        ]
+                    },
+                    {
+                        "id": "SM4.2E",
+                        "name": "4.2E",
+                        "altnames": [
+                            "4.2E System Menu"
+                        ],
+                        "toolTip": null,
+                        "tags": [
+                            "eur"
+                        ]
+                    },
+                    {
+                        "id": "SM4.3E",
+                        "name": "4.3E",
+                        "altnames": [
+                            "4.3E System Menu"
+                        ],
+                        "toolTip": null,
+                        "tags": [
+                            "eur"
+                        ]
+                    },
+                    {
+                        "id": "SM4.1J",
+                        "name": "4.1J",
+                        "altnames": [
+                            "4.1J System Menu"
+                        ],
+                        "toolTip": null,
+                        "tags": [
+                            "jpn"
+                        ]
+                    },
+                    {
+                        "id": "SM4.2J",
+                        "name": "4.2J",
+                        "altnames": [
+                            "4.2J System Menu"
+                        ],
+                        "toolTip": null,
+                        "tags": [
+                            "jpn"
+                        ]
+                    },
+                    {
+                        "id": "SM4.3J",
+                        "name": "4.3J",
+                        "altnames": [
+                            "4.3J System Menu"
+                        ],
+                        "toolTip": null,
+                        "tags": [
+                            "jpn"
+                        ]
+                    },
+                    {
+                        "id": "SM4.1K",
+                        "name": "4.1K",
+                        "altnames": [
+                            "4.1K System Menu"
+                        ],
+                        "toolTip": null,
+                        "tags": [
+                            "kor"
+                        ]
+                    },
+                    {
+                        "id": "SM4.2K",
+                        "name": "4.2K",
+                        "altnames": [
+                            "4.2K System Menu"
+                        ],
+                        "toolTip": null,
+                        "tags": [
+                            "kor"
+                        ]
+                    },
+                    {
+                        "id": "SM4.3K",
+                        "name": "4.3K",
+                        "altnames": [
+                            "4.3K System Menu"
+                        ],
+                        "toolTip": null,
+                        "tags": [
+                            "kor"
+                        ]
+                    },
+                    {
+                        "id": "vSM4.3U",
+                        "name": "vWii 4.3U (5.2.0)",
+                        "altnames": [
+                            "vWii 4.3U (5.2.0) System Menu"
+                        ],
+                        "toolTip": null,
+                        "tags": [
+                            "usa",
+                            "vwii"
+                        ]
+                    },
+                    {
+                        "id": "vSM4.3E",
+                        "name": "vWii 4.3E (5.2.0)",
+                        "altnames": [
+                            "vWii 4.3E (5.2.0) System Menu"
+                        ],
+                        "toolTip": null,
+                        "tags": [
+                            "eur",
+                            "vwii"
+                        ]
+                    },
+                    {
+                        "id": "vSM4.3J",
+                        "name": "vWii 4.3J (5.2.0)",
+                        "altnames": [
+                            "vWii 4.3J (5.2.0) 4.1U System Menu"
+                        ],
+                        "toolTip": null,
+                        "tags": [
+                            "jpn",
+                            "vwii"
+                        ]
+                    }
+                ]
+            },
+            "realsigned": {
+                "item": [
+                    {
+                        "id": "IOS9",
+                        "name": "IOS9 v1034",
+                        "toolTip": "IOS9 is used by System Menu 1.0 and early games like Zelda: Twilight Princess, Wii Sports, Wii Play, WarioWare: Smooth Moves.",
+                        "tags": [
+                            "active"
+                        ]
+                    },
+                    {
+                        "id": "IOS12",
+                        "name": "IOS12 v526",
+                        "toolTip": "IOS12 is an IOS that was previously thought to be the oldest, used by titles such as Elebits.",
+                        "tags": [
+                            "active"
+                        ]
+                    },
+                    {
+                        "id": "IOS13",
+                        "name": "IOS13 v1032",
+                        "toolTip": "IOS13 is used by Photo Channel 1.0.",
+                        "tags": [
+                            "active"
+                        ]
+                    },
+                    {
+                        "id": "IOS14",
+                        "name": "IOS14 v1032",
+                        "toolTip": "IOS14 is used by Pokémon Battle Revolution (Japanese version only).",
+                        "tags": [
+                            "active"
+                        ]
+                    },
+                    {
+                        "id": "IOS15",
+                        "name": "IOS15 v1032",
+                        "toolTip": "IOS15 was previously used by some official channels; it has not been stubbed because the Internet Channel, which could not be updated through standard updates, previously used it.",
+                        "tags": [
+                            "active"
+                        ]
+                    },
+                    {
+                        "id": "IOS17",
+                        "name": "IOS17 v1032",
+                        "toolTip": "IOS17 is used by early titles such as Bust-A-Move Bash and Super Paper Mario.",
+                        "tags": [
+                            "active"
+                        ]
+                    },
+                    {
+                        "id": "IOS21",
+                        "name": "IOS21 v1039",
+                        "toolTip": "IOS21 is used by third-party games (No More Heroes). Many other games, such as Wii Sports, were also re-released under this IOS.",
+                        "tags": [
+                            "active"
+                        ]
+                    },
+                    {
+                        "id": "IOS22",
+                        "name": "IOS22 v1294",
+                        "toolTip": "IOS22 is used by a few games like High School Musical: Sing It! and Boogie.",
+                        "tags": [
+                            "active"
+                        ]
+                    },
+                    {
+                        "id": "IOS28",
+                        "name": "IOS28 v1807",
+                        "toolTip": "IOS28 is only used by Metroid Prime 3: Corruption. It was the first IOS released in modular parts.",
+                        "tags": [
+                            "active"
+                        ]
+                    },
+                    {
+                        "id": "IOS30",
+                        "name": "IOS30 v2576",
+                        "toolTip": "IOS30 is used by System Menu 3.0-3.3. Officially this IOS is stubbed.",
+                        "tags": []
+                    },
+                    {
+                        "id": "IOS31",
+                        "name": "IOS31 v3608",
+                        "toolTip": "IOS31 is used by News & Weather channels. RC24 (WiiLink predecessor) used to require a patched version of IOS31 so it could download custom News & Weather data.",
+                        "tags": [
+                            "active"
+                        ]
+                    },
+                    {
+                        "id": "IOS33",
+                        "name": "IOS33 v3608",
+                        "toolTip": "IOS33 is an IOS version based on IOS31 and used in games like Super Mario Galaxy.",
+                        "tags": [
+                            "active"
+                        ]
+                    },
+                    {
+                        "id": "IOS34",
+                        "name": "IOS34 v3608",
+                        "toolTip": "IOS34 is used by Internet Channel v257.",
+                        "tags": [
+                            "active"
+                        ]
+                    },
+                    {
+                        "id": "IOS35",
+                        "name": "IOS35 v3608",
+                        "toolTip": "IOS35 is a copy of IOS31 used by games like Call of Duty, Wii Music, etc.",
+                        "tags": [
+                            "active"
+                        ]
+                    },
+                    {
+                        "id": "IOS36",
+                        "name": "IOS36 v3351",
+                        "toolTip": "IOS36 v3351 was the first IOS patched to restore the trucha bug, enabling custom IOS installation. Today it is recommended not to patch IOS36.",
+                        "tags": []
+                    },
+                    {
+                        "id": "IOS36v3608",
+                        "name": "IOS36 v3608",
+                        "toolTip": "IOS36 v3608 is used by titles such as Super Smash Bros. Brawl and Mario Kart Wii.",
+                        "tags": [
+                            "active"
+                        ]
+                    },
+                    {
+                        "id": "IOS37",
+                        "name": "IOS37 v5663",
+                        "toolTip": "IOS37 is used by several WiiWare games and older Guitar Hero/Rock Band games.",
+                        "tags": [
+                            "active"
+                        ]
+                    },
+                    {
+                        "id": "IOS38",
+                        "name": "IOS38 v4124",
+                        "toolTip": "IOS38 is used by Animal Crossing: City Folk and the Nintendo Wii Speak Channel.",
+                        "tags": [
+                            "active"
+                        ]
+                    },
+                    {
+                        "id": "IOS41",
+                        "name": "IOS41 v3607",
+                        "toolTip": "IOS41 is a Korea-specific IOS used by preinstalled channels. It is identical to IOS45.",
+                        "tags": [
+                            "active"
+                        ]
+                    },
+                    {
+                        "id": "IOS43",
+                        "name": "IOS43 v3607",
+                        "toolTip": "IOS43 is only used by some Korean games.",
+                        "tags": [
+                            "active"
+                        ]
+                    },
+                    {
+                        "id": "IOS45",
+                        "name": "IOS45 v3607",
+                        "toolTip": "IOS45 is only used by some Korean games. It is identical to IOS41.",
+                        "tags": [
+                            "active"
+                        ]
+                    },
+                    {
+                        "id": "IOS46",
+                        "name": "IOS46 v3607",
+                        "toolTip": "IOS46 is an IOS used by some Korean games like Mario Kart Wii and Need for Speed Undercover.",
+                        "tags": [
+                            "active"
+                        ]
+                    },
+                    {
+                        "id": "IOS48v4124",
+                        "name": "IOS48 v4124",
+                        "toolTip": "IOS48 is used by Animal Crossing: City Folk (Korean version only).",
+                        "tags": [
+                            "active"
+                        ]
+                    },
+                    {
+                        "id": "IOS53",
+                        "name": "IOS53 v5663",
+                        "toolTip": "IOS53 is used by titles such as New Super Mario Bros. Wii and Wii Fit Plus.",
+                        "tags": [
+                            "active"
+                        ]
+                    },
+                    {
+                        "id": "IOS55",
+                        "name": "IOS55 v5663",
+                        "toolTip": "IOS55 is used by titles such as Wii Sports Resort and The Conduit.",
+                        "tags": [
+                            "active"
+                        ]
+                    },
+                    {
+                        "id": "IOS56",
+                        "name": "IOS56 v5662",
+                        "toolTip": "IOS56 added SDHC support and is identical to IOS61. It is used by Wii Speak 2.0 and the latest Shopping Channel.",
+                        "tags": [
+                            "active"
+                        ]
+                    },
+                    {
+                        "id": "IOS57",
+                        "name": "IOS57 v5919",
+                        "toolTip": "IOS57 is used by many of the newer games released near the end of the production of Wii discs in 2020, although it was originally released in 2009.",
+                        "tags": [
+                            "active"
+                        ]
+                    },
+                    {
+                        "id": "IOS58",
+                        "name": "IOS58 v6176",
+                        "toolTip": "IOS58 offers improved USB2 speeds and is preferred by many apps, including the Homebrew Channel.",
+                        "tags": [
+                            "active"
+                        ]
+                    },
+                    {
+                        "id": "IOS59",
+                        "name": "IOS59 v9249",
+                        "toolTip": "IOS59 is a Japan-exclusive IOS. ModMii Wizards will only direct Japanese consoles to install it.",
+                        "tags": [
+                            "jap",
+                            "active"
+                        ]
+                    },
+                    {
+                        "id": "IOS60",
+                        "name": "IOS60 v6174",
+                        "toolTip": "IOS60 is used by System Menu 4.0 & 4.1. It was the first to support SDHC. Officially, this IOS is stubbed.",
+                        "tags": []
+                    },
+                    {
+                        "id": "IOS61",
+                        "name": "IOS61 v5662",
+                        "toolTip": "IOS61 was used by the Wii Shop Channel from the System Menu 4.0-4.2 updates. It was also used by Photo Channel 1.1b. It is identical to IOS56.",
+                        "tags": [
+                            "active"
+                        ]
+                    },
+                    {
+                        "id": "IOS62",
+                        "name": "IOS62 v6430",
+                        "toolTip": "IOS62 is used by the Wii U Transfer Tool.",
+                        "tags": [
+                            "active"
+                        ]
+                    },
+                    {
+                        "id": "IOS70",
+                        "name": "IOS70 v6687",
+                        "toolTip": "IOS70 is used by System Menu 4.2. Officially this IOS is stubbed.",
+                        "tags": []
+                    },
+                    {
+                        "id": "IOS80",
+                        "name": "IOS80 v6944",
+                        "toolTip": "IOS80 is used by System Menu 4.3.",
+                        "tags": []
+                    },
+                    {
+                        "id": "M10",
+                        "name": "MIOS v10",
+                        "toolTip": "MIOS is a special version of IOS that runs when the Wii enters GameCube mode.",
+                        "tags": [
+                            "active"
+                        ]
+                    },
+                    {
+                        "id": "vIOS9",
+                        "name": "vIOS9 v1290",
+                        "toolTip": "This is a special version of IOS9 that only works on vWii.\n\nWhile this IOS is effectively not patched, it is technically fakesigned and re-encrypted to use the Wii retail common key so that it can be installed using WAD Managers available today.",
+                        "tags": [
+                            "vwii"
+                        ]
+                    },
+                    {
+                        "id": "vIOS12",
+                        "name": "vIOS12 v782",
+                        "toolTip": "This is a special version of IOS12 that only works on vWii.\n\nWhile this IOS is effectively not patched, it is technically fakesigned and re-encrypted to use the Wii retail common key so that it can be installed using WAD Managers available today.",
+                        "tags": [
+                            "vwii"
+                        ]
+                    },
+                    {
+                        "id": "vIOS13",
+                        "name": "vIOS13 v1288",
+                        "toolTip": "This is a special version of IOS13 that only works on vWii.\n\nWhile this IOS is effectively not patched, it is technically fakesigned and re-encrypted to use the Wii retail common key so that it can be installed using WAD Managers available today.",
+                        "tags": [
+                            "vwii"
+                        ]
+                    },
+                    {
+                        "id": "vIOS14",
+                        "name": "vIOS14 v1288",
+                        "toolTip": "This is a special version of IOS14 that only works on vWii.\n\nWhile this IOS is effectively not patched, it is technically fakesigned and re-encrypted to use the Wii retail common key so that it can be installed using WAD Managers available today.",
+                        "tags": [
+                            "vwii"
+                        ]
+                    },
+                    {
+                        "id": "vIOS15",
+                        "name": "vIOS15 v1288",
+                        "toolTip": "This is a special version of IOS15 that only works on vWii.\n\nWhile this IOS is effectively not patched, it is technically fakesigned and re-encrypted to use the Wii retail common key so that it can be installed using WAD Managers available today.",
+                        "tags": [
+                            "vwii"
+                        ]
+                    },
+                    {
+                        "id": "vIOS17",
+                        "name": "vIOS17 v1288",
+                        "toolTip": "This is a special version of IOS17 that only works on vWii.\n\nWhile this IOS is effectively not patched, it is technically fakesigned and re-encrypted to use the Wii retail common key so that it can be installed using WAD Managers available today.",
+                        "tags": [
+                            "vwii"
+                        ]
+                    },
+                    {
+                        "id": "vIOS21",
+                        "name": "vIOS21 v1295",
+                        "toolTip": "This is a special version of IOS21 that only works on vWii.\n\nWhile this IOS is effectively not patched, it is technically fakesigned and re-encrypted to use the Wii retail common key so that it can be installed using WAD Managers available today.",
+                        "tags": [
+                            "vwii"
+                        ]
+                    },
+                    {
+                        "id": "vIOS22",
+                        "name": "vIOS22 v1550",
+                        "toolTip": "This is a special version of IOS22 that only works on vWii.\n\nWhile this IOS is effectively not patched, it is technically fakesigned and re-encrypted to use the Wii retail common key so that it can be installed using WAD Managers available today.",
+                        "tags": [
+                            "vwii"
+                        ]
+                    },
+                    {
+                        "id": "vIOS28",
+                        "name": "vIOS28 v2063",
+                        "toolTip": "This is a special version of IOS28 that only works on vWii.\n\nWhile this IOS is effectively not patched, it is technically fakesigned and re-encrypted to use the Wii retail common key so that it can be installed using WAD Managers available today.",
+                        "tags": [
+                            "vwii"
+                        ]
+                    },
+                    {
+                        "id": "vIOS31",
+                        "name": "vIOS31 v3864",
+                        "toolTip": "This is a special version of IOS31 that only works on vWii.\n\nWhile this IOS is effectively not patched, it is technically fakesigned and re-encrypted to use the Wii retail common key so that it can be installed using WAD Managers available today.",
+                        "tags": [
+                            "vwii"
+                        ]
+                    },
+                    {
+                        "id": "vIOS33",
+                        "name": "vIOS33 v3864",
+                        "toolTip": "This is a special version of IOS33 that only works on vWii.\n\nWhile this IOS is effectively not patched, it is technically fakesigned and re-encrypted to use the Wii retail common key so that it can be installed using WAD Managers available today.",
+                        "tags": [
+                            "vwii"
+                        ]
+                    },
+                    {
+                        "id": "vIOS34",
+                        "name": "vIOS34 v3864",
+                        "toolTip": "This is a special version of IOS34 that only works on vWii.\n\nWhile this IOS is effectively not patched, it is technically fakesigned and re-encrypted to use the Wii retail common key so that it can be installed using WAD Managers available today.",
+                        "tags": [
+                            "vwii"
+                        ]
+                    },
+                    {
+                        "id": "vIOS35",
+                        "name": "vIOS35 v3864",
+                        "toolTip": "This is a special version of IOS35 that only works on vWii.\n\nWhile this IOS is effectively not patched, it is technically fakesigned and re-encrypted to use the Wii retail common key so that it can be installed using WAD Managers available today.",
+                        "tags": [
+                            "vwii"
+                        ]
+                    },
+                    {
+                        "id": "vIOS36",
+                        "name": "vIOS36 v3864",
+                        "toolTip": "This is a special version of IOS36 that only works on vWii.\n\nWhile this IOS is effectively not patched, it is technically fakesigned and re-encrypted to use the Wii retail common key so that it can be installed using WAD Managers available today.",
+                        "tags": [
+                            "vwii"
+                        ]
+                    },
+                    {
+                        "id": "vIOS37",
+                        "name": "vIOS37 v5919",
+                        "toolTip": "This is a special version of IOS37 that only works on vWii.\n\nWhile this IOS is effectively not patched, it is technically fakesigned and re-encrypted to use the Wii retail common key so that it can be installed using WAD Managers available today.",
+                        "tags": [
+                            "vwii"
+                        ]
+                    },
+                    {
+                        "id": "vIOS38",
+                        "name": "vIOS38 v4380",
+                        "toolTip": "This is a special version of IOS38 that only works on vWii.\n\nWhile this IOS is effectively not patched, it is technically fakesigned and re-encrypted to use the Wii retail common key so that it can be installed using WAD Managers available today.",
+                        "tags": [
+                            "vwii"
+                        ]
+                    },
+                    {
+                        "id": "vIOS41",
+                        "name": "vIOS41 v3863",
+                        "toolTip": "This is a special version of IOS41 that only works on vWii.\n\nWhile this IOS is effectively not patched, it is technically fakesigned and re-encrypted to use the Wii retail common key so that it can be installed using WAD Managers available today.",
+                        "tags": [
+                            "vwii"
+                        ]
+                    },
+                    {
+                        "id": "vIOS43",
+                        "name": "vIOS43 v3863",
+                        "toolTip": "This is a special version of IOS43 that only works on vWii.\n\nWhile this IOS is effectively not patched, it is technically fakesigned and re-encrypted to use the Wii retail common key so that it can be installed using WAD Managers available today.",
+                        "tags": [
+                            "vwii"
+                        ]
+                    },
+                    {
+                        "id": "vIOS45",
+                        "name": "vIOS45 v3863",
+                        "toolTip": "This is a special version of IOS45 that only works on vWii.\n\nWhile this IOS is effectively not patched, it is technically fakesigned and re-encrypted to use the Wii retail common key so that it can be installed using WAD Managers available today.",
+                        "tags": [
+                            "vwii"
+                        ]
+                    },
+                    {
+                        "id": "vIOS46",
+                        "name": "vIOS46 v3863",
+                        "toolTip": "This is a special version of IOS46 that only works on vWii.\n\nWhile this IOS is effectively not patched, it is technically fakesigned and re-encrypted to use the Wii retail common key so that it can be installed using WAD Managers available today.",
+                        "tags": [
+                            "vwii"
+                        ]
+                    },
+                    {
+                        "id": "vIOS48",
+                        "name": "vIOS48 v4380",
+                        "toolTip": "This is a special version of IOS48 that only works on vWii.\n\nWhile this IOS is effectively not patched, it is technically fakesigned and re-encrypted to use the Wii retail common key so that it can be installed using WAD Managers available today.",
+                        "tags": [
+                            "vwii"
+                        ]
+                    },
+                    {
+                        "id": "vIOS53",
+                        "name": "vIOS53 v5919",
+                        "toolTip": "This is a special version of IOS53 that only works on vWii.\n\nWhile this IOS is effectively not patched, it is technically fakesigned and re-encrypted to use the Wii retail common key so that it can be installed using WAD Managers available today.",
+                        "tags": [
+                            "vwii"
+                        ]
+                    },
+                    {
+                        "id": "vIOS55",
+                        "name": "vIOS55 v5919",
+                        "toolTip": "This is a special version of IOS55 that only works on vWii.\n\nWhile this IOS is effectively not patched, it is technically fakesigned and re-encrypted to use the Wii retail common key so that it can be installed using WAD Managers available today.",
+                        "tags": [
+                            "vwii"
+                        ]
+                    },
+                    {
+                        "id": "vIOS56",
+                        "name": "vIOS56 v5918",
+                        "toolTip": "This is a special version of IOS56 that only works on vWii.\n\nWhile this IOS is effectively not patched, it is technically fakesigned and re-encrypted to use the Wii retail common key so that it can be installed using WAD Managers available today.",
+                        "tags": [
+                            "vwii"
+                        ]
+                    },
+                    {
+                        "id": "vIOS57",
+                        "name": "vIOS57 v6175",
+                        "toolTip": "This is a special version of IOS57 that only works on vWii.\n\nWhile this IOS is effectively not patched, it is technically fakesigned and re-encrypted to use the Wii retail common key so that it can be installed using WAD Managers available today.",
+                        "tags": [
+                            "vwii"
+                        ]
+                    },
+                    {
+                        "id": "vIOS58",
+                        "name": "vIOS58 v6432",
+                        "toolTip": "This is a special version of IOS58 that only works on vWii.\n\nWhile this IOS is effectively not patched, it is technically fakesigned and re-encrypted to use the Wii retail common key so that it can be installed using WAD Managers available today.",
+                        "tags": [
+                            "vwii"
+                        ]
+                    },
+                    {
+                        "id": "vIOS59",
+                        "name": "vIOS59 v9249",
+                        "toolTip": "This is a special version of IOS59 that only works on vWii.\n\nWhile this IOS is effectively not patched, it is technically fakesigned and re-encrypted to use the Wii retail common key so that it can be installed using WAD Managers available today.",
+                        "tags": [
+                            "jap",
+                            "vwii"
+                        ]
+                    },
+                    {
+                        "id": "vIOS62",
+                        "name": "vIOS62 v6942",
+                        "toolTip": "This is a special version of IOS62 that only works on vWii.\n\nWhile this IOS is effectively not patched, it is technically fakesigned and re-encrypted to use the Wii retail common key so that it can be installed using WAD Managers available today.",
+                        "tags": [
+                            "vwii"
+                        ]
+                    },
+                    {
+                        "id": "vIOS80",
+                        "name": "vIOS80 v7200",
+                        "toolTip": "This is a special version of IOS80 that only works on vWii.\n\nWhile this IOS is effectively not patched, it is technically fakesigned and re-encrypted to use the Wii retail common key so that it can be installed using WAD Managers available today.",
+                        "tags": [
+                            "vwii"
+                        ]
+                    }
+                ]
+            },
+            "fakesigned": {
+                "item": [
+                    {
+                        "id": "IOS11P60",
+                        "name": "IOS11[60]",
+                        "toolTip": "IOS11 is used by System Menu 2.0 & 2.1; this IOS is based on IOS60 to maximize compatibility and protection. Officially, this IOS is stubbed.",
+                        "tags": [
+                            "protection"
+                        ]
+                    },
+                    {
+                        "id": "IOS20P60",
+                        "name": "IOS20[60]",
+                        "toolTip": "IOS20 is used by System Menu 2.2; this IOS is based on IOS60 to maximize compatibility and protection. Officially, this IOS is stubbed.",
+                        "tags": [
+                            "protection"
+                        ]
+                    },
+                    {
+                        "id": "IOS30P60",
+                        "name": "IOS30[60]",
+                        "toolTip": "IOS30 is used by System Menu 3.0-3.3; this IOS is based on IOS60 to maximize compatibility and protection. Officially, this IOS is stubbed.",
+                        "tags": [
+                            "protection"
+                        ]
+                    },
+                    {
+                        "id": "IOS40P60",
+                        "name": "IOS40[60]",
+                        "toolTip": "IOS40 is used by System Menu 3.3 for all Korean consoles; this IOS is based on IOS60 to maximize compatibility and protection. Officially, this IOS is stubbed.",
+                        "tags": [
+                            "protection"
+                        ]
+                    },
+                    {
+                        "id": "IOS50P",
+                        "name": "IOS50[60]",
+                        "toolTip": "IOS50 is used by System Menu 3.4; this IOS is based on IOS60 to maximize compatibility and protection. Officially, this IOS is stubbed.",
+                        "tags": [
+                            "protection"
+                        ]
+                    },
+                    {
+                        "id": "IOS52P",
+                        "name": "IOS52[60]",
+                        "toolTip": "IOS52 is used by System Menu 3.5 and is exclusive to Korea; this IOS is based on IOS60 to maximize compatibility and protection. Officially, this IOS is stubbed.",
+                        "tags": [
+                            "protection"
+                        ]
+                    },
+                    {
+                        "id": "IOS60P",
+                        "name": "IOS60[60]",
+                        "toolTip": "IOS60 is used by System Menu 4.0 & 4.1. First to support SDHC. Officially this IOS is stubbed.",
+                        "tags": [
+                            "protection"
+                        ]
+                    },
+                    {
+                        "id": "IOS70K",
+                        "name": "IOS70[60]",
+                        "toolTip": "IOS70 is used by System Menu 4.2; this IOS is based on IOS60 to maximize compatibility and protection. Officially, this IOS is stubbed.",
+                        "tags": [
+                            "protection"
+                        ]
+                    },
+                    {
+                        "id": "IOS80K",
+                        "name": "IOS80[60]",
+                        "toolTip": "IOS80 is used by System Menu 4.3; this IOS is based on IOS60 to maximize compatibility and protection.",
+                        "tags": [
+                            "active",
+                            "protection"
+                        ]
+                    },
+                    {
+                        "id": "IOS236",
+                        "name": "IOS236[36]",
+                        "toolTip": "IOS236 is a patched version of IOS36. It is no longer needed.",
+                        "tags": []
+                    },
+                    {
+                        "id": "vIOS61",
+                        "name": "vIOS61[56]",
+                        "toolTip": "vIOS61 (aka cIOS61[56]-v5918-vWii) is not normally found on vWii. It is a custom copy of vIOS56 with only its slot changed to 61 to support Photo Channel 1.1.",
+                        "tags": [
+                            "vwii"
+                        ]
+                    },
+                    {
+                        "id": "vIOS80P",
+                        "name": "vIOS80[80]",
+                        "toolTip": "vIOS80 is used by the vWii System Menu 4.3.",
+                        "tags": [
+                            "vwii"
+                        ]
+                    }
+                ]
+            },
+            "content": {
+                "item": [
+                    {
+                        "id": "A0e",
+                        "name": "0e.app [IOS80 v6943]",
+                        "toolTip": "Used to construct NEEK for Wii.",
+                        "tags": []
+                    },
+                    {
+                        "id": "A01_60",
+                        "name": "01.app [IOS60 v6174]",
+                        "toolTip": "Used to construct older versions of NEEK+DI (before v186) and NEEK2O+DI (before v70) for Wii.",
+                        "tags": []
+                    },
+                    {
+                        "id": "A0d",
+                        "name": "0d.app [vIOS80 v7200]",
+                        "toolTip": "Used to construct NEEK for vWii.",
+                        "tags": []
+                    },
+                    {
+                        "id": "A0c",
+                        "name": "0c.app [MIOS v10]",
+                        "toolTip": "Used to construct DIOS MIOS for Wii.",
+                        "tags": []
+                    }
+                ]
+            },
+            "channels": {
+                "item": [
+                    {
+                        "id": "MII",
+                        "name": "Mii [RF]",
+                        "altnames": [
+                            "Mii Channel [RF]"
+                        ],
+                        "toolTip": "Can be installed to Wii and/or vWii.",
+                        "tags": [
+                            "region-free"
+                        ]
+                    },
+                    {
+                        "id": "IU",
+                        "name": "Internet [U]",
+                        "altnames": [
+                            "Internet Channel [U]"
+                        ],
+                        "toolTip": null,
+                        "tags": [
+                            "usa"
+                        ]
+                    },
+                    {
+                        "id": "IE",
+                        "name": "Internet [E]",
+                        "altnames": [
+                            "Internet Channel [E]"
+                        ],
+                        "toolTip": null,
+                        "tags": [
+                            "eur"
+                        ]
+                    },
+                    {
+                        "id": "IJ",
+                        "name": "Internet [J]",
+                        "altnames": [
+                            "Internet Channel [J]"
+                        ],
+                        "toolTip": null,
+                        "tags": [
+                            "jpn"
+                        ]
+                    },
+                    {
+                        "id": "P0",
+                        "name": "Photo 1.0 [RF]",
+                        "altnames": [
+                            "Photo Channel 1.0 [RF]"
+                        ],
+                        "toolTip": "Photo Channel v1.1 is generally an improvement over v1.0; however, v1.1 replaced MP3 support with AAC support. Users who want MP3 support may prefer v1.0.",
+                        "tags": [
+                            "region-free"
+                        ]
+                    },
+                    {
+                        "id": "P",
+                        "name": "Photo 1.1 [U/E/J]",
+                        "altnames": [
+                            "Photo Channel 1.1 [U/E/J]"
+                        ],
+                        "toolTip": "Download also includes a second WAD (Photo-Channel-1.1-dummy-HAZA) which is required for Photo Channel v1.1 to work.",
+                        "tags": [
+                            "usa",
+                            "eur",
+                            "jpn"
+                        ]
+                    },
+                    {
+                        "id": "PHOTOK",
+                        "name": "Photo 1.1 [K]",
+                        "altnames": [
+                            "Photo Channel 1.1 [K]"
+                        ],
+                        "toolTip": "Download also includes a second WAD (Photo-Channel-1.1-dummy-HAZA) which is required for Photo Channel v1.1 to work.",
+                        "tags": [
+                            "kor"
+                        ]
+                    },
+                    {
+                        "id": "WU",
+                        "name": "Weather [U]",
+                        "altnames": [
+                            "Weather Channel [U]"
+                        ],
+                        "toolTip": "Requires WiiLink to work; the WiiLink Patcher from Download Page 5 is recommended to get this channel.",
+                        "tags": [
+                            "usa"
+                        ]
+                    },
+                    {
+                        "id": "WE",
+                        "name": "Weather [E]",
+                        "altnames": [
+                            "Weather Channel [E]"
+                        ],
+                        "toolTip": "Requires WiiLink to work; the WiiLink Patcher from Download Page 5 is recommended to get this channel.",
+                        "tags": [
+                            "eur"
+                        ]
+                    },
+                    {
+                        "id": "WJ",
+                        "name": "Weather [J]",
+                        "altnames": [
+                            "Weather Channel [J]"
+                        ],
+                        "toolTip": "Requires WiiLink to work; the WiiLink Patcher from Download Page 5 is recommended to get this channel.",
+                        "tags": [
+                            "jpn"
+                        ]
+                    },
+                    {
+                        "id": "NU",
+                        "name": "News [U]",
+                        "altnames": [
+                            "News Channel [U]"
+                        ],
+                        "toolTip": "Requires WiiLink to work; the WiiLink Patcher from Download Page 5 is recommended to get this channel.",
+                        "tags": [
+                            "usa"
+                        ]
+                    },
+                    {
+                        "id": "NE",
+                        "name": "News [E]",
+                        "altnames": [
+                            "News Channel [E]"
+                        ],
+                        "toolTip": "Requires WiiLink to work; the WiiLink Patcher from Download Page 5 is recommended to get this channel.",
+                        "tags": [
+                            "eur"
+                        ]
+                    },
+                    {
+                        "id": "NJ",
+                        "name": "News [J]",
+                        "altnames": [
+                            "News Channel [J]"
+                        ],
+                        "toolTip": "Requires WiiLink to work; the WiiLink Patcher from Download Page 5 is recommended to get this channel.",
+                        "tags": [
+                            "jpn"
+                        ]
+                    },
+                    {
+                        "id": "S",
+                        "name": "Shop [U/E/J]",
+                        "altnames": [
+                            "Wii Shop Channel [U/E/J]"
+                        ],
+                        "toolTip": "The Wii Shop Channel can only re-download content you have already purchased.",
+                        "tags": [
+                            "usa",
+                            "eur",
+                            "jpn"
+                        ]
+                    },
+                    {
+                        "id": "SK",
+                        "name": "Shop [K]",
+                        "altnames": [
+                            "Wii Shop Channel [K]"
+                        ],
+                        "toolTip": "The Wii Shop Channel can only re-download content you have already purchased.",
+                        "tags": [
+                            "kor"
+                        ]
+                    },
+                    {
+                        "id": "WSU",
+                        "name": "Speak [U]",
+                        "altnames": [
+                            "Wii Speak Channel [U]"
+                        ],
+                        "toolTip": "Requires WiiLink and Wiimmfi to work; the WiiLink Patcher from Download Page 5 is recommended to get this channel.",
+                        "tags": [
+                            "usa"
+                        ]
+                    },
+                    {
+                        "id": "WSE",
+                        "name": "Speak [E]",
+                        "altnames": [
+                            "Wii Speak Channel [E]"
+                        ],
+                        "toolTip": "Requires WiiLink and Wiimmfi to work; the WiiLink Patcher from Download Page 5 is recommended to get this channel.",
+                        "tags": [
+                            "eur"
+                        ]
+                    },
+                    {
+                        "id": "WSJ",
+                        "name": "Speak [J]",
+                        "altnames": [
+                            "Wii Speak Channel [J]"
+                        ],
+                        "toolTip": "Requires WiiLink and Wiimmfi to work; the WiiLink Patcher from Download Page 5 is recommended to get this channel.",
+                        "tags": [
+                            "jpn"
+                        ]
+                    },
+                    {
+                        "id": "WSK",
+                        "name": "Speak [K]",
+                        "altnames": [
+                            "Wii Speak Channel [K]"
+                        ],
+                        "toolTip": "Requires WiiLink and Wiimmfi to work; the WiiLink Patcher from Download Page 5 is recommended to get this channel.",
+                        "tags": [
+                            "kor"
+                        ]
+                    }
+                ]
+            },
+            "other": {
+                "item": [
+                    {
+                        "id": "RSU",
+                        "name": "Region Select [U]",
+                        "toolTip": null,
+                        "tags": [
+                            "usa"
+                        ]
+                    },
+                    {
+                        "id": "RSE",
+                        "name": "Region Select [E]",
+                        "toolTip": null,
+                        "tags": [
+                            "eur"
+                        ]
+                    },
+                    {
+                        "id": "RSJ",
+                        "name": "Region Select [J]",
+                        "toolTip": null,
+                        "tags": [
+                            "jap"
+                        ]
+                    },
+                    {
+                        "id": "RSK",
+                        "name": "Region Select [K]",
+                        "toolTip": null,
+                        "tags": [
+                            "kor"
+                        ]
+                    },
+                    {
+                        "id": "EULAU",
+                        "name": "EULA [U]",
+                        "toolTip": "The EULA is a hidden channel launched by the System Menu when \"User Agreements\" is selected.\n\nIt is also launched by the Wii Shop Channel if the EULA has not been accepted.\n\nBecause the EULA uses HTTP, it can display a custom page, which is exploited by str2hax and WiiLink.\n\nWhile only found on the Wii, it should also be installed to vWii when enabling Priiloader's Permanent vWii System Settings (vWii) system menu hack.",
+                        "tags": [
+                            "usa",
+                            "vwii-supported"
+                        ]
+                    },
+                    {
+                        "id": "EULAE",
+                        "name": "EULA [E]",
+                        "toolTip": "The EULA is a hidden channel launched by the System Menu when \"User Agreements\" is selected.\n\nIt is also launched by the Wii Shop Channel if the EULA has not been accepted.\n\nBecause the EULA uses HTTP, it can display a custom page, which is exploited by str2hax and WiiLink.\n\nWhile only found on the Wii, it should also be installed to vWii when enabling Priiloader's Permanent vWii System Settings (vWii) system menu hack.",
+                        "tags": [
+                            "eur",
+                            "vwii-supported"
+                        ]
+                    },
+                    {
+                        "id": "EULAJ",
+                        "name": "EULA [J]",
+                        "toolTip": "The EULA is a hidden channel launched by the System Menu when \"User Agreements\" is selected.\n\nIt is also launched by the Wii Shop Channel if the EULA has not been accepted.\n\nBecause the EULA uses HTTP, it can display a custom page, which is exploited by str2hax and WiiLink.\n\nWhile only found on the Wii, it should also be installed to vWii when enabling Priiloader's Permanent vWii System Settings (vWii) system menu hack.",
+                        "tags": [
+                            "jap",
+                            "vwii-supported"
+                        ]
+                    },
+                    {
+                        "id": "EULAK",
+                        "name": "EULA [K]",
+                        "toolTip": "The EULA is a hidden channel launched by the System Menu when \"User Agreements\" is selected.\n\nIt is also launched by the Wii Shop Channel if the EULA has not been accepted.\n\nBecause the EULA uses HTTP, it can display a custom page, which is exploited by str2hax and WiiLink.\n\nWhile only found on the Wii, it should also be installed to vWii when enabling Priiloader's Permanent vWii System Settings (vWii) system menu hack.",
+                        "tags": [
+                            "kor",
+                            "vwii-supported"
+                        ]
+                    },
+                    {
+                        "id": "BC",
+                        "name": "BC v6 [RF]",
+                        "toolTip": "BC (short for Backwards Compatibility) is run when a GameCube game is launched from the Disc Channel.\n\nIt is a bootloader similar to boot1 that is responsible for lowering clock speed, verifying and loading boot2, which detects the lowered clock speed and loads MIOS to run the GC game.\n\nBC was never meaningfully updated other than to fix some exploits.\n\nThe BC WAD is useful mainly to construct emulated NANDs.",
+                        "tags": [
+                            "region-free"
+                        ]
+                    },
+                    {
+                        "id": "cBC",
+                        "name": "NMM [cBC]",
+                        "toolTip": "NMM (No More Memory-Cards) is a Custom BC that redirects all GameCube Memory Card access to the SD card.\n\nThis allows saving/loading GameCube game saves without a GC Memory Card.",
+                        "tags": [
+                            "region-free"
+                        ]
+                    },
+                    {
+                        "id": "BCnand",
+                        "name": "BC-NAND vWii [RF]",
+                        "toolTip": "BC-NAND & BC-WFS are Region Free ancast images for the vWii installed as title 1-512 & 1-513.\n\nThey replace the NAND Boot Program when launching any title that includes one, and is responsible for lowering the Espresso clock speed for Wii compatibility.\n\nBC-WFS is probably only used for Dragon Quest X.\n\nThese WADs are useful mainly to construct vWii emulated NANDs.",
+                        "tags": [
+                            "region-free",
+                            "vwii"
+                        ]
+                    },
+                    {
+                        "id": "BCwfs",
+                        "name": "BC-WFS vWii [RF]",
+                        "toolTip": "BC-NAND & BC-WFS are Region Free ancast images for the vWii installed as title 1-512 & 1-513.\n\nThey replace the NAND Boot Program when launching any title that includes one, and is responsible for lowering the Espresso clock speed for Wii compatibility.\n\nBC-WFS is probably only used for Dragon Quest X.\n\nThese WADs are useful mainly to construct vWii emulated NANDs.",
+                        "tags": [
+                            "region-free",
+                            "vwii"
+                        ]
+                    },
+                    {
+                        "id": "vRSU",
+                        "name": "vRegion [U]",
+                        "toolTip": "vWii Region Select.\n\nThese WADs are useful mainly to construct vWii emulated NANDs.",
+                        "tags": [
+                            "usa",
+                            "vwii"
+                        ]
+                    },
+                    {
+                        "id": "vRSE",
+                        "name": "vRegion [E]",
+                        "toolTip": "vWii Region Select.\n\nThese WADs are useful mainly to construct vWii emulated NANDs.",
+                        "tags": [
+                            "eur",
+                            "vwii"
+                        ]
+                    },
+                    {
+                        "id": "vRSJ",
+                        "name": "vRegion [J]",
+                        "toolTip": "vWii Region Select.\n\nThese WADs are useful mainly to construct vWii emulated NANDs.",
+                        "tags": [
+                            "jap",
+                            "vwii"
+                        ]
+                    }
+                ]
+            }
+        },
+        "wiiHaxx": {
+            "exploits": {
+                "item": [
+                    {
+                        "id": "Contentbomb",
+                        "name": "Contentbomb",
+                        "toolTip": "SD Card required; SDHC and SDXC also work on System Menu 4.0 or higher; can launch both DOLs and ELFs; works on all Wii & vWii System Menu versions.\n\nInstructional video @ https://youtu.be/iCwaPCUy8KM",
+                        "tags": [
+                            "vwii-supported"
+                        ]
+                    },
+                    {
+                        "id": "BB1",
+                        "name": "Bannerbomb v1 [3.0-4.1]",
+                        "toolTip": "<=2GB SD Card required; larger SDHC and SDXC also work if on System Menu 4.0 or 4.1; can launch both DOLs and ELFs; works on Wii only.\n\nInstructional video @ https://youtu.be/eUvr89U-l9s",
+                        "tags": []
+                    },
+                    {
+                        "id": "BB2",
+                        "name": "Bannerbomb v2 [4.2]",
+                        "toolTip": "SD Card required; SDHC and SDXC also work; can launch both DOLs and ELFs; works on Wii only.\n\nInstructional video @ https://youtu.be/mZ9qHBmv8Gg",
+                        "tags": []
+                    },
+                    {
+                        "id": "Wilbrand",
+                        "name": "Wilbrand [3.0-4.3]",
+                        "toolTip": "MailBox Bomb, similar to Letterbomb.\n\nSD Card required; SDHC and SDXC also work on System Menu 4.0 or higher; can launch both DOLs and ELFs; works on Wii only.\n\nInstructional video @ https://youtu.be/n2CQFbF9jDM",
+                        "tags": []
+                    },
+                    {
+                        "id": "smash",
+                        "name": "Smash Stack",
+                        "toolTip": "Requires Super Smash Brothers Brawl and a <=2GB SD card (SDHC and SDXC do not work); can launch ELFs but not DOLs; works on Wii and vWii.\n\nInstructional video @ https://youtu.be/ZJK_OMy0zzM",
+                        "tags": [
+                            "vwii-supported"
+                        ]
+                    },
+                    {
+                        "id": "Bathaxx",
+                        "name": "Bathaxx [U/E/J]",
+                        "toolTip": "Requires LEGO Batman, a <=2GB SD card (SDHC and SDXC do not work) and a nunchuck; can launch ELFs but not DOLs; works on Wii and vWii.\n\nInstructional video @ https://youtu.be/Mmj-WzXQ2RA",
+                        "tags": [
+                            "vwii-supported"
+                        ]
+                    },
+                    {
+                        "id": "TOS",
+                        "name": "Eri HaKawai [U/E/J]",
+                        "toolTip": "Requires Tales of Symphonia: Dawn of the New World, a <=2GB SD card (SDHC and SDXC do not work) and a nunchuck; can launch ELFs but not DOLs; works on Wii and vWii.\n\nInstructional video @ https://youtu.be/7snvc_fGqyw",
+                        "tags": [
+                            "vwii-supported"
+                        ]
+                    },
+                    {
+                        "id": "pwns",
+                        "name": "Indiana Pwns [U/E/J]",
+                        "toolTip": "Requires LEGO Indiana Jones, a <=2GB SD card (SDHC and SDXC do not work) and a nunchuck; can launch ELFs but not DOLs; works on Wii and vWii.\n\nInstructional video @ https://youtu.be/bK-yykzV4Sc",
+                        "tags": [
+                            "vwii-supported"
+                        ]
+                    },
+                    {
+                        "id": "ROTJ",
+                        "name": "Return of the Jodi [U/E/J]",
+                        "toolTip": "Requires LEGO Star Wars, a <=2GB SD card (SDHC and SDXC do not work) and a nunchuck; can launch ELFs but not DOLs; works on Wii and vWii.\n\nInstructional video @ https://youtu.be/K9IFu6sA0Rc",
+                        "tags": [
+                            "vwii-supported"
+                        ]
+                    },
+                    {
+                        "id": "YUGI",
+                        "name": "YU-GI-OWNED! [U/E/J]",
+                        "toolTip": "Requires Yu-Gi-Oh! 5D, a <=2GB SD card (SDHC and SDXC do not work) and a nunchuck or classic controller; can launch ELFs but not DOLs; works on Wii and vWii.\n\nInstructional video @ https://youtu.be/C0AR8Esi20Y",
+                        "tags": [
+                            "vwii-supported"
+                        ]
+                    },
+                    {
+                        "id": "Twi",
+                        "name": "Twilight Hack 1 [<3.4 U/E/J]",
+                        "toolTip": "Version 0.1beta1 is compatible with System Menus up to 3.3, 0.1beta2 is compatible with System Menu 3.4.\n\nRequires The Legend of Zelda: Twilight Princess, a <=2GB SD card (SDHC and SDXC do not work) and a nunchuck; can launch both DOLs and ELFs; works on Wii only.\n\nInstructional video @ https://youtu.be/n2CQFbF9jDM",
+                        "tags": []
+                    },
+                    {
+                        "id": "Twi2",
+                        "name": "Twilight Hack 2 [3.4 U/E/J]",
+                        "toolTip": "Version 0.1beta1 is compatible with System Menus up to 3.3, 0.1beta2 is compatible with System Menu 3.4.\n\nRequires The Legend of Zelda: Twilight Princess, a <=2GB SD card (SDHC and SDXC do not work) and a nunchuck; can launch both DOLs and ELFs; works on Wii only.\n\nInstructional video @ https://youtu.be/n2CQFbF9jDM",
+                        "tags": []
+                    },
+                    {
+                        "id": "BlueMii",
+                        "name": "BlueMii",
+                        "toolTip": "A BlueBomb-based exploit for the Wii or Wii mini requiring a separate, already-hacked console or a copy of Dolphin with working Bluetooth passthrough.",
+                        "tags": [
+                            "auto-updates"
+                        ]
+                    },
+                    {
+                        "id": "BlueBomb",
+                        "name": "BlueBomb",
+                        "toolTip": "An exploit for the Wii or Wii mini requiring a Bluetooth adapter and a Linux machine (or Raspberry Pi, Raspberry Pi Pico W 1/2, or ESP32 with BR/EDR [Classic] support).\n\nNot directly supported by ModMii; however, Linux can still be run on a Windows PC using software like VirtualBox or by flashing a Linux Live environment to a USB flash drive.\n\nDownload is not available directly via ModMii.",
+                        "tags": [
+                            "disabled"
+                        ],
+                        "url": "https://wii.hacks.guide/bluebomb.html"
+                    },
+                    {
+                        "id": "SZS",
+                        "name": "szsHaxx",
+                        "toolTip": "Requires Mario Kart Wii, a <=2GB SD card (SDHC and SDXC do not work), and deleting the savegame without being able to back it up; works on Wii only.\n\nDownload is not available directly via ModMii due to restrictive requirements.",
+                        "tags": [
+                            "disabled"
+                        ],
+                        "url": "https://github.com/MikeIsAStar/szsHaxx"
+                    }
+                ]
+            },
+            "wiiHomebrew": {
+                "item": [
+                    {
+                        "id": "BootMiisd",
+                        "name": "BootMii SD Files",
+                        "toolTip": "A BootMii folder that, when saved to SD, can be used to launch BootMii; BootMii can also be retrieved from the HackMii Installer.",
+                        "tags": []
+                    },
+                    {
+                        "id": "ARC",
+                        "name": "ARC ModMii Edition",
+                        "altnames": [
+                            "ARCME"
+                        ],
+                        "toolTip": "Any Region Changer (ARC) ModMii Edition is a mod of ARC for the Wii.\n\nIf it detects a region mismatch, select \"Auto Fix Settings\" to correct it. It is one of many tools used to complete a region change.",
+                        "tags": [
+                            "auto-updates"
+                        ]
+                    },
+                    {
+                        "id": "KK",
+                        "name": "KoreanKii",
+                        "toolTip": "Wii app to add or remove the Korean key from the SEEPROM. Used when region changing to and from Korean System Menu versions.\n\nWarning: You will 003-brick if you install the Korean Key UNLESS you are on a Korean System Menu version and/or have IOS60 installed as your System Menu IOS.",
+                        "tags": [
+                            "auto-updates"
+                        ]
+                    },
+                    {
+                        "id": "nswitch",
+                        "name": "nSwitch Channel",
+                        "toolTip": "Simple neek/realnand switcher app embedded in a channel (neek2o_ModMii_BK2O_nSwitch_v4.2.wad).\n\nTechnically also works on vWii if neek is set up properly.",
+                        "tags": []
+                    },
+                    {
+                        "id": "S2U",
+                        "name": "Switch2Uneek",
+                        "toolTip": "An app to switch to and from UNEEK and back; download also includes a channel/WAD.",
+                        "tags": []
+                    },
+                    {
+                        "id": "Casper",
+                        "name": "Casper",
+                        "toolTip": "A tool to run MINI apps like BootMii or SNEEK on your Wii without having to make permanent mods to it.",
+                        "tags": []
+                    },
+                    {
+                        "id": "IOS236Installer",
+                        "name": "IOS236 Installer",
+                        "toolTip": "Deprecated softmod tool that installs a patched IOS36 in IOS slot 236. Requires HBC version 1.0.7 or higher.",
+                        "tags": []
+                    },
+                    {
+                        "id": "SIP",
+                        "name": "Simple IOS Patcher",
+                        "toolTip": "Deprecated softmod tool that can install patched IOS36, 60, 70 and 80 to various slots. Requires HBC version 1.0.7 or higher.",
+                        "tags": []
+                    }
+                ]
+            },
+            "vWiiHomebrew": {
+                "item": [
+                    {
+                        "id": "v43DB",
+                        "name": "ww-43db-patcher",
+                        "toolTip": "Patches the WiiWare 4:3 aspect ratio database (43DB) in vWii's System Menu U8 archive.\n\nRemoves WiiConnect24-related channel entries (Everybody Votes Channel, Check Mii Out Channel) to enable a 16:9 aspect ratio.\n\nRedundant if any vWii theme built using ModMii has been installed, even the Default theme.",
+                        "tags": [
+                            "auto-updates",
+                            "vwii"
+                        ]
+                    },
+                    {
+                        "id": "vWii80Installer",
+                        "name": "Patched IOS80 Installer",
+                        "toolTip": "Patched IOS80 Installer for vWii installs a patched vWii IOS80. Made redundant by the fakesigned vIOS80[80] WAD from Download page 1.",
+                        "tags": [
+                            "auto-updates",
+                            "vwii"
+                        ]
+                    }
+                ]
+            },
+            "hbc": {
+                "item": [
+                    {
+                        "id": "OHBC113",
+                        "name": "HBC v1.1.3 WAD [OHBC]",
+                        "altnames": [
+                            "Homebrew Channel v1.1.3 WAD [OHBC]",
+                            "The Homebrew Channel v1.1.3 WAD [OHBC]"
+                        ],
+                        "toolTip": "Open Homebrew Channel v1.1.3 WAD by fail0verflow with title ID OHBC.\n\nThis is the same channel installed by vWii Compat Installer v1.6. Technically, it works on both Wii & vWii, but is only recommended for vWii.",
+                        "tags": [
+                            "vwii",
+                            "vwii-supported"
+                        ]
+                    },
+                    {
+                        "id": "OHBC114",
+                        "name": "HBC v1.1.4-1 WAD [OHBC]",
+                        "altnames": [
+                            "Homebrew Channel v1.1.4-1 WAD [OHBC]",
+                            "The Homebrew Channel v1.1.4-1 WAD [OHBC]"
+                        ],
+                        "toolTip": "Open Homebrew Channel v1.1.4-1 WAD modified by FIX94 with title ID OHBC.\n\nTechnically it works on both Wii & vWii.",
+                        "tags": [
+                            "vwii-supported"
+                        ]
+                    },
+                    {
+                        "id": "OHBC",
+                        "name": "HBC v1.1.5 WAD [LULZ]",
+                        "altnames": [
+                            "Homebrew Channel v1.1.5 WAD [LULZ]",
+                            "The Homebrew Channel v1.1.5 WAD [LULZ]"
+                        ],
+                        "toolTip": "Open Homebrew Channel v1.1.5 WAD with title ID LULZ.\n\nThis is the same as fail0verflow's v1.1.3, but with its Title ID changed to LULZ. Technically, it works on both Wii & vWii, but is only recommended for Wii.",
+                        "tags": [
+                            "vwii-supported"
+                        ]
+                    }
+                ]
+            },
+            "bothHomebrew": {
+                "item": [
+                    {
+                        "id": "OSClib",
+                        "name": "OSC Wii App Library",
+                        "altnames": [
+                            "Open Shop Channel Wii App Library"
+                        ],
+                        "toolTip": "Download all 200+ (v)Wii apps available via the Open Shop Channel: https://oscwii.org/library\n\nApps can be excluded from this download by configuring ModMii's \"Skipped Apps\" Option.",
+                        "tags": [
+                            "auto-updates"
+                        ]
+                    },
+                    {
+                        "id": "HBB",
+                        "name": "Homebrew Browser",
+                        "altnames": [
+                            "HBB"
+                        ],
+                        "toolTip": "Download homebrew apps (selection is the same as the Open Shop Channel) using your (v)Wii.",
+                        "tags": [
+                            "auto-updates",
+                            "vwii-supported"
+                        ]
+                    },
+                    {
+                        "id": "HM",
+                        "name": "HackMii Installer v1.2",
+                        "toolTip": "Used to install the Homebrew Channel v1.1.2 and BootMii 1.5.",
+                        "tags": [
+                            "vwii-supported"
+                        ]
+                    },
+                    {
+                        "id": "HMold",
+                        "name": "HackMii Installer v1.0",
+                        "toolTip": "Used to install the Homebrew Channel v1.1.0 and BootMii 1.4.",
+                        "tags": [
+                            "vwii-supported"
+                        ]
+                    },
+                    {
+                        "id": "Pri",
+                        "name": "Priiloader",
+                        "toolTip": "Priiloader adds a level of brick protection to your (v)Wii.\n\nIt loads before the System Menu, can enable System Menu hacks, and can be set to autoboot the HBC, BootMii, or whatever homebrew you want!\n\nThe Load Priiloader app will also be downloaded.\n\nNote: This app can also update itself.",
+                        "tags": [
+                            "auto-updates",
+                            "vwii-supported"
+                        ]
+                    },
+                    {
+                        "id": "DumpMii",
+                        "name": "nanddumper@IOS",
+                        "toolTip": "An alternative tool to create a BootMii-compatible nand.bin and keys.bin backup saved to an SD Card or USB Hard Drive.",
+                        "tags": [
+                            "auto-updates",
+                            "vwii-supported"
+                        ]
+                    },
+                    {
+                        "id": "syscheck",
+                        "name": "SysCheck ModMii Edition",
+                        "altnames": [
+                            "SCME",
+                            "SysCheck ME"
+                        ],
+                        "toolTip": "SysCheck ModMii Edition retrieves information about what is installed on your Wii/vWii.",
+                        "tags": [
+                            "auto-updates",
+                            "vwii-supported"
+                        ]
+                    },
+                    {
+                        "id": "yawm",
+                        "name": "YAWM ModMii Edition",
+                        "altnames": [
+                            "Yet Another WAD Manager ModMii Edition",
+                            "Yet Another WAD Manager ME",
+                            "YAWM ME"
+                        ],
+                        "toolTip": "Yet Another WAD Manager ModMii Edition allows you to (un)install WADs and launch apps.\n\nIt has built-in protection to prevent actions that would cause a brick, the ability to install a new System Menu without losing Priiloader, and more!",
+                        "tags": [
+                            "auto-updates",
+                            "vwii-supported"
+                        ]
+                    },
+                    {
+                        "id": "mmm",
+                        "name": "Multi-Mod Manager",
+                        "altnames": [
+                            "MMM"
+                        ],
+                        "toolTip": "MMM is a multi-purpose tool for (v)Wii that can install WADs, launch apps and more, but does not support MotionPlus Wiimotes.",
+                        "tags": [
+                            "vwii-supported"
+                        ]
+                    },
+                    {
+                        "id": "SCR",
+                        "name": "System Channel Restorer",
+                        "toolTip": "Easily re-install missing/removed system apps, e.g. Mii Channel, Photo Channel, etc.\n\nTechnically also works on Wii mini.",
+                        "tags": [
+                            "auto-updates",
+                            "vwii-supported"
+                        ]
+                    },
+                    {
+                        "id": "csminstaller",
+                        "name": "csm-installer",
+                        "toolTip": "A (v)Wii app that installs System Menu themes from CSM files created by ModMii, ThemeMii, or MyMenu.\n\nAlso supports APP files to restore original themes.\n\nDrag a MYM file onto ModMii to convert it to CSM.\n\nWarning: Make sure you have Priiloader, BootMii, and a NAND backup before experimenting with themes!",
+                        "tags": [
+                            "auto-updates",
+                            "vwii-supported"
+                        ]
+                    },
+                    {
+                        "id": "MyM",
+                        "name": "MyMenuifyMod",
+                        "toolTip": "Warning: Do not use MyMenuifyMod v2.0 or older on vWii! Use the latest version or csm-installer instead.\n\nInstalls System Menu themes from CSM files created by ModMii, ThemeMii, or MyMenu.\n\nAlso supports APP files to restore original themes.\n\nDrag a MYM file onto ModMii to convert it to CSM.\n\nWarning: Make sure you have Priiloader, BootMii, and a NAND backup before experimenting with themes!",
+                        "tags": [
+                            "auto-updates",
+                            "vwii-supported"
+                        ]
+                    },
+                    {
+                        "id": "WIIX",
+                        "name": "WiiXplorer",
+                        "altnames": [
+                            "WiiExplorer"
+                        ],
+                        "toolTip": "File explorer for the (v)Wii with several other features.",
+                        "tags": [
+                            "auto-updates",
+                            "vwii-supported"
+                        ]
+                    },
+                    {
+                        "id": "SGM",
+                        "name": "SaveGame Manager GX",
+                        "toolTip": "Extract/install SaveGames and Miis from/to your (v)Wii.",
+                        "tags": [
+                            "auto-updates",
+                            "vwii-supported"
+                        ]
+                    },
+                    {
+                        "id": "locked",
+                        "name": "Locked HBC Folder",
+                        "altnames": [
+                            "Locked Homebrew Channel Folder",
+                            "apps_locked"
+                        ],
+                        "toolTip": "A password protected apps_locked folder you can move (v)Wii homebrew apps to restrict access to them.\n\nDefault Password: UDLRAB",
+                        "tags": [
+                            "vwii-supported"
+                        ]
+                    },
+                    {
+                        "id": "CleanRip",
+                        "name": "CleanRip",
+                        "toolTip": "A tool to back up your GameCube/Wii discs via IOS58.\n\nCreate 1:1 backups of your GC/Wii discs for archival purposes without any requirements for custom IOS (cIOS).\n\nSupports USB 2.0 / NTFS* / FAT32 & front SD. Devices formatted as WBFS are not supported.\n\nWarning: Ripping games to NTFS is unstable; it is highly recommended to rip games to a FAT32-formatted HDD, then transfer them to your NTFS drive using a computer.",
+                        "tags": [
+                            "auto-updates",
+                            "vwii-supported"
+                        ]
+                    },
+                    {
+                        "id": "ftpii",
+                        "name": "ftpii",
+                        "toolTip": "FTP Server for the (v)Wii; use it with FileZilla to manage files on your (v)Wii using your PC.",
+                        "tags": [
+                            "auto-updates",
+                            "vwii-supported"
+                        ]
+                    },
+                    {
+                        "id": "usbgx",
+                        "name": "USB Loader GX",
+                        "altnames": [
+                            "USBLoaderGX",
+                            "USBGX"
+                        ],
+                        "toolTip": "A popular USB Loader with lots of extra features.\n\nNote: This app can also update itself.",
+                        "tags": [
+                            "auto-updates",
+                            "vwii-supported"
+                        ]
+                    },
+                    {
+                        "id": "USBX",
+                        "name": "USB Loader Channel/DOL",
+                        "toolTip": "Multi Forwarder Channel WAD for Wii & vWii.\n\nForwards to USB Loader GX, WiiFlow, Configurable USB Loader, and more!\n\nThe bundled DOL file can be installed to Priiloader to autoboot the channel.",
+                        "tags": [
+                            "vwii-supported"
+                        ]
+                    },
+                    {
+                        "id": "FLOW",
+                        "name": "WiiFlow Lite",
+                        "toolTip": "A popular USB Loader known for attractive visual effects.",
+                        "tags": [
+                            "auto-updates",
+                            "vwii-supported"
+                        ]
+                    },
+                    {
+                        "id": "FLOWF",
+                        "name": "WiiFlow Channel/DOL",
+                        "toolTip": "WiiFlow forwarder channel for Wii & vWii which can be installed using a WAD Manager.\n\nThe bundled DOL file can be installed to Priiloader to autoboot the channel.",
+                        "tags": [
+                            "vwii-supported"
+                        ]
+                    },
+                    {
+                        "id": "usbfolder",
+                        "name": "CFG USB Loader",
+                        "altnames": [
+                            "Configurable USB Loader"
+                        ],
+                        "toolTip": "Configurable USB Loader is a popular USB Loader that is highly customizable.",
+                        "tags": [
+                            "auto-updates",
+                            "vwii-supported"
+                        ]
+                    },
+                    {
+                        "id": "nintendont",
+                        "name": "Nintendont",
+                        "toolTip": "GameCube backup loader; also works as a GameCube plugin with other USB Loaders.",
+                        "tags": [
+                            "auto-updates",
+                            "vwii-supported"
+                        ]
+                    },
+                    {
+                        "id": "PL",
+                        "name": "postLoader",
+                        "toolTip": "All in one alternative to the System Menu, HBC and/or USB Loaders.\n\nCan launch Wii games, GameCube games, VC/Wiiware titles from real or emulated NAND, and can also boot fceugx, vbagx, snes9xgx, and genplusgx games.",
+                        "tags": [
+                            "vwii-supported"
+                        ]
+                    },
+                    {
+                        "id": "PLC",
+                        "name": "postLoader Channel",
+                        "toolTip": "postLoader forwarder channel for Wii & vWii which can be installed using a WAD Manager.",
+                        "tags": [
+                            "vwii-supported"
+                        ]
+                    },
+                    {
+                        "id": "neogamma",
+                        "name": "Neogamma",
+                        "toolTip": "Backup Disc Loader also able to load from SD and USB.",
+                        "tags": [
+                            "vwii-supported"
+                        ]
+                    },
+                    {
+                        "id": "WiiMC",
+                        "name": "WiiMC-SS",
+                        "toolTip": "Wii Media Center SuperrSonic Edition",
+                        "tags": [
+                            "auto-updates",
+                            "vwii-supported"
+                        ]
+                    },
+                    {
+                        "id": "fceugx",
+                        "name": "FCEUGX",
+                        "toolTip": "NES Emulator",
+                        "tags": [
+                            "auto-updates",
+                            "vwii-supported"
+                        ]
+                    },
+                    {
+                        "id": "snes9xgx",
+                        "name": "SNES9xGX",
+                        "toolTip": "SNES Emulator",
+                        "tags": [
+                            "auto-updates",
+                            "vwii-supported"
+                        ]
+                    },
+                    {
+                        "id": "vbagx",
+                        "name": "Visual Boy Advance GX",
+                        "altnames": [
+                            "VBAGX",
+                            "VBA GX"
+                        ],
+                        "toolTip": "GBA/GBC/GB Emulator",
+                        "tags": [
+                            "auto-updates",
+                            "vwii-supported"
+                        ]
+                    },
+                    {
+                        "id": "WII64",
+                        "name": "Wii64",
+                        "altnames": [
+                            "Wii 64"
+                        ],
+                        "toolTip": "N64 Emulator",
+                        "tags": [
+                            "auto-updates",
+                            "vwii-supported"
+                        ]
+                    },
+                    {
+                        "id": "Not64",
+                        "name": "Not64",
+                        "altnames": [
+                            "Not 64"
+                        ],
+                        "toolTip": "N64 Emulator",
+                        "tags": [
+                            "auto-updates",
+                            "vwii-supported"
+                        ]
+                    },
+                    {
+                        "id": "WIISX",
+                        "name": "WiiSXRX",
+                        "toolTip": "PS1 Emulator",
+                        "tags": [
+                            "auto-updates",
+                            "vwii-supported"
+                        ]
+                    },
+                    {
+                        "id": "CheatZip",
+                        "name": "Cheat Codes",
+                        "altnames": [
+                            "Gecko Codes"
+                        ],
+                        "toolTip": "txtcodes folder filled with cheat codes.",
+                        "tags": [
+                            "vwii-supported"
+                        ]
+                    },
+                    {
+                        "id": "AccioHacks",
+                        "name": "AccioHacks",
+                        "toolTip": "Converts txtcodes to an AccioHacks-compatible format.\n\nEnable this download with \"Cheat Codes\" above, or load the ModMii Download Queue called CheatCodes_For_AccioHacks.",
+                        "tags": [
+                            "vwii-supported"
+                        ]
+                    }
+                ]
+            }
+        },
+        "cios": {
+            "hermes": {
+                "item": [
+                    {
+                        "id": "cIOS202[60]-v5.1R",
+                        "name": "Hermes-v5.1 cIOS202 [60]",
+                        "toolTip": "Semi-Recommended cIOS. It is the ideal cIOS for slot 202; however, it is outdated.\n\ncIOS202 was used for older versions of some popular emulators.",
+                        "tags": [
+                            "semi-recommended"
+                        ]
+                    },
+                    {
+                        "id": "cIOS222[38]-v5.1R",
+                        "name": "Hermes-v5.1 cIOS222 [38]",
+                        "toolTip": "Since the release of d2x cIOS, Hermes cIOS are generally no longer needed.",
+                        "tags": []
+                    },
+                    {
+                        "id": "cIOS223[37]-v5.1R",
+                        "name": "Hermes-v5.1 cIOS223 [37]",
+                        "toolTip": "Since the release of d2x cIOS, Hermes cIOS are generally no longer needed.",
+                        "tags": []
+                    },
+                    {
+                        "id": "cIOS224[57]-v5.1R",
+                        "name": "Hermes-v5.1 cIOS224 [57]",
+                        "toolTip": "Semi-Recommended cIOS. It is the ideal cIOS for slot 224; however, it is outdated.\n\nSince the release of d2x cIOS, Hermes cIOS are generally no longer needed.",
+                        "tags": [
+                            "semi-recommended"
+                        ]
+                    },
+                    {
+                        "id": "cIOS222[38]-v5",
+                        "name": "Hermes-v5 cIOS222 [38]",
+                        "toolTip": "Since the release of d2x cIOS, Hermes cIOS are generally no longer needed.",
+                        "tags": []
+                    },
+                    {
+                        "id": "cIOS223[37]-v5",
+                        "name": "Hermes-v5 cIOS223 [37]",
+                        "toolTip": "Since the release of d2x cIOS, Hermes cIOS are generally no longer needed.",
+                        "tags": []
+                    },
+                    {
+                        "id": "cIOS224[57]-v5",
+                        "name": "Hermes-v5 cIOS224 [57]",
+                        "toolTip": "Since the release of d2x cIOS, Hermes cIOS are generally no longer needed.",
+                        "tags": []
+                    },
+                    {
+                        "id": "cIOS222[38]-v4",
+                        "name": "Hermes-v4 cIOS222 [38]",
+                        "toolTip": "Semi-Recommended cIOS. It is the ideal cIOS for slot 222; however, it is outdated.\n\nSince the release of d2x cIOS, Hermes cIOS are generally no longer needed.",
+                        "tags": [
+                            "semi-recommended"
+                        ]
+                    },
+                    {
+                        "id": "cIOS223[37-38]-v4",
+                        "name": "Hermes-v4 cIOS223 [37+38]",
+                        "toolTip": "Semi-Recommended cIOS. It is the ideal cIOS for slot 223 and was widely used to ensure compatibility with Guitar Hero games; however, it is now outdated.\n\nSince the release of d2x cIOS, Hermes cIOS are generally no longer needed.",
+                        "tags": [
+                            "semi-recommended"
+                        ]
+                    }
+                ]
+            },
+            "cmios": {
+                "item": [
+                    {
+                        "id": "Swiss_cMIOS",
+                        "name": "Swiss cMIOS r1788 [10]",
+                        "toolTip": "Semi-Recommended cMIOS. A cMIOS with Swiss r1788 built in.\n\nHold Y during any GameCube mode load to start the built-in Swiss.\n\nIf Y is not held, it should behave identically to WiiGator/WiiPower's cMIOS and official MIOS.\n\nWhile this is the ideal cMIOS, cMIOS are generally not needed because of Nintendont unless loading backup GameCube discs on older compatible Wiis.\n\nBased on MIOSv10.",
+                        "tags": [
+                            "semi-recommended"
+                        ]
+                    },
+                    {
+                        "id": "RVL-cMIOS-v65535(v10)_WiiGator_WiiPower_v0.2",
+                        "name": "WiiGator/Power cMIOS-v0.2 [10]",
+                        "toolTip": "Since Nintendont, cMIOS are generally not needed unless loading backup GameCube discs on older compatible Wiis.\n\nBased on MIOSv10.",
+                        "tags": []
+                    },
+                    {
+                        "id": "RVL-cmios-v4_WiiGator_GCBL_v0.2",
+                        "name": "WiiGator cMIOS-v0.2 [4]",
+                        "toolTip": "Since Nintendont, cMIOS are generally not needed unless loading backup GameCube discs on older compatible Wiis.\n\nBased on MIOSv4.",
+                        "tags": []
+                    },
+                    {
+                        "id": "RVL-cmios-v4_Waninkoko_rev5",
+                        "name": "Waninkoko cMIOS-rev5 [4]",
+                        "toolTip": "Since Nintendont, cMIOS are generally not needed unless loading backup GameCube discs on older compatible Wiis.\n\nBased on MIOSv4.",
+                        "tags": []
+                    },
+                    {
+                        "id": "DML",
+                        "name": "DIOS MIOS Lite (DML) v2.11",
+                        "toolTip": "Since Nintendont, DML is generally not used anymore.\n\nDML (Dios Mios Lite) is a tool that allows you to run GameCube games from an SD Card.\n\nNote: For DML to work with SNEEK+DI, the WAD must be installed to real NAND and accessed via an emulated NAND.\n\nGames must be in discex format; use discex or ModMii's Game Bulk Extractor.",
+                        "tags": []
+                    },
+                    {
+                        "id": "DiosMios",
+                        "name": "DIOS MIOS v2.11",
+                        "toolTip": "Since Nintendont, DIOS MIOS is generally not used anymore.\n\nDIOS MIOS is a tool that allows you to run GameCube games from a USB.\n\nGames must be in discex format; use discex or ModMii's Game Bulk Extractor.",
+                        "tags": []
+                    }
+                ]
+            }
+        },
+        "misc": {
+            "pc": {
+                "item": [
+                    {
+                        "id": "f32",
+                        "name": "FAT32 GUI Formatter",
+                        "toolTip": "A tool that can format large SD cards and hard drives as FAT32.",
+                        "tags": [
+                            "no-wine"
+                        ]
+                    },
+                    {
+                        "id": "TWBM",
+                        "name": "TinyWiiBackupManager",
+                        "altnames": [
+                            "TWBM",
+                            "Tiny Wii Backup Manager"
+                        ],
+                        "toolTip": "Manage Wii/GameCube games, Wii Homebrew apps, covers, and cheats. All major formats are supported, including WBFS, RVZ, ISO, etc.",
+                        "tags": [
+                            "auto-updates",
+                            "no-wine"
+                        ]
+                    },
+                    {
+                        "id": "wbm",
+                        "name": "Wii Backup Manager",
+                        "altnames": [
+                            "WBM"
+                        ],
+                        "toolTip": "Manage Wii backups on your SD card or hard drive and more. Use this tool to convert games to WBFS files (does not support NKit ISOs).",
+                        "tags": [
+                            "auto-updates"
+                        ]
+                    },
+                    {
+                        "id": "NKit",
+                        "name": "NKit Processing App",
+                        "toolTip": "A Nintendo ToolKit that can recover and preserve Wii and GameCube disc images.\n\nIf you have an NKit ISO, use the NKit Processing App to convert it to a regular ISO, then use Wii Backup Manager to convert it to WBFS.",
+                        "tags": []
+                    },
+                    {
+                        "id": "SMW",
+                        "name": "ShowMiiWads",
+                        "toolTip": "A \"WAD File Manager\" for your computer that displays information about WAD files, lets you edit them, install or remove them from Emulated NANDs, and more!",
+                        "tags": []
+                    },
+                    {
+                        "id": "CM",
+                        "name": "CustomizeMii",
+                        "toolTip": "A custom channel creator for the Wii.\n\nModMii's forwarder DOLs are easier to construct than CustomizeMii's.\n\nBuild a forwarder DOL using ModMii, then add the new DOL to your channel using CustomizeMii's Options tab.\n\nIf AHBPROT is needed, use a base WAD that already has it enabled (e.g. ModMii's USB Loader Channel).",
+                        "tags": []
+                    },
+                    {
+                        "id": "ThemeMiiMod",
+                        "name": "ThemeMii Mod",
+                        "toolTip": "Wii Theme Builder GUI capable of converting CSM's to MYM's and vice versa. Install themes using csm-installer.\n\nWarning: Make sure you have Priiloader, BootMii and a NAND backup before experimenting with themes!\n\nNote: Currently this tool cannot download Base App files, these can instead be retrieved from ModMii's Download Page 3.",
+                        "tags": []
+                    },
+                    {
+                        "id": "WiiGSC",
+                        "name": "Wii Game Shortcut Creator",
+                        "altnames": [
+                            "Crap"
+                        ],
+                        "toolTip": "WiiGSC (formerly Crap) creates shortcut channels to specific Wii games so they can be loaded from the Wii/vWii menu instead of a USB loader.",
+                        "tags": []
+                    },
+                    {
+                        "id": "ohnes",
+                        "name": "Ohneschwanzenegger",
+                        "altnames": [
+                            "NUS NANDBuilder"
+                        ],
+                        "toolTip": "Also known as NUS NANDBuilder. Create, format, and write to a nand.bin that can be installed with BootMii or a flash programmer.",
+                        "tags": []
+                    },
+                    {
+                        "id": "UStealth",
+                        "name": "UStealth",
+                        "toolTip": "UStealth can hide USB hard drives so that the Wii U no longer asks you to format them.\n\nThe disk is also hidden from your computer.\n\nTo copy files to it later, make the device visible again using UStealth or \"USB Toggle 2.0\" on the console.\n\nDo not format it if your computer asks you to.\n\nNote: This isn't needed if Aroma's \"Avoid Format dialog\" setting is enabled.",
+                        "tags": []
+                    },
+                    {
+                        "id": "SDTEST",
+                        "name": "H2testw",
+                        "toolTip": "SD Card and USB Test Tool",
+                        "tags": [
+                            "no-wine"
+                        ]
+                    },
+                    {
+                        "id": "OSC",
+                        "name": "Open Shop Channel",
+                        "altnames": [
+                            "OSCDL"
+                        ],
+                        "toolTip": "A tool to download even more homebrew apps using your PC (selection is the same as the Homebrew Browser).\n\nNote: This application can also update itself.",
+                        "tags": [
+                            "auto-updates",
+                            "no-wine"
+                        ]
+                    },
+                    {
+                        "id": "GCBM",
+                        "name": "GameCube Backup Manager",
+                        "altnames": [
+                            "GCBM"
+                        ],
+                        "toolTip": "Manage and convert GameCube backup files; requires a 64-bit OS (32-bit users can Google for \"GameCube ISO Tool\").\n\nNote: This application can also update itself.",
+                        "tags": [
+                            "auto-updates",
+                            "no-wine"
+                        ]
+                    },
+                    {
+                        "id": "WiiLink",
+                        "name": "WiiLink Patcher GUI",
+                        "toolTip": "WiiLink Patcher GUI helps you install WiiLink to bring back WiiConnect24 features to your (v)Wii.\n\nNote: This application can also detect when there are updates.",
+                        "tags": [
+                            "auto-updates",
+                            "no-wine"
+                        ]
+                    },
+                    {
+                        "id": "NUSGet",
+                        "name": "NUSGet",
+                        "toolTip": "A modern and supercharged NUS downloader that can download content from Nintendo Update Servers.\n\nNote: This application can also update itself.",
+                        "tags": [
+                            "auto-updates",
+                            "no-wine"
+                        ]
+                    },
+                    {
+                        "id": "Dolphin",
+                        "name": "Dolphin",
+                        "toolTip": "Wii/GameCube emulator; requires 64-bit Windows 10/macOS 11 or newer (older versions of Dolphin from their website support other operating systems).\n\nNote: This application can also update itself.",
+                        "tags": [
+                            "auto-updates",
+                            "no-wine"
+                        ]
+                    },
+                    {
+                        "id": "Cemu",
+                        "name": "Cemu",
+                        "toolTip": "Wii U emulator; requires a 64-bit OS.\n\nNote: This application can also update itself.",
+                        "tags": [
+                            "auto-updates",
+                            "no-wine"
+                        ]
+                    },
+                    {
+                        "id": "FILEZILLA",
+                        "name": "FileZilla",
+                        "toolTip": "FTP client; use it with ftpii or FTPiiU to manage files on your (v)Wii or Wii U.\n\nNote: This application can also update itself.",
+                        "tags": [
+                            "semi-auto-updates",
+                            "no-wine"
+                        ]
+                    },
+                    {
+                        "id": "HashMF",
+                        "name": "HashMyFiles",
+                        "toolTip": "Calculates and compares file hashes; can also be launched from the Windows Explorer context menu.",
+                        "tags": [
+                            "auto-updates",
+                            "no-wine"
+                        ]
+                    },
+                    {
+                        "id": "hxd",
+                        "name": "HxD Hex Editor",
+                        "toolTip": "Note: This application can also update itself.",
+                        "tags": [
+                            "semi-auto-updates"
+                        ]
+                    },
+                    {
+                        "id": "UWUVCI",
+                        "name": "UWUVCI",
+                        "toolTip": "Custom build of Ultimate Wii U Virtual Console Injectors (UWUVCI), which is an all-in-one injector for the Wii U.\n\nSupported systems: Wii, GCN, DS, GBA, N64, SNES, NES, Turbo Grafx, MSX",
+                        "tags": [
+                            "no-wine"
+                        ]
+                    },
+                    {
+                        "id": "WinDirStat",
+                        "name": "WinDirStat",
+                        "toolTip": "Disk Usage Analyzer",
+                        "tags": []
+                    }
+                ]
+            },
+            "wiiuHomebrew": {
+                "item": [
+                    {
+                        "id": "HBASlib",
+                        "name": "Homebrew App Store Wii U Library",
+                        "altnames": [
+                            "Homebrew App Store WiiU Library",
+                            "HB App Store WiiU Library",
+                            "HB App Store Wii U Library",
+                            "HBAS WiiU Library",
+                            "HBAS Wii U Library"
+                        ],
+                        "toolTip": "Download all 150+ Wii U homebrew apps available via the Homebrew App Store: https://hb-app.store/wiiu\n\nApps can be excluded from this download by configuring ModMii's \"Skipped Apps\" option.",
+                        "tags": [
+                            "auto-updates"
+                        ]
+                    },
+                    {
+                        "id": "appstore",
+                        "name": "Homebrew App Store",
+                        "altnames": [
+                            "HB App Store",
+                            "HBAS"
+                        ],
+                        "toolTip": "Download homebrew apps using your Wii U (selection is the same as hb-app.store).\n\nNote: Compatible with Aroma, Tiramisu, and Legacy Environments.",
+                        "tags": [
+                            "auto-updates"
+                        ]
+                    },
+                    {
+                        "id": "Aroma",
+                        "name": "Aroma",
+                        "toolTip": "Aroma is the recommended homebrew environment for the Wii U.",
+                        "tags": [
+                            "auto-updates"
+                        ]
+                    },
+                    {
+                        "id": "nanddumper",
+                        "name": "NAND Dumper",
+                        "altnames": [
+                            "NANDDumper"
+                        ],
+                        "toolTip": "Create backups of the Wii U's NAND.",
+                        "tags": [
+                            "auto-updates"
+                        ]
+                    },
+                    {
+                        "id": "EnvironmentLoader",
+                        "name": "Environment Loader",
+                        "altnames": [
+                            "EnvironmentLoader"
+                        ],
+                        "toolTip": "Environment Loader allows you to load environments on your Wii U. Examples of Wii U environments are Aroma and Tiramisu.",
+                        "tags": [
+                            "auto-updates"
+                        ]
+                    },
+                    {
+                        "id": "CompatTitleInstaller",
+                        "name": "vWii Compat Installer",
+                        "toolTip": "Installs the Homebrew Channel to the vWii Menu from Wii U Mode.\n\nNote: Compatible with Aroma and Tiramisu Environments.",
+                        "tags": [
+                            "auto-updates"
+                        ]
+                    },
+                    {
+                        "id": "wudd",
+                        "name": "Wii U Disc Dumper",
+                        "altnames": [
+                            "WUDD"
+                        ],
+                        "toolTip": "Wii U Disc Dumper (WUDD); supports dumping to SD (FAT32) and USB (NTFS only).\n\nNote: Compatible with Aroma and Tiramisu Environments.",
+                        "tags": [
+                            "auto-updates"
+                        ]
+                    },
+                    {
+                        "id": "wup_installer_gx2_wuhb",
+                        "name": "WUP Installer GX2",
+                        "toolTip": "WUP Installer GX2 (WUHB); can install public titles such as games, game updates, or DLC to your system memory (NAND) or Wii U-formatted USB.\n\nNote: Compatible with the Aroma Environment.",
+                        "tags": [
+                            "auto-updates"
+                        ]
+                    },
+                    {
+                        "id": "AccountSwap",
+                        "name": "Wii U Account Swap",
+                        "toolTip": "A tool to manage a user's account.dat, particularly for Network IDs.\n\nNote: Compatible with the Aroma Environment.",
+                        "tags": [
+                            "auto-updates"
+                        ]
+                    },
+                    {
+                        "id": "Wiiload Plugin",
+                        "name": "Wiiload Plugin",
+                        "toolTip": "An Aroma plugin intended for developers to load homebrew and plugins via the network.",
+                        "tags": [
+                            "auto-updates"
+                        ]
+                    },
+                    {
+                        "id": "Bloopair",
+                        "name": "Bloopair",
+                        "toolTip": "Allows connecting controllers from other consoles as native Wii U Pro Controllers on the Wii U.\n\nNote: Compatible with Aroma and Tiramisu Environments.",
+                        "tags": [
+                            "auto-updates"
+                        ]
+                    },
+                    {
+                        "id": "Inkay",
+                        "name": "Inkay",
+                        "toolTip": "An Aroma plugin that enables the Pretendo Network, a free and open-source replacement for Nintendo's servers.\n\nIt supports online connectivity for the 3DS and Wii U even after the original servers have been discontinued.",
+                        "tags": [
+                            "auto-updates"
+                        ]
+                    },
+                    {
+                        "id": "GiveMiiYouTube",
+                        "name": "GiveMiiYouTube",
+                        "altnames": [
+                            "Give Mii Youtube"
+                        ],
+                        "toolTip": "An Aroma plugin that allows the Wii U YouTube app to continue functioning after its discontinuation.",
+                        "tags": [
+                            "auto-updates"
+                        ]
+                    },
+                    {
+                        "id": "Screenshot_WUPS",
+                        "name": "Screenshot",
+                        "toolTip": "An Aroma plugin that takes screenshots of the TV and GamePad screen.",
+                        "tags": [
+                            "auto-updates"
+                        ]
+                    },
+                    {
+                        "id": "evWii",
+                        "name": "Enhanced vWii",
+                        "altnames": [
+                            "evWii"
+                        ],
+                        "toolTip": "An Aroma plugin to enhance the vWii mode.",
+                        "tags": [
+                            "auto-updates"
+                        ]
+                    },
+                    {
+                        "id": "WiiVCLaunch",
+                        "name": "Wii VC Launch",
+                        "toolTip": "An Aroma plugin to enhance launching Wii Virtual Console titles.",
+                        "tags": [
+                            "auto-updates"
+                        ]
+                    },
+                    {
+                        "id": "SaveMiiModWUTPort",
+                        "name": "SaveMii ProcessMod",
+                        "toolTip": "A Wii U/vWii Save Manager.\n\nNote: Compatible with Aroma and Tiramisu Environments.",
+                        "tags": [
+                            "auto-updates"
+                        ]
+                    },
+                    {
+                        "id": "WiiUIdent",
+                        "name": "WiiUIdent",
+                        "altnames": [
+                            "Wii U Ident"
+                        ],
+                        "toolTip": "WiiUIdent: A Wii U identification homebrew that displays information about console hardware components, software/hardware versions, and much more.\n\nNote: Compatible with Aroma and Tiramisu Environments.",
+                        "tags": [
+                            "auto-updates"
+                        ]
+                    },
+                    {
+                        "id": "FTPiiU Plugin",
+                        "name": "FTPiiU Plugin",
+                        "altnames": [
+                            "FTPii U Plugin"
+                        ],
+                        "toolTip": "An FTP server plugin for Aroma.",
+                        "tags": [
+                            "auto-updates"
+                        ]
+                    },
+                    {
+                        "id": "Tiramisu",
+                        "name": "Tiramisu",
+                        "toolTip": "Tiramisu is an alternative homebrew environment for the Wii U meant to run Legacy homebrew that was popular before the development of Aroma.",
+                        "tags": []
+                    }
+                ]
+            }
+        }
+    },
+    "themes": [
+        "Original",
+        "DarkWii_Red",
+        "DarkWii_Green",
+        "DarkWii_Blue",
+        "DarkWii_Orange"
+    ],
+    "checkboxNames": {
+        "cIOS249[37]-d2x-v10-beta52": "cIOS249[37]-PLACEHOLDER",
+        "cIOS250[37]-d2x-v10-beta52": "cIOS250[37]-PLACEHOLDER",
+        "cIOS249[38]-d2x-v10-beta52": "cIOS249[38]-PLACEHOLDER",
+        "cIOS250[38]-d2x-v10-beta52": "cIOS250[38]-PLACEHOLDER",
+        "cIOS248[38]-d2x-v10-beta52": "cIOS248[38]-PLACEHOLDER",
+        "cIOS249[53]-d2x-v10-beta52": "cIOS249[53]-PLACEHOLDER",
+        "cIOS250[53]-d2x-v10-beta52": "cIOS250[53]-PLACEHOLDER",
+        "cIOS249[55]-d2x-v10-beta52": "cIOS249[55]-PLACEHOLDER",
+        "cIOS250[55]-d2x-v10-beta52": "cIOS250[55]-PLACEHOLDER",
+        "cIOS249[56]-d2x-v10-beta52": "cIOS249[56]-PLACEHOLDER",
+        "cIOS250[56]-d2x-v10-beta52": "cIOS250[56]-PLACEHOLDER",
+        "cIOS249[57]-d2x-v10-beta52": "cIOS249[57]-PLACEHOLDER",
+        "cIOS250[57]-d2x-v10-beta52": "cIOS250[57]-PLACEHOLDER",
+        "cIOS249[58]-d2x-v10-beta52": "cIOS249[58]-PLACEHOLDER",
+        "cIOS250[58]-d2x-v10-beta52": "cIOS250[58]-PLACEHOLDER",
+        "cIOS251[58]-d2x-v10-beta52": "cIOS251[58]-PLACEHOLDER",
+        "cIOS249[60]-d2x-v10-beta52": "cIOS249[60]-PLACEHOLDER",
+        "cIOS250[60]-d2x-v10-beta52": "cIOS250[60]-PLACEHOLDER",
+        "cIOS249[70]-d2x-v10-beta52": "cIOS249[70]-PLACEHOLDER",
+        "cIOS250[70]-d2x-v10-beta52": "cIOS250[70]-PLACEHOLDER",
+        "cIOS249[80]-d2x-v10-beta52": "cIOS249[80]-PLACEHOLDER",
+        "cIOS250[80]-d2x-v10-beta52": "cIOS250[80]-PLACEHOLDER",
+        "cIOS248[38]-d2x-vWii": "cIOS248[38]-PLACEHOLDER-vWii",
+        "cIOS249[56]-d2x-vWii": "cIOS249[56]-PLACEHOLDER-vWii",
+        "cIOS250[57]-d2x-vWii": "cIOS250[57]-PLACEHOLDER-vWii",
+        "cIOS251[58]-d2x-vWii": "cIOS251[58]-PLACEHOLDER-vWii",
+        "O_4.3U": "Theme content (4.3U)",
+        "O_4.2U": "Theme content (4.2U)",
+        "O_4.1U": "Theme content (4.1U)",
+        "O_4.3E": "Theme content (4.3E)",
+        "O_4.2E": "Theme content (4.2E)",
+        "O_4.1E": "Theme content (4.1E)",
+        "O_4.3J": "Theme content (4.3J)",
+        "O_4.2J": "Theme content (4.2J)",
+        "O_4.1J": "Theme content (4.1J)",
+        "O_4.3K": "Theme content (4.3K)",
+        "O_4.2K": "Theme content (4.2K)",
+        "O_4.1K": "Theme content (4.1K)",
+        "O_vWiiU": "Theme content (vWiiU)",
+        "O_vWiiE": "Theme content (vWiiE)",
+        "O_vWiiJ": "Theme content (vWiiJ)",
+        "DarkWii_Red_4.3U": "Dark Wii Red (4.3U) CSM Theme",
+        "DarkWii_Red_4.2U": "Dark Wii Red (4.2U) CSM Theme",
+        "DarkWii_Red_4.1U": "Dark Wii Red (4.1U) CSM Theme",
+        "DarkWii_Red_4.3E": "Dark Wii Red (4.3E) CSM Theme",
+        "DarkWii_Red_4.2E": "Dark Wii Red (4.2E) CSM Theme",
+        "DarkWii_Red_4.1E": "Dark Wii Red (4.1E) CSM Theme",
+        "DarkWii_Red_4.3J": "Dark Wii Red (4.3J) CSM Theme",
+        "DarkWii_Red_4.2J": "Dark Wii Red (4.2J) CSM Theme",
+        "DarkWii_Red_4.1J": "Dark Wii Red (4.1J) CSM Theme",
+        "DarkWii_Red_4.3K": "Dark Wii Red (4.3K) CSM Theme",
+        "DarkWii_Red_4.2K": "Dark Wii Red (4.2K) CSM Theme",
+        "DarkWii_Red_4.1K": "Dark Wii Red (4.1K) CSM Theme",
+        "DarkWii_Red_vWiiU": "Dark Wii Red (vWiiU) CSM Theme",
+        "DarkWii_Red_vWiiE": "Dark Wii Red (vWiiE) CSM Theme",
+        "DarkWii_Red_vWiiJ": "Dark Wii Red (vWiiJ) CSM Theme",
+        "DarkWii_Green_4.3U": "Dark Wii Green (4.3U) CSM Theme",
+        "DarkWii_Green_4.2U": "Dark Wii Green (4.2U) CSM Theme",
+        "DarkWii_Green_4.1U": "Dark Wii Green (4.1U) CSM Theme",
+        "DarkWii_Green_4.3E": "Dark Wii Green (4.3E) CSM Theme",
+        "DarkWii_Green_4.2E": "Dark Wii Green (4.2E) CSM Theme",
+        "DarkWii_Green_4.1E": "Dark Wii Green (4.1E) CSM Theme",
+        "DarkWii_Green_4.3J": "Dark Wii Green (4.3J) CSM Theme",
+        "DarkWii_Green_4.2J": "Dark Wii Green (4.2J) CSM Theme",
+        "DarkWii_Green_4.1J": "Dark Wii Green (4.1J) CSM Theme",
+        "DarkWii_Green_4.3K": "Dark Wii Green (4.3K) CSM Theme",
+        "DarkWii_Green_4.2K": "Dark Wii Green (4.2K) CSM Theme",
+        "DarkWii_Green_4.1K": "Dark Wii Green (4.1K) CSM Theme",
+        "DarkWii_Green_vWiiU": "Dark Wii Green (vWiiU) CSM Theme",
+        "DarkWii_Green_vWiiE": "Dark Wii Green (vWiiE) CSM Theme",
+        "DarkWii_Green_vWiiJ": "Dark Wii Green (vWiiJ) CSM Theme",
+        "DarkWii_Blue_4.3U": "Dark Wii Blue (4.3U) CSM Theme",
+        "DarkWii_Blue_4.2U": "Dark Wii Blue (4.2U) CSM Theme",
+        "DarkWii_Blue_4.1U": "Dark Wii Blue (4.1U) CSM Theme",
+        "DarkWii_Blue_4.3E": "Dark Wii Blue (4.3E) CSM Theme",
+        "DarkWii_Blue_4.2E": "Dark Wii Blue (4.2E) CSM Theme",
+        "DarkWii_Blue_4.1E": "Dark Wii Blue (4.1E) CSM Theme",
+        "DarkWii_Blue_4.3J": "Dark Wii Blue (4.3J) CSM Theme",
+        "DarkWii_Blue_4.2J": "Dark Wii Blue (4.2J) CSM Theme",
+        "DarkWii_Blue_4.1J": "Dark Wii Blue (4.1J) CSM Theme",
+        "DarkWii_Blue_4.3K": "Dark Wii Blue (4.3K) CSM Theme",
+        "DarkWii_Blue_4.2K": "Dark Wii Blue (4.2K) CSM Theme",
+        "DarkWii_Blue_4.1K": "Dark Wii Blue (4.1K) CSM Theme",
+        "DarkWii_Blue_vWiiU": "Dark Wii Blue (vWiiU) CSM Theme",
+        "DarkWii_Blue_vWiiE": "Dark Wii Blue (vWiiE) CSM Theme",
+        "DarkWii_Blue_vWiiJ": "Dark Wii Blue (vWiiJ) CSM Theme",
+        "DarkWii_Orange_4.3U": "Dark Wii Orange (4.3U) CSM Theme",
+        "DarkWii_Orange_4.2U": "Dark Wii Orange (4.2U) CSM Theme",
+        "DarkWii_Orange_4.1U": "Dark Wii Orange (4.1U) CSM Theme",
+        "DarkWii_Orange_4.3E": "Dark Wii Orange (4.3E) CSM Theme",
+        "DarkWii_Orange_4.2E": "Dark Wii Orange (4.2E) CSM Theme",
+        "DarkWii_Orange_4.1E": "Dark Wii Orange (4.1E) CSM Theme",
+        "DarkWii_Orange_4.3J": "Dark Wii Orange (4.3J) CSM Theme",
+        "DarkWii_Orange_4.2J": "Dark Wii Orange (4.2J) CSM Theme",
+        "DarkWii_Orange_4.1J": "Dark Wii Orange (4.1J) CSM Theme",
+        "DarkWii_Orange_4.3K": "Dark Wii Orange (4.3K) CSM Theme",
+        "DarkWii_Orange_4.2K": "Dark Wii Orange (4.2K) CSM Theme",
+        "DarkWii_Orange_4.1K": "Dark Wii Orange (4.1K) CSM Theme",
+        "DarkWii_Orange_vWiiU": "Dark Wii Orange (vWiiU) CSM Theme",
+        "DarkWii_Orange_vWiiE": "Dark Wii Orange (vWiiE) CSM Theme",
+        "DarkWii_Orange_vWiiJ": "Dark Wii Orange (vWiiJ) CSM Theme",
+        "DarkWii_Red_4.3U_W": "Dark Wii Red (4.3U) WAD Theme",
+        "DarkWii_Red_4.2U_W": "Dark Wii Red (4.2U) WAD Theme",
+        "DarkWii_Red_4.1U_W": "Dark Wii Red (4.1U) WAD Theme",
+        "DarkWii_Red_4.3E_W": "Dark Wii Red (4.3E) WAD Theme",
+        "DarkWii_Red_4.2E_W": "Dark Wii Red (4.2E) WAD Theme",
+        "DarkWii_Red_4.1E_W": "Dark Wii Red (4.1E) WAD Theme",
+        "DarkWii_Red_4.3J_W": "Dark Wii Red (4.3J) WAD Theme",
+        "DarkWii_Red_4.2J_W": "Dark Wii Red (4.2J) WAD Theme",
+        "DarkWii_Red_4.1J_W": "Dark Wii Red (4.1J) WAD Theme",
+        "DarkWii_Red_4.3K_W": "Dark Wii Red (4.3K) WAD Theme",
+        "DarkWii_Red_4.2K_W": "Dark Wii Red (4.2K) WAD Theme",
+        "DarkWii_Red_4.1K_W": "Dark Wii Red (4.1K) WAD Theme",
+        "DarkWii_Green_4.3U_W": "Dark Wii Green (4.3U) WAD Theme",
+        "DarkWii_Green_4.2U_W": "Dark Wii Green (4.2U) WAD Theme",
+        "DarkWii_Green_4.1U_W": "Dark Wii Green (4.1U) WAD Theme",
+        "DarkWii_Green_4.3E_W": "Dark Wii Green (4.3E) WAD Theme",
+        "DarkWii_Green_4.2E_W": "Dark Wii Green (4.2E) WAD Theme",
+        "DarkWii_Green_4.1E_W": "Dark Wii Green (4.1E) WAD Theme",
+        "DarkWii_Green_4.3J_W": "Dark Wii Green (4.3J) WAD Theme",
+        "DarkWii_Green_4.2J_W": "Dark Wii Green (4.2J) WAD Theme",
+        "DarkWii_Green_4.1J_W": "Dark Wii Green (4.1J) WAD Theme",
+        "DarkWii_Green_4.3K_W": "Dark Wii Green (4.3K) WAD Theme",
+        "DarkWii_Green_4.2K_W": "Dark Wii Green (4.2K) WAD Theme",
+        "DarkWii_Green_4.1K_W": "Dark Wii Green (4.1K) WAD Theme",
+        "DarkWii_Blue_4.3U_W": "Dark Wii Blue (4.3U) WAD Theme",
+        "DarkWii_Blue_4.2U_W": "Dark Wii Blue (4.2U) WAD Theme",
+        "DarkWii_Blue_4.1U_W": "Dark Wii Blue (4.1U) WAD Theme",
+        "DarkWii_Blue_4.3E_W": "Dark Wii Blue (4.3E) WAD Theme",
+        "DarkWii_Blue_4.2E_W": "Dark Wii Blue (4.2E) WAD Theme",
+        "DarkWii_Blue_4.1E_W": "Dark Wii Blue (4.1E) WAD Theme",
+        "DarkWii_Blue_4.3J_W": "Dark Wii Blue (4.3J) WAD Theme",
+        "DarkWii_Blue_4.2J_W": "Dark Wii Blue (4.2J) WAD Theme",
+        "DarkWii_Blue_4.1J_W": "Dark Wii Blue (4.1J) WAD Theme",
+        "DarkWii_Blue_4.3K_W": "Dark Wii Blue (4.3K) WAD Theme",
+        "DarkWii_Blue_4.2K_W": "Dark Wii Blue (4.2K) WAD Theme",
+        "DarkWii_Blue_4.1K_W": "Dark Wii Blue (4.1K) WAD Theme",
+        "DarkWii_Orange_4.3U_W": "Dark Wii Orange (4.3U) WAD Theme",
+        "DarkWii_Orange_4.2U_W": "Dark Wii Orange (4.2U) WAD Theme",
+        "DarkWii_Orange_4.1U_W": "Dark Wii Orange (4.1U) WAD Theme",
+        "DarkWii_Orange_4.3E_W": "Dark Wii Orange (4.3E) WAD Theme",
+        "DarkWii_Orange_4.2E_W": "Dark Wii Orange (4.2E) WAD Theme",
+        "DarkWii_Orange_4.1E_W": "Dark Wii Orange (4.1E) WAD Theme",
+        "DarkWii_Orange_4.3J_W": "Dark Wii Orange (4.3J) WAD Theme",
+        "DarkWii_Orange_4.2J_W": "Dark Wii Orange (4.2J) WAD Theme",
+        "DarkWii_Orange_4.1J_W": "Dark Wii Orange (4.1J) WAD Theme",
+        "DarkWii_Orange_4.3K_W": "Dark Wii Orange (4.3K) WAD Theme",
+        "DarkWii_Orange_4.2K_W": "Dark Wii Orange (4.2K) WAD Theme",
+        "DarkWii_Orange_4.1K_W": "Dark Wii Orange (4.1K) WAD Theme"
+    },
+    "paths": {
+        "wiiMap": [
+            "Support/d2x-beta/ciosmaps.xml",
+            "Support/d2xModules/ciosmaps.xml",
+            "ciosmaps.xml"
+        ],
+        "vWiiMap": [
+            "Support/d2x-beta/ciosmaps_vWii.xml",
+            "Support/d2xModules/ciosmaps_vWii.xml",
+            "ciosmaps_vWii.xml"
+        ],
+        "input": [
+            "temp/tempvars.txt",
+            "tempvars.txt"
+        ],
+        "tempcheck": [
+            "temp/tempcheck.bat",
+            "tempcheck.bat"
+        ]
+    },
+    "recommendedWiiCios": [
+        {
+            "base": 38,
+            "slot": 248
+        },
+        {
+            "base": 56,
+            "slot": 249
+        },
+        {
+            "base": 57,
+            "slot": 250
+        },
+        {
+            "base": 58,
+            "slot": 251
+        }
+    ]
+}
